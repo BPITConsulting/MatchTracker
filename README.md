@@ -38,7 +38,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 |---|---|
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `handleiding.html` | Korte handleiding voor gebruikers, te openen via het **?**-icoon op het instellingenscherm en via *Menu → Handleiding*. Ook offline beschikbaar. |
-| `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. |
+| `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
 | `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±9 MB), om te downloaden of door te sturen via WhatsApp: **https://matchtracker.bpitconsulting.be/tutorial.mp4**. |
 | `mockups/iconen.html` | Ontwerp-mockup van de actie-iconen (variant A/B voor de kaarten). Niet gebruikt door de app. |
 | `mockups/symbolen.html` | Ontwerp-mockup van de overige symbolen (knoppen, menu, live delen). Niet gebruikt door de app. |
@@ -49,6 +49,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
+| `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
 | `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
@@ -89,12 +90,13 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 **Na de wedstrijd**
 - Verslag met eindstand, score per periode, statistieken, doelpunten (eerst het verloop met tussenstand, dan de rangschikking van doelpuntenmakers en assistgevers) en alle acties. Tijdens de match te openen via *Menu → Verslag & PDF*.
 - PDF-verslag (A4, met clublogo, aanvangsuur en een overzicht van doelpuntenmakers en assistgevers) delen of downloaden, of het verslag als tekst delen (bv. WhatsApp).
-- *Mijn wedstrijden*: de laatste 30 wedstrijden van dit toestel (bewaard op de telefoon, ook zonder live delen). Per wedstrijd: verslag terug openen, PDF of live link opnieuw delen, de live wedstrijd uit de database verwijderen (alleen als dit toestel de eigenaar is) of uit de lijst halen. Met ＋ voeg je een oudere live wedstrijd toe via de live link.
+- *Mijn wedstrijden*: de laatste 30 wedstrijden van dit toestel (bewaard op de telefoon, ook zonder live delen). Per wedstrijd: verslag terug openen, PDF of live link opnieuw delen, de live wedstrijd uit de database verwijderen (alleen als dit toestel de eigenaar is) of uit de lijst halen. *Uit mijn lijst verwijderen* wist enkel op de telefoon: een live wedstrijd blijft dan in de database staan (en de ouderlink werkt nog), dus verwijder hem eerst met *Live wedstrijd verwijderen*. Met ＋ voeg je een oudere live wedstrijd toe via de live link.
 
 **Live link voor ouders**
 - Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>`). Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
 - **Live voorbeeld** (`?volg=demo`, ook via de handleiding): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchtracker.bpitconsulting.be/?volg=demo
 - Het aantal (anonieme) kijkers is zichtbaar voor ouders en coach.
+- Een knipperend rood bolletje toont dat de klok loopt; ouders sluiten de live pagina met ✕ rechtsboven (terug naar de vorige pagina, of het venster sluiten).
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
 - Een nieuwe wedstrijd starten of *Stop live delen* sluit het delen netjes af ("Live gestopt").
 - Live wedstrijden blijven in de database tot je ze verwijdert via *Mijn wedstrijden* → *Live wedstrijd verwijderen* (er wordt niets automatisch gewist).
@@ -179,7 +181,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v46` → `v47`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v48` → `v49`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -190,7 +192,7 @@ Na een zichtbare wijziging kan je de screenshots in `docs/screenshots/` opnieuw 
 node tools/screenshots.mjs
 ```
 
-Het script opent de app onzichtbaar op telefoonformaat, vult fictieve demodata in en bewaart elf screenshots, plus de schermen voor de video-uitleg in `docs/tutorial/`. Er gaat niets naar Firebase.
+Het script opent de app onzichtbaar op telefoonformaat, vult fictieve demodata in en bewaart elf screenshots, de schermen voor de video-uitleg in `docs/tutorial/` en de uitsnedes voor de handleiding in `docs/handleiding/`. Er gaat niets naar Firebase.
 
 ### Video-uitleg vernieuwen
 Pas eventueel de teksten aan in de lijst `scenes` in `tutorial.html` en neem daarna de video opnieuw op (±1 minuut, met de lokale webserver aan):
