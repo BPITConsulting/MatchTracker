@@ -44,6 +44,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/goal-animaties.html` | Mockup met zes mogelijke animaties bij een doelpunt in de ouderview (variant 6, volledig scherm, is ingebouwd). |
 | `mockups/verloop.html` | Mockup met drie voorstellen om het doelpuntenverloop in kolommen te tonen. |
 | `mockups/verloop-v2.html` | Mockup van het gekozen verloop: stand als bolletje links, daarnaast tijd, scorer en assist (ingebouwd). |
+| `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `tools/screenshots.mjs` | Script dat de screenshots automatisch maakt met Chrome/Edge in de achtergrond. |
 | `sw.js` | Service worker: bewaart de app offline en zorgt dat nieuwe versies meteen binnenkomen. |
