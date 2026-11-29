@@ -83,6 +83,16 @@
   .tname .crest{display:block;width:34px;height:34px;margin:0 auto 4px}
   .tname .crest.opp{border-radius:50%;background:#2a2a2a;border:2px solid #555;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#bbb}
   .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .opp-wrap{position:relative}
+  .opp-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.5);max-height:290px;overflow-y:auto}
+  .opp-sug[hidden]{display:none}
+  .opp-sug .hd{padding:8px 12px 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .opp-sug .it{display:flex;align-items:center;gap:6px;padding:0 4px 0 12px;min-height:46px;border-top:1px solid var(--line)}
+  .opp-sug .pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);text-align:left;font:inherit;padding:10px 0;cursor:pointer}
+  .opp-sug .pick span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .opp-sug .pick b{color:var(--accent);font-weight:800}
+  .opp-sug .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #555}
+  .opp-sug .del{flex:none;width:40px;height:40px;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
   .sw{width:40px;height:40px;border-radius:50%;border:2px solid #555;flex:none}
   .sw.on{outline:3px solid var(--accent);outline-offset:3px}
   .sw.custom{position:relative;overflow:hidden;cursor:pointer}
@@ -376,7 +386,10 @@
       <label class="f">Ons team</label>
       <input type="text" id="s-team" placeholder="KWSC Lauwe" autocomplete="off">
       <label class="f">Tegenstander</label>
-      <input type="text" id="s-opponent" placeholder="bv. SV Wevelgem" autocomplete="off">
+      <div class="opp-wrap">
+        <input type="text" id="s-opponent" placeholder="bv. SV Wevelgem" autocomplete="off" autocapitalize="words">
+        <div class="opp-sug" id="s-oppSug" hidden></div>
+      </div>
       <div class="row">
         <div class="grow"><label class="f">Datum</label><input type="date" id="s-date"></div>
         <div class="grow"><label class="f">Aanvangsuur</label><input type="time" id="s-kickoff" step="300"></div>
@@ -566,7 +579,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v41';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v42';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -771,6 +784,61 @@ $('#s-oppColor').addEventListener('input', e => {
   const l = e.target.closest('.sw'); l.classList.add('on'); l.style.background = e.target.value;
 });
 $('#s-oppColor').addEventListener('change', e => { if (e.target.id === 's-oppCustom') renderSetup(); });
+
+/* ---------- eerdere tegenstanders: onthouden met hun kleur, suggesties tijdens het typen ---------- */
+const OPP_KEY = 'kwsc.opponents', OPP_MAX = 80;
+const oppKey = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function loadOpps(){
+  try { const o = JSON.parse(localStorage.getItem(OPP_KEY)); if (Array.isArray(o)) return o; } catch {}
+  // eerste keer: aanvullen uit Mijn wedstrijden
+  const o = []; loadHist().slice().reverse().forEach(h => mergeOpp(o, h.match.setup.opponent, h.match.setup.oppColor, h.savedAt));
+  saveOpps(o); return o;
+}
+const saveOpps = o => localStorage.setItem(OPP_KEY, JSON.stringify(o.sort((a, b) => b.used - a.used).slice(0, OPP_MAX)));
+function mergeOpp(list, name, color, when = Date.now()){
+  name = String(name || '').trim(); const k = oppKey(name); if (!k) return;
+  const ex = list.find(x => oppKey(x.name) === k);
+  if (ex){ ex.name = name; if (color) ex.color = color; ex.used = Math.max(ex.used || 0, when); }
+  else list.push({name, color:color || THEM_COLOR, used:when});
+}
+function rememberOpp(){
+  if (VIEWER || st._history) return;
+  const s = S(); if (!String(s.opponent || '').trim()) return;
+  const o = loadOpps(); mergeOpp(o, s.opponent, oppColor()); saveOpps(o);
+}
+function renderOppSug(){
+  const box = $('#s-oppSug'), typed = $('#s-opponent').value.trim(), q = oppKey(typed);
+  const list = loadOpps().filter(x => !q || (oppKey(x.name).includes(q) && oppKey(x.name) !== q))
+    .sort((a, b) => (q ? oppKey(b.name).startsWith(q) - oppKey(a.name).startsWith(q) : 0) || b.used - a.used).slice(0, 6);
+  if (!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+  const mark = n => { const i = typed ? n.toLowerCase().indexOf(typed.toLowerCase()) : -1;
+    return i < 0 ? esc(n) : esc(n.slice(0, i)) + '<b>' + esc(n.slice(i, i + typed.length)) + '</b>' + esc(n.slice(i + typed.length)); };
+  box.innerHTML = `<div class="hd">${q ? 'Eerdere tegenstanders' : 'Recente tegenstanders'}</div>` + list.map(x =>
+    `<div class="it"><button type="button" class="pick" data-opp="${esc(x.name)}"><span class="dot" style="background:${x.color}"></span><span>${mark(x.name)}</span></button>`
+    + `<button type="button" class="del" data-forget="${esc(x.name)}" aria-label="${esc(x.name)} vergeten" title="Uit de lijst halen">&times;</button></div>`).join('');
+  box.hidden = false;
+}
+const oppInput = $('#s-opponent');
+oppInput.addEventListener('focus', renderOppSug);
+oppInput.addEventListener('input', renderOppSug);
+oppInput.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') $('#s-oppSug').hidden = true; });
+// veld verlaten: lijst sluiten; is de getypte naam een bekende ploeg, dan ook haar kleur overnemen
+oppInput.addEventListener('blur', () => {
+  $('#s-oppSug').hidden = true;
+  const hit = loadOpps().find(x => oppKey(x.name) === oppKey(oppInput.value));
+  if (hit && hit.color !== oppColor()){ S().oppColor = hit.color; save(); renderSetup(); }
+});
+// pointerdown tegenhouden: zo blijft het veld actief en sluit de lijst niet voor de tik aankomt
+$('#s-oppSug').addEventListener('pointerdown', e => e.preventDefault());
+$('#s-oppSug').addEventListener('mousedown', e => e.preventDefault());
+$('#s-oppSug').addEventListener('click', e => {
+  const f = e.target.closest('[data-forget]');
+  if (f){ saveOpps(loadOpps().filter(x => oppKey(x.name) !== oppKey(f.dataset.forget))); renderOppSug(); return; }
+  const b = e.target.closest('[data-opp]'); if (!b) return;
+  const x = loadOpps().find(o => oppKey(o.name) === oppKey(b.dataset.opp)); if (!x) return;
+  S().opponent = x.name; S().oppColor = x.color; save();
+  oppInput.value = x.name; oppInput.blur(); renderSetup();
+});
 $$('#s-home button').forEach(b => b.addEventListener('click', () => { S().weAreHome = b.dataset.home === '1'; save(); renderSetup(); }));
 $$('[data-step]').forEach(b => b.addEventListener('click', () => {
   const [k, d] = b.dataset.step.split(':'); const lim = {periods:[1, 8], periodMin:[1, 90], squadSize:[5, 30], fieldSize:[3, 11]}[k];
@@ -784,6 +852,7 @@ const EXPORT_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', '
 function exportCode(){
   const s = S(), data = {v:1};
   EXPORT_KEYS.forEach(k => data[k] = s[k]);
+  data.opponents = loadOpps().map(x => [x.name, x.color]);
   return 'KWSC1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
 }
 function parseImport(code){
@@ -804,7 +873,7 @@ function parseImport(code){
 $('#s-export').addEventListener('click', () => {
   const code = exportCode(), n = Object.keys(S().players || {}).length;
   openSheet(`<h3>${sym('share')} Exporteren</h3>
-    <div class="sub">${n} speler${n === 1 ? '' : 's'}, ploegnaam en speelwijze. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.</div>
+    <div class="sub">${n} speler${n === 1 ? '' : 's'}, ploegnaam, speelwijze en eerdere tegenstanders. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.</div>
     <textarea id="ex-code" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:110px;word-break:break-all">${esc(code)}</textarea>
     <div class="row" style="margin-top:12px">
       <button class="btn grow" id="ex-copy">${sym('copy')}Kopieer</button>
@@ -840,6 +909,9 @@ $('#s-import').addEventListener('click', () => {
       const n = Object.keys(d.players || {}).length;
       if (!confirm(`${n} speler${n === 1 ? '' : 's'} en de instellingen importeren? Je huidige spelers worden vervangen.`)) return;
       EXPORT_KEYS.forEach(k => { if (d[k] !== undefined) S()[k] = d[k]; });
+      if (Array.isArray(d.opponents)){   // tegenstanders aanvullen, bestaande blijven staan
+        const o = loadOpps(); d.opponents.forEach(([n, c], i) => { if (!o.some(x => oppKey(x.name) === oppKey(n))) mergeOpp(o, n, c, Date.now() - 1000 - i); }); saveOpps(o);
+      }
       save(); closeSheet(); renderSetup(); toast(`${n} speler${n === 1 ? '' : 's'} geïmporteerd`);
     }
   };
@@ -851,6 +923,7 @@ $('#s-resetPlayers').addEventListener('click', () => {
   S().players = {}; save(); renderSetup(); toast('Alle namen gewist');
 });
 $('#s-go').addEventListener('click', () => {
+  rememberOpp();
   if (st.status === 'setup') st.status = 'ready';
   if (st.period > S().periods) st.period = S().periods;
   show('live');
@@ -1377,6 +1450,7 @@ function recordHistory(){
   const h = loadHist().filter(x => x.id !== st.histId);
   h.push(entry); h.sort((a, b) => histTime(b) - histTime(a));
   saveHist(h);
+  if (st.status === 'finished') rememberOpp();
 }
 /* even met de gegevens van een andere wedstrijd rekenen (score, namen, …) */
 function withMatch(m, fn){ const keep = st; st = {...m, alarmed:{}, sel:'us', runStart:null}; try { return fn(); } finally { st = keep; } }

@@ -66,9 +66,10 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 **Instellen**
 - Datum en aanvangsuur (standaard vandaag en het volgende volle of halve uur, zolang je ze niet zelf aanpast).
 - Ons team (standaard *KWSC Lauwe*), tegenstander, kleur tegenstander (10 vaste kleuren of een eigen kleur), thuis of uit.
+- Eerdere tegenstanders: de app onthoudt elke tegenstander met zijn kleur (bij *Naar de wedstrijd* en bij het einde van een wedstrijd) en toont suggesties tijdens het typen; aantikken vult naam en kleur in. De lijst wordt de eerste keer aangevuld uit *Mijn wedstrijden*.
 - Speelwijze: aantal periodes, minuten per periode, aantal spelers op het veld (incl. keeper), klok toont gespeelde of resterende tijd.
 - Spelers: raster van rugnummers waar je een naam aan koppelt; het aantal rugnummers in de selectie is instelbaar. Spelers worden onthouden voor volgende wedstrijden.
-- Overzetten: *Exporteren* geeft een code (`KWSC1:…`) met spelers, ploegnaam en speelwijze; die plak je op een ander toestel of nieuw adres bij *Importeren*.
+- Overzetten: *Exporteren* geeft een code (`KWSC1:…`) met spelers, ploegnaam, speelwijze en eerdere tegenstanders; die plak je op een ander toestel of nieuw adres bij *Importeren*.
 
 **Tijdens de wedstrijd**
 - Klok per periode met pauze, aanpassen (±10 s, ±1 min, exact instellen) en een alarm (geluid + trillen) als de tijd om is. De klok blijft correct lopen als de telefoon vergrendeld wordt; het scherm blijft aan zolang de klok loopt.
@@ -111,6 +112,7 @@ Alles staat in `localStorage` van de browser; er is geen eigen server.
 | `kwsc.published` | Live wedstrijden die deze telefoon aanmaakte. |
 | `kwsc.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
 | `kwsc.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties). |
+| `kwsc.opponents` | Eerdere tegenstanders met hun kleur (max. 80), voor de suggesties bij het typen. |
 
 ### Gegevensmodel
 Een wedstrijd is een lijst **acties** (`events`). Score, statistieken, opstelling, keeper en uitsluitingen worden telkens **uit die lijst afgeleid** in plaats van apart bijgehouden. Daardoor blijft alles kloppen na ongedaan maken, bewerken of verwijderen.
@@ -175,7 +177,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v41` → `v42`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v42` → `v43`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
