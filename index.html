@@ -82,7 +82,7 @@
   .demo-note a{color:var(--text);font-weight:700}
   .pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
   .pill.live{border-color:var(--accent);color:var(--accent)}
-  .pill.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:7px;animation:blink 1.2s infinite}
+  .pill.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 6px rgba(255,59,48,.7);margin-right:7px;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.25}}
   .iconbtn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px;flex:none}
   .board{background:linear-gradient(180deg,#1c1c1c,#0f0f0f);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:22px;padding:14px 12px 12px;margin-bottom:12px}
@@ -588,7 +588,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v44';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v45';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
