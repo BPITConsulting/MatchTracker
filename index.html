@@ -8,6 +8,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KWSC Match">
 <title>KWSC Lauwe – Match Tracker</title>
+<meta name="description" content="Volg de wedstrijden van KWSC Lauwe live: score, klok, doelpunten en opstelling.">
+<meta property="og:title" content="KWSC Lauwe – Match Tracker">
+<meta property="og:description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
+<meta property="og:image" content="https://matchtracker.bpitconsulting.be/logo.png">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -72,6 +77,9 @@
 
   /* ---------- LIVE ---------- */
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+  .demo-note{display:flex;gap:10px;align-items:flex-start;background:rgba(255,212,0,.08);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
+  .demo-note b{color:var(--accent)}
+  .demo-note a{color:var(--text);font-weight:700}
   .pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
   .pill.live{border-color:var(--accent);color:var(--accent)}
   .pill.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:7px;animation:blink 1.2s infinite}
@@ -496,6 +504,7 @@
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
     <div class="brand"><img src="logo.png" alt="KWSC Lauwe"><div><span>Live volgen</span><b id="w-title">Match Tracker</b></div></div>
+    <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
       <span class="pill" id="w-status">Verbinden…</span>
       <span class="small muted" id="w-upd"></span>
@@ -579,7 +588,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v43';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v44';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -633,6 +642,7 @@ function newMatch(){ return {setup:defaultSetup(), status:'setup', view:'setup',
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
 const VOLG = new URLSearchParams(location.search).get('volg');
 const VIEWER = !!VOLG;
+const DEMO = VOLG === 'demo';   // ?volg=demo: fictieve wedstrijd voor de handleiding, zonder Firebase
 let st;
 if (VIEWER){
   st = {setup:{team:'KWSC Lauwe', opponent:'', weAreHome:true, periods:4, periodMin:15, countDown:false, squadSize:12, players:{}},
@@ -2181,9 +2191,96 @@ function startWatch(){
 }
 $('#w-pdf').addEventListener('click', () => exportPdf(false));
 
+/* ---------- demo: fictieve wedstrijd die 24/7 loopt (?volg=demo) ----------
+   Geen server en geen Firebase: de stand volgt uit de klok. Elke ronde van 30 min heeft een eigen
+   tegenstander en verloop (vast per ronde), dus iedereen ziet op hetzelfde moment hetzelfde. */
+const DEMO_CYCLE = 30 * 60, DEMO_PRE = 120, DEMO_PER = 300, DEMO_BREAK = 60, DEMO_N = 4;
+const DEMO_SQUAD = ['#1 Noah', '#2 Lars', '#3 Ruben', '#4 Jules', '#5 Mila', '#6 Finn', '#7 Lucas', '#8 Mats', '#9 Bram', '#10 Emma', '#11 Lotte', '#12 Wout'];
+const DEMO_OPP = [['FC Zonnedorp', '#e53935'], ['SK Beekveld', '#1e63d6'], ['KSV Heidebos', '#2e9e4f'], ['FC Lindeveld', '#8e44ad'],
+  ['Sporting Kastelbroek', '#ff8a1f'], ['VK Wilgendaal', '#4fc3f7'], ['RC Hoogmoer', '#f2f2f2'], ['KFC Eikenhof', '#8b1e3f']];
+const demoPStart = p => DEMO_PRE + (p - 1) * (DEMO_PER + DEMO_BREAK);   // seconden sinds het begin van de ronde
+function demoRng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function demoScript(cycle, c0){
+  const R = demoRng(cycle * 7919 + 13), pick = a => a[Math.floor(R() * a.length)];
+  const [opp, col] = DEMO_OPP[cycle % DEMO_OPP.length], ev = [];
+  const at = (p, sec, e) => ev.push({id:`d${cycle}_${ev.length}`, period:p, sec, ts:c0 + (demoPStart(p) + sec) * 1000, player:'', assist:'', in:'', out:'', note:'', ...e});
+  const used = new Set(), gsec = [];
+  const slot = p => { let s; do s = 15 + Math.floor(R() * 265); while (used.has(p + ':' + s)); used.add(p + ':' + s); return s; };
+  // doelpunten minstens 40 s uit elkaar, zodat elke goal-animatie apart te zien is
+  const gslot = p => { let s, n = 0; do s = slot(p); while (gsec.some(g => g.p === p && Math.abs(g.s - s) < 40) && ++n < 30); gsec.push({p, s}); return s; };
+  const keeper = DEMO_SQUAD[0], outfield = DEMO_SQUAD.slice(1), field = 7;   // 8 op het veld: keeper + 7
+  const shooters = ['#9 Bram', '#9 Bram', '#7 Lucas', '#10 Emma', '#10 Emma', '#11 Lotte', '#8 Mats', '#6 Finn'];
+  const usGoals = 1 + Math.floor(R() * 5), themGoals = Math.floor(R() * 4);
+  const goalPer = n => Array.from({length:n}, () => 1 + Math.floor(R() * DEMO_N));
+  const usG = goalPer(usGoals), themG = goalPer(themGoals);
+  usG[0] = 1 + Math.floor(R() * 2);   // altijd al een doelpunt in de eerste helft: meteen iets te zien
+  for (let p = 1; p <= DEMO_N; p++){
+    // opstelling: elk kwart schuiven er andere spelers in
+    const rot = outfield.slice((p - 1) * 3).concat(outfield.slice(0, (p - 1) * 3));
+    const onField = rot.slice(0, field), bench = rot.slice(field);
+    at(p, 0, {sys:true, type:'period_start', team:null});
+    at(p, 0, {sys:true, type:'lineup', team:'us', start:true, players:[keeper, ...onField], keeper});
+    const subOut = pick(onField.slice(2)), subIn = pick(bench);
+    at(p, 140 + Math.floor(R() * 40), {type:'sub', team:'us', out:subOut, in:subIn});
+    used.add(p + ':' + ev[ev.length - 1].sec);
+    const live = onField.filter(x => x !== subOut).concat(subIn);
+    usG.filter(x => x === p).forEach(() => {
+      const sh = shooters.filter(x => live.includes(x)), who = sh.length && R() < 0.85 ? pick(sh) : pick(live);
+      const pen = R() < 0.12, mates = live.filter(x => x !== who);
+      at(p, gslot(p), pen ? {type:'pen_goal', team:'us', player:who} : {type:'goal', team:'us', player:who, assist: R() < 0.65 ? pick(mates) : ''});
+    });
+    themG.filter(x => x === p).forEach(() => at(p, gslot(p), R() < 0.1 ? {type:'own_goal', team:'us', player:pick(live)} : {type:'goal', team:'them', player: R() < 0.5 ? '#' + (2 + Math.floor(R() * 13)) : ''}));
+    at(p, slot(p), {type:'save', team:'us', player:keeper});
+    if (R() < 0.7) at(p, slot(p), {type:'shot', team:'us', player:pick(live)});
+    if (R() < 0.6) at(p, slot(p), {type:'corner', team: R() < 0.6 ? 'us' : 'them'});
+    if (R() < 0.4) at(p, slot(p), {type:'chance', team:'us', player:pick(live)});
+    if (R() < 0.35) at(p, slot(p), {type:'yellow', team:'them', player:'#' + (2 + Math.floor(R() * 13))});
+    if (p === 3 && R() < 0.3) at(p, slot(p), {type:'highlight', team:'us', player:pick(live)});
+    at(p, DEMO_PER, {sys:true, type:'period_end', team:null});
+  }
+  return {opp, col, home: cycle % 2 === 0, ev};
+}
+let demoCache = null;
+function demoState(now){
+  const cycle = Math.floor(now / 1000 / DEMO_CYCLE), c0 = cycle * DEMO_CYCLE * 1000, t = (now - c0) / 1000;
+  if (!demoCache || demoCache.cycle !== cycle) demoCache = {cycle, ...demoScript(cycle, c0)};
+  const k = new Date(c0 + DEMO_PRE * 1000);
+  let status = 'ready', period = 1, acc = 0, runStart = null;
+  if (t >= DEMO_PRE){
+    const i = Math.min(DEMO_N - 1, Math.floor((t - DEMO_PRE) / (DEMO_PER + DEMO_BREAK)));
+    period = i + 1; const into = t - demoPStart(period);
+    if (into < DEMO_PER){ status = 'running'; runStart = c0 + demoPStart(period) * 1000; }
+    else { status = period === DEMO_N ? 'finished' : 'break'; acc = DEMO_PER * 1000; }
+  }
+  // fictieve kijkers: loopt op naar de aftrap, schommelt tijdens de wedstrijd, zakt na het einde
+  const wave = Math.round(2 * Math.sin(now / 47000) + Math.sin(now / 13000));
+  viewerCount = t < DEMO_PRE ? 3 + Math.floor(t / 30) : status === 'finished' ? Math.max(2, 9 - Math.floor((t - demoPStart(DEMO_N) - DEMO_PER) / 40)) : 11 + wave + (cycle % 4);
+  return {updated: now, date: today(), status, period, acc, runStart, liveEnded:false,
+    setup:{team:'KWSC Lauwe U10', opponent:demoCache.opp, oppColor:demoCache.col, kickoff:pad(k.getHours()) + ':' + pad(k.getMinutes()),
+      weAreHome:demoCache.home, periods:DEMO_N, periodMin:DEMO_PER / 60, countDown:false},
+    events: demoCache.ev.filter(e => e.ts <= now)};
+}
+function startDemo(){
+  $('#w-demo').hidden = false; watchConnected = true;
+  $('#w-demo-share').addEventListener('click', e => {
+    e.preventDefault();
+    const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo`;
+    if (navigator.share) navigator.share({title:'KWSC Lauwe Match Tracker – demo', text:'Zo volg je een wedstrijd live:', url}).catch(() => {});
+    else navigator.clipboard.writeText(url).then(() => toast('Link gekopieerd'), () => prompt('Kopieer de link:', url));
+  });
+  let sig = '', lastFull = 0;
+  const step = () => {
+    const now = Date.now(), d = demoState(now), s2 = `${d.status}|${d.period}|${d.events.length}|${demoCache.cycle}`;
+    // enkel opnieuw tekenen als er iets gebeurde (de klok loopt vanzelf), en elke 20 s voor de kijkers
+    if (s2 !== sig || now - lastFull > 20000){ sig = s2; lastFull = now; watchAnchor = null; applyRemote(d, false); }
+  };
+  step(); setInterval(step, 1000);
+}
+
 /* ---------- start ---------- */
 $('#s-version').textContent = `Match Tracker ${APP_VERSION}`;
-if (VIEWER){
+if (DEMO){ render(); startDemo(); }
+else if (VIEWER){
   render(); startWatch();
   viewerBeat(); setInterval(viewerBeat, 30000);
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' ? viewerBeat() : leaveViewer());

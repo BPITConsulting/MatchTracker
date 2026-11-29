@@ -93,6 +93,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 **Live link voor ouders**
 - Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>`). Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
+- **Live voorbeeld** (`?volg=demo`, ook via de handleiding): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchtracker.bpitconsulting.be/?volg=demo
 - Het aantal (anonieme) kijkers is zichtbaar voor ouders en coach.
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
 - Een nieuwe wedstrijd starten of *Stop live delen* sluit het delen netjes af ("Live gestopt").
@@ -152,7 +153,7 @@ Alle iconen zijn inline SVG-symbolen bovenaan `<body>` in `index.html`: `i-…` 
 Het script is opgedeeld in blokken met een kopcommentaar:
 
 1. **Constanten**: acties (`TYPES`), vragen in de keuzevensters, kleuren.
-2. **state**: laden/bewaren van de wedstrijd en voorkeuren; meekijkmodus bij `?volg=`.
+2. **state**: laden/bewaren van de wedstrijd en voorkeuren; meekijkmodus bij `?volg=`; demo bij `?volg=demo`.
 3. **helpers**: namen, kleuren, tijdnotatie, score, beschrijving van acties.
 4. **views / INSTELLEN / LIVE**: de schermen instellen en wedstrijd, klok en knoppen.
 5. **opstelling**: wie op het veld staat, keeper, uitsluitingen, opstellingsvenster.
@@ -178,7 +179,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v43` → `v44`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v44` → `v45`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
