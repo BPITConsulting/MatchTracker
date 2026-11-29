@@ -144,6 +144,7 @@ try {
     log(470, {type:'save', team:'us', player:'#1 Noah'});
     log(570, {type:'goal', team:'them', player:'#9'});
     log(640, {type:'yellow', team:'them', player:'#4'});
+    log(700, {type:'yellow', team:'us', player:'#5 Mila'});
     ${at(900)} endPeriod(); document.querySelector('#lu-ok').click();
     mainAction();
     log(60, {type:'sub', team:'us', in:'#9 Bram', out:'#8 Mats'});

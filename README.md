@@ -6,6 +6,13 @@ Een mobiele web-app om een jeugdvoetbalwedstrijd van KWSC Lauwe bij te houden va
 
 Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <https://matchtracker.bpitconsulting.be/handleiding.html>.
 
+Om te delen met trainers en ouders:
+- **Video-uitleg** (1 minuut): <https://matchtracker.bpitconsulting.be/tutorial.html>
+- **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
+- **Hoe werkt de app?** (architectuur en onderdelen): <https://matchtracker.bpitconsulting.be/docs/architectuur.html>
+
+Geschikt voor elk jeugdteam: elke trainer vult zijn eigen ploegnaam en spelers in, alles staat per telefoon.
+
 Op een telefoon openen en via *Deel → Zet op beginscherm* (iPhone) of *⋮ → Toevoegen aan startscherm* (Android) installeren. Daarna werkt de app als een gewone app, ook zonder internet op het veld.
 
 ---
