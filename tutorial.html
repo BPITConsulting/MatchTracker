@@ -15,7 +15,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   .wrap{max-width:560px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 28px;display:flex;flex-direction:column;align-items:center;gap:12px}
-  .stage{position:relative;width:min(100%, calc((100dvh - 150px) * 9 / 16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .stage{position:relative;width:min(100%, calc((100dvh - 210px) * 9 / 16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
   canvas{display:block;width:100%;height:100%}
   .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22%;box-sizing:border-box;background:rgba(0,0,0,.25);border:0;cursor:pointer}
   .play span{width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -25,10 +25,14 @@
   .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
   .btn.primary{background:var(--accent);color:#111;border-color:transparent}
   .hint{color:var(--muted);font-size:13px;text-align:center}
+  .top{display:flex;justify-content:flex-end;width:min(100%, calc((100dvh - 210px) * 9 / 16));min-width:min(100%, 300px)}
+  .close{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .close svg{width:22px;height:22px}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="top"><button class="close" id="close" aria-label="Sluiten" title="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="stage">
     <canvas id="cv" width="720" height="1280"></canvas>
     <button class="play" id="playOverlay" aria-label="Afspelen"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#111"/></svg></span></button>
@@ -165,6 +169,14 @@ function setPlaying(p){
 const sceneAt = t => SCENES.findIndex(s => t >= s.start && t < s.start + s.dur);
 function jump(d){ const i = Math.max(0, Math.min(SCENES.length - 1, sceneAt(Math.min(pos, TOTAL - 0.01)) + d)); pos = SCENES[i].start + 0.01; frame(pos); if (!playing) setPlaying(true); }
 document.getElementById('toggle').onclick = () => setPlaying(!playing);
+// sluiten: terug naar waar je vandaan kwam (bv. de handleiding), anders venster sluiten, anders naar de handleiding
+document.getElementById('close').onclick = () => {
+  setPlaying(false);
+  const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (sameSite && history.length > 1){ history.back(); return; }
+  try { window.close(); } catch {}
+  setTimeout(() => { location.href = 'handleiding.html'; }, 300);
+};
 document.getElementById('playOverlay').onclick = () => setPlaying(true);
 document.getElementById('prev').onclick = () => jump(-1);
 document.getElementById('next').onclick = () => jump(1);
