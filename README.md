@@ -89,7 +89,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Het aantal (anonieme) kijkers is zichtbaar voor ouders en coach.
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
 - Een nieuwe wedstrijd starten of *Stop live delen* sluit het delen netjes af ("Live gestopt").
-- Live wedstrijden worden na 7 dagen automatisch uit de database gewist door de telefoon die ze aanmaakte.
+- Live wedstrijden blijven in de database tot je ze verwijdert via *Mijn wedstrijden* → *Live wedstrijd verwijderen* (er wordt niets automatisch gewist).
 
 ---
 
@@ -103,7 +103,7 @@ Alles staat in `localStorage` van de browser; er is geen eigen server.
 | `kwsc.match.v2` | De huidige wedstrijd: instellingen, status, klok en alle acties. |
 | `kwsc.prefs.v2` | Voorkeuren die bewaard blijven tussen wedstrijden (team, speelwijze, spelers). |
 | `kwsc.auth` | Anoniem Firebase-account van deze telefoon (tokens), alleen nodig voor live delen. |
-| `kwsc.published` | Live wedstrijden die deze telefoon aanmaakte (voor het automatisch opruimen). |
+| `kwsc.published` | Live wedstrijden die deze telefoon aanmaakte. |
 | `kwsc.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
 | `kwsc.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties). |
 
@@ -151,7 +151,7 @@ Het script is opgedeeld in blokken met een kopcommentaar:
 6. **sheets**: keuzevensters (spelers, notitie, bewerken, klok, menu).
 7. **VERSLAG**: verslagscherm, statistieken, delen als tekst.
 8. **PDF**: PDF-generator.
-9. **LIVE DELEN**: Firebase-aanmelding, publiceren, opruimen, kijkers, meekijkpagina.
+9. **LIVE DELEN**: Firebase-aanmelding, publiceren, kijkers, meekijkpagina.
 10. **start**: opstarten en updates van de service worker.
 
 ---
@@ -170,7 +170,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v39` → `v40`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v40` → `v41`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -189,4 +189,4 @@ Het script opent de app onzichtbaar op telefoonformaat, vult fictieve demodata i
 - De wedstrijd en de spelerslijst staan alleen op de telefoon van de coach.
 - Bij live delen gaan alleen de wedstrijdgegevens naar Firebase, inclusief de voornamen die bij acties of in de opstelling gekozen zijn; niet de volledige spelerslijst. Wie de link heeft, kan meekijken.
 - Kijkers zijn anoniem: alleen een willekeurige code met een tijdstip.
-- Live wedstrijden en kijkersgegevens worden na 7 dagen gewist.
+- Live wedstrijden en hun kijkersgegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*.

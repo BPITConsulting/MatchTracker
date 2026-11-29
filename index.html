@@ -565,7 +565,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v39';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v40';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -1443,8 +1443,6 @@ $('#h-add').addEventListener('click', openHistoryAdd);
 function openHistoryEntry(id){
   const e = loadHist().find(x => x.id === id); if (!e) return;
   const i = histInfo(e), cur = (realSt || st).live, active = e.live && liveState[e.live] === true;
-  const pub = loadPublished().find(x => x.id === e.live);
-  const days = pub ? Math.max(0, KEEP_DAYS - Math.floor((Date.now() - pub.created) / 86400000)) : null;
   openSheet(`<h3>${esc(i.hn)} – ${esc(i.an)}</h3>
     <div class="sub">${esc(i.meta)}</div>
     <div class="hm-big"><span style="color:${i.hc}">${esc(i.hn)}</span><b>${i.sh}–${i.sa}</b><span style="color:${i.ac}">${esc(i.an)}</span></div>
@@ -1458,7 +1456,7 @@ function openHistoryEntry(id){
     <div class="hint">${!e.live ? 'Deze wedstrijd werd niet live gedeeld.'
       : e.live === cur ? 'Dit is de wedstrijd die je nu live deelt. Stop het delen via het 📡-venster.'
       : active ? `${e.match.status === 'finished' ? 'De wedstrijd is afgelopen, maar de link werkt nog: ouders kunnen de uitslag en het verloop nog bekijken. ' : 'De live link staat nog in de database. '}`
-        + (days !== null ? `Hij wordt over ${days} dag${days === 1 ? '' : 'en'} automatisch gewist.` : 'Hij wordt niet automatisch gewist; verwijder hem hier als hij niet meer nodig is.')
+        + 'De link blijft bestaan tot je hem hier verwijdert.'
       : liveState[e.live] === false ? 'De live link is niet meer beschikbaar.' : 'Live-status wordt gecontroleerd…'}</div>`);
   const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}`;
   $('#sheetBody').onclick = async ev => {
@@ -1902,33 +1900,16 @@ async function publish(){
 window.addEventListener('online', schedulePublish);
 // tijdens het spel elke 20 s een sync, zodat de klok bij de ouders gelijk blijft lopen
 setInterval(() => { if (!VIEWER && st.live && st.status === 'running') publish(); }, 20000);
-/* ---------- automatisch opruimen ----------
-   De telefoon onthoudt welke live wedstrijden hij aanmaakte en wist ze na KEEP_DAYS dagen
-   uit Firebase (ouders kunnen tot dan nog uitslag en PDF bekijken). */
-const PUB_KEY = 'kwsc.published', KEEP_DAYS = 7;
+/* ---------- live wedstrijden van dit toestel ----------
+   De telefoon onthoudt welke live wedstrijden hij aanmaakte. Er wordt niets automatisch gewist:
+   verwijderen gebeurt met de hand via Mijn wedstrijden → "Live wedstrijd verwijderen". */
+const PUB_KEY = 'kwsc.published';
 const loadPublished = () => { try { return JSON.parse(localStorage.getItem(PUB_KEY)) || []; } catch { return []; } };
 function rememberLive(id){
   const list = loadPublished();
   if (!list.some(x => x.id === id)){ list.push({id, created:Date.now()}); localStorage.setItem(PUB_KEY, JSON.stringify(list)); }
 }
 function newLiveId(){ const id = uid() + uid(); rememberLive(id); return id; }
-async function cleanupOldMatches(){
-  if (VIEWER || !liveReady() || !navigator.onLine) return;
-  const limit = Date.now() - KEEP_DAYS * 86400000;
-  const old = loadPublished().filter(x => x.created < limit && x.id !== st.live);
-  if (!old.length) return;
-  const done = [];
-  try {
-    const a = await getToken();
-    for (const x of old){
-      await fetch(`${LIVE.dbUrl}/viewers/${x.id}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});   // kijkers eerst (regel kijkt naar de wedstrijd)
-      const r = await fetch(`${LIVE.dbUrl}/matches/${x.id}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'});
-      // 200 = gewist (of bestond al niet meer); 401 = van een ander/verloren account, kunnen we niet wissen
-      if (r.ok || r.status === 401 || r.status === 403) done.push(x.id);
-    }
-  } catch (e) { console.warn('Opruimen mislukt', e); }
-  if (done.length) localStorage.setItem(PUB_KEY, JSON.stringify(loadPublished().filter(x => !done.includes(x.id))));
-}
 
 /* ---------- kijkers tellen (anoniem) ----------
    Elke ouder-telefoon krijgt een willekeurige code en schrijft elke 30 s enkel een (server)tijdstip
@@ -2137,7 +2118,6 @@ else {
   if (st.runStart) keepAwake(true);
   render();
   if (st.live){ rememberLive(st.live); setPub('busy'); publish(); }
-  setTimeout(cleanupOldMatches, 3000);   // na het opstarten, zonder de app te vertragen
 }
 /* Updates: bij elke terugkeer naar de app nakijken of er een nieuwe versie is; zo ja, herladen
    (alles staat in localStorage, er gaat niets verloren). Niet midden in een open venster. */
