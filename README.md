@@ -127,8 +127,9 @@ Een wedstrijd is een lijst **acties** (`events`). Score, statistieken, opstellin
 
 ### Live delen (Firebase)
 - Firebase Realtime Database via de **REST-API**, zonder Firebase-SDK.
-- De coach-telefoon meldt zich **anoniem** aan (Firebase Authentication) en schrijft de volledige wedstrijd naar `/matches/<code>` bij elke wijziging, plus elke 20 s tijdens het spel zodat de klok bij de ouders synchroon blijft.
-- Ouders lezen mee via `EventSource` (server-sent events), met elke 15 s ophalen als vangnet.
+- De coach-telefoon meldt zich **anoniem** aan (Firebase Authentication) en schrijft de volledige wedstrijd naar `/matches/<code>` bij elke wijziging (zonder echo terug: `print=silent`). Tijdens het spel stuurt hij elke 20 s enkel een klein klokseintje (PATCH van de klokvelden, ±130 bytes i.p.v. de hele wedstrijd), zodat de klok bij de ouders synchroon blijft.
+- Ouders lezen mee via `EventSource` (server-sent events) en voegen de klokseintjes samen met wat ze al hebben. Om binnen de **100 gelijktijdige verbindingen** van het gratis Firebase-plan te blijven, is die live verbinding er enkel als de pagina zichtbaar is én de wedstrijd bezig is (spel, pauze, rust). Voor de aftrap wordt elke 15 s opgehaald, na het einde elke 60 s, op de achtergrond niet. Valt de live verbinding weg (of wordt ze geweigerd), dan wordt elke 15 s opgehaald.
+- Ruwe schatting gratis plan: ±6 wedstrijden met elk ±15 kijkers tegelijk; download ±0,5 MB per kijker per wedstrijd (10 GB/maand gratis). Opvolgen in de Firebase-console bij *Realtime Database → Gebruik*.
 - De klok bij de ouders volgt de gespeelde tijd die de coach doorstuurt, zodat een verschil tussen de klokken van beide telefoons geen rol speelt.
 - Kijkers schrijven elke 30 s een servertijdstip naar `/viewers/<code>/<anonieme code>`; wie in de laatste 70 s een seintje gaf, telt mee.
 
@@ -181,7 +182,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v49` → `v50`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v50` → `v51`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 

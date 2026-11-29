@@ -590,7 +590,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v49';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v50';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -1996,18 +1996,23 @@ async function endLive(){
   } catch (e) { console.warn('Live afsluiten mislukt', e); }   // offline: ouders zien gewoon de laatste stand
 }
 function schedulePublish(){ if (!st.live || VIEWER || !liveReady()) return; clearTimeout(pubTimer); pubTimer = setTimeout(publish, 500); }
+let srvKnown = false;
 async function publish(){
   if (!st.live || !liveReady()) return;
   if (publishing){ publishAgain = true; return; }       // nooit twee keer tegelijk schrijven
   publishing = true;
+  const wasOk = pubState === 'ok';
   try {
     setPub('busy');
     const a = await getToken();
-    const r = await fetch(`${LIVE.dbUrl}/matches/${st.live}.json?auth=${encodeURIComponent(a.id)}`, {method:'PUT', body:JSON.stringify(liveBody(a.uid))});
+    // print=silent: Firebase stuurt de hele wedstrijd niet terug (scheelt download)
+    // (de eerste keer wel, om het verschil met de serverklok te kennen voor de kijkersteller)
+    const r = await fetch(`${LIVE.dbUrl}/matches/${st.live}.json?auth=${encodeURIComponent(a.id)}${srvKnown ? '&print=silent' : ''}`, {method:'PUT', body:JSON.stringify(liveBody(a.uid))});
     if (r.status === 401 || r.status === 403){ setPub('denied'); return; }   // link is van een ander account
     if (!r.ok) throw new Error('db ' + r.status);
-    try { const j = await r.json(); if (typeof j.srv === 'number') srvOffset = j.srv - Date.now(); } catch {}
-    setPub('ok'); pollViewers();
+    if (!srvKnown) try { const j = await r.json(); if (typeof j.srv === 'number'){ srvOffset = j.srv - Date.now(); srvKnown = true; } } catch {}
+    setPub('ok');
+    if (!wasOk) pollViewers();   // kijkers tellen bij (her)verbinden; verder elke 30 s
   } catch (e) {
     console.warn('Live publiceren mislukt', e); setPub('err');
     clearTimeout(pubTimer); pubTimer = setTimeout(publish, 15000);     // later opnieuw proberen
@@ -2017,8 +2022,20 @@ async function publish(){
   }
 }
 window.addEventListener('online', schedulePublish);
-// tijdens het spel elke 20 s een sync, zodat de klok bij de ouders gelijk blijft lopen
-setInterval(() => { if (!VIEWER && st.live && st.status === 'running') publish(); }, 20000);
+/* Tijdens het spel elke 20 s een klein klokseintje (PATCH van enkel de klokvelden, ±150 bytes i.p.v. de hele
+   wedstrijd), zodat de klok bij de ouders gelijk blijft lopen. Lukt het niet, dan volgt een volledige publicatie. */
+async function clockBeat(){
+  if (VIEWER || !st.live || st.status !== 'running' || !liveReady() || publishing) return;
+  if (pubState !== 'ok'){ publish(); return; }
+  try {
+    const a = await getToken();
+    const r = await fetch(`${LIVE.dbUrl}/matches/${st.live}.json?auth=${encodeURIComponent(a.id)}`, {method:'PATCH',
+      body:JSON.stringify({uid:a.uid, updated:Date.now(), srv:{'.sv':'timestamp'}, status:st.status, period:st.period, acc:st.acc, runStart:st.runStart})});
+    if (!r.ok) throw new Error('db ' + r.status);
+    try { const j = await r.json(); if (typeof j.srv === 'number') srvOffset = j.srv - Date.now(); } catch {}
+  } catch { publish(); }
+}
+setInterval(clockBeat, 20000);
 /* ---------- live wedstrijden van dit toestel ----------
    De telefoon onthoudt welke live wedstrijden hij aanmaakte. Er wordt niets automatisch gewist:
    verwijderen gebeurt met de hand via Mijn wedstrijden → "Live wedstrijd verwijderen". */
@@ -2204,24 +2221,48 @@ function playGoalFx(){
   const fx = $('#w-goalfx'); fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go');
   try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch {}
 }
+/* Meekijken. Een open live verbinding telt mee voor de limiet van 100 gelijktijdige verbindingen (gratis
+   Firebase-plan). Daarom is ze er enkel als de pagina zichtbaar is én de wedstrijd bezig is (spel, pauze, rust).
+   Voor de aftrap wordt elke 15 s opgehaald, na het einde elke 60 s, en op de achtergrond helemaal niet. */
+let remote = null, lastFetch = 0, watchES = null;
 async function fetchOnce(){
-  try { const r = await fetch(`${LIVE.dbUrl}/matches/${encodeURIComponent(VOLG)}.json`); if (r.ok) applyRemote(await r.json()); } catch {}
+  lastFetch = Date.now();
+  try { const r = await fetch(`${LIVE.dbUrl}/matches/${encodeURIComponent(VOLG)}.json`); if (r.ok){ remote = await r.json(); applyRemote(remote); } } catch {}
 }
-let watchES;
-function startWatch(){
-  if (!liveReady()){ $('#w-status').textContent = 'Live volgen is niet beschikbaar'; return; }
-  fetchOnce();
+const wantStream = () => document.visibilityState === 'visible' && remote && !remote.liveEnded && ['running', 'paused', 'break'].includes(remote.status);
+function openStream(){
   try {
-    watchES && watchES.close();
     watchES = new EventSource(`${LIVE.dbUrl}/matches/${encodeURIComponent(VOLG)}.json`);
     let first = true;   // de eerste 'put' na verbinden is een momentopname, de volgende zijn verse updates
     watchES.onopen = () => { watchConnected = true; first = true; };
-    watchES.addEventListener('put', ev => { const m = JSON.parse(ev.data); if (m.path === '/') applyRemote(m.data, !first); else fetchOnce(); first = false; });
-    watchES.addEventListener('patch', fetchOnce);
+    watchES.addEventListener('put', ev => {
+      const m = JSON.parse(ev.data);
+      if (m.path === '/'){ remote = m.data; applyRemote(remote, !first); } else fetchOnce();
+      first = false;
+    });
+    // klokseintje van de coach: enkel de gewijzigde velden samenvoegen met wat we al hebben
+    watchES.addEventListener('patch', ev => {
+      const m = JSON.parse(ev.data);
+      if (m.path === '/' && remote && m.data){ remote = {...remote, ...m.data}; applyRemote(remote, true); } else fetchOnce();
+    });
     watchES.onerror = () => { watchConnected = false; };
-  } catch {}
-  // vangnet: als de live verbinding wegvalt, elke 15 s opnieuw ophalen
-  setInterval(() => { if (!watchES || watchES.readyState !== 1) fetchOnce(); }, 15000);
+  } catch { watchES = null; }
+}
+function closeStream(){ if (watchES){ try { watchES.close(); } catch {} watchES = null; watchConnected = false; } }
+function manageWatch(){
+  if (document.visibilityState !== 'visible'){ closeStream(); return; }
+  if (wantStream()){ if (!watchES) openStream(); }
+  else closeStream();
+  if (!watchES || watchES.readyState !== 1){   // geen (werkende) live verbinding: af en toe ophalen
+    const every = remote && (remote.liveEnded || remote.status === 'finished') ? 60000 : 15000;
+    if (Date.now() - lastFetch >= every) fetchOnce();
+  }
+}
+function startWatch(){
+  if (!liveReady()){ $('#w-status').textContent = 'Live volgen is niet beschikbaar'; return; }
+  fetchOnce().then(manageWatch);
+  setInterval(manageWatch, 3000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchOnce().then(manageWatch); else closeStream(); });
 }
 $('#w-pdf').addEventListener('click', () => exportPdf(false));
 
