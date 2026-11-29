@@ -78,6 +78,7 @@
   /* ---------- LIVE ---------- */
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
   .demo-note{display:flex;gap:10px;align-items:flex-start;background:rgba(255,212,0,.08);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
+  .demo-note[hidden]{display:none}   /* anders wint display:flex van het hidden-attribuut */
   .demo-note b{color:var(--accent)}
   .demo-note a{color:var(--text);font-weight:700}
   .pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
@@ -589,7 +590,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v46';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v47';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
