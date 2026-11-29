@@ -176,6 +176,24 @@
   .scorers{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
   .scorers div div{padding:3px 0}
   .actions{display:grid;gap:10px}
+  /* Mijn wedstrijden */
+  .hm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:9px}
+  .hm:active{border-color:var(--accent)}
+  .hm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .hm-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:var(--card2);color:var(--muted);white-space:nowrap}
+  .hm-chip.live{color:#4caf6a;border-color:rgba(76,175,106,.5);background:rgba(76,175,106,.12)}
+  .hm-chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#4caf6a}
+  .hm-chip.busy{color:var(--accent);border-color:rgba(255,212,0,.5);background:rgba(255,212,0,.1)}
+  .hm-r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  .hm-teams div{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;line-height:1.5;min-width:0}
+  .hm-teams i{width:9px;height:9px;border-radius:50%;flex:none}
+  .hm-sc{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;text-align:right;line-height:1}
+  .hm-sc small{display:block;font-size:11.5px;font-weight:700;letter-spacing:0;margin-top:3px}
+  .w{color:#4caf6a} .l{color:var(--danger)} .d{color:var(--muted)}
+  .hm-big{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 12px;font-weight:800;text-align:center}
+  .hm-big b{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hs-row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;text-align:left}
+  #s-history h2 + .hs-row{border-top:0}
   /* animatie bij een doelpunt (ouderview) */
   #w-board{position:relative;overflow:hidden}
   .goalfx{position:absolute;inset:0;z-index:4;background:var(--accent);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -400,6 +418,8 @@
       <button class="btn danger block" id="s-resetPlayers" style="margin-top:12px"><svg class="ico" aria-hidden="true"><use href="#s-trash"/></svg>Alle namen wissen</button>
     </div>
 
+    <div class="card" id="s-history"></div>
+
     <div class="card">
       <h2>Overzetten</h2>
       <div class="hint" style="margin:0 0 10px">Zet spelers en instellingen over naar een andere telefoon of een nieuw adres van de app.</div>
@@ -485,6 +505,19 @@
   </section>
 
   <!-- ================= VERSLAG ================= -->
+  <!-- ================= MIJN WEDSTRIJDEN ================= -->
+  <section id="v-history" class="view">
+    <div class="topbar">
+      <button class="iconbtn" id="h-back" aria-label="Terug"><svg class="ico" aria-hidden="true"><use href="#s-undo"/></svg></button>
+      <span style="flex:1;font-size:19px;font-weight:800">Mijn wedstrijden</span>
+      <button class="iconbtn" id="h-add" aria-label="Wedstrijd toevoegen via live link"><svg class="ico" aria-hidden="true"><use href="#s-plus"/></svg></button>
+    </div>
+    <div class="small muted" id="h-count"></div>
+    <div class="seg" id="h-filter" style="margin:10px 0 12px"><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="won">Gewonnen</button></div>
+    <div id="h-list"></div>
+    <div class="hint" style="text-align:center;margin-top:12px">De laatste 30 wedstrijden worden op deze telefoon bewaard.<br>Een oudere live wedstrijd toevoegen? Tik op ＋ en plak de live link.</div>
+  </section>
+
   <section id="v-summary" class="view">
     <div class="topbar">
       <button class="iconbtn" id="r-back" aria-label="Terug naar wedstrijd">←</button>
@@ -529,7 +562,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v36';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v37';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -598,7 +631,8 @@ if (VIEWER){
 }
 
 function save(){
-  if (VIEWER) return;
+  if (VIEWER || st._history) return;   // een oude wedstrijd bekijken verandert niets aan de opslag
+  if (st.status === 'finished') recordHistory();
   localStorage.setItem(KEY, JSON.stringify(st));
   const s = S();
   localStorage.setItem(PREF, JSON.stringify({team:s.team, weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, squadSize:s.squadSize, fieldSize:s.fieldSize, players:s.players}));
@@ -690,6 +724,7 @@ function render(){
   if (st.view === 'live') renderLive();
   if (st.view === 'summary') renderSummary();
   if (st.view === 'watch') renderWatch();
+  if (st.view === 'history') renderHistory();
 }
 
 /* ---------- INSTELLEN ---------- */
@@ -717,6 +752,7 @@ function renderSetup(){
     return `<button class="num ${name ? 'has' : ''}" data-num="${n}"><b>${n}</b>${name ? `<span>${esc(name)}</span>` : ''}</button>`;
   }).join('') + `<button class="num add" data-num="new"><b>${sym('plus')}</b><span>nummer</span></button>`;
   $('#s-go').innerHTML = (st.status === 'setup' ? 'Naar de wedstrijd' : 'Opslaan & terug naar wedstrijd') + sym('play');
+  renderSetupHistory();
 }
 ['team', 'opponent'].forEach(k => $('#s-' + k).addEventListener('input', e => { S()[k] = e.target.value; save(); }));
 // datum en aanvangsuur: na aanpassen niet meer automatisch overschrijven
@@ -1088,7 +1124,7 @@ function endPeriod(){
 }
 function finish(){
   if (st.status === 'running' || st.status === 'paused'){ st.acc = elapsed(); st.runStart = null; addSys('period_end'); }
-  st.status = 'finished'; keepAwake(false); save(); show('summary');
+  st.status = 'finished'; keepAwake(false); save(); show('summary');   // save() bewaart ook in Mijn wedstrijden
 }
 $('#l-main').addEventListener('click', mainAction);
 $('#l-end').addEventListener('click', endPeriod);
@@ -1129,7 +1165,7 @@ function logEvent(ev){
   const label = isSecondYellow(e) ? '2e geel' : TYPES[e.type].label;
   toast(`${ico(off ? 'red' : e.type)}${esc(label)} – ${esc(who)}${off ? ' · van het veld' : ''}`, () => { st.events = st.events.filter(x => x.id !== e.id); save(); render(); });
 }
-function editEvent(id){ const e = st.events.find(x => x.id === id); if (e && !e.sys) openEditSheet(e); }
+function editEvent(id){ if (st._history) return; const e = st.events.find(x => x.id === id); if (e && !e.sys) openEditSheet(e); }
 
 /* ---------- sheets ---------- */
 function openSheet(html){ $('#sheetBody').onclick = null; $('#sheetBody').onkeydown = null; $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
@@ -1293,6 +1329,7 @@ function openMenu(){
     <button data-m="live"><span class="e">${sym('live')}</span>Live link voor ouders${st.live ? ' <span class="muted small">(actief)</span>' : ''}</button>
     <button data-m="summary"><span class="e">${sym('report')}</span>Verslag & PDF</button>
     ${st.status !== 'finished' ? `<button data-m="finish"><span class="e">${sym('finish')}</span>Wedstrijd nu beëindigen</button>` : ''}
+    <button data-m="history"><span class="e">${sym('lineup')}</span>Mijn wedstrijden</button>
     <button data-m="new"><span class="e">${sym('plus')}</span>Nieuwe wedstrijd</button>
     <button data-m="help"><span class="e">${sym('help')}</span>Handleiding</button>
   </div>`);
@@ -1304,6 +1341,7 @@ function openMenu(){
     if (m === 'live') setTimeout(openLiveSheet, 280);
     if (m === 'finish' && confirm('De wedstrijd nu beëindigen?')) finish();
     if (m === 'new') newMatchFlow();
+    if (m === 'history') show('history');
     if (m === 'help') location.href = 'handleiding.html';   // wedstrijd staat bewaard, klok loopt correct door
   };
 }
@@ -1311,9 +1349,177 @@ async function newMatchFlow(){
   if (st.events.some(e => !e.sys) && !confirm('Nieuwe wedstrijd starten? De huidige wedstrijd wordt gewist (deel eerst de PDF als je die wil bewaren).' +
       (st.live ? ' Live delen voor de ouders wordt gestopt.' : ''))) return;
   keepAwake(false);
+  recordHistory();                   // ook een niet-afgewerkte wedstrijd blijft in Mijn wedstrijden
   if (st.live) await endLive();      // ouders zien "Live gestopt" met de laatste stand
   st = newMatch(); save(); setPub('off'); show('setup');
 }
+
+/* =====================================================================
+   MIJN WEDSTRIJDEN: geschiedenis op dit toestel (laatste 30 wedstrijden)
+   - elke wedstrijd met acties wordt bewaard bij "Einde match" en bij "Nieuwe wedstrijd"
+   - een oude wedstrijd bekijken = tijdelijk 'st' vervangen (alleen-lezen, niets wordt bewaard)
+   - live wedstrijden van dit toestel kunnen uit Firebase verwijderd worden
+   ===================================================================== */
+const HIST_KEY = 'kwsc.history', HIST_MAX = 30;
+const loadHist = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch { return []; } };
+const saveHist = h => localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, HIST_MAX)));
+const histTime = e => new Date(`${e.match.date || '2000-01-01'}T${e.match.setup.kickoff || '00:00'}`).getTime() || e.savedAt;
+function recordHistory(){
+  if (VIEWER || st._history) return;
+  if (st.status !== 'finished' && !st.events.some(e => !e.sys)) return;
+  if (!st.histId) st.histId = uid() + uid();
+  const entry = {id:st.histId, live:st.live || st.lastLive || null, savedAt:Date.now(),
+    match:{setup:JSON.parse(JSON.stringify(st.setup)), date:st.date, status:st.status, period:st.period, acc:st.runStart ? elapsed() : st.acc, events:st.events}};
+  const h = loadHist().filter(x => x.id !== st.histId);
+  h.push(entry); h.sort((a, b) => histTime(b) - histTime(a));
+  saveHist(h);
+}
+/* even met de gegevens van een andere wedstrijd rekenen (score, namen, …) */
+function withMatch(m, fn){ const keep = st; st = {...m, alarmed:{}, sel:'us', runStart:null}; try { return fn(); } finally { st = keep; } }
+let realSt = null;   // de echte wedstrijd terwijl je een oude bekijkt
+function openHistoryReport(entry){
+  closeSheet();
+  if (!realSt) realSt = st;
+  st = {...entry.match, view:'summary', _history:true, live:null, runStart:null, alarmed:{}, sel:'us'};
+  render(); window.scrollTo(0, 0);
+}
+function closeHistoryReport(){
+  if (!realSt) return;
+  st = realSt; realSt = null; show('history');
+}
+const liveState = {};   // live-code → true (bestaat nog) / false
+async function checkLive(ids){
+  if (!liveReady()) return;
+  await Promise.all(ids.map(async id => {
+    try { const r = await fetch(`${LIVE.dbUrl}/matches/${encodeURIComponent(id)}.json?shallow=true`); liveState[id] = r.ok && (await r.json()) !== null; } catch {}
+  }));
+}
+function histInfo(e){
+  return withMatch(e.match, () => {
+    const sc = score(), [h, a] = order();
+    return {h, a, hn:sideName(h), an:sideName(a), hc:sideColor(h), ac:sideColor(a), sh:sc[h], sa:sc[a], us:sc.us, them:sc.them,
+      when:new Date((st.date || today()) + 'T12:00').toLocaleDateString('nl-BE', {weekday:'short', day:'numeric', month:'short'}) + (st.setup.kickoff ? ' · ' + st.setup.kickoff : ''),
+      meta:metaLine().join(' · '), finished:st.status === 'finished'};
+  });
+}
+function liveLabel(e){
+  const cur = (realSt || st).live;
+  if (!e.live) return ['', 'Niet gedeeld'];
+  if (e.live === cur) return ['live', viewerCount ? `Live · ${viewerCount} kijker${viewerCount === 1 ? '' : 's'}` : 'Live'];
+  if (liveState[e.live] === true) return ['busy', 'Live link actief'];
+  if (liveState[e.live] === false) return ['', 'Niet meer live'];
+  return ['', 'Live link…'];
+}
+let histFilter = 'all';
+function renderHistory(){
+  const all = loadHist();
+  $$('#h-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === histFilter));
+  $('#h-count').textContent = `${all.length} wedstrijd${all.length === 1 ? '' : 'en'} op deze telefoon`;
+  const list = all.filter(e => {
+    if (histFilter === 'live') return e.live && (liveState[e.live] || e.live === (realSt || st).live);
+    if (histFilter === 'won'){ const i = histInfo(e); return i.us > i.them; }
+    return true;
+  });
+  $('#h-list').innerHTML = list.length ? list.map(e => {
+    const i = histInfo(e), [cls, txt] = liveLabel(e);
+    const res = !i.finished ? ['Niet afgewerkt', 'd'] : i.us > i.them ? ['Gewonnen', 'w'] : i.us < i.them ? ['Verloren', 'l'] : ['Gelijk', 'd'];
+    return `<button class="hm" data-h="${e.id}"><div class="hm-t"><span>${esc(i.when)}</span><span class="hm-chip ${cls}">${esc(txt)}</span></div>
+      <div class="hm-r"><div class="hm-teams"><div><i style="background:${i.hc}"></i>${esc(i.hn)}</div><div><i style="background:${i.ac}"></i>${esc(i.an)}</div></div>
+      <div class="hm-sc">${i.sh}–${i.sa}<small class="${res[1]}">${res[0]}</small></div></div></button>`;
+  }).join('') : `<div class="empty">${all.length ? 'Geen wedstrijden voor deze filter.' : 'Nog geen wedstrijden. Na "Einde match" verschijnt de wedstrijd hier.'}</div>`;
+  // live-status ophalen voor wat nog niet gekend is, daarna opnieuw tekenen
+  const todo = [...new Set(all.map(e => e.live).filter(id => id && liveState[id] === undefined))];
+  if (todo.length) checkLive(todo).then(() => { if (st.view === 'history') renderHistory(); });
+}
+$('#h-back').addEventListener('click', () => show(st.status === 'setup' ? 'setup' : 'live'));
+$('#h-filter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b){ histFilter = b.dataset.f; renderHistory(); } });
+$('#h-list').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) openHistoryEntry(b.dataset.h); });
+$('#h-add').addEventListener('click', openHistoryAdd);
+
+function openHistoryEntry(id){
+  const e = loadHist().find(x => x.id === id); if (!e) return;
+  const i = histInfo(e), cur = (realSt || st).live, active = e.live && liveState[e.live] === true;
+  const pub = loadPublished().find(x => x.id === e.live);
+  const days = pub ? Math.max(0, KEEP_DAYS - Math.floor((Date.now() - pub.created) / 86400000)) : null;
+  openSheet(`<h3>${esc(i.hn)} – ${esc(i.an)}</h3>
+    <div class="sub">${esc(i.meta)}</div>
+    <div class="hm-big"><span style="color:${i.hc}">${esc(i.hn)}</span><b>${i.sh}–${i.sa}</b><span style="color:${i.ac}">${esc(i.an)}</span></div>
+    <button class="btn primary block" id="hd-report">${sym('report')}Verslag bekijken</button>
+    <div class="row" style="margin-top:8px">
+      <button class="btn grow" id="hd-pdf">${sym('share')}PDF delen</button>
+      ${active ? `<button class="btn grow" id="hd-link">${sym('live')}Live link delen</button>` : ''}
+    </div>
+    ${active && e.live !== cur ? `<button class="btn danger block" id="hd-dellive" style="margin-top:8px">${sym('trash')}Live wedstrijd verwijderen</button>` : ''}
+    <button class="btn block" id="hd-remove" style="margin-top:8px;color:var(--muted)">${sym('close')}Uit mijn lijst verwijderen</button>
+    <div class="hint">${!e.live ? 'Deze wedstrijd werd niet live gedeeld.'
+      : e.live === cur ? 'Dit is de wedstrijd die je nu live deelt. Stop het delen via het 📡-venster.'
+      : active ? `De live link staat nog in de database${days !== null ? ` (wordt over ${days} dag${days === 1 ? '' : 'en'} automatisch gewist)` : ''}.`
+      : liveState[e.live] === false ? 'De live link is niet meer beschikbaar.' : 'Live-status wordt gecontroleerd…'}</div>`);
+  const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}`;
+  $('#sheetBody').onclick = async ev => {
+    if (ev.target.closest('#hd-report')) openHistoryReport(e);
+    if (ev.target.closest('#hd-pdf')){ openHistoryReport(e); exportPdf(true); }
+    if (ev.target.closest('#hd-link')){
+      const url = liveUrlOf(e.live);
+      if (navigator.share) navigator.share({title:'Live wedstrijd', text:`Volg ${i.hn} – ${i.an}:`, url}).catch(() => {});
+      else navigator.clipboard.writeText(url).then(() => toast('Link gekopieerd'));
+    }
+    if (ev.target.closest('#hd-dellive')){
+      if (!confirm('Deze live wedstrijd uit de database verwijderen? De ouderlink werkt daarna niet meer. Dit kan niet ongedaan gemaakt worden; de wedstrijd blijft wel in je lijst.')) return;
+      try {
+        const a = await getToken();
+        await fetch(`${LIVE.dbUrl}/viewers/${e.live}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
+        const r = await fetch(`${LIVE.dbUrl}/matches/${e.live}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'});
+        if (r.status === 401 || r.status === 403){ toast('Deze live wedstrijd is niet van dit toestel'); return; }
+        if (!r.ok) throw new Error(r.status);
+        liveState[e.live] = false;
+        localStorage.setItem(PUB_KEY, JSON.stringify(loadPublished().filter(x => x.id !== e.live)));
+        toast('Live wedstrijd verwijderd'); closeSheet(); renderHistory();
+      } catch { toast('Verwijderen mislukt – is er internet?'); }
+    }
+    if (ev.target.closest('#hd-remove') && confirm('Deze wedstrijd uit je lijst verwijderen? Het verslag is daarna niet meer op te vragen.')){
+      saveHist(loadHist().filter(x => x.id !== e.id)); closeSheet(); render(); toast('Uit je lijst verwijderd');
+    }
+  };
+}
+/* Een (oudere) live wedstrijd aan de lijst toevoegen via de live link of de code */
+function openHistoryAdd(){
+  openSheet(`<h3>${sym('plus')} Wedstrijd toevoegen</h3>
+    <div class="sub">Plak de live link (of de code erin) van een wedstrijd die nog in de database staat. Zo komt ook een wedstrijd van vóór deze functie in je lijst.</div>
+    <input type="text" id="ha-link" placeholder="https://…?volg=…" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="row" style="margin-top:12px"><button class="btn grow" id="ha-paste">${sym('copy')}Plakken</button><button class="btn primary grow" id="ha-ok">Toevoegen</button></div>`);
+  $('#sheetBody').onclick = async ev => {
+    if (ev.target.closest('#ha-paste')){ try { $('#ha-link').value = await navigator.clipboard.readText(); } catch { toast('Plak de link met lang drukken in het veld'); } }
+    if (!ev.target.closest('#ha-ok')) return;
+    const txt = $('#ha-link').value.trim(), m = txt.match(/volg=([a-z0-9]+)/i) || txt.match(/^([a-z0-9]{10,24})$/i);
+    if (!m){ toast('Geen geldige live link'); return; }
+    const lid = m[1];
+    if (loadHist().some(x => x.live === lid)){ toast('Deze wedstrijd staat al in je lijst'); return; }
+    try {
+      const d = await (await fetch(`${LIVE.dbUrl}/matches/${encodeURIComponent(lid)}.json`)).json();
+      if (!d || !d.setup){ toast('Wedstrijd niet gevonden (al verwijderd?)'); return; }
+      const events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
+      const h = loadHist();
+      h.push({id:uid() + uid(), live:lid, savedAt:Date.now(), imported:true,
+        match:{setup:{...defaultSetup(), ...d.setup, players:{}}, date:d.date, status:d.status, period:d.period, acc:d.acc || 0, events}});
+      h.sort((a, b) => histTime(b) - histTime(a)); saveHist(h);
+      liveState[lid] = true; closeSheet(); renderHistory(); toast('Wedstrijd toegevoegd');
+    } catch { toast('Ophalen mislukt – is er internet?'); }
+  };
+}
+/* laatste drie op het instellingenscherm */
+function renderSetupHistory(){
+  const h = loadHist().slice(0, 3);
+  $('#s-history').innerHTML = `<h2>Mijn wedstrijden</h2>` + (h.length ? h.map(e => { const i = histInfo(e);
+      const cls = !i.finished ? 'd' : i.us > i.them ? 'w' : i.us < i.them ? 'l' : 'd';
+      return `<button class="hs-row" data-h="${e.id}"><span>${esc(i.when.split(' · ')[0])} · ${esc(i.h === 'us' ? i.an : i.hn)}</span><b class="${cls}">${i.sh}–${i.sa}</b></button>`; }).join('')
+    : '<div class="hint" style="margin:0">Afgelopen wedstrijden verschijnen hier.</div>')
+    + `<button class="btn block" id="s-allhist" style="margin-top:10px">${sym('lineup')}Alle wedstrijden</button>`;
+}
+$('#s-history').addEventListener('click', e => {
+  const r = e.target.closest('[data-h]'); if (r){ show('history'); openHistoryEntry(r.dataset.h); return; }
+  if (e.target.closest('#s-allhist')) show('history');
+});
 
 /* ---------- toast ---------- */
 let toastTimer;
@@ -1391,7 +1597,8 @@ function renderSummary(){
   $('#r-away').innerHTML = crest(a) + esc(sideName(a));
   $('#r-hs').textContent = sc[h]; $('#r-as').textContent = sc[a];
   $('#r-meta').textContent = metaLine().join(' · ');
-  $('#r-pill').textContent = st.status === 'finished' ? 'Einde wedstrijd' : 'Tussenstand';
+  $('#r-pill').textContent = st._history ? 'Mijn wedstrijden' : st.status === 'finished' ? 'Einde wedstrijd' : 'Tussenstand';
+  $('#r-new').style.display = st._history ? 'none' : '';
   const n = S().periods, ps = Array.from({length:n}, (_, i) => score(i + 1));
   $('#r-ptable').innerHTML = `<tr><th></th>${ps.map((_, i) => `<th>${pShort(i + 1)}</th>`).join('')}<th>Totaal</th></tr>` +
     order().map(s => `<tr><td>${esc(sideName(s))}</td>${ps.map(p => `<td>${p[s]}</td>`).join('')}<td>${sc[s]}</td></tr>`).join('');
@@ -1401,7 +1608,7 @@ function renderSummary(){
   $('#r-scorers').innerHTML = goalsCompactHtml(true, true);   // zelfde overzicht en volgorde als in de ouderview
   renderTimeline($('#r-tl'), false);
 }
-$('#r-back').addEventListener('click', () => show('live'));
+$('#r-back').addEventListener('click', () => st._history ? closeHistoryReport() : show('live'));
 $('#r-new').addEventListener('click', newMatchFlow);
 $('#r-pdf').addEventListener('click', () => exportPdf(true));
 $('#r-dl').addEventListener('click', () => exportPdf(false));
@@ -1771,7 +1978,7 @@ function openLiveSheet(){
       Wie de link heeft, ziet de namen van de spelers die je bij acties kiest.</div>
       <button class="btn primary big block" id="lv-start">${sym('live')}Start live delen</button>`);
     $('#sheetBody').onclick = e => {
-      if (e.target.closest('#lv-start')){ st.live = newLiveId(); setPub('busy'); save(); openLiveSheet(); renderLive(); }
+      if (e.target.closest('#lv-start')){ st.live = st.lastLive = newLiveId(); setPub('busy'); save(); openLiveSheet(); renderLive(); }
     };
     return;
   }
@@ -1794,7 +2001,7 @@ function openLiveSheet(){
     }
     if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast('Link gekopieerd'), () => toast('Kopiëren mislukt'));
     if (e.target.closest('#lv-new') && confirm('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.')){
-      st.live = newLiveId(); setPub('busy'); save(); openLiveSheet(); return;
+      st.live = st.lastLive = newLiveId(); setPub('busy'); save(); openLiveSheet(); return;
     }
     if (e.target.closest('#lv-stop') && confirm('Live delen stoppen? Ouders zien dan geen nieuwe acties meer.')){
       closeSheet(); endLive().then(renderLive); renderLive();
