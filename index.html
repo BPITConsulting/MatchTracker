@@ -590,7 +590,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v48';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v49';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -1527,6 +1527,42 @@ $('#h-filter').addEventListener('click', e => { const b = e.target.closest('[dat
 $('#h-list').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) openHistoryEntry(b.dataset.h); });
 $('#h-add').addEventListener('click', openHistoryAdd);
 
+/* Live wedstrijd uit de database halen. Resultaat: 'ok' | 'notmine' | 'err' */
+async function deleteLive(lid){
+  try {
+    const a = await getToken();
+    await fetch(`${LIVE.dbUrl}/viewers/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
+    const r = await fetch(`${LIVE.dbUrl}/matches/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'});
+    if (r.status === 401 || r.status === 403) return 'notmine';
+    if (!r.ok) return 'err';
+    liveState[lid] = false;
+    localStorage.setItem(PUB_KEY, JSON.stringify(loadPublished().filter(x => x.id !== lid)));
+    return 'ok';
+  } catch { return 'err'; }
+}
+const removeFromHist = e => { saveHist(loadHist().filter(x => x.id !== e.id)); closeSheet(); render(); };
+/* Uit de lijst verwijderen terwijl de live link nog kan bestaan: aanbieden om hem ook uit de database te halen */
+function askRemoveWithLive(e, i){
+  openSheet(`<h3>${sym('trash')} Wedstrijd verwijderen</h3>
+    <div class="sub">${esc(i.hn)} – ${esc(i.an)} staat nog live in de database: ouders met de link kunnen hem nog bekijken.
+      Verwijder je hem enkel uit je lijst, dan kan je de live wedstrijd later niet meer vanuit de app verwijderen.</div>
+    <button class="btn danger block" id="hr-both">${sym('trash')}Ook live verwijderen</button>
+    <button class="btn block" id="hr-list" style="margin-top:8px">Enkel uit mijn lijst</button>
+    <button class="btn block" id="hr-cancel" style="margin-top:8px;color:var(--muted)">Annuleren</button>
+    <div class="hint">Beide kunnen niet ongedaan gemaakt worden.</div>`);
+  $('#sheetBody').onclick = async ev => {
+    if (ev.target.closest('#hr-cancel')) openHistoryEntry(e.id);
+    if (ev.target.closest('#hr-list')){ removeFromHist(e); toast('Uit je lijst verwijderd; de live link werkt nog'); }
+    const both = ev.target.closest('#hr-both');
+    if (both){
+      both.disabled = true; both.innerHTML = `${sym('busy')}Bezig…`;
+      const r = await deleteLive(e.live);
+      if (r === 'err'){ both.disabled = false; both.innerHTML = `${sym('trash')}Ook live verwijderen`; toast('Verwijderen mislukt – is er internet?'); return; }
+      removeFromHist(e);
+      toast(r === 'ok' ? 'Wedstrijd en live link verwijderd' : 'Uit je lijst verwijderd; de live wedstrijd is niet van dit toestel en blijft bestaan');
+    }
+  };
+}
 function openHistoryEntry(id){
   const e = loadHist().find(x => x.id === id); if (!e) return;
   const i = histInfo(e), cur = (realSt || st).live, active = e.live && liveState[e.live] === true;
@@ -1556,19 +1592,15 @@ function openHistoryEntry(id){
     }
     if (ev.target.closest('#hd-dellive')){
       if (!confirm('Deze live wedstrijd uit de database verwijderen? De ouderlink werkt daarna niet meer. Dit kan niet ongedaan gemaakt worden; de wedstrijd blijft wel in je lijst.')) return;
-      try {
-        const a = await getToken();
-        await fetch(`${LIVE.dbUrl}/viewers/${e.live}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
-        const r = await fetch(`${LIVE.dbUrl}/matches/${e.live}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'});
-        if (r.status === 401 || r.status === 403){ toast('Deze live wedstrijd is niet van dit toestel'); return; }
-        if (!r.ok) throw new Error(r.status);
-        liveState[e.live] = false;
-        localStorage.setItem(PUB_KEY, JSON.stringify(loadPublished().filter(x => x.id !== e.live)));
-        toast('Live wedstrijd verwijderd'); closeSheet(); renderHistory();
-      } catch { toast('Verwijderen mislukt – is er internet?'); }
+      const r = await deleteLive(e.live);
+      if (r === 'notmine') toast('Deze live wedstrijd is niet van dit toestel');
+      else if (r === 'err') toast('Verwijderen mislukt – is er internet?');
+      else { toast('Live wedstrijd verwijderd'); closeSheet(); renderHistory(); }
     }
-    if (ev.target.closest('#hd-remove') && confirm('Deze wedstrijd uit je lijst verwijderen? Het verslag is daarna niet meer op te vragen.')){
-      saveHist(loadHist().filter(x => x.id !== e.id)); closeSheet(); render(); toast('Uit je lijst verwijderd');
+    if (ev.target.closest('#hd-remove')){
+      // live link kan nog bestaan (en is niet de wedstrijd die je nu deelt): ook verwijderen aanbieden
+      if (e.live && e.live !== cur && liveState[e.live] !== false && liveReady()) return askRemoveWithLive(e, i);
+      if (confirm('Deze wedstrijd uit je lijst verwijderen? Het verslag is daarna niet meer op te vragen.')){ removeFromHist(e); toast('Uit je lijst verwijderd'); }
     }
   };
 }

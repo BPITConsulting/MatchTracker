@@ -90,7 +90,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 **Na de wedstrijd**
 - Verslag met eindstand, score per periode, statistieken, doelpunten (eerst het verloop met tussenstand, dan de rangschikking van doelpuntenmakers en assistgevers) en alle acties. Tijdens de match te openen via *Menu → Verslag & PDF*.
 - PDF-verslag (A4, met clublogo, aanvangsuur en een overzicht van doelpuntenmakers en assistgevers) delen of downloaden, of het verslag als tekst delen (bv. WhatsApp).
-- *Mijn wedstrijden*: de laatste 30 wedstrijden van dit toestel (bewaard op de telefoon, ook zonder live delen). Per wedstrijd: verslag terug openen, PDF of live link opnieuw delen, de live wedstrijd uit de database verwijderen (alleen als dit toestel de eigenaar is) of uit de lijst halen. *Uit mijn lijst verwijderen* wist enkel op de telefoon: een live wedstrijd blijft dan in de database staan (en de ouderlink werkt nog), dus verwijder hem eerst met *Live wedstrijd verwijderen*. Met ＋ voeg je een oudere live wedstrijd toe via de live link.
+- *Mijn wedstrijden*: de laatste 30 wedstrijden van dit toestel (bewaard op de telefoon, ook zonder live delen). Per wedstrijd: verslag terug openen, PDF of live link opnieuw delen, de live wedstrijd uit de database verwijderen (alleen als dit toestel de eigenaar is) of uit de lijst halen. Bij *Uit mijn lijst verwijderen* van een wedstrijd die nog live staat, vraagt de app of hij ook uit de database moet (*Ook live verwijderen*) of enkel uit de lijst; in dat laatste geval blijft de ouderlink werken. Met ＋ voeg je een oudere live wedstrijd toe via de live link.
 
 **Live link voor ouders**
 - Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>`). Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
@@ -181,7 +181,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v48` → `v49`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v49` → `v50`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
