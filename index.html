@@ -281,6 +281,7 @@
   .fchips{display:flex;flex-wrap:wrap;gap:6px}
   .fchip{padding:7px 10px;border-radius:10px;background:rgba(255,212,0,.12);border:1px solid rgba(255,212,0,.5);font-weight:700;font-size:14px}
   .fchip b{color:var(--accent);margin-right:5px}
+  .fchip .yc .ico{margin:0 0 0 5px;width:13px;height:13px;vertical-align:-2px}
   .fchip.gk{background:rgba(46,158,79,.18);border-color:#2e9e4f}
   .pcard{position:relative}
   .gkmark{position:absolute;top:4px;right:6px;font-style:normal;font-size:16px}
@@ -590,7 +591,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v50';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v51';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -1062,6 +1063,12 @@ setInterval(tick, 250);
    ongedaan maken, bewerken of verwijderen van een wissel. Spelers als label "#7 Lucas". */
 const pnum = l => parseInt(String(l).replace(/^#/, ''));
 /* Uitsluitingen van onze spelers: rode kaart of tweede gele kaart. Map nummer → {label, why, id}. */
+/* rugnummers van onze spelers met (minstens) één gele kaart */
+function yellowNow(){
+  const y = new Set();
+  for (const e of st.events) if (e.type === 'yellow' && e.team === 'us' && e.player && !isNaN(pnum(e.player))) y.add(pnum(e.player));
+  return y;
+}
 function sentOffNow(){
   const off = new Map(), yellows = {};
   for (const e of sortedEvents()){
@@ -1115,13 +1122,14 @@ function renderField(box, editable){
   }
   const on = [...lu.entries()].sort((a, b) => a[0] - b[0]);
   const off = sentOffNow();
+  const booked = yellowNow();
   const bench = editable ? roster().filter(p => !lu.has(p.num) && !off.has(p.num)) : [];
   const offHtml = off.size ? `<div class="small" style="margin-top:6px;color:#ff8a8d">${ico('red')}Uitgesloten: ${[...off.entries()].sort((a, b) => a[0] - b[0])
     .map(([, o]) => `${esc(o.label.replace(/^#/, ''))} (${o.why})`).join(' · ')}</div>` : '';
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${title} (${on.length})</h2>
       ${editable ? `<button class="chip" data-lineup>${sym('edit')}Wijzig</button>` : ''}</div>
     <div class="fchips">${on.map(([n, l]) => { const name = String(l).replace(/^#\d+\s*/, ''), gk = lu.keeper && pnum(lu.keeper) === n;
-      return `<span class="fchip${gk ? ' gk' : ''}">${gk ? sym('keeper') : ''}<b>${n}</b>${esc(name)}</span>`; }).join('')}</div>
+      return `<span class="fchip${gk ? ' gk' : ''}">${gk ? sym('keeper') : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
     ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num} ${esc(p.name)}`).join(' · ')}</div>` : ''}${offHtml}`;
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
@@ -1827,7 +1835,7 @@ async function buildPdf(){
   // snel overzicht: wie scoorde en wie gaf assists (per ploeg naast elkaar)
   section('Doelpuntenmakers & assists');
   {
-    const colW = CW / 2 - 12, cols = [[M, scorerTable(h), hn], [mid + 12, scorerTable(a), an]];
+    const colW = CW / 2 - 12, cols = [[M, scorerTable('us'), sideName('us')], [mid + 12, scorerTable('them'), sideName('them')]];   // onze ploeg altijd links
     const nRows = Math.max(1, ...cols.map(c => c[1].length));
     need(18);
     cols.forEach(([x, , name]) => {
@@ -2136,7 +2144,7 @@ function openLiveSheet(){
    per ploeg de spelers met bolletjes voor goals en assists, daaronder het verloop per minuut. */
 function goalsCompactHtml(withChrono = true, chronoFirst = false){
   const split = l => { const m = String(l).match(/^#(\d+)\s*(.*)$/); return m ? [m[1], m[2]] : ['', l]; };
-  const teams = order().map(s => {
+  const teams = ['us', 'them'].map(s => {   // KWSC Lauwe altijd eerst, ook bij een uitwedstrijd
     const rows = scorerTable(s);
     return `<div class="gs-team"><i style="background:${sideColor(s)}"></i>${esc(sideName(s))}</div>` + (rows.length
       ? rows.map(r => { const [n, name] = split(r.label);
