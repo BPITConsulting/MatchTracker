@@ -28,6 +28,17 @@
   .top{display:flex;justify-content:flex-end;width:100%;max-width:420px}
   .close{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
   .close svg{width:22px;height:22px}
+  /* volledig scherm: echte fullscreen waar de browser het toelaat, anders (iPhone) het hele venster vullen */
+  .stage:fullscreen{width:100% !important;height:100%;border:0;border-radius:0;aspect-ratio:auto}
+  .stage:-webkit-full-screen{width:100% !important;height:100%;border:0;border-radius:0;aspect-ratio:auto}
+  .stage.fill{position:fixed;inset:0;z-index:50;width:auto !important;height:auto;border:0;border-radius:0;aspect-ratio:auto}
+  .stage:fullscreen canvas,.stage.fill canvas{object-fit:contain}
+  .stage:-webkit-full-screen canvas{object-fit:contain}
+  .fsx{position:absolute;top:max(12px, env(safe-area-inset-top));right:max(12px, env(safe-area-inset-right));z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer}
+  .fsx svg{width:22px;height:22px}
+  .stage.fill .fsx,.stage:fullscreen .fsx{display:flex}
+  .stage:-webkit-full-screen .fsx{display:flex}
+  body.noscroll{overflow:hidden}
 </style>
 </head>
 <body>
@@ -35,12 +46,14 @@
   <div class="top"><button class="close" id="close" aria-label="Sluiten" title="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="stage">
     <canvas id="cv" width="720" height="1280"></canvas>
+    <button class="fsx" id="fsExit" aria-label="Volledig scherm sluiten" title="Volledig scherm sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="play" id="playOverlay" aria-label="Afspelen"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#111"/></svg></span></button>
   </div>
   <div class="bar">
     <button class="btn" id="prev" aria-label="Vorige stap">‹</button>
     <button class="btn primary" id="toggle">Afspelen</button>
     <button class="btn" id="next" aria-label="Volgende stap">›</button>
+    <button class="btn" id="fs" aria-label="Volledig scherm" title="Volledig scherm" style="flex:0 0 52px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="bar">
     <a class="btn" href="./">Open de app</a>
@@ -169,6 +182,24 @@ function setPlaying(p){
 const sceneAt = t => SCENES.findIndex(s => t >= s.start && t < s.start + s.dur);
 function jump(d){ const i = Math.max(0, Math.min(SCENES.length - 1, sceneAt(Math.min(pos, TOTAL - 0.01)) + d)); pos = SCENES[i].start + 0.01; frame(pos); if (!playing) setPlaying(true); }
 document.getElementById('toggle').onclick = () => setPlaying(!playing);
+// volledig scherm
+const stageEl = document.querySelector('.stage');
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function enterFs(){
+  const req = stageEl.requestFullscreen || stageEl.webkitRequestFullscreen;
+  if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)){
+    Promise.resolve(req.call(stageEl)).catch(() => fillOn());
+  } else fillOn();
+  if (!playing) setPlaying(true);
+}
+function fillOn(){ stageEl.classList.add('fill'); document.body.classList.add('noscroll'); }
+function exitFs(){
+  if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  stageEl.classList.remove('fill'); document.body.classList.remove('noscroll');
+}
+document.getElementById('fs').onclick = enterFs;
+document.getElementById('fsExit').onclick = e => { e.stopPropagation(); exitFs(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && stageEl.classList.contains('fill')) exitFs(); });
 // sluiten: terug naar waar je vandaan kwam (bv. de handleiding), anders venster sluiten, anders naar de handleiding
 document.getElementById('close').onclick = () => {
   setPlaying(false);
