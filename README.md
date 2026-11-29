@@ -48,6 +48,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/verloop-v2.html` | Mockup van het gekozen verloop: stand als bolletje links, daarnaast tijd, scorer en assist (ingebouwd). |
 | `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
+| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
 | `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
