@@ -503,7 +503,8 @@
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
-    <div class="brand"><img src="logo.png" alt="KWSC Lauwe"><div><span>Live volgen</span><b id="w-title">Match Tracker</b></div></div>
+    <div class="brand"><img src="logo.png" alt="KWSC Lauwe"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
+      <button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten" style="align-self:flex-start"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
       <span class="pill" id="w-status">Verbinden…</span>
@@ -588,7 +589,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v45';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v46';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -2276,6 +2277,18 @@ function startDemo(){
   };
   step(); setInterval(step, 1000);
 }
+
+/* Sluitknop op de live pagina: terug naar waar je vandaan kwam (bv. de handleiding),
+   anders het venster sluiten (lukt als de link in een nieuw venster opende, bv. vanuit WhatsApp). */
+$('#w-close').addEventListener('click', () => {
+  const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (sameSite && history.length > 1){ history.back(); return; }
+  try { window.close(); } catch {}
+  setTimeout(() => {   // venster bleef open: dan naar een logische pagina
+    if (DEMO) location.href = 'handleiding.html';
+    else toast('Sluit dit tabblad of ga terug om te stoppen met volgen');
+  }, 300);
+});
 
 /* ---------- start ---------- */
 $('#s-version').textContent = `Match Tracker ${APP_VERSION}`;
