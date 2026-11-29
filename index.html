@@ -565,7 +565,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v38';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v39';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
 const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
 const $ = s => document.querySelector(s);
@@ -1409,7 +1409,8 @@ function liveLabel(e){
   const cur = (realSt || st).live;
   if (!e.live) return ['', 'Niet gedeeld'];
   if (e.live === cur) return ['live', viewerCount ? `Live · ${viewerCount} kijker${viewerCount === 1 ? '' : 's'}` : 'Live'];
-  if (liveState[e.live] === true) return ['busy', 'Live link actief'];
+  // afgelopen wedstrijd waarvan de link nog werkt: niet meer "live", maar ouders kunnen het verslag nog bekijken
+  if (liveState[e.live] === true) return ['busy', e.match.status === 'finished' ? 'Link beschikbaar' : 'Live link actief'];
   if (liveState[e.live] === false) return ['', 'Niet meer live'];
   return ['', 'Live link…'];
 }
@@ -1456,7 +1457,8 @@ function openHistoryEntry(id){
     <button class="btn block" id="hd-remove" style="margin-top:8px;color:var(--muted)">${sym('close')}Uit mijn lijst verwijderen</button>
     <div class="hint">${!e.live ? 'Deze wedstrijd werd niet live gedeeld.'
       : e.live === cur ? 'Dit is de wedstrijd die je nu live deelt. Stop het delen via het 📡-venster.'
-      : active ? `De live link staat nog in de database${days !== null ? ` (wordt over ${days} dag${days === 1 ? '' : 'en'} automatisch gewist)` : ''}.`
+      : active ? `${e.match.status === 'finished' ? 'De wedstrijd is afgelopen, maar de link werkt nog: ouders kunnen de uitslag en het verloop nog bekijken. ' : 'De live link staat nog in de database. '}`
+        + (days !== null ? `Hij wordt over ${days} dag${days === 1 ? '' : 'en'} automatisch gewist.` : 'Hij wordt niet automatisch gewist; verwijder hem hier als hij niet meer nodig is.')
       : liveState[e.live] === false ? 'De live link is niet meer beschikbaar.' : 'Live-status wordt gecontroleerd…'}</div>`);
   const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}`;
   $('#sheetBody').onclick = async ev => {
