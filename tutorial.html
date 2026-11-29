@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Video-tutorial – KWSC Lauwe Match Tracker</title>
+<meta name="description" content="In één minuut: zo hou je een jeugdwedstrijd bij met de KWSC Lauwe Match Tracker.">
+<meta property="og:title" content="KWSC Lauwe Match Tracker – zo werkt het">
+<meta property="og:description" content="Korte video-tutorial: wedstrijd instellen, acties noteren, live delen met de ouders en het verslag als PDF.">
+<meta property="og:image" content="https://matchtracker.bpitconsulting.be/docs/tutorial/T05-goal.png">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 28px;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .stage{position:relative;width:min(100%, calc((100dvh - 150px) * 9 / 16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+  canvas{display:block;width:100%;height:100%}
+  .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border:0;cursor:pointer}
+  .play span{width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .play svg{width:36px;height:36px;margin-left:6px}
+  .play.hide{display:none}
+  .bar{display:flex;gap:8px;width:min(100%, 420px)}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.primary{background:var(--accent);color:#111;border-color:transparent}
+  .hint{color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <canvas id="cv" width="720" height="1280"></canvas>
+    <button class="play" id="playOverlay" aria-label="Afspelen"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#111"/></svg></span></button>
+  </div>
+  <div class="bar">
+    <button class="btn" id="prev" aria-label="Vorige stap">‹</button>
+    <button class="btn primary" id="toggle">Afspelen</button>
+    <button class="btn" id="next" aria-label="Volgende stap">›</button>
+  </div>
+  <div class="bar">
+    <a class="btn" href="./">Open de app</a>
+    <a class="btn" id="dl" href="#" style="display:none" download>Video downloaden</a>
+  </div>
+  <div class="hint">Tip: deel deze pagina met de link <b>matchtracker.bpitconsulting.be/tutorial.html</b></div>
+</div>
+
+<script>
+'use strict';
+/* Video-tutorial: een "film" op een canvas (720×1280, staand), opgebouwd uit echte screenshots
+   (docs/tutorial/, gemaakt met tools/screenshots.mjs) met ondertitels en tikmarkeringen.
+   ?record=1 neemt de film op als videobestand (gebruikt door tools/tutorial-video.mjs). */
+const W = 720, H = 1280, SHOT_W = 780, SHOT_H = 1688;
+const SCENES = [
+  {title: true, dur: 3.6},
+  {img: 'T01-instellen', step: 1, text: 'Vul de tegenstander, de datum en het aanvangsuur in.', dur: 5},
+  {img: 'T02-spelers', step: 2, text: 'Tik een rugnummer en vul de naam in. De app onthoudt je spelers.', dur: 4.6},
+  {img: 'T03-opstelling', step: 3, text: 'Tik op Aftrap en kies wie begint – en wie in doel staat.', dur: 5.4},
+  {img: 'T04-wedstrijd', step: 4, text: 'De klok loopt. Pauze, of einde kwart als de tijd om is.', dur: 4.4},
+  {img: 'T05-goal', step: 5, text: 'Doelpunt? Kies de ploeg en tik op Goal…', dur: 3.6},
+  {img: 'T06-wie-scoorde', step: 5, text: '…tik wie scoorde…', dur: 3.2},
+  {img: 'T07-assist', step: 5, text: '…en wie de assist gaf (of: geen assist).', dur: 3.6},
+  {img: 'T08-veld', step: 5, text: 'Opstelling, doelpunten en tijdlijn werken zichzelf bij – ook bij wissels en kaarten.', dur: 4.8},
+  {img: 'T09-live-delen', step: 6, text: 'Deel de live link met de ouders, bv. in de WhatsApp-groep.', dur: 4.6},
+  {img: 'T10-ouderview', step: 6, text: 'Ouders volgen live mee – zonder app of account.', dur: 4},
+  {img: 'T11-goal', step: 6, text: 'Met een GOAL! bij elk doelpunt van onze ploeg.', dur: 3.6},
+  {img: 'T12-verslag', step: 7, text: 'Na de match: deel het verslag als PDF.', dur: 4.2},
+  {img: 'T13-mijn-wedstrijden', step: 7, text: 'Al je wedstrijden blijven bewaard in Mijn wedstrijden.', dur: 4.2},
+  {end: true, dur: 5},
+];
+let start = 0; SCENES.forEach(s => { s.start = start; start += s.dur; });
+const TOTAL = start, FADE = 0.45;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const RECORD = new URLSearchParams(location.search).has('record');
+const imgs = {}, load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+let taps = {};
+
+async function preload(){
+  const [logo, t] = await Promise.all([load('logo.png'), fetch('docs/tutorial/taps.json').then(r => r.json()).catch(() => ({}))]);
+  imgs.logo = logo; taps = t;
+  await Promise.all(SCENES.filter(s => s.img).map(async s => { imgs[s.img] = await load(`docs/tutorial/${s.img}.png`); }));
+}
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function wrap(text, maxW){
+  const words = text.split(' '), lines = []; let cur = '';
+  for (const w of words){ const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+function drawTitle(a){
+  ctx.globalAlpha = a;
+  const lg = imgs.logo; if (lg) ctx.drawImage(lg, W / 2 - 110, 330, 220, 217);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#ffd400'; ctx.font = '800 30px system-ui, "Segoe UI", sans-serif';
+  ctx.fillText('KWSC LAUWE', W / 2, 620);
+  ctx.fillStyle = '#fff'; ctx.font = '900 64px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Match Tracker', W / 2, 700);
+  ctx.fillStyle = '#bdbdbd'; ctx.font = '500 32px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Zo werkt het – in één minuut', W / 2, 760);
+  ctx.globalAlpha = 1;
+}
+function drawEnd(a){
+  ctx.globalAlpha = a; ctx.textAlign = 'center';
+  const lg = imgs.logo; if (lg) ctx.drawImage(lg, W / 2 - 80, 250, 160, 158);
+  ctx.fillStyle = '#fff'; ctx.font = '900 50px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Klaar om te starten?', W / 2, 500);
+  ctx.fillStyle = '#ffd400'; rr(60, 560, W - 120, 110, 24); ctx.fill();
+  ctx.fillStyle = '#111'; ctx.font = '800 38px system-ui, "Segoe UI", sans-serif'; ctx.fillText('matchtracker.bpitconsulting.be', W / 2, 628);
+  ctx.fillStyle = '#d6d6d6'; ctx.font = '500 31px system-ui, "Segoe UI", sans-serif';
+  ['Open de link op je telefoon en zet de', 'app op je beginscherm.', '', 'Vragen? Tik in de app op het', 'vraagteken voor de handleiding.'].forEach((l, i) => ctx.fillText(l, W / 2, 760 + i * 44));
+  ctx.globalAlpha = 1;
+}
+function drawShot(s, t, a){
+  const img = imgs[s.img]; if (!img) return;
+  // ondertitel bovenaan
+  ctx.globalAlpha = a;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.arc(70, 92, 30, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#111'; ctx.font = '900 32px system-ui, "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(s.step), 70, 104);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '800 34px system-ui, "Segoe UI", sans-serif';
+  wrap(s.text, W - 160).slice(0, 3).forEach((l, i) => ctx.fillText(l, 118, 92 + 10 + i * 44 - 0));
+  // telefoon met screenshot, licht inzoomend
+  const ph = 1000, scale = ph / SHOT_H, pw = SHOT_W * scale, px = (W - pw) / 2, py = 230;
+  const z = 1 + 0.025 * (t / s.dur);
+  ctx.save();
+  rr(px - 8, py - 8, pw + 16, ph + 16, 46); ctx.fillStyle = '#2a2a2a'; ctx.fill();
+  rr(px, py, pw, ph, 38); ctx.clip();
+  ctx.translate(px + pw / 2, py + ph / 2); ctx.scale(z, z); ctx.translate(-(px + pw / 2), -(py + ph / 2));
+  ctx.drawImage(img, px, py, pw, ph);
+  // tikmarkeringen
+  (taps[s.img + '.png'] || []).forEach((p, i) => {
+    const tt = t - 0.9 - i * 1.4; if (tt < 0 || tt > 1.6) return;
+    const x = px + p.x * scale, y = py + p.y * scale, k = tt / 1.6;
+    ctx.globalAlpha = a * (1 - k) * 0.9; ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(x, y, 16 + 46 * ease(k), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = a * (tt < 1 ? 0.85 : 0.85 * (1 - (tt - 1) / 0.6));
+    ctx.fillStyle = 'rgba(255,212,0,.85)'; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function frame(t){
+  ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#ffd400'; ctx.fillRect(0, 0, W, 6);
+  // huidige en eventueel vorige scène (overvloeien)
+  for (const s of SCENES){
+    const lt = t - s.start; if (lt < -0.001 || lt > s.dur + FADE) continue;
+    const a = Math.min(ease(lt / FADE), lt > s.dur ? 1 - ease((lt - s.dur) / FADE) : 1);
+    if (s.title) drawTitle(a); else if (s.end) drawEnd(a); else drawShot(s, lt, a);
+  }
+  // voortgang onderaan
+  ctx.fillStyle = '#222'; rr(40, H - 34, W - 80, 8, 4); ctx.fill();
+  ctx.fillStyle = '#ffd400'; rr(40, H - 34, (W - 80) * Math.min(1, t / TOTAL), 8, 4); ctx.fill();
+}
+
+/* ---------- afspelen ---------- */
+let playing = false, pos = 0, last = 0;
+function loop(now){
+  if (!playing) return;
+  pos += (now - last) / 1000; last = now;
+  if (pos >= TOTAL){ pos = TOTAL; frame(pos); setPlaying(false); if (RECORD) finishRecording(); return; }
+  frame(pos); requestAnimationFrame(loop);
+}
+function setPlaying(p){
+  playing = p; document.getElementById('playOverlay').classList.toggle('hide', p);
+  document.getElementById('toggle').textContent = p ? 'Pauze' : pos >= TOTAL ? 'Opnieuw' : 'Afspelen';
+  if (p){ if (pos >= TOTAL) pos = 0; last = performance.now(); requestAnimationFrame(loop); }
+}
+const sceneAt = t => SCENES.findIndex(s => t >= s.start && t < s.start + s.dur);
+function jump(d){ const i = Math.max(0, Math.min(SCENES.length - 1, sceneAt(Math.min(pos, TOTAL - 0.01)) + d)); pos = SCENES[i].start + 0.01; frame(pos); if (!playing) setPlaying(true); }
+document.getElementById('toggle').onclick = () => setPlaying(!playing);
+document.getElementById('playOverlay').onclick = () => setPlaying(true);
+document.getElementById('prev').onclick = () => jump(-1);
+document.getElementById('next').onclick = () => jump(1);
+cv.onclick = () => setPlaying(!playing);
+
+/* ---------- opnemen als videobestand (?record=1) ---------- */
+let rec, chunks = [];
+function startRecording(){
+  const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const type = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  rec = new MediaRecorder(cv.captureStream(30), {mimeType: type, videoBitsPerSecond: 1200000});
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  window.__video = {type, done: false};
+  rec.start();   // in één stuk: dan klopt de lengte in het videobestand
+}
+function finishRecording(){
+  rec.onstop = async () => {
+    const blob = new Blob(chunks, {type: rec.mimeType});
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    window.__video = {type: rec.mimeType, size: buf.length, b64: btoa(s), done: true};
+  };
+  setTimeout(() => rec.stop(), 300);
+}
+
+(async () => {
+  await preload(); frame(0);
+  // is er een videobestand? dan downloadknop tonen
+  for (const f of ['tutorial.mp4', 'tutorial.webm']){
+    try { const r = await fetch(f, {method: 'HEAD'}); if (r.ok){ const a = document.getElementById('dl'); a.href = f; a.style.display = ''; break; } } catch {}
+  }
+  if (RECORD){ startRecording(); setPlaying(true); }
+})();
+</script>
+</body>
+</html>

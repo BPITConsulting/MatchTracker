@@ -38,6 +38,8 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 |---|---|
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `handleiding.html` | Korte handleiding voor gebruikers, te openen via het **?**-icoon op het instellingenscherm en via *Menu → Handleiding*. Ook offline beschikbaar. |
+| `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. |
+| `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±9 MB), om te downloaden of door te sturen via WhatsApp: **https://matchtracker.bpitconsulting.be/tutorial.mp4**. |
 | `mockups/iconen.html` | Ontwerp-mockup van de actie-iconen (variant A/B voor de kaarten). Niet gebruikt door de app. |
 | `mockups/symbolen.html` | Ontwerp-mockup van de overige symbolen (knoppen, menu, live delen). Niet gebruikt door de app. |
 | `mockups/ouderview.html` | Ontwerp-mockup van het doelpuntenoverzicht in de ouderview (variant B is ingebouwd). Niet gebruikt door de app. |
@@ -46,7 +48,10 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/verloop-v2.html` | Mockup van het gekozen verloop: stand als bolletje links, daarnaast tijd, scorer en assist (ingebouwd). |
 | `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
-| `tools/screenshots.mjs` | Script dat de screenshots automatisch maakt met Chrome/Edge in de achtergrond. |
+| `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
+| `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
+| `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
+| `tools/mp4-faststart.mjs` | Zet de opname van Chrome om naar een gewone MP4 (juiste lengte, spoelen werkt); wordt door `tutorial-video.mjs` gebruikt. |
 | `sw.js` | Service worker: bewaart de app offline en zorgt dat nieuwe versies meteen binnenkomen. |
 | `manifest.webmanifest` | Web-app-manifest (naam, icoon, kleuren) zodat de app op het beginscherm geïnstalleerd kan worden. |
 | `logo.png` | Clublogo van KWSC Lauwe (app-icoon, kop van de app en van het PDF-verslag). |
@@ -170,7 +175,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v40` → `v41`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v41` → `v42`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -181,7 +186,15 @@ Na een zichtbare wijziging kan je de screenshots in `docs/screenshots/` opnieuw 
 node tools/screenshots.mjs
 ```
 
-Het script opent de app onzichtbaar op telefoonformaat, vult fictieve demodata in en bewaart elf screenshots. Er gaat niets naar Firebase.
+Het script opent de app onzichtbaar op telefoonformaat, vult fictieve demodata in en bewaart elf screenshots, plus de schermen voor de video-uitleg in `docs/tutorial/`. Er gaat niets naar Firebase.
+
+### Video-uitleg vernieuwen
+Pas eventueel de teksten aan in de lijst `scenes` in `tutorial.html` en neem daarna de video opnieuw op (±1 minuut, met de lokale webserver aan):
+
+```powershell
+node tools/tutorial-video.mjs
+```
+
 ---
 
 ## Privacy

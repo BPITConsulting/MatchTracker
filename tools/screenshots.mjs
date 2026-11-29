@@ -71,6 +71,16 @@ const DEMO = `
 `;
 const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
 
+// ---- tutorial: extra schermen + tikposities (docs/tutorial/) ----
+const TUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'tutorial');
+mkdirSync(TUT, { recursive: true });
+const taps = {};
+async function tap(name, selector){   // middelpunt van een element in schermpixels (×2) bewaren voor de tutorial
+  const p = await evaluate(`const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null; const b = e.getBoundingClientRect(); return {x: Math.round((b.left + b.width / 2) * 2), y: Math.round((b.top + b.height / 2) * 2)};`);
+  if (p) (taps[name] = taps[name] || []).push(p);
+}
+async function tshot(name){ await sleep(450); const { data } = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(TUT, name), Buffer.from(data, 'base64')); console.log('✔ tutorial/' + name); }
+
 try {
   await connect();
   await send('Page.enable'); await send('Runtime.enable');
@@ -83,12 +93,25 @@ try {
   await go(`${BASE}/index.html`);
   await evaluate(DEMO + `window.scrollTo(0, 0);`);
   await shot('01-instellen.png');
+  await tap('T01-instellen.png', '#s-opponent'); await tap('T01-instellen.png', '#s-kickoff');
+  await tshot('T01-instellen.png');
+
+  // tutorial: spelers invullen
+  await evaluate(`window.scrollTo(0, document.querySelector('#s-nums').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
+  await tap('T02-spelers.png', '[data-num="7"]');
+  await tshot('T02-spelers.png');
+
+  // tutorial: opstelling bij de aftrap
+  await evaluate(`window.scrollTo(0, 0); document.querySelector('#s-go').click(); document.querySelector('#l-main').click();
+    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
+    document.querySelector('[data-gk="1"]').click(); await new Promise(r => setTimeout(r, 400));
+    const sh = document.querySelector('#sheet'); sh.scrollTop = sh.scrollHeight;`);
+  await tap('T03-opstelling.png', '[data-gk="1"]'); await tap('T03-opstelling.png', '#lu-ok');
+  await tshot('T03-opstelling.png');
 
   // wedstrijd opbouwen: opstelling + 1e kwart + 2e kwart
   await evaluate(`
-    document.querySelector('#s-go').click(); document.querySelector('#l-main').click();
-    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
-    document.querySelector('[data-gk="1"]').click(); document.querySelector('#lu-ok').click();
+    document.querySelector('#lu-ok').click();
     const log = (sec, ev) => { ${at('sec')} logEvent({...ev, ...capture()}); };
     log(250, {type:'goal', team:'us', player:'#7 Lucas', assist:'#10 Emma'});
     log(330, {type:'corner', team:'us'});
@@ -105,15 +128,34 @@ try {
     document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);
   `);
   await shot('02-wedstrijd.png');
+  await tap('T04-wedstrijd.png', '#l-main'); await tap('T05-goal.png', '[data-type=goal]');
+  await tshot('T04-wedstrijd.png');
+  await tshot('T05-goal.png');
 
   await evaluate(`window.scrollTo(0, document.querySelector('#l-field').getBoundingClientRect().top + scrollY - 12);`);
   await shot('03-veld-doelpunten.png');
+  await tap('T08-veld.png', '#l-field [data-lineup]');
+  await tshot('T08-veld.png');
 
   await evaluate(`window.scrollTo(0, 0); document.querySelector('[data-type=goal]').click();`);
   await shot('04-wie-scoorde.png');
+  await tap('T06-wie-scoorde.png', '[data-pick="#7 Lucas"]');
+  await tshot('T06-wie-scoorde.png');
+  await evaluate(`document.querySelector('[data-pick="#7 Lucas"]').click();`);
+  await tap('T07-assist.png', '[data-pick="#10 Emma"]');
+  await tshot('T07-assist.png');
   await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); editLineup();`);
   await shot('05-opstelling.png');
   await evaluate(`closeSheet();`);
+
+  // tutorial: live delen (zonder Firebase: dode server, niets wordt verstuurd)
+  await evaluate(`LIVE.dbUrl = 'http://127.0.0.1:9'; publish = async () => {}; getToken = async () => ({id: 'demo', uid: 'demo'});
+    st.live = 'demo1234567890'; setPub('ok'); viewerCount = 7; showViewerCount();
+    await new Promise(r => setTimeout(r, 300)); openLiveSheet(); await new Promise(r => setTimeout(r, 500));
+    document.querySelector('.linkbox').textContent = 'https://matchtracker.bpitconsulting.be/?volg=k3x9p2m7q4w8z1';`);
+  await tap('T09-live-delen.png', '#lv-share');
+  await tshot('T09-live-delen.png');
+  await evaluate(`closeSheet(); clearTimeout(pubTimer); st.live = null; viewerCount = null; showViewerCount(); setPub('off');`);
 
   // data voor de ouderview (zoals de coach ze zou doorsturen)
   const body = await evaluate(`return liveBody('demo');`);
@@ -121,8 +163,21 @@ try {
   // verslag
   await evaluate(`${at(905)} finish(); document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);`);
   await shot('06-verslag.png');
+  await tap('T12-verslag.png', '#r-pdf');
+  await tshot('T12-verslag.png');
   await evaluate(`window.scrollTo(0, document.querySelector('#r-scorers').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
   await shot('07-verslag-doelpunten.png');
+
+  // tutorial: Mijn wedstrijden (met twee extra fictieve wedstrijden in de lijst)
+  await evaluate(`
+    const h = loadHist(), base = h[0];
+    const fake = (opp, date, kick, ev) => ({id: uid() + uid(), live: null, savedAt: Date.now(),
+      match: {...base.match, date, setup: {...base.match.setup, opponent: opp, kickoff: kick, oppColor: '#1e63d6'}, events: ev}});
+    const g = (team, n) => Array.from({length: n}, (_, i) => ({id: uid(), type: 'goal', team, period: 1, sec: 60 * (i + 1), player: '', ts: i}));
+    h.push(fake('SK Westrand', '2026-11-21', '11:00', [...g('us', 2), ...g('them', 2)]), fake('VV Zuidhoek', '2026-11-14', '10:00', [...g('us', 4), ...g('them', 1)]));
+    saveHist(h); show('history');`);
+  await tap('T13-mijn-wedstrijden.png', '.hm');
+  await tshot('T13-mijn-wedstrijden.png');
 
   // ouderview (zonder Firebase: data rechtstreeks)
   await go(`${BASE}/index.html?volg=demo`);
@@ -132,16 +187,20 @@ try {
     window.scrollTo(0, 0);
   `);
   await shot('08-ouderview.png');
+  await tshot('T10-ouderview.png');
   await evaluate(`playGoalFx(); await new Promise(r => setTimeout(r, 700));`);
   await sleep(0);
   const { data } = await send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(join(OUT, '09-ouderview-goal.png'), Buffer.from(data, 'base64')); console.log('✔ 09-ouderview-goal.png');
+  writeFileSync(join(TUT, 'T11-goal.png'), Buffer.from(data, 'base64')); console.log('✔ tutorial/T11-goal.png');
   await evaluate(`await new Promise(r => setTimeout(r, 2600)); window.scrollTo(0, document.querySelector('#w-scorers').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
   await shot('10-ouderview-verloop.png');
 
   // handleiding
   await go(`${BASE}/handleiding.html`);
   await shot('11-handleiding.png');
+
+  writeFileSync(join(TUT, 'taps.json'), JSON.stringify(taps, null, 1)); console.log('✔ tutorial/taps.json');
 } catch (e) {
   console.error('Fout:', e.message); process.exitCode = 1;
 } finally {
