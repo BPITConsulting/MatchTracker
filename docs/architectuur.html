@@ -108,9 +108,9 @@
           <text x="40" y="63" class="mono" font-size="12" fill="#a9c1e0">repo bertpinoy/MatchTracker → matchtracker.bpitconsulting.be (DNS-alias + HTTPS) · enkel bestanden, geen code op de server</text>
 
           <line x1="135" y1="78" x2="135" y2="124" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
-          <text x="145" y="106" font-size="11.5" fill="#a9c1e0">laadt de app (1× daarna offline)</text>
+          <text x="145" y="106" font-size="11.5" fill="#a9c1e0">laadt de app via ?club=&lt;id&gt; (1× daarna offline)</text>
           <line x1="865" y1="78" x2="865" y2="124" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
-          <text x="855" y="106" text-anchor="end" font-size="11.5" fill="#a9c1e0">laadt de app via de link</text>
+          <text x="855" y="106" text-anchor="end" font-size="11.5" fill="#a9c1e0">laadt de app via de live link</text>
 
           <!-- Coach -->
           <rect x="20" y="128" width="230" height="500" rx="18" fill="#132a47" stroke="#4fa3ff" stroke-width="1.5"/>
@@ -165,7 +165,7 @@
           <text x="770" y="156" class="disp" font-size="16" fill="currentColor">OUDER-TELEFOONS</text>
           <text x="770" y="174" font-size="11.5" fill="#a9c1e0">lezen enkel mee</text>
           <rect x="766" y="190" width="198" height="78" rx="10" fill="#16304f" stroke="#2c4f7a"/>
-          <text x="778" y="212" class="mono" font-size="12" font-weight="600" fill="currentColor">index.html?volg=&lt;id&gt;</text>
+          <text x="778" y="212" class="mono" font-size="11" font-weight="600" fill="currentColor">?volg=&lt;code&gt;&amp;club=&lt;id&gt;</text>
           <text x="778" y="232" font-size="11.5" fill="#a9c1e0">dezelfde app, in</text>
           <text x="778" y="249" font-size="11.5" fill="#a9c1e0">ouderview (alleen lezen)</text>
           <rect x="766" y="280" width="198" height="78" rx="10" fill="#16304f" stroke="#2c4f7a"/>
@@ -214,6 +214,38 @@
       </div>
       <figcaption>Blauw is de wedstrijd zelf: van coach naar Firebase en van daar naar elke ouder. Gestreept zijn het kijkerssignaal en de emoji-reacties: ouders schrijven enkel hun eigen tijdstip en hun eigen emoji (de regels laten enkel vaste codes toe, en enkel bij acties die de coach in <code>react</code> vrijgeeft). De coach-telefoon telt de reacties en stuurt ze in <code>rx</code> mee met de wedstrijd, zodat ouders geen extra verbinding nodig hebben. Zonder live delen praat de coach-telefoon met niemand.</figcaption>
     </figure>
+  </section>
+
+  <!-- 1b. Clubs -->
+  <section>
+    <h2>Eén app voor elke club <small>?club=&lt;id&gt;</small></h2>
+    <p>Er is maar één app. Welke club je ziet (naam, logo, kleuren, icoon op het beginscherm) hangt af van de <b>clubcode</b> in de link, bv. <code>?club=KSKVlierzele</code>. Hoofdletters maken niet uit; oude codes (zoals <code>kwsc</code>) worden omgezet.</p>
+    <div class="grid">
+      <div class="group">
+        <h3>Waar de clubcode vandaan komt</h3>
+        <dl>
+          <div><dt>clubs.js</dt><dd>Lijst van clubs met id, naam, korte naam, logo en kleuren (clubkleur, tekst op die kleur, PDF-kleuren; de donkere variant is ook de tekstkleur in licht thema).</dd></div>
+          <div><dt>?club=&lt;id&gt;</dt><dd>De link van de club. De trainer-telefoon onthoudt de club (kwsc.club), zodat de app daarna ook zonder link de juiste club opent.</dd></div>
+          <div><dt>clubs/&lt;id&gt;/manifest.webmanifest</dt><dd>Al in de &lt;head&gt; gekozen, zodat "Zet op beginscherm" meteen icoon, naam en start-link (?club=&lt;id&gt;) van de club neemt.</dd></div>
+        </dl>
+      </div>
+      <div class="group">
+        <h3>Waar ze meegaat</h3>
+        <dl>
+          <div><dt>Live link</dt><dd>?volg=&lt;code&gt;&amp;club=&lt;id&gt;; ook in de wedstrijd zelf (setup.club). Ouders onthouden de club niet.</dd></div>
+          <div><dt>Handleiding · Wat is er nieuw</dt><dd>Krijgen de club mee in de link en nemen logo, kleur en naam over; nieuws-uitsnedes per club in docs/nieuw/&lt;id&gt;/.</dd></div>
+          <div><dt>Verslag · PDF · export</dt><dd>PDF in de clubkleuren; de exportcode begint met de clubcode (bv. KSKVLIERZELE1:…).</dd></div>
+        </dl>
+      </div>
+      <div class="group">
+        <h3>Zonder clubcode</h3>
+        <dl>
+          <div><dt>Nieuwe bezoeker</dt><dd>Zonder clubcode, live link of eerdere wedstrijd op het toestel gaat matchtracker.bpitconsulting.be naar de homepagina.</dd></div>
+          <div><dt>Voorbeeldclubs</dt><dd>matchtracker (nachtblauw, homepagina en live voorbeeld) en neutraal (grijs, voor screenshots) worden nooit onthouden.</dd></div>
+          <div><dt>Nieuwe club</dt><dd>Regel in clubs.js, map clubs/&lt;id&gt;/ met logo en manifest, en de nieuws-uitsnedes maken met tools/nieuw-shots.mjs.</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <!-- 2. Event-log -->
