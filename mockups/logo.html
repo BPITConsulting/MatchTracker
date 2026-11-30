@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – generiek logo Match Tracker</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400}
+  *{box-sizing:border-box}
+  body{margin:0;background:#050505;color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:24px;margin:0 0 6px} .lead{color:var(--muted);margin:0 0 22px;max-width:780px}
+  h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h3{margin:0;font-size:20px}
+  .sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:22px}
+  .card.pick{border-color:var(--accent)}
+  .tag{display:inline-block;background:var(--accent);color:#111;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:16px}
+  .col{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .cap{font-size:12px;color:var(--muted);text-align:center}
+  svg.logo{display:block}
+  .big{width:168px;height:168px;border-radius:38px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .sizes{display:flex;gap:14px;align-items:flex-end}
+  .sizes .s64{width:64px;height:64px;border-radius:14px;overflow:hidden}
+  .sizes .s32{width:32px;height:32px;border-radius:7px;overflow:hidden}
+  .sizes .s16{width:16px;height:16px;border-radius:3px;overflow:hidden}
+  /* startscherm */
+  .home{width:250px;height:300px;border-radius:30px;padding:26px 18px;background:linear-gradient(160deg,#2b4a6f,#1b2436 55%,#3a2440);display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;align-content:start}
+  .home.light{background:linear-gradient(160deg,#cfe3f5,#eef1f6 55%,#f3dde8)}
+  .app{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .app i{display:block;width:46px;height:46px;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.22)}
+  .app span{font-size:9.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}
+  .home.light .app span{color:#111;text-shadow:none}
+  /* whatsapp */
+  .wa{width:300px;background:#0b141a;border-radius:16px;padding:14px 12px}
+  .bubble{background:#005c4b;border-radius:10px 10px 2px 10px;padding:4px;margin-left:26px;color:#e9edef}
+  .prev{background:#025144;border-radius:7px;overflow:hidden}
+  .prev .og{height:132px;display:flex;align-items:center;gap:14px;padding:0 16px}
+  .prev .og .ic{width:84px;height:84px;border-radius:19px;overflow:hidden;flex:none}
+  .prev .og b{display:block;font-size:19px;line-height:1.1}
+  .prev .og small{display:block;font-size:11.5px;opacity:.8;margin-top:4px}
+  .prev .meta{padding:7px 9px 8px;font-size:12.5px}
+  .prev .meta b{display:block;color:#e9edef} .prev .meta span{color:#aebac1;font-size:11.5px}
+  .bubble .msg{padding:6px 7px 2px;font-size:13.5px} .bubble .msg a{color:#53bdeb}
+  .bubble .tm{text-align:right;font-size:10.5px;color:#aebac1;padding:0 6px 3px}
+  .pal{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .pal span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .pal i{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.2)}
+  ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px} li{margin:3px 0}
+  .why b{color:var(--text)}
+</style>
+</head>
+<body>
+<!-- De vier voorstellen, telkens volledig vierkant (het toestel rondt zelf af) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A: Vier kwarten rond een bal -->
+    <symbol id="A" viewBox="0 0 512 512">
+      <defs><clipPath id="ballA"><circle cx="256" cy="256" r="104"/></clipPath></defs>
+      <rect width="512" height="512" fill="#0f3d2a"/>
+      <g fill="none" stroke-width="34" stroke-linecap="round">
+        <path d="M280.2 83.7 A174 174 0 0 1 428.3 231.8" stroke="#ffffff"/>
+        <path d="M428.3 280.2 A174 174 0 0 1 280.2 428.3" stroke="#ffffff"/>
+        <path d="M231.8 428.3 A174 174 0 0 1 83.7 280.2" stroke="#ffffff"/>
+        <path d="M83.7 231.8 A174 174 0 0 1 231.8 83.7" stroke="#23a05a"/>
+      </g>
+      <circle cx="256" cy="256" r="104" fill="#ffffff"/>
+      <g clip-path="url(#ballA)" fill="#0f3d2a"><path d="M256.0 216.0 L294.0 243.6 L279.5 288.4 L232.5 288.4 L218.0 243.6Z"/><path d="M332.4 150.8 L343.3 184.4 L314.8 205.1 L286.2 184.4 L297.1 150.8Z M379.6 296.2 L351.1 316.9 L322.6 296.2 L333.5 262.6 L368.7 262.6Z M256.0 386.0 L227.5 365.3 L238.4 331.7 L273.6 331.7 L284.5 365.3Z M132.4 296.2 L143.3 262.6 L178.5 262.6 L189.4 296.2 L160.9 316.9Z M179.6 150.8 L214.9 150.8 L225.8 184.4 L197.2 205.1 L168.7 184.4Z"/></g>
+      <circle cx="256" cy="256" r="104" fill="none" stroke="#0f3d2a" stroke-width="6"/>
+      <circle cx="405" cy="107" r="34" fill="#ff3b30"/>
+    </symbol>
+    <!-- B: Scorebord -->
+    <symbol id="B" viewBox="0 0 512 512">
+      <rect width="512" height="512" fill="#10213a"/>
+      <rect x="64" y="118" width="384" height="250" rx="44" fill="#16304f" stroke="#2c4f7a" stroke-width="8"/>
+      <g fill="#ffffff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="170" text-anchor="middle">
+        <text x="168" y="306">2</text><text x="344" y="306">1</text>
+      </g>
+      <rect x="236" y="234" width="40" height="18" rx="9" fill="#7f9bbf"/>
+      <g><rect x="120" y="398" width="58" height="22" rx="11" fill="#ffffff"/><rect x="192" y="398" width="58" height="22" rx="11" fill="#ffffff"/>
+        <rect x="264" y="398" width="58" height="22" rx="11" fill="#ffd23f"/><rect x="336" y="398" width="58" height="22" rx="11" fill="#2c4f7a"/></g>
+      <circle cx="98" cy="88" r="26" fill="#ff3b30"/>
+    </symbol>
+    <!-- C: Veld met live puls -->
+    <symbol id="C" viewBox="0 0 512 512">
+      <defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23a05a"/><stop offset="1" stop-color="#157a42"/></linearGradient></defs>
+      <rect width="512" height="512" fill="url(#gC)"/>
+      <g fill="none" stroke="#ffffff" stroke-width="14" opacity=".95">
+        <rect x="86" y="70" width="340" height="372" rx="10"/>
+        <path d="M86 256 H426"/>
+        <path d="M186 70 v58 h140 v-58 M186 442 v-58 h140 v58"/>
+      </g>
+      <circle cx="256" cy="256" r="104" fill="none" stroke="#ffffff" stroke-width="14" opacity=".35"/>
+      <circle cx="256" cy="256" r="70" fill="none" stroke="#ffffff" stroke-width="14" opacity=".7"/>
+      <circle cx="256" cy="256" r="36" fill="#ff3b30" stroke="#ffffff" stroke-width="10"/>
+    </symbol>
+    <!-- D: Stopwatch -->
+    <symbol id="D" viewBox="0 0 512 512">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <rect x="222" y="58" width="68" height="34" rx="12" fill="#0f3d2a"/>
+      <rect x="242" y="88" width="28" height="30" fill="#0f3d2a"/>
+      <rect x="-16" y="-24" width="32" height="48" rx="8" fill="#0f3d2a" transform="translate(386 158) rotate(45)"/>
+      <circle cx="256" cy="290" r="170" fill="#0f3d2a"/>
+      <circle cx="256" cy="290" r="138" fill="#ffffff"/>
+      <path d="M256 290 V170 A120 120 0 0 1 376 290 Z" fill="#23a05a"/>
+      <circle cx="256" cy="290" r="18" fill="#0f3d2a"/>
+      <circle cx="372" cy="402" r="40" fill="#ff3b30" stroke="#ffffff" stroke-width="12"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <h1>Generiek logo – Match Tracker</h1>
+  <p class="lead">Een logo los van één club, voor het icoon op het startscherm, het tabblad en de voorbeeldafbeelding bij delen via WhatsApp. Vier voorstellen, elk zonder tekst zodat ze klein leesbaar blijven. Overal hetzelfde kenmerk: een <b style="color:#ff3b30">rood live-bolletje</b>, zoals in de app.</p>
+
+  <div class="card">
+    <h2>Kleurvoorstel</h2>
+    <div class="pal">
+      <span><i style="background:#0f3d2a"></i>Veldgroen donker #0f3d2a</span>
+      <span><i style="background:#23a05a"></i>Grasgroen #23a05a</span>
+      <span><i style="background:#ffffff"></i>Wit</span>
+      <span><i style="background:#ff3b30"></i>Live-rood #ff3b30</span>
+      <span><i style="background:#10213a"></i>Nachtblauw #10213a (enkel B)</span>
+    </div>
+    <ul>
+      <li><b style="color:var(--text)">Groen en wit</b> = voetbalveld, herkenbaar voor elke club en botst met geen enkele clubkleur in de app (die blijft per club).</li>
+      <li><b style="color:var(--text)">Rood</b> enkel voor "live", zoals het knipperende bolletje in de app.</li>
+      <li>Geen geel: dat is de kleur van KWSC Lauwe, het generieke logo moet voor elke club passen.</li>
+    </ul>
+  </div>
+
+  <div id="concepts"></div>
+</div>
+
+<template id="tpl">
+  <div class="card">
+    <h3></h3><p class="sub"></p>
+    <div class="row">
+      <div class="col"><div class="big"><svg class="logo" width="168" height="168"><use/></svg></div><div class="cap">App-icoon</div>
+        <div class="sizes"><div class="s64"><svg class="logo" width="64" height="64"><use/></svg></div><div class="s32"><svg class="logo" width="32" height="32"><use/></svg></div><div class="s16"><svg class="logo" width="16" height="16"><use/></svg></div></div>
+        <div class="cap">64 · 32 · 16 px (tabblad)</div></div>
+      <div class="col"><div class="home"></div><div class="cap">Startscherm (donker)</div></div>
+      <div class="col"><div class="home light"></div><div class="cap">Startscherm (licht)</div></div>
+      <div class="col"><div class="wa"><div class="bubble"><div class="prev"><div class="og" data-og><div class="ic"><svg class="logo" width="84" height="84"><use/></svg></div><div><b>Match Tracker</b><small>Volg de wedstrijd live</small></div></div>
+        <div class="meta"><b>Match Tracker – volg de wedstrijd live</b><span>matchtracker.bpitconsulting.be</span></div></div>
+        <div class="msg">Volg de match hier live: <a>https://matchtracker.bpitconsulting.be/?volg=k3x9…</a></div><div class="tm">10:31 ✓✓</div></div></div><div class="cap">Gedeeld via WhatsApp</div></div>
+    </div>
+    <ul class="why"></ul>
+  </div>
+</template>
+
+<script>
+const C = [
+  {id:'A', og:'#0f3d2a', title:'A · Vier kwarten', pick:true, sub:'Een bal in een ring van vier stukken: de kwarten, zoals de periode-balkjes in de app. Drie gespeeld, het vierde loopt nog, met het live-bolletje.',
+   why:['<b>Vertelt wat de app doet</b>: klok per periode + voetbal + live.', 'Rustig en herkenbaar, ook op 32 px.', 'Groen past bij elke club; werkt op licht en donker.']},
+  {id:'B', og:'#10213a', title:'B · Scorebord', sub:'Een mini-scorebord met stand en vier periodebolletjes, zoals bovenaan het wedstrijdscherm.',
+   why:['<b>Meteen duidelijk</b>: een stand, dus een match.', 'Cijfers worden op 16–32 px onleesbaar.', 'Nachtblauw onderscheidt zich van groene sport-apps.']},
+  {id:'C', og:'#157a42', title:'C · Veld met live-puls', sub:'Een voetbalveld van bovenaf, met een live-signaal op de middenstip.',
+   why:['<b>Sterk "voetbal + live"</b>.', 'Veel lijnen: op 16 px wordt het een groen vlak met een rode stip.', 'Groen icoon tussen veel andere groene iconen (WhatsApp, Spotify).']},
+  {id:'D', og:'#0f3d2a', title:'D · Stopwatch', sub:'Een stopwatch met een gevuld kwart, op wit. Licht icoon met het live-bolletje.',
+   why:['<b>Klok</b> staat centraal; lichte achtergrond valt op tussen donkere iconen.', 'Minder "voetbal": past ook bij elke andere sport.', 'Wit icoon op een lichte achtergrond valt weg.']},
+];
+const dummies = ['#3d8ef7', '#30c158', '#f7b500', '#ff453a', '#8e8e93', '#5e5ce6', '#ff9f0a', '#64d2ff', '#bf5af2', '#ffd60a', '#32ade6'];
+const names = ['Foto’s', 'Berichten', 'Notities', 'Agenda', 'Instellingen', 'Weer', 'Kaarten', 'Mail', 'Podcasts', 'Klok', 'WhatsApp'];
+const host = document.getElementById('concepts'), tpl = document.getElementById('tpl');
+for (const c of C){
+  const n = tpl.content.cloneNode(true), card = n.querySelector('.card');
+  if (c.pick) card.classList.add('pick');
+  n.querySelector('h3').innerHTML = c.title + (c.pick ? '<span class="tag">Voorstel</span>' : '');
+  n.querySelector('.sub').textContent = c.sub;
+  n.querySelectorAll('use').forEach(u => u.setAttribute('href', '#' + c.id));
+  n.querySelectorAll('svg.logo').forEach(s => s.setAttribute('viewBox', '0 0 512 512'));
+  n.querySelectorAll('.home').forEach(h => {
+    for (let i = 0; i < 12; i++){
+      const a = document.createElement('div'); a.className = 'app';
+      if (i === 5) a.innerHTML = `<i><svg class="logo" viewBox="0 0 512 512" width="46" height="46"><use href="#${c.id}"/></svg></i><span>Match</span>`;
+      else { const k = i > 5 ? i - 1 : i; a.innerHTML = `<i style="background:${dummies[k]}"></i><span>${names[k]}</span>`; }
+      h.appendChild(a);
+    }
+  });
+  n.querySelector('[data-og]').style.background = c.og;
+  n.querySelector('.why').innerHTML = c.why.map(w => `<li>${w}</li>`).join('');
+  host.appendChild(n);
+}
+</script>
+</body>
+</html>

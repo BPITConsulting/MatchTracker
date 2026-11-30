@@ -54,6 +54,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/verloop.html` | Mockup met drie voorstellen om het doelpuntenverloop in kolommen te tonen. |
 | `mockups/verloop-v2.html` | Mockup van het gekozen verloop: stand als bolletje links, daarnaast tijd, scorer en assist (ingebouwd). |
 | `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
+| `mockups/logo.html` | Mockup met vier voorstellen voor een generiek logo (icoon op het startscherm, tabblad, voorbeeld bij delen via WhatsApp). |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
