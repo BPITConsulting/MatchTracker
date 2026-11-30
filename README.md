@@ -79,6 +79,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
+| `tools/firebase-clubs.json` | De licenties per club zoals ze in Firebase `/clubs` staan (KWSC Lauwe onbeperkt, KFC Heist en KSK Vlierzele proef tot 31/12/2026); om te importeren via de console. Firebase is de bron: pas je daar iets aan, werk dit bestand dan ook bij. |
 | `tools/nieuw-shots.mjs` | Script dat per club de uitsnedes voor *Wat is er nieuw* maakt (`docs/nieuw/<club>/`), in de kleuren van die club. |
 | `docs/nieuw/<club>/` | Uitsnedes voor *Wat is er nieuw*, per club in de clubkleuren (enkel het stuk waar het nieuwtje over gaat); `licht/` bevat dezelfde in het lichte thema. |
 | `tools/brand.mjs` | Maakt de afbeeldingen in `brand/` opnieuw uit `brand/logo.svg` (Chrome/Edge op de achtergrond, geen webserver nodig). |
@@ -200,7 +201,9 @@ Per club staat in Firebase `/clubs/<id>`: ofwel `{tot: <tijdstip in ms>, proef: 
 - Na de vervaldatum: geen live delen (ook de regels weigeren het) en geen verslag, PDF of tekst; een wedstrijd bijhouden kan nog, oude verslagen in *Mijn wedstrijden* blijven leesbaar. De knop *Licentie verlengen* opent een mail naar hello@bpitconsulting.be.
 - Club niet gevonden in `/clubs`: verlopen. Toestel dat de status nog nooit kon ophalen: alles toegelaten.
 - Testen: `?club=voorbeeld` is altijd verlopen, `?club=voorbeeld&proef=5` toont 5 resterende dagen. `neutraal` en `matchtracker` zijn onbeperkt (homepagina, screenshots).
-- Een licentie verlengen: zet `tot` op het einde van het seizoen (bv. 30 juni) en `proef` op `false`.
+- Een licentie verlengen: zet `tot` op het einde van het seizoen (bv. 30 juni) en `proef` op `false`. Publiceren is niet nodig; de app neemt de nieuwe datum over bij het volgende openen.
+- Nieuwe club: voeg ze toe onder `/clubs` (bv. `{tot: <einde proef>, proef: true}`), anders geldt ze als verlopen. De huidige gegevens staan ook in `tools/firebase-clubs.json`.
+- Tijdstippen in ms: bv. 31/12/2026 23:59 = `1798757999000`, 30/06/2027 23:59 = `1814392799000` (berekenen met `node -e "console.log(Date.parse('2027-06-30T23:59:59+02:00'))"`).
 
 ### Beveiligingsregels (`database.rules.json`)
 - `/clubs/<id>`: iedereen mag lezen, niemand schrijven (enkel de beheerder via de console).
