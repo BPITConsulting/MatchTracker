@@ -694,7 +694,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v84';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v85';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -2486,7 +2486,7 @@ function renderWatch(){
   const ended = st.liveEnded && st.status !== 'finished';
   const ws = $('#w-status'); ws.textContent = ended ? 'Live gestopt' : watchConnected || lastUpdate ? txt : 'Verbinden…';
   ws.className = 'pill' + (st.status === 'running' && !ended ? ' live' : '');
-  $('#w-sub').textContent = st.status === 'ready' && S().kickoff ? `Aftrap · ${n} × ${S().periodMin} min` : `${n} × ${S().periodMin} min`;
+  $('#w-sub').textContent = `${n} × ${S().periodMin} min`;   // "Aftrap om …" staat al in de klok
   $('#w-upd').innerHTML = wUpdText();
   $('#w-scorers').innerHTML = goalsCompactHtml(true, true);
   relift();
