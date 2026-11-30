@@ -16,6 +16,9 @@ var CLUBS = {
 };
 // Oude clubcodes die nog in links, op telefoons of in live wedstrijden kunnen staan
 var CLUB_ALIASES = { kwsc: 'kwsclauwe' };
+// Voorbeeld- en testclubs: geen live delen (de app weigert het, en database.rules.json ook), zodat ze geen gratis
+// achterdeur zijn als er later een proefperiode of betaling per club komt. Pas je deze lijst aan, pas dan ook de regels aan.
+var NO_LIVE_CLUBS = ['neutraal', 'matchtracker', 'voorbeeld'];
 // Standaardclub: zonder ?club= in de link en zonder onthouden club
 var DEFAULT_CLUB = 'kwsclauwe', CLUB_KEY = 'kwsc.club';
 /* Clubcode opzoeken: hoofdletters maken niet uit (?club=KWSCLauwe), oude codes worden omgezet. Onbekend: ''. */

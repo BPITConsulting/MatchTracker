@@ -192,7 +192,7 @@ Een wedstrijd is een lijst **acties** (`events`). Score, statistieken, opstellin
 Configuratie staat bovenaan het blok *LIVE DELEN* in `index.html` (`LIVE.apiKey`, `LIVE.dbUrl`). Deze waarden zijn bij Firebase publiek bedoeld; de beveiliging zit in de regels.
 
 ### Beveiligingsregels (`database.rules.json`)
-- `/matches/<code>`: iedereen met de link mag lezen; alleen het account dat de wedstrijd aanmaakte mag ze wijzigen of verwijderen. De lijst van alle wedstrijden opvragen kan niet.
+- `/matches/<code>`: iedereen met de link mag lezen; alleen het account dat de wedstrijd aanmaakte mag ze wijzigen of verwijderen. De lijst van alle wedstrijden opvragen kan niet. Wedstrijden van de voorbeeld- en testclubs (`neutraal`, `matchtracker`, `voorbeeld`) worden geweigerd: die clubs kunnen niet live delen (zie `NO_LIVE_CLUBS` in `clubs.js`), zodat ze geen gratis achterdeur zijn als er later een proefperiode komt (#13).
 - `/viewers/<code>/<id>`: een kijker mag alleen een eigen tijdstip schrijven, en alleen bij een bestaande wedstrijd. De eigenaar van de wedstrijd mag de kijkers wissen.
 - `/reactions/<code>/<actie>/<id>`: een kijker mag alleen op die plek een emoji-code uit de vaste lijst schrijven of wissen (zie `RX` in `index.html`; nieuwe emoji = code toevoegen in `RX_EXTRA` én in de regels), en alleen bij een actie die in `/matches/<code>/react` staat (eigen doelpunt, redding, mooie actie). De eigenaar van de wedstrijd mag alle reacties wissen.
 
@@ -239,7 +239,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v90` → `v91`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v91` → `v92`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
@@ -262,6 +262,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - Naam, logo en hoofdkleur veranderen overal: schermen, live link, GOAL-animatie, PDF-verslag en het icoon op het beginscherm. Onderaan het instellingenscherm staat de club naast het versienummer.
 - De live link bevat de club (`&club=<id>`) en de club zit ook in de wedstrijdgegevens: ouders zien dus altijd de juiste huisstijl. Een ouder die een link van een andere club opent, houdt zijn eigen instelling.
 - KWSC Lauwe: `?club=KWSCLauwe`. De oude code `kwsc` werkt nog: `CLUB_ALIASES` in `clubs.js` zet ze om, ook op telefoons die ze nog onthouden en in oudere live wedstrijden.
+- De voorbeeld- en testclubs (`neutraal`, `matchtracker`, `voorbeeld`) kunnen niet live delen: de app toont dan een melding met *Club aanmelden* en het live voorbeeld, en de Firebase-regels weigeren het ook.
 - Clubs nu: KWSC Lauwe (`?club=KWSCLauwe`, standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), KSK Vlierzele (`?club=KSKVlierzele`), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
 - Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
 - Het clublogo staat in de app en op het beginscherm. De **handleiding** volgt ook de club: logo, kleur en de clubnaam in de tekst (de app geeft de club mee, en de handleiding kent ook de club die de telefoon onthoudt). Een nieuwe club vraagt daar geen extra werk. Voor *Wat is er nieuw* maak je de uitsnedes van de nieuwe club met `node tools/nieuw-shots.mjs --clubs <id>`.

@@ -2321,7 +2321,7 @@ async function endLive(){
     await fetch(`${LIVE.dbUrl}/matches/${id}.json?auth=${encodeURIComponent(a.id)}`, {method:'PUT', body:JSON.stringify(liveBody(a.uid, true))});
   } catch (e) { console.warn('Live afsluiten mislukt', e); }   // offline: ouders zien gewoon de laatste stand
 }
-function schedulePublish(){ if (!st.live || VIEWER || !liveReady()) return; clearTimeout(pubTimer); pubTimer = setTimeout(publish, 500); }
+function schedulePublish(){ if (!st.live || VIEWER || !liveReady() || NO_LIVE_CLUBS.includes(CLUB.id)) return; clearTimeout(pubTimer); pubTimer = setTimeout(publish, 500); }
 let srvKnown = false;
 async function publish(){
   if (!st.live || !liveReady()) return;
@@ -2418,6 +2418,14 @@ function openLiveSheet(){
   if (!liveReady()){
     openSheet(`<h3>${sym('live')} Live link voor ouders</h3><div class="sub">Live delen is nog niet ingesteld (Firebase-gegevens ontbreken).</div>
       <button class="btn block" id="lv-close">Sluiten</button>`);
+    $('#sheetBody').onclick = e => { if (e.target.closest('#lv-close')) closeSheet(); };
+    return;
+  }
+  if (!st.live && NO_LIVE_CLUBS.includes(CLUB.id)){   // voorbeeldclub: geen live delen (zie clubs.js en de regels)
+    openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
+      <div class="sub">Live delen kan niet met een voorbeeldclub. Open de app via de link van je eigen club, of vraag de app aan voor je club: gratis tijdens de opstart.</div>
+      <div class="row" style="margin-top:12px"><button class="btn grow" id="lv-close">Sluiten</button><a class="btn primary grow" href="aanmelden.html" style="text-decoration:none">Club aanmelden</a></div>
+      <div class="hint" style="margin-top:12px">Benieuwd hoe het eruitziet voor de ouders? <a href="index.html?volg=demo&amp;club=${CLUB.id}" style="color:var(--accent-text);font-weight:700">Bekijk het live voorbeeld</a>.</div>`);
     $('#sheetBody').onclick = e => { if (e.target.closest('#lv-close')) closeSheet(); };
     return;
   }
