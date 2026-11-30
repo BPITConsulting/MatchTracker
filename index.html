@@ -164,7 +164,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .ev .ico{width:28px;height:28px}
   /* overige symbolen in knoppen, menu's en labels */
   .btn .ico,.seg .ico{width:20px;height:20px}
-  .btn.primary .ico,.seg button.on .ico,.toast button .ico{color:#111}
+  .btn.primary .ico,.seg button.on .ico{color:#111} .toast button .ico{color:var(--on-accent)}
   .btn.danger .ico{color:var(--danger)}
   .seg button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
   .iconbtn{display:inline-flex;align-items:center;justify-content:center}
@@ -184,7 +184,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   #l-end{font-size:17px;gap:6px}
   .ico.spin{animation:spin 1s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
   .sheet h3 .ico{width:24px;height:24px}
-  .toast .ico{width:18px;height:18px;color:#111;margin-right:6px;vertical-align:-3px}
+  .toast .ico{width:18px;height:18px;color:var(--on-accent);margin-right:6px;vertical-align:-3px}
   .scorers .ico{width:15px;height:15px;margin-right:5px;vertical-align:-2px}
   .ev.hl{background:color-mix(in srgb,var(--team) 18%,var(--bg));border-color:color-mix(in srgb,var(--team) 60%,var(--line))}
   .ev:active{transform:scale(.95)}
@@ -322,11 +322,11 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .mmss{display:flex;align-items:center;gap:6px}
   .mmss input{text-align:center;font-size:20px;font-weight:800}
   .bignum{text-align:center;font-size:34px;font-weight:900;letter-spacing:2px}
-  /* melding bovenaan: onderaan valt hij op iPhone deels weg achter de browserbalk */
-  .toast{position:fixed;left:12px;right:12px;top:calc(10px + var(--safe-t));max-width:496px;margin:0 auto;z-index:60;
-         background:var(--accent);color:#111;padding:12px 12px 12px 16px;border-radius:14px;font-weight:800;
+  /* melding onderaan, met extra marge zodat hij op iPhone niet achter de browserbalk valt */
+  .toast{position:fixed;left:12px;right:12px;bottom:calc(18px + var(--safe-b));max-width:496px;margin:0 auto;z-index:60;
+         background:var(--accent);color:var(--on-accent);padding:12px 12px 12px 16px;border-radius:14px;font-weight:800;
          display:flex;gap:12px;align-items:center;justify-content:space-between;
-         transform:translateY(calc(-100% - 30px - var(--safe-t)));transition:transform .25s;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+         transform:translateY(calc(100% + 40px + var(--safe-b)));transition:transform .25s;box-shadow:0 8px 30px rgba(0,0,0,.35)}
   .toast.on{transform:none}
   .livebtn.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}
   .livebtn{position:relative}
@@ -336,7 +336,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .linkbox{background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:12px;font-size:13.5px;word-break:break-all;margin:6px 0 12px}
   .toast span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toast button{flex:none}
-  .toast button{color:#111;font-weight:900;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.12)}
+  .toast button{color:var(--on-accent);font-weight:900;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.12)}
 
   /* ---------- licht thema ---------- */
   html[data-theme=light]{--bg:#f3f5f8;--card:#ffffff;--card2:#eef1f5;--line:#d6dde6;--text:#141a22;--muted:#5d6b7c;--icon:#5d6b7c;--tk:58%;color-scheme:light}
@@ -1373,10 +1373,13 @@ function logEvent(ev){
   const e = {id:uid(), ts:Date.now(), player:'', assist:'', in:'', out:'', note:'', ...ev};
   st.events.push(e); save(); renderLive();
   if (navigator.vibrate) navigator.vibrate(30);
+  toast(evMsg(e), () => { st.events = st.events.filter(x => x.id !== e.id); save(); render(); });
+}
+function evMsg(e){
   const who = e.player || e.in || sideName(e.team);
   const off = e.team === 'us' && e.player && (e.type === 'red' || isSecondYellow(e));
   const label = isSecondYellow(e) ? '2e geel' : TYPES[e.type].label;
-  toast(`${ico(off ? 'red' : e.type)}${esc(label)} – ${esc(who)}${off ? ' · van het veld' : ''}`, () => { st.events = st.events.filter(x => x.id !== e.id); save(); render(); });
+  return `${ico(off ? 'red' : e.type)}${esc(label)} – ${esc(who)}${off ? ' · van het veld' : ''}`;
 }
 function editEvent(id){ if (st._history) return; const e = st.events.find(x => x.id === id); if (e && !e.sys) openEditSheet(e); }
 
@@ -2335,8 +2338,16 @@ function applyRemote(d, fresh){
   const us = score().us;
   if (prevUsGoals !== null && us > prevUsGoals) playGoalFx();
   prevUsGoals = us;
+  // nieuwe actie van onze ploeg op de tijdlijn (geen doelpunt) → korte melding onderaan (niet bij het eerste laden)
+  const newEv = st.events.filter(e => !seenEv.has(e.id));
+  newEv.forEach(e => seenEv.add(e.id));
+  if (seenReady){
+    const show = newEv.filter(e => !e.sys && e.team === 'us' && TYPES[e.type] && !TYPES[e.type].score).sort((a, b) => (a.ts || 0) - (b.ts || 0)).pop();
+    if (show) toast(evMsg(show));
+  }
+  seenReady = true;
 }
-let prevUsGoals = null;
+let prevUsGoals = null, seenEv = new Set(), seenReady = false;
 function playGoalFx(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const last = sortedEvents().filter(e => scoringSide(e) === 'us').pop();
