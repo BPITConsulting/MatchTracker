@@ -7,7 +7,7 @@ Een mobiele web-app om een jeugdvoetbalwedstrijd bij te houden vanaf de zijlijn:
 Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <https://matchtracker.bpitconsulting.be/handleiding.html>.
 
 Om te delen met trainers en ouders:
-- **Homepagina** met uitleg en live voorbeeld: <https://matchtracker.bpitconsulting.be/>
+- **Homepagina** met uitleg, live voorbeeld en de proefmaand: <https://matchtracker.bpitconsulting.be/>
 - **Club aanmelden** (1 maand gratis proberen, daarna € 99 per seizoen): <https://matchtracker.bpitconsulting.be/aanmelden.html>
 - **Video-uitleg** (1 minuut): <https://matchtracker.bpitconsulting.be/tutorial.html>
 - **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
@@ -240,7 +240,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v91` → `v92`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v92` → `v93`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 

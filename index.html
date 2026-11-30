@@ -2423,7 +2423,7 @@ function openLiveSheet(){
   }
   if (!st.live && NO_LIVE_CLUBS.includes(CLUB.id)){   // voorbeeldclub: geen live delen (zie clubs.js en de regels)
     openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
-      <div class="sub">Live delen kan niet met een voorbeeldclub. Open de app via de link van je eigen club, of vraag de app aan voor je club: gratis tijdens de opstart.</div>
+      <div class="sub">Live delen kan niet met een voorbeeldclub. Open de app via de link van je eigen club, of meld je club aan en probeer 1 maand gratis.</div>
       <div class="row" style="margin-top:12px"><button class="btn grow" id="lv-close">Sluiten</button><a class="btn primary grow" href="aanmelden.html" style="text-decoration:none">Club aanmelden</a></div>
       <div class="hint" style="margin-top:12px">Benieuwd hoe het eruitziet voor de ouders? <a href="index.html?volg=demo&amp;club=${CLUB.id}" style="color:var(--accent-text);font-weight:700">Bekijk het live voorbeeld</a>.</div>`);
     $('#sheetBody').onclick = e => { if (e.target.closest('#lv-close')) closeSheet(); };
