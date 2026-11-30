@@ -57,6 +57,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/verloop-v2.html` | Mockup van het gekozen verloop: stand als bolletje links, daarnaast tijd, scorer en assist (ingebouwd). |
 | `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
 | `mockups/home.html` | Mockup met drie voorstellen voor een homepagina op matchtracker.bpitconsulting.be (uitleg, schermen, live voorbeeld, Club aanmelden). |
+| `mockups/home-v2.html` | Mockup v2 van de homepagina (variant C): live demo, delen via verschillende apps, uitleg over offline. |
 | `mockups/logo.html` | Mockup met vier voorstellen voor een generiek logo (icoon op het startscherm, tabblad, voorbeeld bij delen via WhatsApp). |
 | `mockups/logo-v2.html` | Mockup v2: concept A (vier kwarten rond een bal) in de kleuren van B (nachtblauw), in vier varianten. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |

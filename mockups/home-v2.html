@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – homepagina v2 (live demo)</title>
+<style>
+  :root{--navy:#10213a;--navy2:#16304f;--steel:#2c4f7a;--blue:#4fa3ff;--on-blue:#0b1a2e;--soft:#a9c1e0;--live:#ff3b30;--ok:#5bd38a}
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .intro{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+  .intro h1{margin:0 0 6px;font-size:24px} .intro p{margin:0 0 6px;color:#a6a6a6;max-width:860px}
+  .intro a{color:#ffd400}
+  .frame{max-width:1100px;margin:18px auto 40px;border:1px solid #2a2f38;border-radius:18px;overflow:hidden;background:var(--navy)}
+  @media (max-width:1132px){ .frame{margin-left:16px;margin-right:16px} }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .nav{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+  .nav .logo img{width:36px;height:36px;border-radius:9px}
+  .nav .sp{flex:1}
+  .nav .lnk{color:var(--soft);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+  .btn.p{background:var(--blue);color:var(--on-blue)}
+  .btn.s{background:var(--navy2);color:#fff;border-color:var(--steel)}
+  .btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--live);display:inline-block;box-shadow:0 0 8px rgba(255,59,48,.8);flex:none}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px}
+  .muted{color:var(--soft)}
+  section{padding:0 40px 34px}
+  h4{font-size:22px;margin:0 0 6px} .sub{color:var(--soft);margin:0 0 16px;max-width:680px}
+
+  .hero{display:flex;gap:44px;align-items:center;padding:40px 40px 34px;flex-wrap:wrap}
+  .hero .txt{flex:1 1 380px;min-width:0}
+  h3{font-size:42px;line-height:1.06;margin:10px 0 14px;letter-spacing:-.5px}
+  .hero p{font-size:17px;color:var(--soft);margin:0 0 18px;max-width:520px}
+  .bul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px}
+  .bul li{display:flex;gap:10px;align-items:flex-start;color:#e6edf6}
+  .bul li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px;flex:none}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .live{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto}
+  .phone{width:300px;height:600px;border-radius:32px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .phone iframe{width:100%;height:100%;border:0;border-radius:24px;background:#0a0a0a}
+  .live .cap{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px}
+
+  .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--navy2);border:1px solid var(--steel);border-radius:16px;overflow:hidden}
+  .card img{width:100%;height:160px;object-fit:cover;object-position:top}
+  .card div{padding:14px 16px} .card b{display:block;font-size:16px} .card span{color:var(--soft);font-size:14px}
+
+  /* delen */
+  .share{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--navy2);border:1px solid var(--steel);border-radius:18px;padding:24px}
+  .apps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+  .app{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#0f2742;border:1px solid var(--steel);font-weight:700;font-size:14px}
+  .app i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .linkbox{font:14px ui-monospace,Consolas,monospace;background:#0b1626;border:1px dashed var(--steel);border-radius:12px;padding:12px 14px;color:#cfe0f5;word-break:break-all}
+  .linkbox small{display:block;font-family:system-ui,sans-serif;color:var(--soft);margin-bottom:6px}
+
+  /* offline */
+  .off{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .col{border-radius:16px;padding:18px;border:1px solid var(--steel);background:var(--navy2)}
+  .col h5{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:10px}
+  .col h5 .ic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+  .col.ok h5 .ic{background:rgba(91,211,138,.15);color:var(--ok)}
+  .col.net h5 .ic{background:rgba(255,59,48,.15);color:#ff8a8d}
+  .col ul{margin:0;padding-left:20px;color:#e6edf6} .col li{margin:5px 0}
+  .col p{margin:10px 0 0;color:var(--soft);font-size:14px}
+  .note{margin-top:12px;color:var(--soft);font-size:14px}
+
+  .band{border-radius:16px;background:linear-gradient(120deg,#16304f,#1d3f68);border:1px solid var(--steel);padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .band div{flex:1 1 300px} .band b{font-size:20px;display:block}
+  .foot{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:18px;color:var(--soft);font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+  .foot a{color:var(--soft)}
+  @media (max-width:760px){
+    .hero{padding:28px 20px 22px} h3{font-size:31px} section{padding:0 20px 26px}
+    .share{grid-template-columns:1fr} .nav .lnk.hide-m{display:none} .nav{padding:12px 14px}
+    .phone{width:270px;height:540px}
+  }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Homepagina – v2 (variant C)</h1>
+  <p>Variant C met de live demo, aangevuld met een blok over <b>delen</b> (meerdere apps) en een duidelijke uitleg over <b>offline</b>: de match bijhouden lukt altijd, live delen heeft internet nodig. Bekijk deze pagina ook op je telefoon. Vorige versie: <a href="home.html">drie voorstellen</a>.</p>
+  <p>De schermafbeeldingen zijn hier nog grijs; in de echte pagina komen ze in de blauwe Match Tracker-stijl.</p>
+</div>
+
+<div class="frame">
+  <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span>
+    <a class="lnk hide-m" href="#">Video</a><a class="lnk" href="#">Handleiding</a><a class="btn p sm" href="#">Club aanmelden</a></div>
+
+  <div class="hero">
+    <div class="txt">
+      <div class="eyebrow"><span class="dot"></span>Live, nu</div>
+      <h3>De jeugdwedstrijd bijhouden en live delen met de ouders</h3>
+      <p>Eén web-app voor de trainer langs de lijn. Geen app-store, geen account, geen kosten.</p>
+      <ul class="bul"><li>Klok per kwart, doelpunten met scorer en assist, wissels en kaarten</li><li>Live link voor de ouders, met GOAL-animatie</li><li>PDF-verslag na de match, in jullie clubkleuren</li><li>Werkt ook zonder bereik langs het veld</li></ul>
+      <div class="cta"><a class="btn p" href="#">Club aanmelden</a><a class="btn s" href="#">▶ Video (1 min)</a><a class="btn s" href="#">Handleiding</a></div>
+    </div>
+    <div class="live"><div class="phone"><iframe src="../index.html?volg=demo&club=neutraal" title="Live voorbeeld" loading="lazy"></iframe></div>
+      <div class="cap"><span class="dot"></span>Live voorbeeld: een fictieve wedstrijd die altijd loopt</div></div>
+  </div>
+
+  <section>
+    <div class="who">
+      <div class="card"><img src="../docs/screenshots/02-wedstrijd.png" alt=""><div><b>Voor de trainer</b><span>Alles met één duim. Opstelling, wissels en wie al geel kreeg.</span></div></div>
+      <div class="card"><img src="../docs/screenshots/10-ouderview-verloop.png" alt=""><div><b>Voor de ouders</b><span>Live score, verloop en de spelers op het veld. Zonder app of account.</span></div></div>
+      <div class="card"><img src="../docs/screenshots/06-verslag.png" alt=""><div><b>Voor de club</b><span>Eigen naam, logo en kleuren, en een verslag na elke match.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="share">
+      <div>
+        <h4>Deel de live link waar de ouders al zitten</h4>
+        <p class="sub" style="margin-bottom:6px">De trainer tikt op <b>Live delen</b> en stuurt één link. Ouders openen hem gewoon in hun browser: geen app, geen account.</p>
+        <div class="apps">
+          <span class="app"><i style="background:#25d366"></i>WhatsApp</span>
+          <span class="app"><i style="background:#3a76f0"></i>Signal</span>
+          <span class="app"><i style="background:#0084ff"></i>Messenger</span>
+          <span class="app"><i style="background:#2aabee"></i>Telegram</span>
+          <span class="app"><i style="background:#34c759"></i>Sms / iMessage</span>
+          <span class="app"><i style="background:#6264a7"></i>Teams</span>
+          <span class="app"><i style="background:#ff6b5a"></i>Club-app (bv. Spond)</span>
+          <span class="app"><i style="background:#a9c1e0"></i>E-mail</span>
+        </div>
+        <p class="note">Of zet de link als bericht in de groep van de ploeg, op de clubwebsite of in de nieuwsbrief.</p>
+      </div>
+      <div class="linkbox"><small>Zo ziet een live link eruit</small>matchtracker.bpitconsulting.be/?volg=k3x9p2m7&amp;club=jouwclub</div>
+    </div>
+  </section>
+
+  <section>
+    <h4>Geen bereik langs het veld?</h4>
+    <p class="sub">De app werkt gewoon verder. Enkel het live delen met de ouders heeft internet nodig.</p>
+    <div class="off">
+      <div class="col ok"><h5><span class="ic">✓</span>Werkt altijd, ook offline</h5>
+        <ul><li>De klok per kwart</li><li>Doelpunten, wissels, kaarten en andere acties</li><li>Opstelling en wie op het veld staat</li><li>Verslag en PDF na de match</li></ul>
+        <p>Alles staat op de telefoon van de trainer. Telefoon op slot of app gesloten? Er gaat niets verloren.</p></div>
+      <div class="col net"><h5><span class="ic">!</span>Heeft internet nodig</h5>
+        <ul><li>Live delen met de ouders</li><li>Meekijken door de ouders</li></ul>
+        <p>Valt het bereik weg, dan zien de ouders even geen nieuwe acties. Zodra de trainer weer verbinding heeft, worden de gemiste acties automatisch doorgestuurd en is alles weer bij.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band"><div><b>Je club ook in de Match Tracker?</b><span class="muted">Meld je club aan. We zetten naam, logo en kleuren klaar en sturen je de eigen link.</span></div><a class="btn p" href="#">Club aanmelden</a></div>
+  </section>
+
+  <div class="foot"><a href="#">Handleiding</a><a href="#">Video-uitleg</a><a href="#">Live voorbeeld</a><a href="#">Hoe werkt de app?</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+</div>
+</body>
+</html>
