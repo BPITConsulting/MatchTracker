@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – reageren met een emoji</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1200px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2.s{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:920px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6;max-width:290px;text-align:center}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;background:var(--bg);color:var(--text);padding:12px 10px 14px;font-size:13px;position:relative;min-height:560px}
+  .dark{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--icon:#b4b4b4;--pop:#2a2a2a}
+  .light{--bg:#f3f5f8;--card:#fff;--card2:#eef1f5;--line:#d6dde6;--text:#141a22;--muted:#5d6b7c;--icon:#5d6b7c;--pop:#ffffff}
+  .ico{width:18px;height:18px;color:var(--icon);flex:none;vertical-align:-4px}
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .brand img{width:34px;height:34px}
+  .brand small{display:block;color:var(--at);font-weight:800;font-size:9.5px;letter-spacing:.1em}
+  .brand b{font-size:13.5px;line-height:1.15}
+  .ib{width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px}
+  .card h3{margin:0 0 6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--at)}
+  .score{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:13px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac);margin-bottom:8px;font-weight:800}
+  .score .g{font-size:26px;font-weight:900}
+  .hint{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);background:color-mix(in srgb,var(--ac) 9%,var(--card));border:1px dashed color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:10px;padding:6px 8px;margin-bottom:8px}
+  .hint .x{margin-left:auto;font-weight:900;color:var(--muted)}
+  .gr{display:grid;grid-template-columns:44px 1fr;column-gap:9px;padding:7px 4px;border-top:1px solid var(--line);border-radius:10px;position:relative}
+  .gr:first-of-type{border-top:0}
+  .gs{justify-self:start;align-self:start;min-width:40px;text-align:center;padding:1px 7px;border-radius:999px;font-weight:800;font-size:12px;border:1px solid color-mix(in srgb,var(--ac) 60%,var(--line));background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+  .gs.them{border-color:var(--line);background:var(--card2)}
+  .gp{font-weight:700} .gt{color:var(--muted);font-weight:800;margin-right:5px} .ga{font-size:11.5px;color:var(--muted)}
+  .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .rx span{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:800;line-height:1.5}
+  .rx span.me{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+  .rx span.add{color:var(--muted);font-weight:700;padding:1px 6px}
+  .rx span.pop{animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:grid;grid-template-columns:40px 22px 1fr;gap:7px;align-items:start;padding:7px 2px;border-bottom:1px solid var(--line)}
+  .tl li:last-child{border-bottom:0}
+  .tl .tm{font-size:11px;color:var(--muted);line-height:1.15} .tl .tm b{display:block;color:var(--text);font-size:12.5px}
+  .tl .who{font-size:11px;font-weight:800} .tl .who i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:5px}
+  .tl .d{font-size:12.5px}
+  .dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:2}
+  .light.dim::after{background:rgba(16,33,58,.3)}
+  .lift{position:relative;z-index:3;background:var(--card);box-shadow:0 0 0 2px var(--ac),0 10px 30px rgba(0,0,0,.45);transform:scale(1.03)}
+  .bar{position:absolute;z-index:4;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:999px;background:var(--pop);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  .bar span{font-size:24px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .bar span.me{background:color-mix(in srgb,var(--ac) 30%,var(--pop))}
+  .bar span.big{transform:scale(1.25) translateY(-4px)}
+  .finger{position:absolute;z-index:5;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7)}
+  .light .finger{background:rgba(16,33,58,.15);border-color:rgba(16,33,58,.5)}
+  table.k{border-collapse:collapse;margin-top:6px;font-size:14px;color:#ccc} table.k td{padding:4px 12px 4px 0;vertical-align:top} table.k td:first-child{font-weight:800;color:#f6f6f6;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-goal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.8 2.8-1.45 4.5h-4.7L8.2 10.4z" fill="currentColor"/><path d="M12 7.6V3.2M15.8 10.4l4.6-1.4M14.35 14.9l2.8 3.9M9.65 14.9l-2.8 3.9M8.2 10.4 3.6 9"/></g></symbol>
+<symbol id="i-pen_goal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 11V4.5h13V11"/><circle cx="9" cy="17" r="4"/><circle cx="9" cy="17" r="1.3" fill="currentColor"/><path d="M16.5 15.5l2 2 3.5-4"/></g></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 21v-3.5L5 13.8a1.7 1.7 0 0 1 2.6-2.2L9 13V5.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-3 5.2V21z"/></g></symbol>
+<symbol id="i-highlight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></g></symbol>
+<symbol id="i-corner" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18M3 21V3.5"/><path d="M3 3.5l9 3.2-9 3.3"/><path d="M3 15a6 6 0 0 1 6 6"/></g></symbol>
+<symbol id="i-shot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="15.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="1.6" fill="currentColor"/><path d="M2.5 9h5M4 12h4.5M2.5 15h5"/></g></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="s-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+<symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="s-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+</defs></svg>
+<div class="sec">
+  <h1>Reageren met een emoji – mockup</h1>
+  <p class="n">Ouders houden een <b>doelpunt</b>, <b>redding</b> of <b>mooie actie</b> van de eigen ploeg ingedrukt en kiezen een emoji, zoals bij een WhatsApp-bericht. Onder de actie staan de tellers; je eigen reactie is omrand. Per ouder één reactie per actie: nog eens tikken haalt ze weg, een andere kiezen vervangt ze. De trainer ziet dezelfde tellers. Acties van de tegenstander en andere acties krijgen (voorlopig) geen reacties.</p>
+  <p class="n">Emoji: 👏 🔥 ⚽ 😍 💪 😮 &nbsp;·&nbsp; geen namen, enkel het anonieme kijker-ID dat nu al gebruikt wordt om kijkers te tellen.</p>
+</div>
+<div class="sec"><h2 class="s">1 · Ouder: tellers onder de acties</h2><div class="row" id="r1"></div></div>
+<div class="sec"><h2 class="s">2 · Ouder: ingedrukt houden → emojibalk</h2><div class="row" id="r2"></div></div>
+<div class="sec"><h2 class="s">3 · Trainer: dezelfde tellers bij Doelpunten en in de tijdlijn</h2><div class="row" id="r3"></div></div>
+<div class="sec">
+  <h2 class="s">Zo werkt het achter de schermen</h2>
+  <table class="k">
+    <tr><td>Opslag</td><td>Elke reactie apart in de database: <code>reactions/&lt;wedstrijd&gt;/&lt;actie&gt;/&lt;kijker&gt; = "👏"</code>, los van de wedstrijd zelf.</td></tr>
+    <tr><td>Tellers</td><td>De telefoon van de trainer haalt de reacties op wanneer hij ook de kijkers telt en stuurt de totalen mee met de wedstrijd. Geen extra verbindingen bij de ouders; tellers van anderen verschijnen enkele seconden later, je eigen reactie meteen.</td></tr>
+    <tr><td>Beveiliging</td><td>Enkel een emoji uit de vaste lijst, enkel bij een bestaande wedstrijd. Verwijdert de trainer de wedstrijd, dan gaan de reacties mee weg.</td></tr>
+    <tr><td>Firebase</td><td>De databaseregels krijgen een blok <code>reactions</code> erbij (jij zet ze in de console, ik geef de tekst).</td></tr>
+  </table>
+</div>
+<script>
+const CL = {
+  kwsc: {name:'KWSC Lauwe', logo:'../clubs/kwsclauwe/logo.png', ac:'#ffd400', at:'#ffd400', atL:'#7a6400'},
+  heist:{name:'KFC Heist', logo:'../clubs/kfcheist/logo.png', ac:'#12a150', at:'#3fcf7a', atL:'#0b5a2e'},
+};
+const ico = id => `<svg class="ico"><use href="#${id}"/></svg>`;
+const rx = (list, opts = {}) => `<div class="rx">${list.map(([e, n, me]) => `<span class="${me ? 'me' : ''}${me && opts.pop ? ' pop' : ''}">${e} ${n}</span>`).join('')}${opts.add ? '<span class="add">+ 🙂</span>' : ''}</div>`;
+function head(c, trainer){
+  return trainer
+    ? `<div class="brand"><img src="${c.logo}" alt=""><div style="flex:1"><small>${c.name.toUpperCase()}</small><b>Wedstrijd</b></div><span class="ib">${ico('s-sun')}</span></div>`
+    : `<div class="brand"><img src="${c.logo}" alt=""><div style="flex:1"><small>LIVE VOLGEN</small><b>${c.name} U10 – FC De Kampioenen</b></div><span class="ib">${ico('s-close')}</span></div>`;
+}
+const score = c => `<div class="score"><span style="color:var(--at)">${c.name}</span><span class="g">3–1</span><span>FC De Kamp.</span></div>`;
+function goals(c, o = {}){
+  const g = [
+    ['1–0', false, "5'", '#7 Lucas', 'assist #10 Emma', [['👏', 5], ['🔥', 2, o.me1]]],
+    ['1–1', true, "10'", '#9 FC De Kampioenen', '', null],
+    ['2–1', false, "19'", '#10 Emma', 'assist #7 Lucas', o.empty2 ? [] : [['😍', 3], ['👏', 1]]],
+    ['3–1', false, "23'", '#7 Lucas (pen.)', '', o.after ? [['👏', 6, true], ['⚽', 2]] : [['👏', 5], ['⚽', 2]]],
+  ];
+  return `<div class="card" ${o.cardStyle || ''}><h3>Doelpunten</h3>${o.hint ? `<div class="hint">👆 Houd een doelpunt, redding of mooie actie ingedrukt om te reageren <span class="x">✕</span></div>` : ''}` +
+    g.map(([s, them, t, p, a, r], i) => `<div class="gr ${o.lift === i ? 'lift' : ''}" ${o.lift === i ? 'id="lift"' : ''}><span class="gs ${them ? 'them' : ''}">${s}</span><div><div class="gp"><span class="gt">${t}</span>${p}</div>${a ? `<div class="ga">${a}</div>` : ''}${r ? rx(r, {pop: o.after && i === 3, add: !o.trainer && r.length === 0}) : ''}</div></div>`).join('') + `</div>`;
+}
+function timeline(c, o = {}){
+  const it = [
+    ["23'", 'K2 08:00', 'i-pen_goal', 'Strafschop raak – #7 Lucas', o.after ? [['👏', 6, true], ['⚽', 2]] : [['👏', 5], ['⚽', 2]]],
+    ["21'", 'K2 06:10', 'i-save', 'Redding – #1 Noah', [['💪', 4], ['😮', 2]]],
+    ["20'", 'K2 05:02', 'i-shot', 'Schot – #11 FC De Kampioenen', null, true],
+    ["17'", 'K2 02:30', 'i-highlight', 'Mooie actie – #4 Jules', [['🔥', 3, !o.trainer]]],
+  ];
+  return `<div class="card"><h3>Tijdlijn</h3><ul class="tl">${it.map(([m, t, i, d, r, them]) =>
+    `<li><div class="tm"><b>${m}</b>${t}</div><div>${ico(i)}</div><div><div class="who"><i style="${them ? 'background:#fad800' : ''}"></i>${them ? 'FC De Kampioenen' : c.name}</div><div class="d">${d}</div>${r ? rx(r) : ''}</div></li>`).join('')}</ul></div>`;
+}
+const phone = (c, theme, inner, cap, extra = '') => `<div class="col"><div class="phone"><div class="scr ${theme} ${extra}" style="--ac:${c.ac};--at:${theme === 'light' ? c.atL : c.at}">${inner}</div></div><div class="cap">${cap}</div></div>`;
+const K = CL.kwsc, H = CL.heist;
+document.getElementById('r1').innerHTML =
+  phone(K, 'dark', head(K) + score(K) + goals(K, {hint: true, me1: true, empty2: false}), 'Eerste keer: korte hint. Tellers onder elk doelpunt; je eigen reactie (🔥) is omrand.') +
+  phone(K, 'dark', head(K) + timeline(K), 'Ook in de tijdlijn: redding en mooie actie. Het schot van de tegenstander krijgt geen reacties.') +
+  phone(H, 'light', head(H) + score(H) + goals(H, {me1: true}), 'KFC Heist in het lichte thema.');
+document.getElementById('r2').innerHTML =
+  phone(K, 'dark', head(K) + score(K) + goals(K, {lift: 3}) + `<div class="bar" style="top:300px"><span>👏</span><span>🔥</span><span class="big">⚽</span><span>😍</span><span>💪</span><span>😮</span></div><div class="finger" style="top:352px;left:150px"></div>`, 'Ongeveer een halve seconde ingedrukt houden: het doelpunt licht op, de rest wordt donker, de emojibalk verschijnt erboven (licht trillen).', 'dim') +
+  phone(K, 'dark', head(K) + score(K) + goals(K, {after: true}), 'Na het kiezen: 👏 telt meteen mee en is omrand. Tellers van andere ouders volgen een paar seconden later.') +
+  phone(H, 'light', head(H) + score(H) + goals(H, {lift: 0, me1: true}) + `<div class="bar" style="top:192px"><span>👏</span><span class="me">🔥</span><span>⚽</span><span>😍</span><span>💪</span><span>😮</span></div>`, 'Al gereageerd: je huidige keuze is gemarkeerd. Nog eens tikken haalt ze weg, een andere kiezen vervangt ze.', 'dim');
+document.getElementById('r3').innerHTML =
+  phone(K, 'dark', head(K, true) + goals(K, {trainer: true}) + timeline(K, {trainer: true}), 'De trainer ziet dezelfde tellers (zonder eigen markering) bij Doelpunten en in de tijdlijn.') +
+  phone(H, 'light', head(H, true) + goals(H, {trainer: true}), 'Trainer KFC Heist, licht thema.');
+</script>
+</body>
+</html>
