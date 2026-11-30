@@ -199,19 +199,19 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v62` → `v63`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v63` → `v64`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
 ### Andere clubs
 
-Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder iets in de link is het KWSC Lauwe.
+Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de link (en zonder onthouden club) wordt het de standaardclub `DEFAULT_CLUB` in `clubs.js`, nu KWSC Lauwe (`kwsclauwe`). Alle links die de app zelf maakt (live link, handleiding, beginscherm) bevatten altijd de clubcode, zodat ze juist blijven als de standaardclub ooit wijzigt.
 
 - Link voor de trainer: `https://matchtracker.bpitconsulting.be/?club=<id>` (bv. [`?club=voorbeeld`](https://matchtracker.bpitconsulting.be/?club=voorbeeld), een fictieve testclub). De telefoon onthoudt de club, ook op het beginscherm.
 - Naam, logo en hoofdkleur veranderen overal: schermen, live link, GOAL-animatie, PDF-verslag en het icoon op het beginscherm. Onderaan het instellingenscherm staat de club naast het versienummer.
 - De live link bevat de club (`&club=<id>`) en de club zit ook in de wedstrijdgegevens: ouders zien dus altijd de juiste huisstijl. Een ouder die een link van een andere club opent, houdt zijn eigen instelling.
-- Terug naar KWSC Lauwe: `?club=kwsc`.
-- Clubs nu: KWSC Lauwe (standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
+- KWSC Lauwe: `?club=KWSCLauwe`. De oude code `kwsc` werkt nog: `CLUB_ALIASES` in `clubs.js` zet ze om, ook op telefoons die ze nog onthouden en in oudere live wedstrijden.
+- Clubs nu: KWSC Lauwe (`?club=KWSCLauwe`, standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
 - Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
 - Het clublogo staat in de app en op het beginscherm. De **handleiding** volgt ook de club: logo, kleur en de clubnaam in de tekst (de app geeft de club mee, en de handleiding kent ook de club die de telefoon onthoudt). Een nieuwe club vraagt daar geen extra werk.
 - Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo en de nachtblauwe stijl (`brand/`).

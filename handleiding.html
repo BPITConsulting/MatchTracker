@@ -258,11 +258,10 @@
   document.title = 'Handleiding – ' + c.name + ' Match Tracker';
   // club uit de link onthouden (zoals de app), ook als het de standaardclub is
   if (new URLSearchParams(location.search).get('club')){ try { localStorage.setItem(CLUB_KEY, id); } catch (e) {} }
-  if (id !== DEFAULT_CLUB){
-    document.querySelectorAll('a[href^="index.html"]').forEach(function(a){
-      a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') < 0 ? '?' : '&') + 'club=' + id;
-    });
-  }
+  // club altijd meegeven in de links naar de app
+  document.querySelectorAll('a[href^="index.html"]').forEach(function(a){
+    a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') < 0 ? '?' : '&') + 'club=' + id;
+  });
 })();
 </script>
 </body>

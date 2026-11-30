@@ -21,7 +21,7 @@
 /* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
    (pas achteraf wisselen is te laat: dan pint de telefoon soms index.html zonder ?club=). */
 (function(){
-  var id = clubId(), c = CLUBS[id], man = id === DEFAULT_CLUB ? 'manifest.webmanifest' : 'clubs/' + id + '/manifest.webmanifest';
+  var id = clubId(), c = CLUBS[id], man = 'clubs/' + id + '/manifest.webmanifest';
   document.write('<link rel="manifest" id="h-manifest" href="' + man + '">'
     + '<link rel="icon" id="h-icon" href="' + c.logo + '">'
     + '<link rel="apple-touch-icon" id="h-touch" href="' + c.logo + '">'
@@ -610,18 +610,18 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v62';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v63';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
-   Nieuwe club: een regel hieronder + map clubs/<id>/ met logo.png en manifest.webmanifest. Zonder ?club= blijft het KWSC Lauwe. */
-// CLUBS, DEFAULT_CLUB, CLUB_KEY en clubId(): zie clubs.js
-// clubcode in de link: hoofdletters maken niet uit (?club=KFCHeist = ?club=kfcheist)
-const urlClub = (new URLSearchParams(location.search).get('club') || '').toLowerCase() || null;
+   Nieuwe club: zie clubs.js. Zonder ?club= (en zonder onthouden club) wordt het DEFAULT_CLUB. */
+// CLUBS, CLUB_ALIASES, DEFAULT_CLUB, CLUB_KEY, clubKey() en clubId(): zie clubs.js
+// clubcode in de link: hoofdletters maken niet uit (?club=KFCHeist = ?club=kfcheist), oude codes worden omgezet
+const urlClub = clubKey(new URLSearchParams(location.search).get('club')) || null;
 let CLUB = null, US_COLOR = '#ffd400', US_PDF = '#e0b400';
 const THEM_COLOR = '#9ca3af', THEM_PDF = '#8b939e';
 function useClub(id){
-  if (!CLUBS[id]) id = DEFAULT_CLUB;
+  id = clubKey(id) || DEFAULT_CLUB;
   CLUB = {id, ...CLUBS[id]}; US_COLOR = CLUB.color; US_PDF = CLUB.pdf;
   const r = document.documentElement.style, hex = CLUB.color.replace('#', '');
   r.setProperty('--accent', CLUB.color); r.setProperty('--us', CLUB.color); r.setProperty('--on-accent', CLUB.on);
@@ -629,14 +629,14 @@ function useClub(id){
 }
 { // welke club? live link: die van de link (niet onthouden); trainer: van de link, anders de onthouden club
   const viewing = new URLSearchParams(location.search).has('volg');
-  let id = urlClub && CLUBS[urlClub] ? urlClub : null;
+  let id = urlClub;
   if (!viewing){
-    if (id) localStorage.setItem(CLUB_KEY, id); else id = localStorage.getItem(CLUB_KEY);
+    if (id) localStorage.setItem(CLUB_KEY, id); else id = clubId();   // clubId() zet ook een oude code om
   }
   useClub(id || DEFAULT_CLUB);
 }
 /* logo, namen en iconen in de pagina (na het laden van de HTML) */
-const withClub = u => CLUB.id !== DEFAULT_CLUB ? `${u}?club=${CLUB.id}` : u;   // club meegeven aan de handleiding
+const withClub = u => `${u}?club=${CLUB.id}`;   // club altijd meegeven (ook de standaardclub: zo blijven links juist als die ooit wijzigt)
 function brandPage(){
   $$('a[href="handleiding.html"]').forEach(a => a.href = withClub('handleiding.html'));
   $$('img.club-logo').forEach(i => { i.src = CLUB.logo; i.alt = CLUB.name; });
@@ -644,11 +644,11 @@ function brandPage(){
   $('#s-team').placeholder = CLUB.team;
   $('#h-icon').href = CLUB.logo; $('#h-touch').href = CLUB.logo;
   $('#h-apptitle').content = CLUB.short;
-  $('#h-manifest').href = CLUB.id === DEFAULT_CLUB ? 'manifest.webmanifest' : `clubs/${CLUB.id}/manifest.webmanifest`;
+  $('#h-manifest').href = `clubs/${CLUB.id}/manifest.webmanifest`;
   if (!VIEWER){
     document.title = `${CLUB.name} – Match Tracker`;
     // de club in het adres houden: zo neemt "Zet op beginscherm" (iPhone) de juiste club mee
-    if (CLUB.id !== DEFAULT_CLUB && urlClub !== CLUB.id){ const u = new URL(location.href); u.searchParams.set('club', CLUB.id); history.replaceState(null, '', u); }
+    if (new URLSearchParams(location.search).get('club') !== CLUB.id){ const u = new URL(location.href); u.searchParams.set('club', CLUB.id); history.replaceState(null, '', u); }
   }
 }
 const $ = s => document.querySelector(s);
@@ -1646,7 +1646,7 @@ function openHistoryEntry(id){
       : active ? `${e.match.status === 'finished' ? 'De wedstrijd is afgelopen, maar de link werkt nog: ouders kunnen de uitslag en het verloop nog bekijken. ' : 'De live link staat nog in de database. '}`
         + 'De link blijft bestaan tot je hem hier verwijdert.'
       : liveState[e.live] === false ? 'De live link is niet meer beschikbaar.' : 'Live-status wordt gecontroleerd…'}</div>`);
-  const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}${CLUB.id !== DEFAULT_CLUB ? '&club=' + CLUB.id : ''}`;
+  const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}&club=${CLUB.id}`;
   $('#sheetBody').onclick = async ev => {
     if (ev.target.closest('#hd-report')) openHistoryReport(e);
     if (ev.target.closest('#hd-pdf')){ openHistoryReport(e); exportPdf(true); }
@@ -2148,7 +2148,7 @@ function leaveViewer(){ if (VIEWER && liveReady()) fetch(viewerUrl(), {method:'D
 const wUpdText = () => [viewerText(viewerCount), lastUpdate ? 'Bijgewerkt ' + new Date(lastUpdate).toLocaleTimeString('nl-BE', {hour:'2-digit', minute:'2-digit'}) : '']
   .filter(Boolean).join(' · ');
 
-const liveUrl = () => `${location.origin}${location.pathname}?volg=${st.live}${CLUB.id !== DEFAULT_CLUB ? '&club=' + CLUB.id : ''}`;
+const liveUrl = () => `${location.origin}${location.pathname}?volg=${st.live}&club=${CLUB.id}`;
 const liveStateHtml = () => pubState === 'ok' ? sym('ok') + 'Verbonden – ouders zien elke actie meteen'
   : pubState === 'err' ? sym('warn') + 'Geen verbinding – nieuwe acties worden doorgestuurd zodra er weer internet is'
   : pubState === 'denied' ? sym('denied') + 'Deze link kan niet meer bijgewerkt worden. Tik op "Nieuwe link" en deel die opnieuw.'
@@ -2265,7 +2265,8 @@ function applyRemote(d, fresh){
   if (!d){ $('#w-status').textContent = 'Wedstrijd niet gevonden'; return; }
   // huisstijl van de club van deze wedstrijd (oudere wedstrijden zonder club: die van de link)
   const dc = d.setup && d.setup.club;
-  if (dc && CLUBS[dc] && dc !== CLUB.id){ useClub(dc); brandPage(); }
+  const dk = clubKey(dc);
+  if (dk && dk !== CLUB.id){ useClub(dk); brandPage(); }
   Object.assign(st.setup, d.setup || {});
   st.status = d.status || 'ready'; st.period = d.period || 1; st.acc = d.acc || 0; st.runStart = d.runStart || null;
   st.events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
@@ -2407,7 +2408,7 @@ function startDemo(){
   $('#w-demo').hidden = false; watchConnected = true;
   $('#w-demo-share').addEventListener('click', e => {
     e.preventDefault();
-    const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo${CLUB.id !== DEFAULT_CLUB ? '&club=' + CLUB.id : ''}`;
+    const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo&club=${CLUB.id}`;
     if (navigator.share) navigator.share({title:`${CLUB.name} Match Tracker – demo`, text:'Zo volg je een wedstrijd live:', url}).catch(() => {});
     else navigator.clipboard.writeText(url).then(() => toast('Link gekopieerd'), () => prompt('Kopieer de link:', url));
   });
