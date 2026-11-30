@@ -2,9 +2,10 @@
    Nieuwste dag bovenaan. t: new = Nieuw, imp = Verbeterd, fix = Opgelost.
    img = uitsnede in docs/nieuw/<club>/ (per club in de clubkleuren, gemaakt met tools/nieuw-shots.mjs).
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje. */
-var NEWS_LATEST = 'v77', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST = 'v78', NEWS_KEY = 'kwsc.newsSeen';
 var NEWS = [
- {day:'30 november 2026', ver:'v53 – v77', items:[
+ {day:'30 november 2026', ver:'v53 – v78', items:[
+  {t:'new', h:'Reageren met een emoji', p:'Ouders houden een doelpunt, redding of mooie actie van de eigen ploeg ingedrukt en kiezen 👏 🔥 ⚽ 😍 💪 of 😮. De tellers staan bij de ouders én bij de trainer.', img:'N-reacties.png'},
   {t:'new', h:'Wat is er nieuw', p:'Via het vraagteken rechtsboven zie je voortaan wat er veranderd is. Een bolletje op het vraagteken betekent dat er iets nieuws is.'},
   {t:'new', h:'Wedstrijd niet gevonden', p:'Verwijdert de trainer de live wedstrijd, dan zien ouders die de link nog openen enkel deze melding, geen leeg scorebord.', img:'N-niet-gevonden.png'},
   {t:'imp', h:'Rust in de klok bij de ouders', p:'Na "Einde K1" staat in de klok bij de ouders "Rust na K1" in plaats van een stilstaande tijd.', img:'N-rust.png'},

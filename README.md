@@ -146,6 +146,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
 - Is de live wedstrijd verwijderd (of klopt de link niet), dan ziet de ouder enkel het clublogo, de titel en "Wedstrijd niet gevonden"; geen leeg scorebord of kaarten.
 - Tijdens de rust na een kwart of helft toont de grote klok bij de ouders geen stilstaande tijd, maar dezelfde tekst als linksboven (bv. "Rust na K2").
+- **Reageren met een emoji**: ouders houden een doelpunt (ook strafschop raak), redding of mooie actie van onze ploeg ingedrukt en kiezen 👏 🔥 ⚽ 😍 💪 of 😮 (één per ouder per actie; nog eens tikken haalt ze weg, een teller aantikken kiest die emoji). Opslag in `/reactions/<wedstrijd>/<actie>/<kijker-ID>` met een code (`clap`, `fire`, `ball`, `love`, `strong`, `wow`); de regels laten enkel die codes toe en enkel bij acties die de trainer in `react` van de wedstrijd vrijgeeft. De telefoon van de trainer haalt de reacties elke 15 s op en stuurt ze mee in de wedstrijd (`rx`), zodat ouders de tellers krijgen zonder extra verbinding; de trainer ziet ze in de tijdlijn en het verloop. Het live voorbeeld toont fictieve reacties.
 - Elke andere nieuwe actie van onze ploeg op de tijdlijn (schot, redding, kaart, wissel …) toont bij de ouders een korte melding onderaan in de clubkleur, net als bij de trainer. Geen melding voor doelpunten, acties van de tegenstander of bij het eerste laden.
 - Een nieuwe wedstrijd starten of *Stop live delen* sluit het delen netjes af ("Live gestopt").
 - Live wedstrijden blijven in de database tot je ze verwijdert via *Mijn wedstrijden* → *Live wedstrijd verwijderen* (er wordt niets automatisch gewist).
@@ -187,6 +188,7 @@ Configuratie staat bovenaan het blok *LIVE DELEN* in `index.html` (`LIVE.apiKey`
 ### Beveiligingsregels (`database.rules.json`)
 - `/matches/<code>`: iedereen met de link mag lezen; alleen het account dat de wedstrijd aanmaakte mag ze wijzigen of verwijderen. De lijst van alle wedstrijden opvragen kan niet.
 - `/viewers/<code>/<id>`: een kijker mag alleen een eigen tijdstip schrijven, en alleen bij een bestaande wedstrijd. De eigenaar van de wedstrijd mag de kijkers wissen.
+- `/reactions/<code>/<actie>/<id>`: een kijker mag alleen op die plek een emoji-code schrijven of wissen (`clap`, `fire`, `ball`, `love`, `strong`, `wow`), en alleen bij een actie die in `/matches/<code>/react` staat (eigen doelpunt, redding, mooie actie). De eigenaar van de wedstrijd mag alle reacties wissen.
 
 Firebase-project: `kwsc-matchtracker`. In de Firebase-console moet **Authentication → Anoniem** aanstaan (zonder *auto clean-up*: een gewist account kan zijn lopende wedstrijd niet meer bijwerken).
 
@@ -231,7 +233,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v77` → `v78`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v78` → `v79`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
@@ -288,6 +290,6 @@ node tools/tutorial-video.mjs
 - De wedstrijd en de spelerslijst staan alleen op de telefoon van de coach.
 - Bij live delen gaan alleen de wedstrijdgegevens naar Firebase, inclusief de voornamen die bij acties of in de opstelling gekozen zijn; niet de volledige spelerslijst. Wie de link heeft, kan meekijken.
 - Kijkers zijn anoniem: alleen een willekeurige code met een tijdstip.
-- Live wedstrijden en hun kijkersgegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*.
+- Live wedstrijden en hun kijkers- en reactiegegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*.
 - Aanmeldingen van clubs (naam, e-mail, telefoon, club, website) gaan als mail via de eigen Microsoft 365-omgeving naar hello@bpitconsulting.be; de aanvrager krijgt een bevestiging. Niets daarvan komt in de app of in Firebase.
 - Volledige privacyverklaring: [`privacy.html`](privacy.html), gelinkt onderaan elke pagina.

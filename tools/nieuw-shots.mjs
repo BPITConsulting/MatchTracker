@@ -135,6 +135,15 @@ async function club(id){
   await crop('N-goal.png', ['#w-board'], { scroll: false });
   await evaluate(`await new Promise(r => setTimeout(r, 2600));`);
   await crop('N-verloop.png', ['#w-scorers .gs-chrono']);
+  // reacties: emojibalk boven het eerste doelpunt (met fictieve reacties van andere ouders)
+  await evaluate(`localStorage.setItem('kwsc.rxHint', '1');
+    const g = window.__b.events.filter(canReact), codes = ['clap', 'fire', 'clap', 'love', 'clap', 'ball', 'strong'];
+    window.__b = {...window.__b, rx: Object.fromEntries(g.map((e, i) => [e.id, Object.fromEntries(codes.slice(0, 3 + (i % 4)).map((c, j) => ['o' + j, c]))]))};
+    applyRemote(demoState(), false);
+    const el = document.querySelector('.gs-r[data-rx]'); el.scrollIntoView(); window.scrollBy(0, -90); await new Promise(r => setTimeout(r, 250));
+    openRxBar(el); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-reacties.png', ['#rxbar', '.rx-lift'], { scroll: false, pad: 8 });
+  await evaluate(`closeRxBar();`);
   await evaluate(`window.scrollTo(0, 0); window.__b = {...window.__b, events: [...window.__b.events, {id: 'n1', type: 'save', team: 'us', player: '#1 Noah', period: 2, sec: 520, ts: Date.now()}]};
     applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 400));`);
   await crop('N-ouder-melding.png', ['#toast'], { scroll: false, pad: 0 });

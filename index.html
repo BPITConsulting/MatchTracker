@@ -143,6 +143,23 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .clock:active{border-color:var(--line)}
   .clock .t{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.05}
   .clock .t.over{color:var(--warn)}
+  /* reacties met een emoji (eigen doelpunt, redding, mooie actie): tellers, lang drukken, emojibalk */
+  .rx{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+  .rx>*{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font:inherit;font-size:13px;font-weight:800;color:var(--text);line-height:1.6}
+  .rx .me{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+  .rx .pop{animation:rxpop .45s ease}
+  @keyframes rxpop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+  [data-rx]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:12px;transition:transform .15s}
+  .rx-lift{position:relative;z-index:46;background:var(--card);box-shadow:0 0 0 2px var(--accent),0 10px 30px rgba(0,0,0,.45);transform:scale(1.02)}
+  #rxlayer{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55)}
+  html[data-theme=light] #rxlayer{background:rgba(16,33,58,.3)}
+  #rxbar{position:fixed;z-index:47;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  #rxbar button{font-size:26px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;transition:transform .12s}
+  #rxbar button.me{background:rgba(var(--accent-rgb),.3)}
+  #rxbar button:active{transform:scale(1.3)}
+  .rx-hint{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.35;color:var(--muted);background:rgba(var(--accent-rgb),.08);border:1px dashed var(--accent);border-radius:12px;padding:7px 6px 7px 10px;margin:0 0 10px}
+  .rx-hint[hidden]{display:none}
+  .rx-hint button{margin-left:auto;flex:none;color:var(--muted);font-weight:900;font-size:16px;width:32px;height:32px;background:none;border:0}
   /* vraagteken-menu: handleiding, video, wat is er nieuw (met bolletje bij nieuws) */
   .helpwrap{position:relative}
   .helpwrap .newsdot{display:block;position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
@@ -600,7 +617,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
       </div>
     </div>
     <div class="card" id="w-field"></div>
-    <div class="card"><h2>Doelpunten</h2><div id="w-scorers"></div></div>
+    <div class="card"><h2>Doelpunten</h2><div class="rx-hint" id="w-rxhint" hidden><span>👆 Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt om te reageren</span><button type="button" id="w-rxhint-x" aria-label="Sluiten">✕</button></div><div id="w-scorers"></div></div>
     <div class="card"><h2>Tijdlijn</h2><ul class="tl" id="w-tl"></ul></div>
     <button class="btn block" id="w-pdf"><svg class="ico" aria-hidden="true"><use href="#s-download"/></svg>Verslag downloaden (PDF)</button>
     <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
@@ -666,7 +683,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v77';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v78';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -783,6 +800,92 @@ function newMatch(){ return {setup:defaultSetup(), status:'setup', view:'setup',
 const VOLG = new URLSearchParams(location.search).get('volg');
 const VIEWER = !!VOLG;
 const DEMO = VOLG === 'demo';   // ?volg=demo: fictieve wedstrijd voor de handleiding, zonder Firebase
+/* ---------- reacties met een emoji ----------
+   Ouders houden een eigen doelpunt, redding of mooie actie ingedrukt en kiezen een emoji (één per ouder per actie).
+   Opslag: /reactions/<wedstrijd>/<actie>/<kijker-ID> = code (regels: enkel deze codes, enkel acties die de trainer
+   in 'react' vrijgeeft). De telefoon van de trainer haalt ze op (elke 15 s), bewaart ze in st.rx en stuurt ze mee
+   met de wedstrijd, zodat ouders de tellers krijgen zonder extra verbinding. */
+const RX = [['clap', '👏'], ['fire', '🔥'], ['ball', '⚽'], ['love', '😍'], ['strong', '💪'], ['wow', '😮']];
+const RX_EMO = Object.fromEntries(RX);
+const RX_TYPES = ['goal', 'pen_goal', 'save', 'highlight'];
+const canReact = e => !!e && !e.sys && e.team === 'us' && RX_TYPES.includes(e.type);
+const RXMINE_KEY = 'kwsc.rx';
+const loadRxMine = () => { try { return JSON.parse(localStorage.getItem(RXMINE_KEY)) || {}; } catch { return {}; } };
+const myRx = () => (VIEWER && loadRxMine()[VOLG]) || {};
+function rxCounts(id){
+  const m = (st.rx || {})[id] || {}, me = VIEWER ? myRx()[id] || null : null, vid = VIEWER ? myViewId() : null, c = {};
+  for (const [v, code] of Object.entries(m)) if (v !== vid && RX_EMO[code]) c[code] = (c[code] || 0) + 1;
+  if (me) c[me] = (c[me] || 0) + 1;
+  return {c, me};
+}
+let rxPop = null;   // net gekozen: klein pop-effect op die teller
+function rxHtml(e){
+  if (!canReact(e)) return '';
+  const {c, me} = rxCounts(e.id), list = RX.filter(([k]) => c[k]);
+  if (!list.length) return '';
+  return `<div class="rx">${list.map(([k, emo]) => VIEWER
+    ? `<button type="button" class="${k === me ? 'me' : ''}${rxPop === e.id + k ? ' pop' : ''}" data-rxe="${e.id}" data-rxc="${k}" aria-label="${emo} ${c[k]}">${emo} ${c[k]}</button>`
+    : `<span>${emo} ${c[k]}</span>`).join('')}</div>`;
+}
+async function setRx(id, code){   // ouder: kiezen, vervangen of (zelfde nog eens) weghalen
+  const all = loadRxMine(), m = all[VOLG] = all[VOLG] || {};
+  if (m[id] === code) delete m[id]; else { m[id] = code; rxPop = id + code; }
+  localStorage.setItem(RXMINE_KEY, JSON.stringify(all));
+  localStorage.setItem('kwsc.rxHint', '1');
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch {}
+  renderWatch(); rxPop = null;
+  if (DEMO || !liveReady()) return;
+  try {
+    const url = `${LIVE.dbUrl}/reactions/${encodeURIComponent(VOLG)}/${encodeURIComponent(id)}/${myViewId()}.json`;
+    const r = await fetch(url, m[id] ? {method:'PUT', body:JSON.stringify(m[id])} : {method:'DELETE'});
+    if (!r.ok) toast('Reageren lukt nu niet');
+  } catch { toast('Reageren lukt nu niet – is er internet?'); }
+}
+let rxOpen = null;   // {id, i}: open emojibalk, zodat de markering een nieuwe weergave overleeft
+function closeRxBar(){ rxOpen = null; $$('#rxlayer, #rxbar').forEach(x => x.remove()); $$('.rx-lift').forEach(x => x.classList.remove('rx-lift')); }
+function relift(){ if (!rxOpen) return; const el = $$(`[data-rx="${rxOpen.id}"]`)[rxOpen.i]; if (el) el.classList.add('rx-lift'); }
+function openRxBar(el){
+  const id = el.dataset.rx, me = myRx()[id];
+  closeRxBar();
+  if (navigator.vibrate) try { navigator.vibrate(20); } catch {}
+  el.classList.add('rx-lift'); rxOpen = {id, i: $$(`[data-rx="${id}"]`).indexOf(el)};
+  const layer = document.createElement('div'); layer.id = 'rxlayer'; layer.onclick = closeRxBar;
+  const bar = document.createElement('div'); bar.id = 'rxbar'; bar.setAttribute('role', 'menu');
+  bar.innerHTML = RX.map(([k, emo]) => `<button type="button" data-rxc="${k}" class="${k === me ? 'me' : ''}" aria-label="${emo}">${emo}</button>`).join('');
+  bar.onclick = e => { const b = e.target.closest('[data-rxc]'); if (!b) return; closeRxBar(); setRx(id, b.dataset.rxc); };
+  document.body.append(layer, bar);
+  const r = el.getBoundingClientRect(), h = bar.offsetHeight;
+  bar.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : Math.min(innerHeight - h - 8, r.bottom + 10)) + 'px';
+}
+if (VIEWER){   // lang drukken (± 0,45 s) op een actie met data-rx; tik op een teller = die emoji kiezen
+  let t = null, x0 = 0, y0 = 0;
+  const cancel = () => { clearTimeout(t); t = null; };
+  const w = $('#v-watch');
+  w.addEventListener('pointerdown', e => {
+    if (e.target.closest('.rx')) return;
+    const el = e.target.closest('[data-rx]'); if (!el) return;
+    x0 = e.clientX; y0 = e.clientY; cancel(); t = setTimeout(() => { t = null; openRxBar(el); }, 450);
+  });
+  w.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) cancel(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => w.addEventListener(k, cancel));
+  window.addEventListener('scroll', cancel, {passive:true});
+  w.addEventListener('contextmenu', e => { if (e.target.closest('[data-rx]')) e.preventDefault(); });
+  w.addEventListener('click', e => { const b = e.target.closest('.rx [data-rxe]'); if (b) setRx(b.dataset.rxe, b.dataset.rxc); });
+  $('#w-rxhint-x').addEventListener('click', () => { localStorage.setItem('kwsc.rxHint', '1'); $('#w-rxhint').hidden = true; });
+}
+async function pollReactions(){   // trainer
+  if (VIEWER || !st.live || !liveReady()) return;
+  try {
+    const r = await fetch(`${LIVE.dbUrl}/reactions/${st.live}.json`); if (!r.ok) return;
+    const all = (await r.json()) || {}, ok = new Set(st.events.filter(canReact).map(e => e.id)), rx = {};
+    for (const [id, m] of Object.entries(all)) if (ok.has(id) && m && typeof m === 'object'){
+      const f = {}; for (const [v, c] of Object.entries(m)) if (RX_EMO[c]) f[v] = c;
+      if (Object.keys(f).length) rx[id] = f;
+    }
+    if (JSON.stringify(rx) !== JSON.stringify(st.rx || {})){ st.rx = rx; save(); render(); schedulePublish(); }
+  } catch {}
+}
+setInterval(pollReactions, 15000);
 let st;
 if (VIEWER){
   st = {setup:{team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, countDown:false, squadSize:12, players:{}},
@@ -1160,11 +1263,11 @@ function renderTimeline(ul, newestFirst){
     }
     if (e.sys) return `<li class="sys"><span>${sym(SYS[e.type])}${esc(describe(e))} · ${mmss(e.sec)}</span></li>`;
     const t = TYPES[e.type];
-    return `<li class="tap" data-id="${e.id}">
+    return `<li class="tap" data-id="${e.id}"${VIEWER && canReact(e) ? ` data-rx="${e.id}"` : ''}>
       <div class="tm"><b>${matchMinute(e)}</b>${pShort(e.period)} ${mmss(e.sec)}</div>
       <div class="ic">${ico(e.type)}</div>
       <div class="tx"><div class="who"><i style="background:${sideColor(e.team)}"></i>${esc(sideName(e.team))}${run[e.id] ? ` · <span style="color:var(--accent-text)">${run[e.id]}</span>` : ''}</div>
-      <div class="d">${esc(describe(e))}</div></div></li>`;
+      <div class="d">${esc(describe(e))}</div>${rxHtml(e)}</div></li>`;
   }).join('');
 }
 
@@ -1685,6 +1788,7 @@ async function deleteLive(lid){
   try {
     const a = await getToken();
     await fetch(`${LIVE.dbUrl}/viewers/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
+    await fetch(`${LIVE.dbUrl}/reactions/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
     const r = await fetch(`${LIVE.dbUrl}/matches/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'});
     if (r.status === 401 || r.status === 403) return 'notmine';
     if (!r.ok) return 'err';
@@ -2142,7 +2246,10 @@ function liveBody(uidv, ended){
   return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, date:st.date, status:st.status, period:st.period,
     acc: ended ? elapsed() : st.acc, runStart: ended ? null : st.runStart, liveEnded: !!ended,
     setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown},
-    events:st.events};
+    events:st.events,
+    // reacties: welke acties ouders mogen beantwoorden (de regels kijken hiernaar) + de reacties zelf
+    react:Object.fromEntries(st.events.filter(canReact).map(e => [e.id, 1])),
+    rx:Object.fromEntries(Object.entries(st.rx || {}).filter(([id]) => st.events.some(e => e.id === id && canReact(e))))};
 }
 /* Live delen afsluiten: laatste stand doorsturen met 'liveEnded' (klok bevroren bij de ouders). */
 async function endLive(){
@@ -2171,7 +2278,7 @@ async function publish(){
     if (!r.ok) throw new Error('db ' + r.status);
     if (!srvKnown) try { const j = await r.json(); if (typeof j.srv === 'number'){ srvOffset = j.srv - Date.now(); srvKnown = true; } } catch {}
     setPub('ok');
-    if (!wasOk) pollViewers();   // kijkers tellen bij (her)verbinden; verder elke 30 s
+    if (!wasOk){ pollViewers(); pollReactions(); }   // kijkers en reacties bij (her)verbinden; verder elke 30 s / 15 s
   } catch (e) {
     console.warn('Live publiceren mislukt', e); setPub('err');
     clearTimeout(pubTimer); pubTimer = setTimeout(publish, 15000);     // later opnieuw proberen
@@ -2312,8 +2419,8 @@ function goalsCompactHtml(withChrono = true, chronoFirst = false){
     return [who + (e.type === 'pen_goal' ? ' (pen.)' : ''), e.assist ? 'assist ' + e.assist : ''];
   };
   const chrono = goals.length ? `<div class="gs-chrono"><b>Verloop</b>${goals.map(e => { const [who, sub] = parts(e);
-    return `<div class="gs-r"><span class="gs-s${scoringSide(e) === 'us' ? ' us' : ''}">${run[e.id]}</span>
-      <div><div class="gs-p"><span class="gs-t">${matchMinute(e)}</span>${esc(who)}</div>${sub ? `<div class="gs-as">${esc(sub)}</div>` : ''}</div></div>`; }).join('')}</div>` : '';
+    return `<div class="gs-r"${VIEWER && canReact(e) ? ` data-rx="${e.id}"` : ''}><span class="gs-s${scoringSide(e) === 'us' ? ' us' : ''}">${run[e.id]}</span>
+      <div><div class="gs-p"><span class="gs-t">${matchMinute(e)}</span>${esc(who)}</div>${sub ? `<div class="gs-as">${esc(sub)}</div>` : ''}${rxHtml(e)}</div></div>`; }).join('')}</div>` : '';
   if (withChrono && chronoFirst)   // ouderview: eerst het verloop, daaronder de rangschikking
     return (goals.length ? chrono.replace('class="gs-chrono"', 'class="gs-chrono first"') : '')
       + `<div class="gs-rank${goals.length ? '' : ' first'}"><b>Doelpuntenmakers &amp; assists</b>${teams}</div>`;
@@ -2344,6 +2451,8 @@ function renderWatch(){
   $('#w-sub').textContent = st.status === 'ready' && S().kickoff ? `Aftrap · ${n} × ${S().periodMin} min` : `${n} × ${S().periodMin} min`;
   $('#w-upd').innerHTML = wUpdText();
   $('#w-scorers').innerHTML = goalsCompactHtml(true, true);
+  relift();
+  $('#w-rxhint').hidden = !(st.events.some(canReact) && !localStorage.getItem('kwsc.rxHint') && !new URLSearchParams(location.search).has('embed'));
   // na het einde van de wedstrijd is "Op het veld" niet meer relevant voor de ouders
   $('#w-field').style.display = st.status === 'finished' ? 'none' : '';
   if (st.status !== 'finished') renderField($('#w-field'), false);
@@ -2369,7 +2478,7 @@ function applyRemote(d, fresh){
   Object.assign(st.setup, d.setup || {});
   st.status = d.status || 'ready'; st.period = d.period || 1; st.acc = d.acc || 0; st.runStart = d.runStart || null;
   st.events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
-  st.date = d.date || today(); st.liveEnded = !!d.liveEnded; lastUpdate = d.updated || Date.now();
+  st.date = d.date || today(); st.liveEnded = !!d.liveEnded; lastUpdate = d.updated || Date.now(); st.rx = d.rx || {};
   renderWatch();
   // doelpunt van onze ploeg sinds de vorige update? → animatie (niet bij het eerste laden)
   const us = score().us;
@@ -2511,7 +2620,18 @@ function demoState(now){
     setup:{club:CLUB.id, team:CLUB.name + ' U10', opponent: CLUB.id === 'matchtracker' ? 'FC De Kampioenen' : demoCache.opp,
       oppColor: CLUB.id === 'matchtracker' ? '#fad800' : demoCache.col, kickoff:pad(k.getHours()) + ':' + pad(k.getMinutes()),
       weAreHome:demoCache.home, periods:DEMO_N, periodMin:DEMO_PER / 60, countDown:false},
-    events: demoCache.ev.filter(e => e.ts <= now)};
+    events: demoCache.ev.filter(e => e.ts <= now), rx: demoRx(now)};
+}
+/* fictieve reacties van andere ouders: groeien de eerste minuut na de actie aan (vast per actie) */
+function demoRx(now){
+  const out = {}, pref = {goal:['clap', 'fire', 'ball', 'love'], pen_goal:['clap', 'ball', 'fire'], save:['strong', 'wow', 'clap'], highlight:['fire', 'love', 'clap']};
+  demoCache.ev.filter(e => e.ts <= now && canReact(e)).forEach(e => {
+    const R = demoRng([...e.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7)), max = 3 + Math.floor(R() * 7);
+    const n = Math.min(max, 1 + Math.floor((now - e.ts) / 7000)), m = {};
+    for (let i = 0; i < n; i++){ const p = pref[e.type]; m['demo' + i] = p[Math.floor(Math.pow(R(), 1.6) * p.length)]; }
+    out[e.id] = m;
+  });
+  return out;
 }
 function startDemo(){
   // ?embed: ingebed in de homepagina (in een telefoon): zonder demomelding, sluitknop en voettekst
@@ -2527,7 +2647,7 @@ function startDemo(){
   });
   let sig = '', lastFull = 0;
   const step = () => {
-    const now = Date.now(), d = demoState(now), s2 = `${d.status}|${d.period}|${d.events.length}|${demoCache.cycle}`;
+    const now = Date.now(), d = demoState(now), s2 = `${d.status}|${d.period}|${d.events.length}|${demoCache.cycle}|${JSON.stringify(d.rx).length}`;
     // enkel opnieuw tekenen als er iets gebeurde (de klok loopt vanzelf), en elke 20 s voor de kijkers
     if (s2 !== sig || now - lastFull > 20000){ sig = s2; lastFull = now; watchAnchor = null; applyRemote(d, false); }
   };
