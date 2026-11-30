@@ -44,7 +44,12 @@ const F = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const C = club.color, ON = club.on;
 const step = (n, text) => `<tr><td valign="top" style="padding:0 12px 14px 0"><div style="width:26px;height:26px;border-radius:13px;background:#10213a;color:#ffffff;${F};font-size:13px;font-weight:800;line-height:26px;text-align:center">${n}</div></td>
   <td style="padding:2px 0 14px;${F};font-size:15px;line-height:1.55;color:#33415c">${text}</td></tr>`;
-const btn = (href, label) => `<a href="${href}" style="display:inline-block;${F};font-size:14px;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:10px;background:#16304f;color:#ffffff;border:1px solid #2c4f7a;margin:0 6px 8px 0">${label}</a>`;
+// Knoppen als tabelcel ("bulletproof"): Outlook verknoeit links met padding, rand en marge (vooral in een concept)
+const button = (href, label, bg, fg, size = 14) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr>
+  <td align="center" bgcolor="${bg}" style="background:${bg};border-radius:10px;mso-padding-alt:10px 16px"><a href="${href}" target="_blank" style="display:inline-block;padding:${size > 15 ? '14px 24px' : '10px 16px'};${F};font-size:${size}px;font-weight:700;line-height:1.2;color:${fg};text-decoration:none;border-radius:10px">${label}</a></td></tr></table>`;
+// meerdere knoppen naast elkaar (smal scherm: ze lopen gewoon door op de volgende regel)
+const buttonRow = list => `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${list.map((b, i) =>
+  `<td valign="top" style="padding:0 ${i < list.length - 1 ? 8 : 0}px 8px 0">${b}</td>`).join('')}</tr></table>`;
 
 const subject = `Jullie Match Tracker staat klaar: ${club.name}`;
 const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
@@ -62,7 +67,7 @@ const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta n
       <div style="${F};font-size:20px;font-weight:800;color:#10213a;margin:0 0 10px">${hi}</div>
       <p style="${F};font-size:15px;line-height:1.6;color:#33415c;margin:0 0 18px">De Match Tracker van <b style="color:#10213a">${esc(club.name)}</b> staat klaar, met jullie naam, logo en clubkleuren. Dit is jullie eigen link:</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:0 0 8px">
-        <a href="${link}" style="display:inline-block;${F};font-size:17px;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:12px;background:${C};color:${ON}">Open de Match Tracker</a>
+        ${button(link, 'Open de Match Tracker', C, ON, 17)}
       </td></tr><tr><td align="center" style="padding:0 0 20px">
         <div style="${F};font-size:14px;color:#33415c;background:#f1f5fa;border:1px dashed #c3d0e0;border-radius:10px;padding:10px 12px;word-break:break-all"><a href="${link}" style="color:#1e63d6;text-decoration:none">${esc(linkText)}</a></div>
       </td></tr></table>
@@ -76,7 +81,8 @@ const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta n
     </td></tr>
     <tr><td style="padding:2px 24px 22px">
       <p style="${F};font-size:15px;line-height:1.6;color:#33415c;margin:0 0 12px">Meer weten?</p>
-      ${btn(SITE + '/tutorial.html', 'Video-uitleg (1 min)')}${btn(SITE + '/handleiding.html' + q, 'Handleiding')}${btn(SITE + '/?volg=demo' + (q ? '&club=' + id : ''), 'Live voorbeeld')}
+      ${buttonRow([button(SITE + '/tutorial.html', 'Video-uitleg (1 min)', '#16304f', '#ffffff'), button(SITE + '/handleiding.html' + q, 'Handleiding', '#16304f', '#ffffff'),
+        button(SITE + '/?volg=demo' + (q ? '&club=' + id : ''), 'Live voorbeeld', '#16304f', '#ffffff')])}
     </td></tr>
     <tr><td style="background:#f6f8fb;border-top:1px solid #e3e9f1;padding:16px 24px">
       <p style="${F};font-size:13px;line-height:1.6;color:#6b7a90;margin:0">Vragen of iets aan te passen (logo, kleuren, naam)? Antwoord gewoon op deze mail of mail naar <a href="mailto:hello@bpitconsulting.be" style="color:#1e63d6">hello@bpitconsulting.be</a>.<br>

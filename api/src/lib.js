@@ -60,8 +60,10 @@ export function buildMail(d, { sender, recipient, received = new Date() }){
 export function buildConfirmation(d, { replyTo, logoBase64, site = 'https://matchtracker.bpitconsulting.be' }){
   const F = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
   const first = esc(d.name.split(/\s+/)[0] || d.name);
-  const btn = (href, label, primary) => `<a href="${href}" style="display:inline-block;${F};font-size:15px;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;${
-    primary ? 'background:#4fa3ff;color:#0b1a2e' : 'background:#16304f;color:#ffffff;border:1px solid #2c4f7a'}">${label}</a>`;
+  // knop als tabelcel ("bulletproof"): Outlook verknoeit links met padding, rand en marge
+  const btn = (href, label, primary) => { const bg = primary ? '#4fa3ff' : '#16304f', fg = primary ? '#0b1a2e' : '#ffffff';
+    return `<td valign="top" style="padding:0 8px 8px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr>
+      <td align="center" bgcolor="${bg}" style="background:${bg};border-radius:10px;mso-padding-alt:12px 18px"><a href="${href}" target="_blank" style="display:inline-block;padding:12px 18px;${F};font-size:15px;font-weight:700;line-height:1.2;color:${fg};text-decoration:none;border-radius:10px">${label}</a></td></tr></table></td>`; };
   const step = (n, text) => `<tr><td valign="top" style="padding:0 12px 12px 0"><div style="width:26px;height:26px;border-radius:13px;background:#16304f;color:#ffffff;${F};font-size:13px;font-weight:800;line-height:26px;text-align:center">${n}</div></td>
       <td style="padding:2px 0 12px;${F};font-size:15px;line-height:1.5;color:#33415c">${text}</td></tr>`;
   const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
@@ -87,7 +89,7 @@ export function buildConfirmation(d, { replyTo, logoBase64, site = 'https://matc
     </td></tr>
     <tr><td style="padding:4px 24px 24px">
       <p style="${F};font-size:15px;line-height:1.6;color:#33415c;margin:0 0 14px">Intussen al eens kijken hoe het werkt?</p>
-      ${btn(site + '/tutorial.html', 'Bekijk de video-uitleg', true)}&nbsp;&nbsp;${btn(site + '/?volg=demo', 'Live voorbeeld', false)}
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${btn(site + '/tutorial.html', 'Bekijk de video-uitleg', true)}${btn(site + '/?volg=demo', 'Live voorbeeld', false)}</tr></table>
     </td></tr>
     <tr><td style="background:#f6f8fb;border-top:1px solid #e3e9f1;padding:16px 24px">
       <p style="${F};font-size:13px;line-height:1.6;color:#6b7a90;margin:0">Vragen? Antwoord gewoon op deze mail of mail naar <a href="mailto:${esc(replyTo)}" style="color:#1e63d6">${esc(replyTo)}</a>.<br>
