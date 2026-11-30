@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – homepagina Match Tracker</title>
+<style>
+  :root{--navy:#10213a;--navy2:#16304f;--steel:#2c4f7a;--blue:#4fa3ff;--on-blue:#0b1a2e;--ink:#f6f8fb;--soft:#a9c1e0;--live:#ff3b30;--paper:#eef2f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .intro{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+  .intro h1{margin:0 0 6px;font-size:24px} .intro p{margin:0 0 6px;color:#a6a6a6;max-width:820px}
+  .tag{display:inline-block;background:#ffd400;color:#111;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
+  .variant{max-width:1100px;margin:26px auto 40px;padding:0 16px}
+  .variant > h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 8px}
+  .variant > p.why{color:#a6a6a6;margin:0 0 12px;max-width:820px}
+  .frame{border:1px solid #2a2f38;border-radius:18px;overflow:hidden;background:var(--navy)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* gedeeld: kopbalk, knoppen, telefoons */
+  .nav{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+  .nav .logo img{width:36px;height:36px;border-radius:9px}
+  .nav .sp{flex:1}
+  .nav .lnk{color:var(--soft);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:10px}
+  .nav .lnk:hover{background:rgba(255,255,255,.06)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+  .btn.p{background:var(--blue);color:var(--on-blue)}
+  .btn.s{background:var(--navy2);color:#fff;border-color:var(--steel)}
+  .btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--live);display:inline-block;box-shadow:0 0 8px rgba(255,59,48,.8)}
+  .phone{width:220px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 18px 50px rgba(0,0,0,.45);flex:none}
+  .phone img{border-radius:22px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .muted{color:var(--soft)}
+  .foot{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:18px;color:var(--soft);font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+  .foot a{color:var(--soft)}
+
+  /* ---------- A: klassiek ---------- */
+  .A .hero{display:flex;gap:40px;align-items:center;padding:44px 40px 30px;flex-wrap:wrap}
+  .A .hero .txt{flex:1 1 360px;min-width:0}
+  .A h3{font-size:44px;line-height:1.05;margin:10px 0 14px;letter-spacing:-.5px}
+  .A .hero p{font-size:17px;color:var(--soft);margin:0 0 22px;max-width:520px}
+  .A .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .A .phones{display:flex;gap:16px;align-items:flex-end;flex:0 1 auto}
+  .A .phones .phone:first-child{transform:translateY(-24px)}
+  .A .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:10px 40px 34px}
+  .A .feat{background:var(--navy2);border:1px solid var(--steel);border-radius:14px;padding:14px 16px}
+  .A .feat b{display:block;font-size:15.5px;margin-bottom:4px} .A .feat span{color:var(--soft);font-size:14px}
+  .A .band{margin:0 40px 34px;border-radius:16px;background:linear-gradient(120deg,#16304f,#1d3f68);border:1px solid var(--steel);padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .A .band div{flex:1 1 300px} .A .band b{font-size:20px;display:block}
+
+  /* ---------- B: telefoons centraal ---------- */
+  .B .hero{text-align:center;padding:48px 24px 18px}
+  .B .hero img.big{width:92px;height:92px;border-radius:22px;margin:0 auto 14px}
+  .B h3{font-size:40px;line-height:1.08;margin:6px auto 12px;max-width:760px;letter-spacing:-.5px}
+  .B .hero p{font-size:17px;color:var(--soft);margin:0 auto 22px;max-width:620px}
+  .B .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .B .strip{display:flex;gap:18px;overflow-x:auto;padding:26px 30px 30px;scroll-snap-type:x mandatory}
+  .B .strip figure{margin:0;scroll-snap-align:center;flex:none;text-align:center}
+  .B .strip figcaption{color:var(--soft);font-size:13px;margin-top:10px}
+  .B .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:6px 30px 34px}
+  .B .step{background:var(--navy2);border-radius:16px;padding:18px;border:1px solid var(--steel)}
+  .B .step .n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--on-blue);font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .B .step b{display:block;font-size:16px;margin-bottom:4px} .B .step span{color:var(--soft);font-size:14px}
+
+  /* ---------- C: live demo in de telefoon ---------- */
+  .C .hero{display:flex;gap:44px;align-items:center;padding:40px 40px 34px;flex-wrap:wrap}
+  .C .hero .txt{flex:1 1 380px;min-width:0}
+  .C h3{font-size:42px;line-height:1.06;margin:10px 0 14px;letter-spacing:-.5px}
+  .C .hero p{font-size:17px;color:var(--soft);margin:0 0 18px;max-width:520px}
+  .C ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px}
+  .C li{display:flex;gap:10px;align-items:flex-start;color:#e6edf6}
+  .C li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px;flex:none}
+  .C .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .C .live{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .C .live .phone{width:300px;height:600px;padding:8px}
+  .C .live iframe{width:100%;height:100%;border:0;border-radius:22px;background:#0a0a0a}
+  .C .live .cap{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px}
+  .C .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:0 40px 34px}
+  .C .card{background:var(--navy2);border:1px solid var(--steel);border-radius:16px;overflow:hidden}
+  .C .card img{width:100%;height:150px;object-fit:cover;object-position:top}
+  .C .card div{padding:14px 16px} .C .card b{display:block;font-size:16px} .C .card span{color:var(--soft);font-size:14px}
+
+  @media (max-width:700px){
+    .A .hero,.C .hero{padding:28px 20px 22px} .A h3,.C h3{font-size:32px} .B h3{font-size:30px}
+    .A .feats,.B .steps,.C .who{padding-left:20px;padding-right:20px} .A .band{margin:0 20px 26px}
+    .nav .lnk.hide-m{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Homepagina – drie voorstellen</h1>
+  <p>Wie naar <b>matchtracker.bpitconsulting.be</b> surft, komt hier terecht: uitleg over de app in de Match Tracker-stijl (nachtblauw, generiek logo). Rechtsboven blijft de <b>Handleiding</b> (neutraal thema), met daar ook de video en het live voorbeeld. Elke variant heeft een knop <b>Club aanmelden</b>. Bekijk deze pagina ook op je telefoon.</p>
+  <p>De schermafbeeldingen zijn hier de huidige grijze ("Onze club"). In de echte pagina maak ik ze opnieuw in de blauwe Match Tracker-stijl.</p>
+</div>
+
+<!-- ================= A ================= -->
+<section class="variant">
+  <h2>A · Klassiek: tekst links, telefoons rechts</h2>
+  <p class="why">Vertrouwde opbouw: belofte en knoppen bovenaan, daarna wat de app kan en een duidelijke oproep om de club aan te melden.</p>
+  <div class="frame A">
+    <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span>
+      <a class="lnk hide-m" href="#">Video</a><a class="lnk hide-m" href="#">Live voorbeeld</a><a class="lnk" href="#">Handleiding</a><a class="btn p sm" href="#">Club aanmelden</a></div>
+    <div class="hero">
+      <div class="txt">
+        <div class="eyebrow">Voor jeugdvoetbal</div>
+        <h3>Hou de wedstrijd bij vanaf de zijlijn. Ouders volgen live.</h3>
+        <p>Klok per kwart, doelpunten en wissels met één tik, en een live link voor de ouders. Na de match een PDF-verslag. Gratis, zonder app-store of account.</p>
+        <div class="cta"><a class="btn p" href="#">Club aanmelden</a><a class="btn s" href="#"><span class="dot"></span>Live voorbeeld</a><a class="btn s" href="#">▶ Video (1 min)</a></div>
+      </div>
+      <div class="phones"><div class="phone"><img src="../docs/screenshots/02-wedstrijd.png" alt=""></div><div class="phone"><img src="../docs/screenshots/08-ouderview.png" alt=""></div></div>
+    </div>
+    <div class="feats">
+      <div class="feat"><b>⏱ Klok per periode</b><span>4 × 15, 2 × 30 of zelf kiezen. Loopt door als de telefoon op slot gaat.</span></div>
+      <div class="feat"><b>⚽ Acties met één tik</b><span>Doelpunten met scorer en assist, kaarten, reddingen, hoekschoppen…</span></div>
+      <div class="feat"><b>👕 Opstelling en wissels</b><span>Wie staat op het veld, de keeper, en wie al geel kreeg.</span></div>
+      <div class="feat"><b><span class="dot"></span>&nbsp;Live voor ouders</b><span>Een link in de WhatsApp-groep: score, klok en GOAL-animatie.</span></div>
+      <div class="feat"><b>📄 PDF-verslag</b><span>Verloop, doelpuntenmakers en assists, klaar om te delen.</span></div>
+      <div class="feat"><b>🏟 In jullie clubkleuren</b><span>Eigen link met clubnaam, logo en kleuren.</span></div>
+    </div>
+    <div class="band"><div><b>Je club ook in de Match Tracker?</b><span class="muted">Meld je club aan. We zetten naam, logo en kleuren klaar en sturen je de eigen link.</span></div><a class="btn p" href="#">Club aanmelden</a></div>
+    <div class="foot"><a href="#">Handleiding</a><a href="#">Hoe werkt de app?</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="variant">
+  <h2>B · Telefoons centraal: een rij schermen om door te swipen</h2>
+  <p class="why">Gecentreerde opening met het logo, daarna een rij schermen (swipen op de telefoon) en drie stappen: trainer, ouders, verslag.</p>
+  <div class="frame B">
+    <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span><a class="lnk" href="#">Handleiding</a><a class="btn p sm" href="#">Club aanmelden</a></div>
+    <div class="hero">
+      <img class="big" src="../brand/icon-512.png" alt="">
+      <div class="eyebrow">Jeugdvoetbal · live</div>
+      <h3>Van de zijlijn tot in de WhatsApp-groep</h3>
+      <p>De trainer houdt de match bij op zijn telefoon, de ouders volgen live mee. Werkt meteen, ook offline langs het veld.</p>
+      <div class="cta"><a class="btn p" href="#">Club aanmelden</a><a class="btn s" href="#"><span class="dot"></span>Live voorbeeld</a><a class="btn s" href="#">▶ Video (1 min)</a></div>
+    </div>
+    <div class="strip">
+      <figure><div class="phone"><img src="../docs/screenshots/01-instellen.png" alt=""></div><figcaption>Instellen</figcaption></figure>
+      <figure><div class="phone"><img src="../docs/screenshots/02-wedstrijd.png" alt=""></div><figcaption>Tijdens de match</figcaption></figure>
+      <figure><div class="phone"><img src="../docs/screenshots/04-wie-scoorde.png" alt=""></div><figcaption>Wie scoorde?</figcaption></figure>
+      <figure><div class="phone"><img src="../docs/screenshots/09-ouderview-goal.png" alt=""></div><figcaption>Live bij de ouders</figcaption></figure>
+      <figure><div class="phone"><img src="../docs/screenshots/06-verslag.png" alt=""></div><figcaption>Verslag en PDF</figcaption></figure>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>De trainer tikt</b><span>Klok, doelpunten, wissels en kaarten, met één duim.</span></div>
+      <div class="step"><div class="n">2</div><b>De ouders kijken mee</b><span>Live score, klok, opstelling en een GOAL-animatie. Zonder account.</span></div>
+      <div class="step"><div class="n">3</div><b>Het verslag is klaar</b><span>Verloop, doelpuntenmakers en assists als PDF voor de groep.</span></div>
+    </div>
+    <div class="foot"><a href="#">Handleiding</a><a href="#">Hoe werkt de app?</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="variant">
+  <h2>C · Live demo in de telefoon <span class="tag">Voorstel</span></h2>
+  <p class="why">Naast de uitleg draait het échte live voorbeeld in een telefoon: bezoekers zien meteen de klok lopen en doelpunten vallen. Daaronder wat de trainer, de ouders en de club eraan hebben.</p>
+  <div class="frame C">
+    <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span><a class="lnk hide-m" href="#">Video</a><a class="lnk" href="#">Handleiding</a><a class="btn p sm" href="#">Club aanmelden</a></div>
+    <div class="hero">
+      <div class="txt">
+        <div class="eyebrow"><span class="dot"></span>&nbsp; Live, nu</div>
+        <h3>De jeugdwedstrijd bijhouden en live delen met de ouders</h3>
+        <p>Eén web-app voor de trainer langs de lijn. Geen app-store, geen account, geen kosten.</p>
+        <ul><li>Klok per kwart, doelpunten met scorer en assist, wissels en kaarten</li><li>Live link voor de ouders, met GOAL-animatie</li><li>PDF-verslag na de match, in jullie clubkleuren</li></ul>
+        <div class="cta"><a class="btn p" href="#">Club aanmelden</a><a class="btn s" href="#">▶ Video (1 min)</a><a class="btn s" href="#">Handleiding</a></div>
+      </div>
+      <div class="live"><div class="phone"><iframe src="../index.html?volg=demo&club=neutraal" title="Live voorbeeld" loading="lazy"></iframe></div>
+        <div class="cap"><span class="dot"></span>Fictieve wedstrijd die altijd loopt</div></div>
+    </div>
+    <div class="who">
+      <div class="card"><img src="../docs/screenshots/02-wedstrijd.png" alt=""><div><b>Voor de trainer</b><span>Alles met één duim, ook offline. Opstelling, wissels en wie al geel kreeg.</span></div></div>
+      <div class="card"><img src="../docs/screenshots/10-ouderview-verloop.png" alt=""><div><b>Voor de ouders</b><span>Een link in WhatsApp: live score, verloop en de spelers op het veld.</span></div></div>
+      <div class="card"><img src="../docs/screenshots/06-verslag.png" alt=""><div><b>Voor de club</b><span>Eigen naam, logo en kleuren, en een verslag na elke match.</span></div></div>
+    </div>
+    <div class="foot"><a href="#">Handleiding</a><a href="#">Hoe werkt de app?</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+  </div>
+</section>
+
+<div class="intro" style="padding-bottom:40px">
+  <h1 style="font-size:18px">Technisch (voor elke variant)</h1>
+  <p>De app verhuist niet: links met <code>?club=</code> of <code>?volg=</code> (live links, gepinde apps) openen gewoon de app, net als een app die vanaf het beginscherm start. Enkel wie zonder iets naar het adres surft, ziet de homepagina.</p>
+</div>
+</body>
+</html>
