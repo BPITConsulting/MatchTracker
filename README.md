@@ -70,7 +70,8 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `logo.png` | Clublogo van KWSC Lauwe (app-icoon, kop van de app en van het PDF-verslag). |
 | `database.rules.json` | Beveiligingsregels van de Firebase Realtime Database voor het live delen. Ter referentie: de regels moeten met de hand in de Firebase-console geplakt worden. |
 | `ROADMAP.md` | Mogelijke uitbreidingen (o.a. speelminuten per speler), met links naar de roadmap-issues op GitHub. |
-| `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub; `clubs/kfcheist/` is KFC Heist (logo en kleuren van kfcheist.be, met hun akkoord). |
+| `clubs.js` | De clubs (naam, logo, kleuren) voor de app en de handleiding. Hier voeg je een club toe (zie [Andere clubs](#andere-clubs)). |
+| `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub; `clubs/kfcheist/` is KFC Heist (logo en kleuren van kfcheist.be, met hun akkoord); `clubs/neutraal/` is de grijze fictieve club 'Onze club' voor de schermafbeeldingen. |
 | `brand/` | Generiek logo van de Match Tracker: `logo.svg` (bron) en de afbeeldingen die daaruit gemaakt worden: iconen (512, 192, 180, 32 px, maskable) en `og.png` (1200 × 630, voorbeeld bij delen via WhatsApp). |
 | `CNAME` | Eigen domein voor GitHub Pages: `matchtracker.bpitconsulting.be` (niet verwijderen). |
 | `.gitignore` | Sluit lokale instellingen (`.claude/`) uit. |
@@ -197,7 +198,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v60` → `v61`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v61` → `v62`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -209,12 +210,13 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder iets in de link
 - Naam, logo en hoofdkleur veranderen overal: schermen, live link, GOAL-animatie, PDF-verslag en het icoon op het beginscherm. Onderaan het instellingenscherm staat de club naast het versienummer.
 - De live link bevat de club (`&club=<id>`) en de club zit ook in de wedstrijdgegevens: ouders zien dus altijd de juiste huisstijl. Een ouder die een link van een andere club opent, houdt zijn eigen instelling.
 - Terug naar KWSC Lauwe: `?club=kwsc`.
-- Clubs nu: KWSC Lauwe (standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), en de testclub VV Voorbeeld (`?club=voorbeeld`).
+- Clubs nu: KWSC Lauwe (standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
 - Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
-- Het clublogo staat in de app en op het beginscherm. De voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de handleiding, video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo (`brand/`), voor elke club hetzelfde.
+- Het clublogo staat in de app en op het beginscherm. De **handleiding** volgt ook de club: logo, kleur en de clubnaam in de tekst (de app geeft de club mee, en de handleiding kent ook de club die de telefoon onthoudt). Een nieuwe club vraagt daar geen extra werk.
+- Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo en de nachtblauwe stijl (`brand/`).
 
 **Een club toevoegen**
-1. Voeg in `index.html` een regel toe aan `CLUBS` (in de `<head>`): `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit).
+1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit).
 2. Maak `clubs/<id>/logo.png` (vierkant, liefst 512 × 512, transparante achtergrond) en kopieer `clubs/voorbeeld/manifest.webmanifest` met de juiste naam en `start_url`.
 3. Verhoog de versie (`CACHE` en `APP_VERSION`) en stuur de trainer de link `?club=<id>`.
 

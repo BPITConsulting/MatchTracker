@@ -16,22 +16,14 @@
 <meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
+<script src="clubs.js"></script>
 <script>
-/* Clubs: hier al in de head, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn.
-   (Pas achteraf wisselen is te laat: dan pint de telefoon soms index.html zonder ?club=.)
-   Nieuwe club: een regel in deze tabel + map clubs/<id>/ met logo.png en manifest.webmanifest. */
-var CLUBS = {
-  kwsc:      {name:'KWSC Lauwe',   short:'KWSC Lauwe',   team:'KWSC Lauwe',   logo:'logo.png',                 color:'#ffd400', on:'#111111', pdf:'#e0b400', pdfDark:'#7a6400'},
-  kfcheist:  {name:'KFC Heist',    short:'KFC Heist',    team:'KFC Heist',    logo:'clubs/kfcheist/logo.png',     color:'#12a150', on:'#ffffff', pdf:'#12a150', pdfDark:'#0b5a2e'},
-  voorbeeld: {name:'VV Voorbeeld', short:'VV Voorbeeld', team:'VV Voorbeeld', logo:'clubs/voorbeeld/logo.png', color:'#4fa3ff', on:'#0b1a2e', pdf:'#1e63d6', pdfDark:'#123c7a'},
-};
+/* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
+   (pas achteraf wisselen is te laat: dan pint de telefoon soms index.html zonder ?club=). */
 (function(){
-  var q = new URLSearchParams(location.search), id = (q.get('club') || '').toLowerCase();
-  if (!CLUBS[id] && !q.has('volg')){ try { id = localStorage.getItem('kwsc.club') || ''; } catch (e) {} }
-  if (!CLUBS[id]) id = 'kwsc';
-  var c = CLUBS[id], man = id === 'kwsc' ? 'manifest.webmanifest' : 'clubs/' + id + '/manifest.webmanifest';
+  var id = clubId(), c = CLUBS[id], man = id === DEFAULT_CLUB ? 'manifest.webmanifest' : 'clubs/' + id + '/manifest.webmanifest';
   document.write('<link rel="manifest" id="h-manifest" href="' + man + '">'
-    + '<link rel="icon" id="h-icon" href="' + c.logo + '" type="image/png">'
+    + '<link rel="icon" id="h-icon" href="' + c.logo + '">'
     + '<link rel="apple-touch-icon" id="h-touch" href="' + c.logo + '">'
     + '<meta name="apple-mobile-web-app-title" id="h-apptitle" content="' + c.short + '">');
 })();
@@ -618,13 +610,12 @@ var CLUBS = {
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v60';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v61';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
    Nieuwe club: een regel hieronder + map clubs/<id>/ met logo.png en manifest.webmanifest. Zonder ?club= blijft het KWSC Lauwe. */
-// CLUBS staat in de <head> (zie daar)
-const DEFAULT_CLUB = 'kwsc', CLUB_KEY = 'kwsc.club';
+// CLUBS, DEFAULT_CLUB, CLUB_KEY en clubId(): zie clubs.js
 // clubcode in de link: hoofdletters maken niet uit (?club=KFCHeist = ?club=kfcheist)
 const urlClub = (new URLSearchParams(location.search).get('club') || '').toLowerCase() || null;
 let CLUB = null, US_COLOR = '#ffd400', US_PDF = '#e0b400';
@@ -645,7 +636,9 @@ function useClub(id){
   useClub(id || DEFAULT_CLUB);
 }
 /* logo, namen en iconen in de pagina (na het laden van de HTML) */
+const withClub = u => CLUB.id !== DEFAULT_CLUB ? `${u}?club=${CLUB.id}` : u;   // club meegeven aan de handleiding
 function brandPage(){
+  $$('a[href="handleiding.html"]').forEach(a => a.href = withClub('handleiding.html'));
   $$('img.club-logo').forEach(i => { i.src = CLUB.logo; i.alt = CLUB.name; });
   $('#s-clubname').textContent = CLUB.name;
   $('#s-team').placeholder = CLUB.team;
@@ -1503,7 +1496,7 @@ function openMenu(){
     if (m === 'finish' && confirm('De wedstrijd nu beëindigen?')) finish();
     if (m === 'new') newMatchFlow();
     if (m === 'history') show('history');
-    if (m === 'help') location.href = 'handleiding.html';   // wedstrijd staat bewaard, klok loopt correct door
+    if (m === 'help') location.href = withClub('handleiding.html');   // wedstrijd staat bewaard, klok loopt correct door
   };
 }
 async function newMatchFlow(){
@@ -2434,7 +2427,7 @@ $('#w-close').addEventListener('click', () => {
   if (sameSite && history.length > 1){ history.back(); return; }
   try { window.close(); } catch {}
   setTimeout(() => {   // venster bleef open: dan naar een logische pagina
-    if (DEMO) location.href = 'handleiding.html';
+    if (DEMO) location.href = withClub('handleiding.html');
     else toast('Sluit dit tabblad of ga terug om te stoppen met volgen');
   }, 300);
 });

@@ -1,5 +1,6 @@
 // Maakt de screenshots voor de README (docs/screenshots/*.png), de tutorial (docs/tutorial/) en de
-// uitsnedes voor de handleiding (docs/handleiding/), allemaal met fictieve demodata.
+// uitsnedes voor de handleiding (docs/handleiding/), allemaal met fictieve demodata en de neutrale
+// testclub 'Onze club' (grijs, zie clubs.js), zodat de beelden bij elke club passen.
 //
 // Gebruik (vanuit de projectmap, met een lokale webserver op poort 5173):
 //   python -m http.server 5173
@@ -66,7 +67,7 @@ async function shot(name){   // schermafbeelding van wat zichtbaar is (390 × 84
 const DEMO = `
   window.confirm = () => true;
   const S2 = st.setup;
-  Object.assign(S2, {team:'KWSC Lauwe U10', opponent:'FC Voorbeeld', oppColor:'#e53935', weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
+  Object.assign(S2, {team:'Onze club U10', opponent:'FC Voorbeeld', oppColor:'#e53935', weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
     kickoff:'10:30', whenTouched:true, players:{1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
   save(); render();
 `;
@@ -110,7 +111,7 @@ try {
   // 1. instellen
   await go(`${BASE}/index.html`);
   await evaluate(`localStorage.clear();`);
-  await go(`${BASE}/index.html`);
+  await go(`${BASE}/index.html?club=neutraal`);
   await evaluate(DEMO + `window.scrollTo(0, 0);`);
   await shot('01-instellen.png');
   await tap('T01-instellen.png', '#s-opponent'); await tap('T01-instellen.png', '#s-kickoff');
@@ -215,7 +216,7 @@ try {
 
   // ouderview (zonder Firebase: data rechtstreeks)
   // ?volg=demo start het live voorbeeld zonder Firebase; we vervangen de demo-stand door onze eigen wedstrijd
-  await go(`${BASE}/index.html?volg=demo`);
+  await go(`${BASE}/index.html?volg=demo&club=neutraal`);
   await evaluate(`
     const body = ${JSON.stringify(body)};
     demoState = () => { viewerCount = 9; return {...body, updated: Date.now()}; };
@@ -236,7 +237,7 @@ try {
   await crop('H08-verloop.png', ['#w-scorers .gs-chrono']);
 
   // handleiding
-  await go(`${BASE}/handleiding.html`);
+  await go(`${BASE}/handleiding.html?club=neutraal`);
   await shot('11-handleiding.png');
 
   writeFileSync(join(TUT, 'taps.json'), JSON.stringify(taps, null, 1)); console.log('✔ tutorial/taps.json');

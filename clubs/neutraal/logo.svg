@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Neutraal fictief clublogo voor schermafbeeldingen: schild in grijstinten -->
+  <path d="M256 28 L452 92 V250 C452 372 368 448 256 488 C144 448 60 372 60 250 V92 Z" fill="#3a3f47" stroke="#d9dde3" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M256 74 L410 124 V250 C410 346 344 408 256 442 Z" fill="#4b525c"/>
+  <circle cx="256" cy="258" r="92" fill="#d9dde3"/>
+  <path d="M256 214 l41.8 30.4 -16 49.2 h-51.6 l-16 -49.2z" fill="#3a3f47"/>
+</svg>
