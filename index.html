@@ -591,13 +591,14 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v53';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v54';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
    Nieuwe club: een regel hieronder + map clubs/<id>/ met logo.png en manifest.webmanifest. Zonder ?club= blijft het KWSC Lauwe. */
 const CLUBS = {
   kwsc:      {name:'KWSC Lauwe',   short:'KWSC Match', team:'KWSC Lauwe',   logo:'logo.png',                 color:'#ffd400', on:'#111111', pdf:'#e0b400', pdfDark:'#7a6400'},
+  heist:     {name:'KFC Heist',    short:'KFC Heist',  team:'KFC Heist',    logo:'clubs/heist/logo.png',     color:'#12a150', on:'#ffffff', pdf:'#12a150', pdfDark:'#0b5a2e'},
   voorbeeld: {name:'VV Voorbeeld', short:'VV Match',   team:'VV Voorbeeld', logo:'clubs/voorbeeld/logo.png', color:'#4fa3ff', on:'#0b1a2e', pdf:'#1e63d6', pdfDark:'#123c7a'},
 };
 const DEFAULT_CLUB = 'kwsc', CLUB_KEY = 'kwsc.club';
