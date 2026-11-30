@@ -1,6 +1,6 @@
 {
   "name": "VV Voorbeeld Match Tracker",
-  "short_name": "Matchtracker",
+  "short_name": "VV Voorbeeld",
   "lang": "nl",
   "start_url": "../../index.html?club=voorbeeld",
   "scope": "../../",

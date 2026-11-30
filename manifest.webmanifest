@@ -1,6 +1,6 @@
 {
   "name": "KWSC Lauwe Match Tracker",
-  "short_name": "Matchtracker",
+  "short_name": "KWSC Lauwe",
   "lang": "nl",
   "start_url": "./index.html",
   "display": "standalone",
