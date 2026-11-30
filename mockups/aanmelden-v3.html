@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10213a">
+<title>Mockup – Club aanmelden met proefmaand</title>
+<meta name="description" content="Wil je club de Match Tracker gebruiken? Meld je club hier aan.">
+<meta property="og:title" content="Club aanmelden – Match Tracker">
+<meta property="og:description" content="Wil je club de Match Tracker gebruiken? Meld je club hier aan.">
+<meta property="og:image" content="https://matchtracker.bpitconsulting.be/brand/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matchtracker.bpitconsulting.be/aanmelden.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="../brand/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<style>
+  /* zelfde stijl als de homepagina (home.html) */
+  :root{--bg:#0b1626;--card:#16304f;--line:#2c4f7a;--text:#f6f8fb;--muted:#a9c1e0;--accent:#4fa3ff;--on-accent:#0b1a2e;--danger:#ff8a8d;--ok:#5bd38a;
+    --navy:#10213a;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--navy);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(16,33,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);padding-top:var(--safe-t)}
+  .nav .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff;white-space:nowrap}
+  .logo img{width:36px;height:36px;border-radius:9px}
+  .sp{flex:1}
+  .lnk{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:10px}
+  .lnk:hover{background:rgba(255,255,255,.06);color:#fff}
+  main{max-width:640px;margin:0 auto;padding:30px 0 40px}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px;margin-bottom:14px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:38px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.5px}
+  .lead{margin:0 0 16px;font-size:17px;color:#e6edf6}
+  .steps{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none;counter-reset:s}
+  .steps li{display:flex;word-break:break-word;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  h2{margin:0 0 4px;font-size:18px}
+  label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+  label .opt{font-weight:400;opacity:.8}
+  input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;outline:none;min-height:48px}
+  input::placeholder,textarea::placeholder{color:#6f87a6}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,163,255,.2)}
+  .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--text);font-size:15px}
+  .check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+  .check a{color:var(--accent)}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:6px}
+  .btn:hover{background:#6db3ff}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btn:focus-visible,.lnk:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .navbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap;background:var(--accent);color:var(--on-accent)}
+  .msg{display:none;border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:14.5px}
+  .msg.err{display:block;background:rgba(255,90,95,.1);border:1px solid rgba(255,90,95,.4);color:var(--danger)}
+  .done{text-align:center;padding:28px 18px}
+  .done .ic{width:56px;height:56px;border-radius:50%;background:rgba(91,211,138,.15);color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px}
+  .done p{color:var(--muted);margin:6px 0}
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:20px 0 calc(24px + var(--safe-b))}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--muted);font-size:14px}
+  footer a{color:var(--muted)}
+  /* gratis-badge, wat de club krijgt (sobere lijn-iconen zoals in de app) en het gratis-blok */
+  .free{display:inline-flex;align-items:center;gap:8px;background:rgba(91,211,138,.14);border:1px solid rgba(91,211,138,.5);color:#bff2d3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin:0 0 16px}
+  .free b{color:var(--ok);font-size:15px;letter-spacing:.06em}
+  .ico{width:24px;height:24px;color:#c9d6e8;flex:none}
+  .gets{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
+  @media (min-width:600px){ .gets{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:900px){ .gets{grid-template-columns:repeat(3,1fr)} }   /* 6 blokjes: 3 × 2 op een pc */
+  .gets li{display:flex;gap:12px;align-items:flex-start;background:#0f2742;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .gets .tile{flex:none;width:40px;height:40px;border-radius:11px;background:#0b1e35;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .gets b{display:block;font-size:15px} .gets span{color:var(--muted);font-size:14px}
+  .freebox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(91,211,138,.12),rgba(79,163,255,.10));border:1px solid rgba(91,211,138,.45);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  .freebox .big{font-size:15px;font-weight:900;color:var(--ok);letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center}
+  .freebox .big strong{display:block;font-size:30px;letter-spacing:0}
+  .freebox ul{margin:0;padding-left:18px;color:#dbe5f1;font-size:14.5px} .freebox li{margin:2px 0}
+  @media (max-width:560px){ .freebox{grid-template-columns:1fr;gap:10px} .freebox .big{display:flex;align-items:baseline;gap:10px;text-align:left} .freebox .big strong{font-size:26px} }
+  h2.sec{margin:22px 0 10px;font-size:19px}
+  .fine{text-align:center;color:var(--muted);font-size:13.5px;margin-top:8px}
+  @media (max-width:760px){ h1{font-size:30px} .logo-name{display:none} }
+  @media (max-width:440px){ .nav .wrap{gap:4px} .lnk{padding:8px 6px;font-size:14px} .navbtn{padding:0 10px;font-size:13.5px;min-height:38px} }
+  /* ---- mockup v3: proefmaand en prijs ---- */
+  main{max-width:1000px}
+  .mock{background:#2a1f05;border:1px dashed #ffd400;color:#ffe9a3;border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 18px}
+  .mock b{color:#ffd400}
+  .trial{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,rgba(91,211,138,.14),rgba(79,163,255,.10));border:1px solid rgba(91,211,138,.5);border-radius:18px;padding:16px 20px;margin:0 0 22px}
+  .trial .big{text-align:center;color:var(--ok);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:14px;line-height:1.15}
+  .trial .big strong{display:block;font-size:40px;letter-spacing:0}
+  .trial ul{margin:0;padding-left:18px;color:#dbe5f1;font-size:14.5px} .trial li{margin:3px 0}
+  @media (max-width:560px){ .trial{grid-template-columns:1fr} }
+  .prices{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 10px}
+  @media (min-width:700px){ .prices{grid-template-columns:repeat(2,1fr)} }
+  .price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
+  .price.hl{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .price .tag{position:absolute;top:-11px;left:16px;background:var(--accent);color:var(--on-accent);font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+  .price h3{margin:4px 0 2px;font-size:16px}
+  .price .amt{font-size:34px;font-weight:900;letter-spacing:-.5px;margin:4px 0 0}
+  .price .amt small{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .price .was{color:var(--ok);font-weight:800;font-size:14px;margin:2px 0 8px}
+  .price ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px} .price li{margin:2px 0}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .tiers div{background:#0f2742;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .tiers b{display:block;font-size:13.5px} .tiers span{font-size:24px;font-weight:900} .tiers small{color:var(--muted);font-size:12.5px}
+  .terms{color:var(--muted);font-size:13.5px;margin:4px 0 22px}
+</style>
+<script src="../versie.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- eigen link in clubstijl: schild met ster -->
+    <symbol id="g-club" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 4.5 5.5v6c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5v-6z"/><path d="m12 8.3 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></g></symbol>
+    <!-- app op het beginscherm: telefoon met icoontjes -->
+    <symbol id="g-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.2 7h1.6v1.6H9.2zM13.2 7h1.6v1.6h-1.6zM9.2 11h1.6v1.6H9.2zM13.2 11h1.6v1.6h-1.6z"/><path d="M10.5 18.5h3"/></g></symbol>
+    <!-- alle ploegen: drie personen -->
+    <symbol id="g-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3"/><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="5.5" cy="10" r="2.2"/><path d="M2.5 17.5a3.6 3.6 0 0 1 4-3.4"/><circle cx="18.5" cy="10" r="2.2"/><path d="M21.5 17.5a3.6 3.6 0 0 0-4-3.4"/></g></symbol>
+    <!-- live voor de ouders: zelfde als het live-icoon in de app -->
+    <symbol id="g-live" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></g></symbol>
+    <!-- verslag: zelfde als het verslag-icoon in de app -->
+    <symbol id="g-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12v18H6z"/><path d="M9.5 17v-3M12 17v-7M14.5 17v-5"/></g></symbol>
+    <!-- welkomstmail en hulp: envelop -->
+    <symbol id="g-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+    <symbol id="g-react" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/></g></symbol>
+    <symbol id="g-lineup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M7.5 5H5.5v16h13V5h-2"/><circle cx="9" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></g></symbol>
+    <symbol id="g-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9H8"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="g-theme" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></g></symbol>
+    <symbol id="g-move" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></g></symbol>
+    <symbol id="g-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+  </defs>
+</svg>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="../home.html" aria-label="Match Tracker"><img src="../brand/icon-192.png" alt=""><span class="logo-name">Match Tracker</span></a><span class="sp"></span>
+  <a class="lnk" href="../handleiding.html?club=matchtracker">Handleiding</a>
+  <a class="navbtn" href="../tutorial.html">▶ Video</a>
+</div></header>
+
+<main class="wrap">
+  <div class="mock"><b>Mockup</b> · aanmeldpagina met een proefmaand in plaats van "gratis tijdens de opstart", alle functies en twee prijsvoorstellen (A en B) om te kiezen. Het formulier verstuurt niets.</div>
+  <a class="back" href="../home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
+  <div class="eyebrow">Club aanmelden</div>
+  <h1>Je club in de Match Tracker</h1>
+
+  <div id="intro">
+    <div class="free"><b>1 MAAND GRATIS</b> proberen, met alle functies</div>
+    <p class="lead">Meld je club aan en je trainers kunnen meteen aan de slag, in jullie eigen clubkleuren. Een maand lang gratis, voor alle ploegen.</p>
+
+    <div class="card">
+      <h2>Wat je club krijgt</h2>
+      <ul class="gets" style="margin-top:10px">
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-club"/></svg></span><div><b>Eigen link in clubstijl</b><span>Clubnaam, logo en kleuren in de app, het verslag en de handleiding.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-home"/></svg></span><div><b>App op het beginscherm</b><span>Met het clubicoon, zonder app-store. Werkt ook offline langs het veld.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-team"/></svg></span><div><b>Voor alle ploegen</b><span>Elke trainer van elke ploeg gebruikt dezelfde link, zonder accounts.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-live"/></svg></span><div><b>Live voor de ouders</b><span>Een link in de groepschat: score, klok, GOAL! en een melding bij elke actie.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-react"/></svg></span><div><b>Reageren met een emoji</b><span>Ouders reageren op een doelpunt, redding of mooie actie, zoals bij WhatsApp.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-lineup"/></svg></span><div><b>Opstelling met keeper en kapitein</b><span>Wissels, kaarten en uitsluitingen werken alles vanzelf bij.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-report"/></svg></span><div><b>Verslag na elke match</b><span>PDF met verloop, doelpuntenmakers en assists, in clubkleuren.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-history"/></svg></span><div><b>Mijn wedstrijden</b><span>Vorige wedstrijden blijven op de telefoon: verslag en PDF opnieuw openen.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-theme"/></svg></span><div><b>Licht of donker</b><span>Een licht scherm dat goed leesbaar is in fel zonlicht, voor trainer en ouders.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-move"/></svg></span><div><b>Spelers overzetten</b><span>Spelers en instellingen met één code naar een andere telefoon.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-spark"/></svg></span><div><b>Altijd de nieuwste versie</b><span>Updates komen vanzelf binnen; in "Wat is er nieuw" zie je wat er veranderde.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-mail"/></svg></span><div><b>Welkomstmail en hulp</b><span>Je link, de video-uitleg en de handleiding. Vragen? Gewoon mailen.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="trial"><div class="big"><strong>1 maand</strong>gratis proberen</div>
+      <ul><li>Alle functies, voor alle ploegen van de club</li><li>Geen betaalgegevens nodig om te starten</li><li>Na de proefmaand beslist de club zelf; je zit nergens aan vast</li><li>Altijd gratis voor de ouders: geen app, geen account, geen reclame</li></ul></div>
+
+    <h2 class="sec">Na de proefmaand</h2>
+    <div class="prices">
+      <div class="price hl"><span class="tag">Voorstel A · één prijs</span><h3>Per club, per seizoen</h3>
+        <div class="amt">€ 99 <small>per seizoen</small></div><div class="was">Opstartclubs: eerste seizoen € 49</div>
+        <ul><li>Alle ploegen van de club, onbeperkt</li><li>Alle functies, ook live delen en emoji-reacties</li><li>± € 8 per maand; met 10 jeugdploegen ± € 10 per ploeg per seizoen</li></ul></div>
+      <div class="price"><span class="tag">Voorstel B · volgens grootte</span><h3>Per club, per seizoen</h3>
+        <div class="tiers"><div><b>Kleine club</b><span>€ 59</span><br><small>tot 4 ploegen</small></div><div><b>Club</b><span>€ 119</span><br><small>onbeperkt ploegen</small></div></div>
+        <div class="was" style="margin-top:8px">Opstartclubs: eerste seizoen −50 %</div>
+        <ul><li>Zelfde functies in beide formules</li><li>Ideaal voor een club met enkel een paar jeugdploegen</li></ul></div>
+    </div>
+    <p class="terms">Een seizoen loopt van juli tot juni. Factuur op naam van de vzw, betalen via overschrijving, geen automatische verlenging. Prijzen incl. btw.</p>
+
+    <h2 class="sec">Zo gaat het</h2>
+    <ol class="steps">
+      <li><span>Je vult het formulier in (1 minuut).</span></li>
+      <li><span>We halen het logo en de kleuren van de website van je club en zetten de club in de app.</span></li>
+      <li><span>Je krijgt een mail met jullie eigen link, bv. <b style="color:var(--text)">matchtracker.bpitconsulting.be/?club=jouwclub</b>, om met de trainers te delen. De proefmaand start op dat moment.</span></li>
+      <li><span>Na een maand vragen we of jullie verder willen. Ja: je krijgt een factuur voor het seizoen. Nee: live delen stopt; de verslagen op de telefoons blijven.</span></li>
+    </ol>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <h2>Contactgegevens</h2>
+      <label for="f-name">Naam</label>
+      <input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100">
+      <label for="f-email">E-mailadres</label>
+      <input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200">
+      <label for="f-phone">Telefoon <span class="opt">(optioneel)</span></label>
+      <input type="tel" id="f-phone" name="phone" autocomplete="tel" maxlength="40">
+    </div>
+
+    <div class="card">
+      <h2>Club</h2>
+      <label for="f-club">Naam van de club</label>
+      <input type="text" id="f-club" name="club" autocomplete="organization" required maxlength="120" placeholder="bv. KFC Voorbeeld">
+      <label for="f-website">Website van de club</label>
+      <input type="url" id="f-website" name="website" inputmode="url" autocapitalize="off" maxlength="300" placeholder="bv. www.kfcvoorbeeld.be">
+      <div class="hint">Daar halen we het logo en de clubkleuren. Geen website? Vermeld de kleuren hieronder.</div>
+      <label for="f-message">Opmerking <span class="opt">(optioneel)</span></label>
+      <textarea id="f-message" name="message" maxlength="2000" placeholder="bv. welke ploegen, clubkleuren, vragen…"></textarea>
+    </div>
+
+    <!-- spamval: onzichtbaar voor mensen -->
+    <div class="hp" aria-hidden="true"><label for="f-website2">Laat leeg</label><input type="text" id="f-website2" name="website2" tabindex="-1" autocomplete="off"></div>
+
+    <div class="card">
+      <label class="check"><input type="checkbox" id="f-consent" name="consent" required>
+        <span>Ik heb de <a href="../privacy.html" target="_blank">privacyverklaring</a> gelezen. De club gaat akkoord met het gebruik van haar naam en logo in de app.</span></label>
+    </div>
+
+    <button class="btn" type="submit" id="f-send">Club aanmelden</button>
+    <div class="fine">1 maand gratis proberen. Je zit nergens aan vast: we nemen eerst contact op.</div>
+    <div class="msg" id="f-msg" role="alert"></div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="ic">✓</div>
+    <h2>Bedankt voor je aanmelding!</h2>
+    <p>Je krijgt een bevestiging op <b id="d-email" style="color:var(--text)"></b>. Binnenkort volgt je gepersonaliseerde link.</p>
+    <p>Intussen kan je al kijken hoe de app werkt: <a href="../tutorial.html" style="color:var(--accent)">video-uitleg</a> · <a href="../index.html?volg=demo&amp;club=matchtracker" style="color:var(--accent)">live voorbeeld</a></p>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <a href="../home.html">Homepagina</a><a href="../handleiding.html?club=matchtracker">Handleiding</a><a href="../tutorial.html">Video-uitleg</a>
+  <a href="../privacy.html">Privacy</a><a href="mailto:hello@bpitconsulting.be">Contact</a><span class="app-version"></span>
+</div></footer>
+
+<script>
+'use strict';
+/* Adres van de Azure Function (code en stappenplan in de privé-repo MatchTracker-admin). Zolang dit leeg is of het versturen mislukt,
+   opent de knop een ingevulde mail in de mail-app van de aanvrager (aan hello@bpitconsulting.be). */
+const API_URL = 'https://func-bpitmatchtracker.azurewebsites.net/api/aanmelden';
+const FALLBACK_TO = 'hello@bpitconsulting.be';
+const opened = Date.now();
+const $ = s => document.querySelector(s);
+
+function readForm(){
+  return { name: $('#f-name').value.trim(), email: $('#f-email').value.trim(), phone: $('#f-phone').value.trim(),
+    club: $('#f-club').value.trim(), website: $('#f-website').value.trim(), message: $('#f-message').value.trim(),
+    consent: $('#f-consent').checked, website2: $('#f-website2').value, opened };
+}
+function check(d){
+  if (!d.name) return ['#f-name', 'Vul je naam in.'];
+  if (!/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return ['#f-email', 'Vul een geldig e-mailadres in.'];
+  if (!d.club) return ['#f-club', 'Vul de naam van de club in.'];
+  if (d.website && !/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(d.website)) return ['#f-website', 'Vul een geldig webadres in, bv. www.mijnclub.be.'];
+  if (!d.consent) return ['#f-consent', 'Vink aan dat je de privacyverklaring gelezen hebt.'];
+  return null;
+}
+function showErr(text){ const m = $('#f-msg'); m.className = 'msg err'; m.innerHTML = text; }
+function done(d){ $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }
+function mailtoUrl(d){
+  const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, '', d.message || ''].join('\n');
+  return `mailto:${FALLBACK_TO}?subject=${encodeURIComponent('Aanmelding Match Tracker: ' + d.club)}&body=${encodeURIComponent(body)}`;
+}
+function fallback(d, why){
+  showErr(`${why} Je kan de aanmelding ook <a href="${mailtoUrl(d)}" style="color:inherit;font-weight:700">via je mail-app versturen</a>, of rechtstreeks mailen naar <b>${FALLBACK_TO}</b>.`);
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault(); showErr('Mockup: het formulier verstuurt niets.'); return;
+  const d = readForm(), bad = check(d);
+  if (bad){ showErr(bad[1]); $(bad[0]).focus(); return; }
+  if (!API_URL){ location.href = mailtoUrl(d); showErr('Je mail-app opent met een ingevulde mail. Tik daar nog op <b>Versturen</b>. Opent er niets? Mail dan naar <b>' + FALLBACK_TO + '</b>.'); return; }
+  const btn = $('#f-send'); btn.disabled = true; btn.textContent = 'Bezig met versturen…'; $('#f-msg').className = 'msg';
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) return done(d);
+    let err = ''; try { err = (await r.json()).error || ''; } catch {}
+    if (r.status === 400 && err) showErr(err + '.');
+    else fallback(d, 'Versturen lukte niet.');
+  } catch { fallback(d, 'Geen verbinding.'); }
+  finally { btn.disabled = false; btn.textContent = 'Club aanmelden'; }
+});
+</script>
+</body>
+</html>
