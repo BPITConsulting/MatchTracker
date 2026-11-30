@@ -60,7 +60,11 @@
   .phone{--k:.7436;--ih:807px;width:310px;height:620px;border-radius:34px;padding:9px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 22px 60px rgba(0,0,0,.5)}
   .screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0a0a0a}
   .screen iframe{position:absolute;top:0;left:0;width:390px;height:var(--ih);border:0;transform:scale(var(--k));transform-origin:0 0;background:#0a0a0a}
-  .live .cap{font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:8px;text-align:center}
+  /* het onderschrift mag niet breder zijn dan de telefoon, anders staat het geheel niet in het midden */
+  .live{width:310px;max-width:100%}
+  .live .cap{width:100%;font-size:13.5px;color:var(--soft);display:flex;align-items:flex-start;justify-content:center;gap:8px;text-align:center}
+  .live .cap .dot{margin-top:6px}
+  @media (max-width:760px){ .live{width:280px} }
   .live .cap a{color:#fff}
 
   .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
