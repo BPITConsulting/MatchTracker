@@ -142,6 +142,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .clock:active{border-color:var(--line)}
   .clock .t{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.05}
   .clock .t.over{color:var(--warn)}
+  .clock .t.msg{font-size:34px;letter-spacing:0;padding:10px 0 6px}   /* ouderview tijdens de rust: tekst i.p.v. tijd */
   .clock .s{font-size:13px;color:var(--muted)}
   .bar{height:6px;background:#222;border-radius:6px;overflow:hidden;margin:8px 14px 2px}
   .bar b{display:block;height:100%;background:var(--accent);width:0}
@@ -646,7 +647,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v74';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v75';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -1164,9 +1165,12 @@ function tick(){
   if (st.view === 'watch'){
     const over = el > L, running = st.status === 'running' || st.status === 'paused';
     // voor de aftrap toont de grote klok het aanvangsuur
-    const txt = !running && st.status !== 'break' ? (st.status === 'finished' ? 'Einde' : (S().kickoff || '00:00'))
+    // tijdens de rust: geen stilstaande tijd, maar dezelfde tekst als linksboven (bv. "Rust na K1")
+    const brk = st.status === 'break';
+    const txt = brk ? watchStatusText()
+      : !running ? (st.status === 'finished' ? 'Einde' : (S().kickoff || '00:00'))
       : S().countDown ? (over ? '+' + mmss((el - L) / 1000) : mmss(Math.ceil((L - el) / 1000))) : mmss(el / 1000);
-    const t = $('#w-time'); t.textContent = txt; t.classList.toggle('over', over && running);
+    const t = $('#w-time'); t.textContent = txt; t.classList.toggle('over', over && running); t.classList.toggle('msg', brk);
     $('#w-bar').style.width = (st.status === 'ready' ? 0 : Math.min(100, el / L * 100)) + '%';
   }
   const sc = $('#sheetClock'); if (sc) sc.textContent = mmss(el / 1000);
@@ -2290,6 +2294,10 @@ function goalsCompactHtml(withChrono = true, chronoFirst = false){
 
 /* ---------- meekijkpagina ---------- */
 let lastUpdate = 0, watchConnected = false;
+function watchStatusText(){
+  return {ready: S().kickoff ? `Aftrap ${kickoffText()}` : 'Nog niet begonnen', running:cap(pLong(st.period)), paused:`${cap(pLong(st.period))} · gepauzeerd`,
+    break:`Rust na ${pShort(st.period)}`, finished:'Einde wedstrijd'}[st.status] || '';
+}
 function renderWatch(){
   const sc = score(), [h, a] = order();
   ['home', 'away'].forEach((k, i) => { const s = order()[i], el = $('#w-' + k); el.className = 'tname' + (s === 'us' ? ' us' : ''); el.innerHTML = crest(s) + esc(sideName(s)); });
@@ -2301,8 +2309,7 @@ function renderWatch(){
     const p = i + 1, done = p < st.period || (p === st.period && (st.status === 'break' || st.status === 'finished'));
     return `<i class="${done ? 'done' : p === st.period && st.status !== 'ready' ? 'cur' : ''}"></i>`;
   }).join('');
-  const txt = {ready: S().kickoff ? `Aftrap ${kickoffText()}` : 'Nog niet begonnen', running:cap(pLong(st.period)), paused:`${cap(pLong(st.period))} · gepauzeerd`,
-    break:`Rust na ${pShort(st.period)}`, finished:'Einde wedstrijd'}[st.status] || '';
+  const txt = watchStatusText();
   const ended = st.liveEnded && st.status !== 'finished';
   const ws = $('#w-status'); ws.textContent = ended ? 'Live gestopt' : watchConnected || lastUpdate ? txt : 'Verbinden…';
   ws.className = 'pill' + (st.status === 'running' && !ended ? ' live' : '');
