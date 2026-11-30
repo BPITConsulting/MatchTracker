@@ -31,9 +31,14 @@ De horizon is een [mijlpaal](https://github.com/bertpinoy/MatchTracker/milestone
 | # | Wat | Thema |
 |---|---|---|
 | [#8](https://github.com/bertpinoy/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
-| [#9](https://github.com/bertpinoy/MatchTracker/issues/9) | **Huisstijl per club** (naam, logo, kleuren) bij gebruik buiten KWSC Lauwe | club |
 | [#10](https://github.com/bertpinoy/MatchTracker/issues/10) | **Eigen naam** bij een bredere uitrol (matchtracker.be bestaat al) | club |
 | [#11](https://github.com/bertpinoy/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
+
+## Gebouwd
+
+| # | Wat | Versie |
+|---|---|---|
+| [#9](https://github.com/bertpinoy/MatchTracker/issues/9) | **Huisstijl per club** via `?club=<id>` (zie README, *Andere clubs*) | v53 |
 
 ## Een idee toevoegen
 
