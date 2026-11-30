@@ -8,7 +8,7 @@ Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <ht
 
 Om te delen met trainers en ouders:
 - **Homepagina** met uitleg en live voorbeeld: <https://matchtracker.bpitconsulting.be/>
-- **Club aanmelden** (gratis tijdens de opstart): <https://matchtracker.bpitconsulting.be/aanmelden.html>
+- **Club aanmelden** (1 maand gratis proberen, daarna € 99 per seizoen): <https://matchtracker.bpitconsulting.be/aanmelden.html>
 - **Video-uitleg** (1 minuut): <https://matchtracker.bpitconsulting.be/tutorial.html>
 - **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
 
@@ -130,7 +130,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 **Homepagina, clubs en aanmelden**
 - Bezoekers zonder clublink krijgen de homepagina (`home.html`): uitleg, het live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Trainers, ouders met een live link en apps op het beginscherm gaan meteen naar de app (zie [Homepagina of app?](#homepagina-of-app)).
 - Elke club heeft een eigen link (`?club=<code>`) met naam, logo, kleuren, en icoon en naam op het beginscherm; ook de handleiding en het PDF-verslag volgen de club (zie [Andere clubs](#andere-clubs)).
-- *Club aanmelden* (`aanmelden.html`): wat de club krijgt, gratis tijdens de opstart, en een formulier dat via een Azure Function mailt (code in de privé-repo `MatchTracker-admin`).
+- *Club aanmelden* (`aanmelden.html`): wat de club krijgt (12 functies), 1 maand gratis proberen en daarna € 99 per club per seizoen (opstartclubs eerste seizoen € 49; factuur op naam van de vzw, geen automatische verlenging), met de vermelding dat zonder seizoen live delen en verslagen stoppen, en een formulier dat via een Azure Function mailt (code in de privé-repo `MatchTracker-admin`). Het afdwingen van de proefperiode is nog niet gebouwd (roadmap #13).
 - Homepagina, privacy, aanmelden en de handleiding vanaf de homepagina hebben dezelfde nachtblauwe Match Tracker-stijl; het generieke logo staat in `brand/`.
 
 **Licht of donker thema**
