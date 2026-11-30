@@ -360,12 +360,15 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .mmss{display:flex;align-items:center;gap:6px}
   .mmss input{text-align:center;font-size:20px;font-weight:800}
   .bignum{text-align:center;font-size:34px;font-weight:900;letter-spacing:2px}
-  /* melding onderaan, met extra marge zodat hij op iPhone niet achter de browserbalk valt */
-  .toast{position:fixed;left:12px;right:12px;bottom:calc(18px + var(--safe-b));max-width:496px;margin:0 auto;z-index:60;
+  /* melding onderaan, met extra marge zodat hij op iPhone niet achter de browserbalk valt.
+     De vaste houder zelf is doorzichtig en de melding is helemaal weg (visibility) als ze niet getoond wordt:
+     Safari 26 kleurt anders zijn balk onderaan in de kleur van een vast element aan de onderrand en houdt die kleur. */
+  .toastwrap{position:fixed;left:12px;right:12px;bottom:calc(18px + var(--safe-b));max-width:496px;margin:0 auto;z-index:60;background:transparent;pointer-events:none}
+  .toast{position:relative;pointer-events:auto;visibility:hidden;
          background:var(--accent);color:var(--on-accent);padding:12px 12px 12px 16px;border-radius:14px;font-weight:800;
          display:flex;gap:12px;align-items:center;justify-content:space-between;
-         transform:translateY(calc(100% + 40px + var(--safe-b)));transition:transform .25s;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-  .toast.on{transform:none}
+         transform:translateY(calc(100% + 40px + var(--safe-b)));transition:transform .25s,visibility 0s linear .25s;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .toast.on{transform:none;visibility:visible;transition:transform .25s,visibility 0s}
   .livebtn.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}
   .livebtn{position:relative}
   .livebtn[data-count]:not([data-count=""])::after{content:attr(data-count);position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;
@@ -681,7 +684,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   <div class="sheet-xwrap"><button class="sheet-x" id="sheetX" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
   <div class="grab"></div><div id="sheetBody"></div>
 </div>
-<div class="toast" id="toast"><span id="toastTx"></span><button id="toastBtn"><svg class="ico" aria-hidden="true"><use href="#s-undo"/></svg>Ongedaan</button></div>
+<div class="toastwrap"><div class="toast" id="toast"><span id="toastTx"></span><button id="toastBtn"><svg class="ico" aria-hidden="true"><use href="#s-undo"/></svg>Ongedaan</button></div></div>
 
 <script>
 'use strict';
@@ -691,7 +694,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v82';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v83';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
