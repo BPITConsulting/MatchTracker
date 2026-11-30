@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Wat is er nieuw – Match Tracker</title>
+<script src="../clubs.js"></script>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400;--on-accent:#111;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px calc(32px + var(--safe-b))}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
+  .brand{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+  .brand img{width:52px;height:52px}
+  .brand span{display:block;color:var(--accent);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+  .brand b{font-size:22px}
+  .intro{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+  .day{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}
+  .day h2{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .day small{color:var(--muted);font-size:12.5px}
+  .day::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+  .it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .it h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .it p{margin:0;color:var(--muted);font-size:14.5px}
+  .tag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.new{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .tag.fix{border-color:#2e9e4f;color:#7fc792}
+  .it img{display:block;max-width:100%;height:auto;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+  .it img.narrow{max-width:78%}
+  .ico{width:18px;height:18px;color:#b4b4b4;vertical-align:-4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol>
+</defs></svg>
+<div class="wrap">
+  <a class="back" href="../index.html"><svg class="ico" style="color:inherit"><use href="#s-undo"/></svg>Terug naar de app</a>
+  <div class="brand"><img class="club-logo" src="../logo.png" alt=""><div><span>Wat is er nieuw</span><b>Match Tracker</b></div></div>
+  <p class="intro">Alle nieuwe functies en verbeteringen, de nieuwste bovenaan. Updates komen vanzelf binnen; je gebruikt nu <b id="ver">v76</b>.</p>
+  <div id="list"></div>
+</div>
+<script>
+/* Inhoud: nieuwste dag eerst; img = uitsnede in docs/nieuw/<club>/ (in de kleuren van de club) */
+const NEWS = [
+ {day:'30 november 2026', ver:'v53 – v76', items:[
+  {t:'new', h:'Wedstrijd niet gevonden', p:'Verwijdert de trainer de live wedstrijd, dan zien ouders die de link nog openen enkel deze melding, geen leeg scorebord.', img:'N-niet-gevonden.png'},
+  {t:'imp', h:'Rust in de klok bij de ouders', p:'Na "Einde K1" staat in de klok bij de ouders "Rust na K1" in plaats van een stilstaande tijd.', img:'N-rust.png'},
+  {t:'new', h:'Ouders zien elke actie', p:'Schot, redding, kaart, wissel … van je eigen ploeg verschijnt bij de ouders als korte melding onderaan.', img:'N-ouder-melding.png'},
+  {t:'imp', h:'Melding onderaan', p:'Na elke actie verschijnt de melding nu onderaan in de clubkleur, met Ongedaan binnen handbereik.', img:'N-melding.png'},
+  {t:'new', h:'Licht of donker', p:'Met het zon/maan-icoon wissel je naar een licht scherm, beter leesbaar in fel zonlicht.', img:'N-licht.png'},
+  {t:'new', h:'Je eigen club', p:'Elke club heeft een eigen link met naam, logo en kleuren, ook als icoon op het beginscherm, in de handleiding en in het PDF-verslag.', img:'N-thema-knop.png', narrow:1},
+  {t:'new', h:'Homepagina en Club aanmelden', p:'Op matchtracker.bpitconsulting.be staat nu uitleg met een live voorbeeld, en andere clubs kunnen zich gratis aanmelden.'},
+ ]},
+ {day:'29 november 2026', ver:'v38 – v52', items:[
+  {t:'new', h:'Mijn wedstrijden', p:'Je vorige wedstrijden blijven op je telefoon: verslag en PDF opnieuw openen, of een live link verwijderen.', img:'N-mijn-wedstrijden.png'},
+  {t:'new', h:'Tegenstanders onthouden', p:'Eerdere tegenstanders worden voorgesteld terwijl je typt, met hun kleur.', img:'N-tegenstanders.png'},
+  {t:'new', h:'Live voorbeeld en video-uitleg', p:'In de handleiding: een live voorbeeld van wat ouders zien, en een video van 1 minuut.'},
+  {t:'imp', h:'Live pagina', p:'Rood knipperend live-bolletje en een sluitknop rechtsboven.', img:'N-live.png'},
+  {t:'imp', h:'Gele kaart op het veld', p:'Spelers met een gele kaart krijgen een geel kaartje op de kaart "Op het veld"; je eigen ploeg staat altijd eerst bij de doelpunten.', img:'N-geel-veld.png'},
+  {t:'imp', h:'Zuiniger live delen', p:'Live delen gebruikt minder data en verbindingen, zonder dat de klok bij de ouders minder juist loopt.'},
+  {t:'fix', h:'Demomelding op echte live links', p:'De melding "Demo" stond soms ook op een echte live wedstrijd.'},
+ ]},
+ {day:'28 november 2026', ver:'tot v37', items:[
+  {t:'new', h:'GOAL! bij de ouders', p:'Scoort je ploeg, dan kleurt het scorebord bij de ouders even in de clubkleur met de scorer en de nieuwe stand.', img:'N-goal.png'},
+  {t:'new', h:'Verloop van de doelpunten', p:'Stand, minuut, scorer en assist onder elkaar, bij de trainer, de ouders en in het verslag.', img:'N-verloop.png'},
+  {t:'new', h:'Datum en aanvangsuur', p:'Ook in het verslag en de PDF.', img:'N-datum.png'},
+  {t:'new', h:'Spelers overzetten', p:'Exporteer spelers en instellingen als code en importeer ze op een andere telefoon.'},
+  {t:'fix', h:'Importeren', p:'Een geplakte code met regeleindes, spaties of tekst errond wordt nu ook herkend.'},
+ ]},
+ {day:'27 november 2026', ver:'eerste versie', items:[
+  {t:'new', h:'Match Tracker', p:'Klok, score, 16 acties voor beide ploegen, opstelling met keeper, wissels, kaarten en een live link voor de ouders.'},
+  {t:'fix', h:'Live link na de aftrap', p:'De live link werd na de aftrap niet meer bijgewerkt; de klok bij de ouders loopt nu gelijk met de trainer.'},
+ ]},
+];
+const TAG = {new:'Nieuw', imp:'Verbeterd', fix:'Opgelost'};
+const id = clubId(), c = CLUBS[id], r = document.documentElement.style;
+r.setProperty('--accent', c.color); r.setProperty('--on-accent', c.on);
+document.querySelectorAll('img.club-logo').forEach(i => { i.src = '../' + c.logo; i.alt = c.name; });
+document.title = 'Wat is er nieuw – ' + c.name + ' Match Tracker';
+document.getElementById('list').innerHTML = NEWS.map(d => `<div class="day"><h2>${d.day}</h2><small>${d.ver}</small></div>` +
+  d.items.map(x => `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${x.h}</h3><p>${x.p}</p>${x.img ? `<img class="${x.narrow ? 'narrow' : ''}" src="../docs/nieuw/${id}/${x.img}" alt="" loading="lazy">` : ''}</div>`).join('')).join('');
+</script>
+</body>
+</html>

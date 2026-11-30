@@ -65,6 +65,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/logo.html` | Mockup met vier voorstellen voor een generiek logo (icoon op het startscherm, tabblad, voorbeeld bij delen via WhatsApp). |
 | `mockups/logo-v2.html` | Mockup v2: concept A (vier kwarten rond een bal) in de kleuren van B (nachtblauw), in vier varianten. |
 | `mockups/thema.html` | Mockup van een licht en donker thema met een zon/maan-icoon op het trainer- en ouderscherm (KWSC Lauwe en KFC Heist). |
+| `mockups/nieuw.html` | Mockup van het vraagteken-menu en de pagina *Wat is er nieuw* (`mockups/nieuw-pagina.html`) met uitsnedes per club uit `docs/nieuw/<club>/` (gemaakt met `tools/nieuw-shots.mjs`). |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |

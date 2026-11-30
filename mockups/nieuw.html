@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – Wat is er nieuw</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1180px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:900px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;background:#0a0a0a;position:relative}
+  iframe{display:block;width:390px;height:780px;border:0;transform:scale(.7436);transform-origin:0 0}
+  .ifw{width:290px;height:580px;overflow:hidden}
+  /* trainerscherm (app-stijl) */
+  .app{padding:14px 12px;height:300px;--accent:#ffd400;--on:#111}
+  .ico{width:22px;height:22px;color:#b4b4b4;vertical-align:-5px;flex:none}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:40px;height:40px}
+  .brand small{display:block;color:var(--accent);font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .brand b{font-size:17px;line-height:1.1}
+  .ib{width:40px;height:40px;border-radius:11px;background:#161616;border:1px solid #2e2e2e;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
+  .ib.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,#161616)}
+  .ib .dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #0a0a0a}
+  .menu{position:absolute;right:12px;top:64px;width:220px;background:#161616;border:1px solid #2e2e2e;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.6);padding:6px;z-index:2}
+  .menu div{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;font-weight:700;font-size:14.5px}
+  .menu div+div{border-top:1px solid #222}
+  .menu .badge{margin-left:auto;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--on)}
+  .card{margin-top:14px;background:#161616;border:1px solid #2e2e2e;border-radius:14px;padding:12px;color:#777;font-size:13px}
+  .card b{color:var(--accent);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></g></symbol>
+  <symbol id="s-lineup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M7.5 5H5.5v16h13V5h-2"/><circle cx="9" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></g></symbol>
+  <symbol id="s-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="s-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></g></symbol>
+  <symbol id="s-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+</defs></svg>
+
+<div class="sec">
+  <h1>Wat is er nieuw – mockup</h1>
+  <p class="n">Het vraagteken rechtsboven op het eerste scherm opent een klein menu met <b>Handleiding</b>, <b>Video-uitleg</b> en <b>Wat is er nieuw</b>. Kwam er een nieuwe versie binnen sinds je laatste bezoek aan die pagina, dan krijgt het vraagteken een bolletje in de clubkleur en staat er <i>Nieuw</i> bij de optie.</p>
+</div>
+
+<div class="sec">
+  <h2>1 · Het vraagteken-menu</h2>
+  <div class="row">
+    <div class="col"><div class="phone"><div class="scr app">
+      <div class="brand"><img src="../clubs/kwsclauwe/logo.png" alt=""><div style="flex:1"><small>KWSC Lauwe</small><b>Match Tracker</b></div>
+        <span class="ib"><svg class="ico"><use href="#s-sun"/></svg></span><span class="ib"><svg class="ico"><use href="#s-lineup"/></svg></span><span class="ib"><svg class="ico"><use href="#s-help"/></svg><span class="dot"></span></span></div>
+      <div class="card"><b>Wedstrijd</b>Ons team · Tegenstander …</div>
+    </div></div><div class="cap">Nieuwe versie: bolletje op het vraagteken</div></div>
+
+    <div class="col"><div class="phone"><div class="scr app">
+      <div class="brand"><img src="../clubs/kwsclauwe/logo.png" alt=""><div style="flex:1"><small>KWSC Lauwe</small><b>Match Tracker</b></div>
+        <span class="ib"><svg class="ico"><use href="#s-sun"/></svg></span><span class="ib"><svg class="ico"><use href="#s-lineup"/></svg></span><span class="ib on"><svg class="ico"><use href="#s-help"/></svg></span></div>
+      <div class="menu">
+        <div><svg class="ico"><use href="#s-book"/></svg>Handleiding</div>
+        <div><svg class="ico"><use href="#s-play"/></svg>Video-uitleg</div>
+        <div><svg class="ico"><use href="#s-spark"/></svg>Wat is er nieuw<span class="badge">Nieuw</span></div>
+      </div>
+      <div class="card"><b>Wedstrijd</b>Ons team · Tegenstander …</div>
+    </div></div><div class="cap">Tik op het vraagteken</div></div>
+
+    <div class="col"><div class="phone"><div class="scr app" style="--accent:#12a150;--on:#fff">
+      <div class="brand"><img src="../clubs/kfcheist/logo.png" alt=""><div style="flex:1"><small>KFC Heist</small><b>Match Tracker</b></div>
+        <span class="ib"><svg class="ico"><use href="#s-sun"/></svg></span><span class="ib"><svg class="ico"><use href="#s-lineup"/></svg></span><span class="ib on"><svg class="ico"><use href="#s-help"/></svg></span></div>
+      <div class="menu">
+        <div><svg class="ico"><use href="#s-book"/></svg>Handleiding</div>
+        <div><svg class="ico"><use href="#s-play"/></svg>Video-uitleg</div>
+        <div><svg class="ico"><use href="#s-spark"/></svg>Wat is er nieuw<span class="badge">Nieuw</span></div>
+      </div>
+      <div class="card"><b>Wedstrijd</b>Ons team · Tegenstander …</div>
+    </div></div><div class="cap">Zelfde menu bij KFC Heist</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>2 · De pagina Wat is er nieuw (scrol in de telefoon)</h2>
+  <p class="n">Per dag, nieuwste bovenaan, met een label <i>Nieuw</i>, <i>Verbeterd</i> of <i>Opgelost</i>. De beelden zijn uitsnedes van enkel het betrokken stuk, gemaakt in de kleuren van de club (tool <code>tools/nieuw-shots.mjs</code>), met FC De Kampioenen als tegenstander.</p>
+  <div class="row">
+    <div class="col"><div class="phone"><div class="scr ifw"><iframe src="nieuw-pagina.html?club=kwsclauwe" title="KWSC Lauwe"></iframe></div></div><div class="cap">KWSC Lauwe</div></div>
+    <div class="col"><div class="phone"><div class="scr ifw"><iframe src="nieuw-pagina.html?club=kfcheist" title="KFC Heist"></iframe></div></div><div class="cap">KFC Heist</div></div>
+  </div>
+</div>
+</body>
+</html>

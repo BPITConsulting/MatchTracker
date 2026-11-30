@@ -1,0 +1,160 @@
+// Maakt de uitsnedes voor "Wat is er nieuw" (docs/nieuw/<club>/*.png): per club, in de kleuren van die club,
+// enkel het stuk van het scherm waar het nieuwtje over gaat. Fictieve demodata, tegenstander FC De Kampioenen (geel).
+//
+// Gebruik (vanuit de projectmap, met een lokale webserver op poort 5173):
+//   python -m http.server 5173
+//   node tools/nieuw-shots.mjs [http://localhost:5173] [--clubs kwsclauwe,kfcheist]
+//
+// Vereist Node 22+ (ingebouwde WebSocket) en Google Chrome of Microsoft Edge. Er gaat niets naar Firebase.
+
+import { spawn } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ARGS = process.argv.slice(2), opt = k => { const i = ARGS.indexOf(k); return i >= 0 ? ARGS[i + 1] : null; };
+const BASE = (ARGS.find(a => /^https?:/.test(a)) || 'http://localhost:5173').replace(/\/$/, '');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ALL = Object.keys(new Function(readFileSync(join(ROOT, 'clubs.js'), 'utf8') + '; return CLUBS;')());
+const CLUBS = opt('--clubs') ? opt('--clubs').split(',') : ALL;
+const OPP = 'FC De Kampioenen', OPPCOLOR = '#fad800';
+const PORT = 9334;
+const BROWSERS = [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome', '/usr/bin/chromium',
+];
+const exe = BROWSERS.find(existsSync);
+if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
+
+const profile = mkdtempSync(join(tmpdir(), 'kwsc-nieuw-'));
+const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---- minimale Chrome DevTools Protocol-client ----
+let ws, nextId = 1; const pending = new Map(), waiters = [];
+async function connect(){
+  for (let i = 0; i < 50; i++){
+    try { const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); const page = list.find(t => t.type === 'page'); if (page){ ws = new WebSocket(page.webSocketDebuggerUrl); break; } } catch {}
+    await sleep(200);
+  }
+  if (!ws) throw new Error('Kon niet verbinden met de browser');
+  await new Promise(r => ws.addEventListener('open', r, { once: true }));
+  ws.addEventListener('message', ev => {
+    const m = JSON.parse(ev.data);
+    if (m.id && pending.has(m.id)){ const { res, rej } = pending.get(m.id); pending.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); }
+    else if (m.method) waiters.filter(w => w.method === m.method).forEach(w => { waiters.splice(waiters.indexOf(w), 1); w.res(m.params); });
+  });
+}
+const send = (method, params = {}) => new Promise((res, rej) => { const id = nextId++; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+const once = method => new Promise(res => waiters.push({ method, res }));
+async function evaluate(expr){
+  const r = await send('Runtime.evaluate', { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+  return r.result.value;
+}
+async function go(url){ const loaded = once('Page.loadEventFired'); await send('Page.navigate', { url }); await loaded; await sleep(600); }
+
+let OUT;
+async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {}){
+  const r = await evaluate(`
+    const els = ${JSON.stringify(selectors)}.flatMap(s => [...document.querySelectorAll(s)]);
+    if (!els.length) return null;
+    if (${scroll}){ const t = els[0].getBoundingClientRect().top + scrollY - 16; window.scrollTo(0, Math.max(0, t)); await new Promise(r => setTimeout(r, 250)); }
+    const rs = els.map(e => e.getBoundingClientRect());
+    const x1 = Math.min(...rs.map(b => b.left)), y1 = Math.min(...rs.map(b => b.top)), x2 = Math.max(...rs.map(b => b.right)), y2 = Math.max(...rs.map(b => b.bottom));
+    return {x: x1, y: y1, w: x2 - x1, h: y2 - y1, sx: scrollX, sy: scrollY, vw: innerWidth, vh: innerHeight};`);
+  if (!r){ console.warn('✘ niet gevonden:', name); return; }
+  const x = Math.max(0, r.x - pad), y = Math.max(0, r.y - pad);
+  const w = Math.min(r.vw - x, r.w + 2 * pad), h = Math.min(r.vh - y, maxH || Infinity, r.h + 2 * pad);
+  await sleep(300);
+  const { data } = await send('Page.captureScreenshot', { format: 'png', clip: { x: x + r.sx, y: y + r.sy, width: w, height: h, scale: 1 } });
+  writeFileSync(join(OUT, name), Buffer.from(data, 'base64'));
+  console.log('✔', OUT.split(/[\\/]/).slice(-1)[0] + '/' + name);
+}
+const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
+const LIGHT = on => `${on ? "document.documentElement.dataset.theme = 'light'" : 'delete document.documentElement.dataset.theme'}; applyTheme();`;
+
+async function club(id){
+  OUT = join(ROOT, 'docs', 'nieuw', id); mkdirSync(OUT, { recursive: true });
+  // ---- trainer ----
+  await go(`${BASE}/index.html`);
+  await evaluate(`localStorage.clear();`);
+  await go(`${BASE}/index.html?club=${id}`);
+  await evaluate(`window.confirm = () => true;
+    Object.assign(st.setup, {team: CLUB.team + ' U10', opponent: ${JSON.stringify(OPP)}, oppColor: ${JSON.stringify(OPPCOLOR)}, weAreHome: true, periods: 4, periodMin: 15, fieldSize: 8, squadSize: 12,
+      kickoff: '10:30', whenTouched: true, players: {1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
+    save(); render(); window.scrollTo(0, 0);`);
+  await crop('N-thema-knop.png', ['#v-setup .brand']);
+  await crop('N-datum.png', ['#s-date', '#s-kickoff'], { pad: 12 });
+  await evaluate(`localStorage.setItem('kwsc.opponents', JSON.stringify([{name: ${JSON.stringify(OPP)}, color: ${JSON.stringify(OPPCOLOR)}, used: 3}, {name: 'SK Westrand', color: '#1e63d6', used: 2}, {name: 'VV Zuidhoek', color: '#2e9e4f', used: 1}]));
+    const i = document.querySelector('#s-opponent'); i.value = ''; i.focus(); renderOppSug();`);
+  await crop('N-tegenstanders.png', ['#s-opponent', '#s-oppSug']);
+  await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);
+    document.querySelector('#s-go').click(); document.querySelector('#l-main').click();
+    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
+    document.querySelector('[data-gk="1"]').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector('#lu-ok').click();
+    const log = (sec, ev) => { ${at('sec')} logEvent({...ev, ...capture()}); };
+    log(250, {type:'goal', team:'us', player:'#7 Lucas', assist:'#10 Emma'});
+    log(470, {type:'save', team:'us', player:'#1 Noah'});
+    log(570, {type:'goal', team:'them', player:'#9'});
+    log(700, {type:'yellow', team:'us', player:'#5 Mila'});
+    ${at(900)} endPeriod(); document.querySelector('#lu-ok').click();
+    mainAction();
+    log(200, {type:'goal', team:'us', player:'#10 Emma', assist:'#7 Lucas'});
+    ${at(504)}
+    document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);`);
+  await crop('N-geel-veld.png', ['#l-field']);
+  await evaluate(`window.scrollTo(0, 0); logEvent({type:'shot', team:'us', player:'#9', ...capture()}); await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-melding.png', ['#toast'], { scroll: false, pad: 0 });
+  await evaluate(`document.getElementById('toast').classList.remove('on'); st.events.pop(); save(); render(); ${LIGHT(true)} window.scrollTo(0, 0);`);
+  await crop('N-licht.png', ['#v-live .topbar', '#v-live .board'], { scroll: false });
+  await evaluate(`${LIGHT(false)}`);
+  const body = await evaluate(`return liveBody('demo');`);
+  // Mijn wedstrijden
+  await evaluate(`${at(905)} finish(); document.getElementById('toast').classList.remove('on');
+    const h = loadHist(), base = h[0];
+    const fake = (opp, date, kick, ev) => ({id: uid() + uid(), live: null, savedAt: Date.now(), match: {...base.match, date, setup: {...base.match.setup, opponent: opp, kickoff: kick, oppColor: '#1e63d6'}, events: ev}});
+    const g = (team, n) => Array.from({length: n}, (_, i) => ({id: uid(), type: 'goal', team, period: 1, sec: 60 * (i + 1), player: '', ts: i}));
+    h.push(fake('SK Westrand', '2026-11-21', '11:00', [...g('us', 2), ...g('them', 2)]));
+    saveHist(h); show('history');`);
+  await crop('N-mijn-wedstrijden.png', ['.hm']);
+
+  // ---- ouderview ----
+  await go(`${BASE}/index.html?volg=demo&club=${id}`);
+  await evaluate(`window.__b = ${JSON.stringify(body)};
+    demoState = () => { viewerCount = 9; return {...window.__b, updated: Date.now()}; };
+    document.querySelector('#w-demo').hidden = true;
+    prevUsGoals = null; applyRemote(demoState(), false); document.querySelector('#w-upd').innerHTML = wUpdText(); window.scrollTo(0, 0);`);
+  await crop('N-live.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
+  await evaluate(`playGoalFx(); await new Promise(r => setTimeout(r, 700));`);
+  await crop('N-goal.png', ['#w-board'], { scroll: false });
+  await evaluate(`await new Promise(r => setTimeout(r, 2600));`);
+  await crop('N-verloop.png', ['#w-scorers .gs-chrono']);
+  await evaluate(`window.scrollTo(0, 0); window.__b = {...window.__b, events: [...window.__b.events, {id: 'n1', type: 'save', team: 'us', player: '#1 Noah', period: 2, sec: 520, ts: Date.now()}]};
+    applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-ouder-melding.png', ['#toast'], { scroll: false, pad: 0 });
+  await evaluate(`document.getElementById('toast').classList.remove('on');
+    window.__b = {...window.__b, status: 'break', runStart: null}; applyRemote(demoState(), false); window.scrollTo(0, 0);`);
+  await crop('N-rust.png', ['#v-watch .topbar', '#w-board'], { scroll: false });
+  await evaluate(`demoState = () => null; applyRemote(null); window.scrollTo(0, 0);`);
+  await crop('N-niet-gevonden.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
+}
+
+try {
+  await connect();
+  await send('Page.enable'); await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  for (const id of CLUBS) await club(id);
+} catch (e) {
+  console.error('Fout:', e.message); process.exitCode = 1;
+} finally {
+  try { ws && ws.close(); } catch {}
+  browser.kill();
+  await sleep(500);
+  try { rmSync(profile, { recursive: true, force: true }); } catch {}
+}
