@@ -86,17 +86,17 @@
       <span><b>1</b> HTML-bestand voor de hele app</span>
       <span><b>0</b> externe bibliotheken</span>
       <span><b>3</b> online diensten</span>
-      <span><b>7</b> opslagsleutels op het toestel</span>
+      <span><b>13</b> opslagsleutels op het toestel</span>
     </div>
   </header>
 
   <!-- 1. Architectuur -->
   <section>
     <h2>Wie praat met wie <small>architectuur</small></h2>
-    <p>De coach-telefoon is de enige die de wedstrijd <b>schrijft</b>. Ouders lezen mee via Firebase en laten enkel een anoniem "ik kijk"-signaal achter, zodat de coach het aantal kijkers ziet.</p>
+    <p>De coach-telefoon is de enige die de wedstrijd <b>schrijft</b>. Ouders lezen mee via Firebase en laten enkel een anoniem "ik kijk"-signaal achter, zodat de coach het aantal kijkers ziet, en eventueel een <b>emoji-reactie</b> op een eigen doelpunt, redding of mooie actie. De coach-telefoon haalt die reacties op en stuurt de tellers mee met de wedstrijd.</p>
     <figure>
       <div class="scroll">
-        <svg viewBox="0 0 1000 600" role="img" aria-label="Architectuur: GitHub Pages levert de app aan coach en ouders; de coach schrijft de wedstrijd naar Firebase, ouders lezen die live en sturen een kijkerssignaal terug.">
+        <svg viewBox="0 0 1000 700" role="img" aria-label="Architectuur: GitHub Pages levert de app aan coach en ouders; de coach schrijft de wedstrijd naar Firebase, ouders lezen die live en sturen een kijkerssignaal en emoji-reacties terug; de coach haalt de reacties op.">
           <defs>
             <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
             <marker id="a1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4fa3ff"/></marker>
@@ -113,7 +113,7 @@
           <text x="855" y="106" text-anchor="end" font-size="11.5" fill="#a9c1e0">laadt de app via de link</text>
 
           <!-- Coach -->
-          <rect x="20" y="128" width="230" height="400" rx="18" fill="#132a47" stroke="#4fa3ff" stroke-width="1.5"/>
+          <rect x="20" y="128" width="230" height="500" rx="18" fill="#132a47" stroke="#4fa3ff" stroke-width="1.5"/>
           <text x="40" y="156" class="disp" font-size="16" fill="#4fa3ff">COACH-TELEFOON</text>
           <text x="40" y="174" font-size="11.5" fill="#a9c1e0">schrijft de wedstrijd</text>
           <rect x="36" y="190" width="198" height="78" rx="10" fill="#16304f" stroke="#2c4f7a"/>
@@ -131,9 +131,13 @@
           <text x="48" y="466" class="mono" font-size="12" font-weight="600" fill="currentColor">PDF-generator</text>
           <text x="48" y="486" font-size="11.5" fill="#a9c1e0">ingebouwd, deelt het verslag</text>
           <text x="48" y="502" font-size="11.5" fill="#a9c1e0">via WhatsApp/mail</text>
+          <rect x="36" y="522" width="198" height="78" rx="10" fill="#16304f" stroke="#2c4f7a"/>
+          <text x="48" y="544" font-size="12" font-weight="600" fill="currentColor">Reactietellers</text>
+          <text x="48" y="564" font-size="11.5" fill="#a9c1e0">stuurt react + rx mee in</text>
+          <text x="48" y="581" font-size="11.5" fill="#a9c1e0">/matches (geen extra stream)</text>
 
           <!-- Firebase -->
-          <rect x="400" y="128" width="200" height="400" rx="18" fill="#132a47" stroke="#2c4f7a" stroke-width="1.5"/>
+          <rect x="400" y="128" width="200" height="500" rx="18" fill="#132a47" stroke="#2c4f7a" stroke-width="1.5"/>
           <text x="420" y="156" class="disp" font-size="16" fill="currentColor">FIREBASE</text>
           <text x="420" y="174" class="mono" font-size="11" fill="#a9c1e0">kwsc-matchtracker · europe-west1</text>
           <rect x="416" y="190" width="168" height="62" rx="10" fill="#16304f" stroke="#2c4f7a"/>
@@ -148,11 +152,16 @@
           <text x="428" y="402" class="mono" font-size="12" font-weight="600" fill="currentColor">/viewers/&lt;id&gt;/…</text>
           <text x="428" y="422" font-size="11.5" fill="#a9c1e0">per kijker één tijdstip,</text>
           <text x="428" y="439" font-size="11.5" fill="#a9c1e0">volledig anoniem</text>
-          <text x="500" y="490" text-anchor="middle" class="mono" font-size="11" fill="#a9c1e0">database.rules.json</text>
-          <text x="500" y="507" text-anchor="middle" font-size="11" fill="#a9c1e0">bewaakt wie wat mag</text>
+          <rect x="416" y="476" width="168" height="94" rx="10" fill="#16304f" stroke="#2c4f7a"/>
+          <text x="428" y="498" class="mono" font-size="12" font-weight="600" fill="currentColor">/reactions/&lt;id&gt;/…</text>
+          <text x="428" y="518" font-size="11.5" fill="#a9c1e0">per kijker per actie één</text>
+          <text x="428" y="535" font-size="11.5" fill="#a9c1e0">emoji-code; enkel acties</text>
+          <text x="428" y="552" font-size="11.5" fill="#a9c1e0">die de coach vrijgeeft</text>
+          <text x="500" y="595" text-anchor="middle" class="mono" font-size="11" fill="#a9c1e0">database.rules.json</text>
+          <text x="500" y="612" text-anchor="middle" font-size="11" fill="#a9c1e0">bewaakt wie wat mag</text>
 
           <!-- Ouders -->
-          <rect x="750" y="128" width="230" height="400" rx="18" fill="#132a47" stroke="#2c4f7a" stroke-width="1.5"/>
+          <rect x="750" y="128" width="230" height="500" rx="18" fill="#132a47" stroke="#2c4f7a" stroke-width="1.5"/>
           <text x="770" y="156" class="disp" font-size="16" fill="currentColor">OUDER-TELEFOONS</text>
           <text x="770" y="174" font-size="11.5" fill="#a9c1e0">lezen enkel mee</text>
           <rect x="766" y="190" width="198" height="78" rx="10" fill="#16304f" stroke="#2c4f7a"/>
@@ -166,6 +175,11 @@
           <rect x="766" y="370" width="198" height="62" rx="10" fill="#16304f" stroke="#2c4f7a"/>
           <text x="778" y="392" font-size="12" font-weight="600" fill="currentColor">Kijkerscode</text>
           <text x="778" y="412" font-size="11.5" fill="#a9c1e0">willekeurig, op het toestel</text>
+          <rect x="766" y="476" width="198" height="94" rx="10" fill="#16304f" stroke="#2c4f7a"/>
+          <text x="778" y="498" font-size="12" font-weight="600" fill="currentColor">Emoji-reacties 👏 🔥 ⚽</text>
+          <text x="778" y="518" font-size="11.5" fill="#a9c1e0">lang drukken op een eigen</text>
+          <text x="778" y="535" font-size="11.5" fill="#a9c1e0">goal, redding of mooie</text>
+          <text x="778" y="552" font-size="11.5" fill="#a9c1e0">actie; 6 snel + 24 via +</text>
 
           <!-- Pijlen coach ↔ Firebase -->
           <line x1="250" y1="221" x2="412" y2="221" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
@@ -185,13 +199,20 @@
           <text x="676" y="400" text-anchor="middle" font-size="11.5" fill="#a9c1e0">"ik kijk": tijdstip</text>
           <text x="676" y="430" text-anchor="middle" font-size="11.5" fill="#a9c1e0">elke 30 s</text>
 
+          <!-- Pijlen emoji-reacties -->
+          <line x1="762" y1="523" x2="600" y2="523" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+          <text x="676" y="513" text-anchor="middle" font-size="11.5" fill="#a9c1e0">emoji-code</text>
+          <text x="676" y="543" text-anchor="middle" font-size="11.5" fill="#a9c1e0">PUT / DELETE</text>
+          <line x1="412" y1="545" x2="250" y2="545" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+          <text x="326" y="535" text-anchor="middle" font-size="11.5" fill="#a9c1e0">haalt reacties</text>
+          <text x="326" y="565" text-anchor="middle" font-size="11.5" fill="#a9c1e0">elke 15 s op</text>
           <!-- Link delen -->
-          <path d="M135 528 V566 H865 V532" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a1)"/>
-          <rect x="370" y="554" width="260" height="24" rx="12" fill="#10213a"/>
-          <text x="500" y="571" text-anchor="middle" font-size="12" fill="currentColor">coach deelt de link via WhatsApp</text>
+          <path d="M135 628 V666 H865 V632" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a1)"/>
+          <rect x="370" y="654" width="260" height="24" rx="12" fill="#10213a"/>
+          <text x="500" y="671" text-anchor="middle" font-size="12" fill="currentColor">coach deelt de link via WhatsApp</text>
         </svg>
       </div>
-      <figcaption>Geel is de wedstrijd zelf: van coach naar Firebase en van daar naar elke ouder. Gestreept is het kijkerssignaal. Zonder live delen praat de coach-telefoon met niemand.</figcaption>
+      <figcaption>Blauw is de wedstrijd zelf: van coach naar Firebase en van daar naar elke ouder. Gestreept zijn het kijkerssignaal en de emoji-reacties: ouders schrijven enkel hun eigen tijdstip en hun eigen emoji (de regels laten enkel vaste codes toe, en enkel bij acties die de coach in <code>react</code> vrijgeeft). De coach-telefoon telt de reacties en stuurt ze in <code>rx</code> mee met de wedstrijd, zodat ouders geen extra verbinding nodig hebben. Zonder live delen praat de coach-telefoon met niemand.</figcaption>
     </figure>
   </section>
 
@@ -367,7 +388,7 @@
           <div><dt>Wedstrijd</dt><dd>Klok, score, actieknoppen per ploeg, opstelling op het veld, wissels, live delen.</dd></div>
           <div><dt>Verslag</dt><dd>Doelpunten en verloop, topscorers en assists, alle acties per periode, PDF.</dd></div>
           <div><dt>Mijn wedstrijden</dt><dd>De laatste 30 wedstrijden op dit toestel: verslag, PDF, live link, live wedstrijd verwijderen.</dd></div>
-          <div><dt>Ouderview (?volg=)</dt><dd>Live score en klok, goal-animatie, verloop, wie er op het veld staat, aantal kijkers.</dd></div>
+          <div><dt>Ouderview (?volg=)</dt><dd>Live score en klok, goal-animatie, verloop (nieuwste bovenaan), wie er op het veld staat (met keeper en kapitein), aantal kijkers, meldingen bij acties en emoji-reacties (lang drukken).</dd></div>
           <div><dt>Live voorbeeld (?volg=demo)</dt><dd>Fictieve wedstrijd in de echte ouderview, berekend uit de klok: elke 30 minuten een nieuwe ronde, zonder Firebase.</dd></div>
         </dl>
       </div>
@@ -380,7 +401,10 @@
           <div><dt>kwsc.opponents</dt><dd>Eerdere tegenstanders met hun kleur (max. 80).</dd></div>
           <div><dt>kwsc.auth</dt><dd>Anonieme Firebase-login van de coach.</dd></div>
           <div><dt>kwsc.published</dt><dd>Live wedstrijden die dit toestel gepubliceerd heeft.</dd></div>
-          <div><dt>kwsc.viewerId</dt><dd>Willekeurige kijkerscode van een ouder.</dd></div>
+          <div><dt>kwsc.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (ook gebruikt voor de emoji-reacties).</dd></div>
+          <div><dt>kwsc.rx · kwsc.rxHint</dt><dd>De eigen emoji-reacties per live wedstrijd en of de hint al gezien is.</dd></div>
+          <div><dt>kwsc.club · kwsc.theme</dt><dd>De onthouden club (trainer) en licht of donker thema.</dd></div>
+          <div><dt>kwsc.newsSeen · kwsc.newsSeenOuders</dt><dd>Laatst bekeken versie van Wat is er nieuw (trainer en ouders), voor het bolletje.</dd></div>
         </dl>
       </div>
       <div class="group">
@@ -390,7 +414,7 @@
           <div><dt>Azure Function (aanmelden)</dt><dd>Mailt aanmeldingen van clubs via Microsoft Graph vanuit matchtracker@ naar hello@bpitconsulting.be. Enkel mailen vanuit die ene mailbox (Exchange RBAC).</dd></div>
           <div><dt>DNS bpitconsulting.be</dt><dd>CNAME matchtracker → bertpinoy.github.io, plus een TXT-record dat het domein verifieert.</dd></div>
           <div><dt>Firebase Authentication</dt><dd>Anonieme login via REST (signUp en token vernieuwen), geen SDK.</dd></div>
-          <div><dt>Firebase Realtime Database</dt><dd>/matches en /viewers in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
+          <div><dt>Firebase Realtime Database</dt><dd>/matches, /viewers en /reactions in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
         </dl>
       </div>
       <div class="group">
