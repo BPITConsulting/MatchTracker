@@ -143,7 +143,9 @@ async function club(id){
     const el = document.querySelector('.gs-r[data-rx]'); el.scrollIntoView(); window.scrollBy(0, -90); await new Promise(r => setTimeout(r, 250));
     openRxBar(el); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-reacties.png', ['#rxbar', '.rx-lift'], { scroll: false, pad: 8 });
-  await evaluate(`closeRxBar();`);
+  await evaluate(`const id = document.querySelector('.rx-lift').dataset.rx; closeRxBar(); openRxGrid(id); await new Promise(r => setTimeout(r, 450));`);
+  await crop('N-meer-emoji.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));`);
   await evaluate(`window.scrollTo(0, 0); window.__b = {...window.__b, events: [...window.__b.events, {id: 'n1', type: 'save', team: 'us', player: '#1 Noah', period: 2, sec: 520, ts: Date.now()}]};
     applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 400));`);
   await crop('N-ouder-melding.png', ['#toast'], { scroll: false, pad: 0 });

@@ -24,7 +24,7 @@
         "$ev": {
           "$viewer": {
             ".write": "$viewer.length <= 24 && root.child('matches').child($id).child('react').child($ev).exists()",
-            ".validate": "newData.isString() && newData.val().matches(/^(clap|fire|ball|love|strong|wow)$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^(clap|fire|ball|love|strong|wow|hands|thumb|heart|yellow|green|blue|starry|lol|scream|mind|pray|hundred|star|cup|gold|glove|target|rocket|zap|lion|deal|phew|cool|eyes)$/)"
           }
         }
       }
