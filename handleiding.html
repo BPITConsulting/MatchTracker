@@ -255,9 +255,15 @@
   r.setProperty('--accent', c.color); r.setProperty('--on-accent', c.on);
   document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = c.logo; i.alt = c.name; });
   document.querySelectorAll('.club-name').forEach(function(e){ e.textContent = c.name; });
-  document.title = 'Handleiding – ' + c.name + ' Match Tracker';
+  var demoClub = id === 'neutraal' || id === 'matchtracker';   // geopend vanaf de homepagina (voorbeeldclub)
+  document.title = demoClub ? 'Handleiding – Match Tracker' : 'Handleiding – ' + c.name + ' Match Tracker';
   // club uit de link onthouden (zoals de app), ook als het de standaardclub is
-  if (new URLSearchParams(location.search).get('club')){ try { localStorage.setItem(CLUB_KEY, id); } catch (e) {} }
+  // (behalve de voorbeeldclubs van de homepagina en de schermafbeeldingen)
+  if (new URLSearchParams(location.search).get('club') && id !== 'neutraal' && id !== 'matchtracker'){ try { localStorage.setItem(CLUB_KEY, id); } catch (e) {} }
+  // vanaf de homepagina: "Terug" gaat terug naar de homepagina, niet naar een app in de voorbeeldclub
+  if (demoClub) document.querySelectorAll('a.back').forEach(function(a){
+    a.href = 'home.html'; var t = a.lastChild; if (t && t.nodeType === 3) t.textContent = 'Terug naar de homepagina';
+  });
   // club altijd meegeven in de links naar de app
   document.querySelectorAll('a[href^="index.html"]').forEach(function(a){
     a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') < 0 ? '?' : '&') + 'club=' + id;

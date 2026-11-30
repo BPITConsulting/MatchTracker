@@ -15,8 +15,15 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BASE = (process.argv[2] || 'http://localhost:5173').replace(/\/$/, '');
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'screenshots');
+// opties: [basisadres] [--club <id>] [--out <map>]
+//   --club  club voor de schermen (standaard 'neutraal', grijs)
+//   --out   alles in deze map i.p.v. docs/screenshots, docs/tutorial en docs/handleiding (bv. voor de homepagina)
+const ARGS = process.argv.slice(2), opt = k => { const i = ARGS.indexOf(k); return i >= 0 ? ARGS[i + 1] : null; };
+const BASE = (ARGS.find(a => /^https?:/.test(a)) || 'http://localhost:5173').replace(/\/$/, '');
+const CLUB = opt('--club') || 'neutraal';
+const OUTROOT = opt('--out');
+const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+const OUT = OUTROOT || join(DOCS, 'screenshots');
 const PORT = 9333;
 const BROWSERS = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -74,7 +81,7 @@ const DEMO = `
 const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
 
 // ---- tutorial: extra schermen + tikposities (docs/tutorial/) ----
-const TUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'tutorial');
+const TUT = OUTROOT ? join(OUTROOT, 'tutorial') : join(DOCS, 'tutorial');
 mkdirSync(TUT, { recursive: true });
 const taps = {};
 async function tap(name, selector){   // middelpunt van een element in schermpixels (×2) bewaren voor de tutorial
@@ -82,7 +89,7 @@ async function tap(name, selector){   // middelpunt van een element in schermpix
   if (p) (taps[name] = taps[name] || []).push(p);
 }
 // ---- uitsnedes voor de handleiding (docs/handleiding/): enkel het relevante stuk van het scherm ----
-const HAND = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'handleiding');
+const HAND = OUTROOT ? join(OUTROOT, 'handleiding') : join(DOCS, 'handleiding');
 mkdirSync(HAND, { recursive: true });
 async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {}){
   const r = await evaluate(`
@@ -111,7 +118,7 @@ try {
   // 1. instellen
   await go(`${BASE}/index.html`);
   await evaluate(`localStorage.clear();`);
-  await go(`${BASE}/index.html?club=neutraal`);
+  await go(`${BASE}/index.html?club=${CLUB}`);
   await evaluate(DEMO + `window.scrollTo(0, 0);`);
   await shot('01-instellen.png');
   await tap('T01-instellen.png', '#s-opponent'); await tap('T01-instellen.png', '#s-kickoff');
@@ -216,7 +223,7 @@ try {
 
   // ouderview (zonder Firebase: data rechtstreeks)
   // ?volg=demo start het live voorbeeld zonder Firebase; we vervangen de demo-stand door onze eigen wedstrijd
-  await go(`${BASE}/index.html?volg=demo&club=neutraal`);
+  await go(`${BASE}/index.html?volg=demo&club=${CLUB}`);
   await evaluate(`
     const body = ${JSON.stringify(body)};
     demoState = () => { viewerCount = 9; return {...body, updated: Date.now()}; };
@@ -237,7 +244,7 @@ try {
   await crop('H08-verloop.png', ['#w-scorers .gs-chrono']);
 
   // handleiding
-  await go(`${BASE}/handleiding.html?club=neutraal`);
+  await go(`${BASE}/handleiding.html?club=${CLUB}`);
   await shot('11-handleiding.png');
 
   writeFileSync(join(TUT, 'taps.json'), JSON.stringify(taps, null, 1)); console.log('✔ tutorial/taps.json');

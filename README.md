@@ -43,6 +43,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 | Bestand | Wat het is |
 |---|---|
+| `home.html` | **Homepagina** voor bezoekers van matchtracker.bpitconsulting.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Schermen in de blauwe Match Tracker-stijl (`docs/home/`). |
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `aanmelden.html` | Aanmeldpagina voor clubs (contactgegevens, club, website). Verstuurt via een Azure Function (code en stappenplan in de privé-repo `MatchTracker-admin`); zolang die niet gekoppeld is, opent een ingevulde mail. Gelinkt onderaan alle pagina's (*Club aanmelden*). |
 | `privacy.html` | Privacyverklaring (wat staat waar, live delen, kijkers, hosting, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
@@ -62,6 +63,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/logo-v2.html` | Mockup v2: concept A (vier kwarten rond een bal) in de kleuren van B (nachtblauw), in vier varianten. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
+| `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --out <map>`). |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
@@ -201,9 +203,18 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v63` → `v64`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v64` → `v65`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
+
+### Homepagina of app?
+
+Wie naar <https://matchtracker.bpitconsulting.be> surft, krijgt de homepagina (`home.html`), tenzij:
+- de link een clubcode (`?club=`), een live link (`?volg=`) of `?app` bevat;
+- de app vanaf het beginscherm start;
+- of deze telefoon de app al gebruikte (een wedstrijd of een onthouden club).
+
+In al die gevallen opent gewoon de app. De homepagina gebruikt de blauwe voorbeeldclub `matchtracker` voor het live voorbeeld; de handleiding opent ze in het neutrale thema (`?club=neutraal`). Die twee voorbeeldclubs worden nooit op de telefoon van een bezoeker onthouden.
 
 ### Andere clubs
 

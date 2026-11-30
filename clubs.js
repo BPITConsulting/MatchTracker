@@ -8,6 +8,8 @@ var CLUBS = {
   kwsclauwe: {name:'KWSC Lauwe',   short:'KWSC Lauwe',   team:'KWSC Lauwe',   logo:'clubs/kwsclauwe/logo.png',    color:'#ffd400', on:'#111111', pdf:'#e0b400', pdfDark:'#7a6400'},
   kfcheist:  {name:'KFC Heist',    short:'KFC Heist',    team:'KFC Heist',    logo:'clubs/kfcheist/logo.png',     color:'#12a150', on:'#ffffff', pdf:'#12a150', pdfDark:'#0b5a2e'},
   voorbeeld: {name:'VV Voorbeeld', short:'VV Voorbeeld', team:'VV Voorbeeld', logo:'clubs/voorbeeld/logo.png',    color:'#4fa3ff', on:'#0b1a2e', pdf:'#1e63d6', pdfDark:'#123c7a'},
+  // Match Tracker-stijl (blauw, generiek logo): schermen en live voorbeeld op de homepagina
+  matchtracker: {name:'Onze club', short:'Match Tracker', team:'Onze club', logo:'brand/icon-512.png',        color:'#4fa3ff', on:'#0b1a2e', pdf:'#1e63d6', pdfDark:'#123c7a'},
   // neutrale fictieve club voor de schermafbeeldingen in de handleiding, de README en de video-uitleg
   neutraal:  {name:'Onze club',    short:'Onze club',    team:'Onze club',    logo:'clubs/neutraal/logo.svg',     color:'#d9dde3', on:'#111111', pdf:'#6b7280', pdfDark:'#374151'},
 };

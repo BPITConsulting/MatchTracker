@@ -16,6 +16,16 @@
 <meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
+<script>
+/* Homepagina: wie zonder clublink (?club=), live link (?volg=) of ?app naar het adres surft, de app nog nooit gebruikte
+   (geen wedstrijd, geen onthouden club) en ze niet vanaf het beginscherm opent, krijgt home.html te zien. Trainers, ouders en gepinde apps komen gewoon in de app. */
+(function(){
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  // trainer: heeft al een wedstrijd op dit toestel of ooit een clublink geopend (onthouden club)
+  var used = false; try { used = !!(localStorage.getItem('kwsc.match.v2') || localStorage.getItem('kwsc.club')); } catch (e) {}
+  if (!/[?&](club|volg|app)(=|&|$)/.test(location.search) && !standalone && !used) location.replace('home.html');
+})();
+</script>
 <script src="clubs.js"></script>
 <script>
 /* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
@@ -610,7 +620,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v63';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v64';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -2405,7 +2415,10 @@ function demoState(now){
     events: demoCache.ev.filter(e => e.ts <= now)};
 }
 function startDemo(){
-  $('#w-demo').hidden = false; watchConnected = true;
+  // ?embed: ingebed in de homepagina (in een telefoon): zonder demomelding, sluitknop en voettekst
+  const embed = new URLSearchParams(location.search).has('embed');
+  $('#w-demo').hidden = embed; watchConnected = true;
+  if (embed){ $('#w-close').style.display = 'none'; $$('#v-watch .legal').forEach(e => e.style.display = 'none'); }
   $('#w-demo-share').addEventListener('click', e => {
     e.preventDefault();
     const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo&club=${CLUB.id}`;
