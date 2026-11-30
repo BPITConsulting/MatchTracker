@@ -68,7 +68,9 @@
   .free{display:inline-flex;align-items:center;gap:8px;background:rgba(91,211,138,.14);border:1px solid rgba(91,211,138,.5);color:#bff2d3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin:0 0 16px}
   .free b{color:var(--ok);font-size:15px;letter-spacing:.06em}
   .ico{width:24px;height:24px;color:#c9d6e8;flex:none}
-  .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .gets{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
+  @media (min-width:600px){ .gets{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:900px){ .gets{grid-template-columns:repeat(3,1fr)} }   /* 6 blokjes: 3 × 2 op een pc */
   .gets li{display:flex;gap:12px;align-items:flex-start;background:#0f2742;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .gets .tile{flex:none;width:40px;height:40px;border-radius:11px;background:#0b1e35;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
   .gets b{display:block;font-size:15px} .gets span{color:var(--muted);font-size:14px}
