@@ -1,6 +1,7 @@
 // Snelle test van de aanmeldlogica zonder Azure of Microsoft 365: node api/test.mjs
 import assert from 'node:assert/strict';
-import { validate, buildMail, sendMail, rateLimiter } from './src/lib.js';
+import { validate, buildMail, buildConfirmation, sendMail, rateLimiter } from './src/lib.js';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const ok = { name: 'Jan Voorbeeld', email: 'Jan@Voorbeeld.be', club: 'VV Voorbeeld', website: 'www.vvvoorbeeld.be', consent: true, opened: 0 };
 
@@ -37,4 +38,14 @@ await sendMail(mail, { tenantId: 't', clientId: 'c', clientSecret: 's', sender: 
 assert.match(calls[1].url, /\/users\/matchtracker%40bpitconsulting\.be\/sendMail$/);
 assert.equal(calls[1].opts.headers.Authorization, 'Bearer tok');
 await assert.rejects(sendMail(mail, { tenantId: 't', clientId: 'c', clientSecret: 's', sender: 'x' }, async u => u.includes('oauth2') ? new Response('{}', { status: 401 }) : null));
+// bevestiging voor de aanvrager
+const logo = readFileSync(new URL('./src/assets/logo.png', import.meta.url)).toString('base64');
+const conf = buildConfirmation(validate({ ...ok, name: 'Jan <b>Voorbeeld</b>', club: 'VV <i>Voorbeeld</i>' }).data, { replyTo: 'hello@bpitconsulting.be', logoBase64: logo });
+assert.equal(conf.message.toRecipients[0].emailAddress.address, 'jan@voorbeeld.be');
+assert.equal(conf.message.replyTo[0].emailAddress.address, 'hello@bpitconsulting.be');
+assert.ok(conf.message.body.content.includes('cid:logo')); assert.equal(conf.message.attachments[0].contentId, 'logo'); assert.equal(conf.message.attachments[0].isInline, true);
+assert.ok(!conf.message.body.content.includes('<b>Voorbeeld</b>') && !conf.message.body.content.includes('<i>Voorbeeld</i>'));
+assert.ok(conf.message.body.content.includes('Bedankt, Jan!'));
+// voorbeeld om in een browser te bekijken (logo als data-URL i.p.v. bijlage)
+if (process.argv[2]) writeFileSync(process.argv[2], conf.message.body.content.replace('cid:logo', 'data:image/png;base64,' + logo));
 console.log('✔ alle tests geslaagd');

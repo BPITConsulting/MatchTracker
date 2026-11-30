@@ -1,12 +1,17 @@
 // Azure Function (Node.js, programmamodel v4): POST /api/aanmelden
 // Ontvangt een aanmelding van aanmelden.html en mailt ze via Microsoft Graph vanuit de gedeelde mailbox
-// (MAIL_SENDER, bv. matchtracker@bpitconsulting.be) naar MAIL_RECIPIENT (bv. hello@bpitconsulting.be).
+// (MAIL_SENDER, bv. matchtracker@bpitconsulting.be) naar MAIL_RECIPIENT (bv. hello@bpitconsulting.be),
+// en stuurt de aanvrager een bevestiging in de stijl van de Match Tracker.
 // Instellingen (app settings): TENANT_ID, CLIENT_ID, CLIENT_SECRET, MAIL_SENDER, MAIL_RECIPIENT, ALLOWED_ORIGINS.
 import { app } from '@azure/functions';
-import { validate, buildMail, sendMail, rateLimiter } from '../lib.js';
+import { readFileSync } from 'node:fs';
+import { validate, buildMail, buildConfirmation, sendMail, rateLimiter } from '../lib.js';
 
 const allowed = (process.env.ALLOWED_ORIGINS || 'https://matchtracker.bpitconsulting.be').split(',').map(s => s.trim()).filter(Boolean);
-const limit = rateLimiter(5, 60 * 60 * 1000);   // max. 5 aanmeldingen per uur per IP-adres
+const limit = rateLimiter(5, 60 * 60 * 1000);                 // max. 5 aanmeldingen per uur per IP-adres
+const confirmCap = rateLimiter(50, 24 * 60 * 60 * 1000);      // max. 50 bevestigingen per dag (tegen misbruik als mailrelais)
+let logo = '';
+try { logo = readFileSync(new URL('../assets/logo.png', import.meta.url)).toString('base64'); } catch {}
 
 app.http('aanmelden', {
   methods: ['POST'],
@@ -31,10 +36,18 @@ app.http('aanmelden', {
     try {
       await sendMail(buildMail(v.data, cfg), cfg);
       context.log(`Aanmelding verstuurd voor club "${v.data.club}"`);
-      return json(200, { ok: true });
     } catch (e) {
       context.error('Versturen mislukt', e.message);
       return json(502, { error: 'De aanmelding kon niet verstuurd worden' });
     }
+    // bevestiging voor de aanvrager; lukt die niet, dan is de aanmelding zelf toch binnen
+    let confirmed = false;
+    if (confirmCap('all')){
+      try {
+        await sendMail(buildConfirmation(v.data, { replyTo: cfg.recipient, logoBase64: logo }), cfg);
+        confirmed = true;
+      } catch (e) { context.warn('Bevestiging niet verstuurd', e.message); }
+    } else context.warn('Dagmaximum bevestigingen bereikt');
+    return json(200, { ok: true, confirmed });
   },
 });

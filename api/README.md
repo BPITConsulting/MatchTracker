@@ -1,6 +1,6 @@
 # Aanmeldpagina: mail via Microsoft 365 (Azure Function)
 
-De pagina [`aanmelden.html`](../aanmelden.html) stuurt een aanmelding naar deze Azure Function. De Function mailt ze via **Microsoft Graph** vanuit de gedeelde mailbox **matchtracker@bpitconsulting.be** naar **hello@bpitconsulting.be**, met het adres van de aanvrager als *Antwoorden aan*.
+De pagina [`aanmelden.html`](../aanmelden.html) stuurt een aanmelding naar deze Azure Function. De Function mailt ze via **Microsoft Graph** vanuit de gedeelde mailbox **matchtracker@bpitconsulting.be** naar **hello@bpitconsulting.be**, met het adres van de aanvrager als *Antwoorden aan*. Daarna krijgt de aanvrager een **bevestiging** in de Match Tracker-stijl (generiek logo als inline afbeelding uit `src/assets/logo.png`, *Antwoorden aan* hello@). Lukt die bevestiging niet, dan is de aanmelding zelf toch binnen.
 
 ```
 aanmelden.html ──POST /api/aanmelden──► Azure Function ──Graph sendMail──► matchtracker@ → hello@
@@ -15,7 +15,8 @@ Zolang `API_URL` in `aanmelden.html` leeg is (of als versturen mislukt), opent d
 |---|---|
 | `src/functions/aanmelden.js` | De Function: herkomst controleren, rem per IP-adres, nakijken, mailen. |
 | `src/lib.js` | De logica (nakijken, mail opbouwen, token + sendMail), zonder Azure-afhankelijkheden. |
-| `test.mjs` | Test van de logica met nagebootste Microsoft-diensten: `node api/test.mjs`. |
+| `src/assets/logo.png` | Generiek logo (kopie van `brand/icon-192.png`) voor de bevestigingsmail. |
+| `test.mjs` | Test van de logica met nagebootste Microsoft-diensten: `node api/test.mjs`. Met een bestandsnaam erachter (`node api/test.mjs voorbeeld.html`) bewaart hij ook een voorbeeld van de bevestigingsmail. |
 | `local.settings.example.json` | Voorbeeld van de instellingen om lokaal te draaien (kopieer naar `local.settings.json`, die niet in git komt). |
 
 ## Beveiliging
@@ -25,6 +26,7 @@ Zolang `API_URL` in `aanmelden.html` leeg is (of als versturen mislukt), opent d
 - **Enkel de eigen website** mag aanvragen sturen (CORS + controle van `Origin`).
 - **Spam**: een verborgen lokveld, een minimum invultijd (3 s) en max. 5 aanvragen per uur per IP-adres.
 - **Invoer** wordt afgekapt en ontsmet; de mail bevat enkel platte tekst.
+- **Bevestiging naar de aanvrager**: vaste tekst (enkel naam en club worden overgenomen), en max. 50 per dag, zodat het formulier niet als mailrelais misbruikt kan worden.
 
 ## Eenmalig instellen
 
