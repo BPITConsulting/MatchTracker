@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – aanmeldpagina v2</title>
+<style>
+  :root{--bg:#0b1626;--card:#16304f;--line:#2c4f7a;--text:#f6f8fb;--muted:#a9c1e0;--accent:#4fa3ff;--on-accent:#0b1a2e;--ok:#5bd38a;--navy:#10213a}
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--accent)}
+  .intro{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+  .intro h1{margin:0 0 6px;font-size:24px} .intro p{margin:0 0 6px;color:#a6a6a6;max-width:860px}
+  .intro a{color:#ffd400}
+  .frame{max-width:1100px;margin:18px auto 40px;border:1px solid #2a2f38;border-radius:18px;overflow:hidden;background:var(--navy)}
+  @media (max-width:1132px){ .frame{margin-left:16px;margin-right:16px} }
+
+  .nav{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+  .logo img{width:36px;height:36px;border-radius:9px}
+  .sp{flex:1}
+  .lnk{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px}
+  .navbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none;background:var(--accent);color:var(--on-accent)}
+  main{max-width:640px;margin:0 auto;padding:30px 20px 36px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1.t{font-size:38px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.5px}
+  .lead{margin:0 0 16px;font-size:17px;color:#e6edf6}
+  .free{display:inline-flex;align-items:center;gap:8px;background:rgba(91,211,138,.14);border:1px solid rgba(91,211,138,.5);color:#bff2d3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin:0 0 16px}
+  .free b{color:var(--ok);font-size:15px;letter-spacing:.06em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  h2.c{margin:0 0 10px;font-size:19px}
+
+  /* sobere lijn-iconen, zelfde stijl als in de app: 24×24, lijn 1.8, één kleur */
+  .ico{width:24px;height:24px;color:#c9d6e8;flex:none}
+  .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .gets li{display:flex;gap:12px;align-items:flex-start;background:#0f2742;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .gets .tile{flex:none;width:40px;height:40px;border-radius:11px;background:#0b1e35;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .gets b{display:block;font-size:15px} .gets span{color:var(--muted);font-size:14px}
+
+  .freebox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(91,211,138,.12),rgba(79,163,255,.10));border:1px solid rgba(91,211,138,.45);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  .freebox .big{font-size:15px;font-weight:900;color:var(--ok);letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center}
+  .freebox .big strong{display:block;font-size:30px;letter-spacing:0}
+  .freebox ul{margin:0;padding-left:18px;color:#dbe5f1;font-size:14.5px} .freebox li{margin:2px 0}
+  .steps{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none;counter-reset:s}
+  .steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+  label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+  .inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:48px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:17px;margin-top:6px}
+  .fine{text-align:center;color:var(--muted);font-size:13.5px;margin-top:8px}
+  @media (max-width:760px){ h1.t{font-size:30px} }
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;color:#a6a6a6;font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend .ico{width:20px;height:20px;color:#b4b4b4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- eigen link in clubstijl: schild met ster -->
+    <symbol id="g-club" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 4.5 5.5v6c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5v-6z"/><path d="m12 8.3 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></g></symbol>
+    <!-- app op het beginscherm: telefoon met icoontjes -->
+    <symbol id="g-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.2 7h1.6v1.6H9.2zM13.2 7h1.6v1.6h-1.6zM9.2 11h1.6v1.6H9.2zM13.2 11h1.6v1.6h-1.6z"/><path d="M10.5 18.5h3"/></g></symbol>
+    <!-- alle ploegen: drie personen -->
+    <symbol id="g-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3"/><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="5.5" cy="10" r="2.2"/><path d="M2.5 17.5a3.6 3.6 0 0 1 4-3.4"/><circle cx="18.5" cy="10" r="2.2"/><path d="M21.5 17.5a3.6 3.6 0 0 0-4-3.4"/></g></symbol>
+    <!-- live voor de ouders: zelfde als het live-icoon in de app -->
+    <symbol id="g-live" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></g></symbol>
+    <!-- verslag: zelfde als het verslag-icoon in de app -->
+    <symbol id="g-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12v18H6z"/><path d="M9.5 17v-3M12 17v-7M14.5 17v-5"/></g></symbol>
+    <!-- welkomstmail en hulp: envelop -->
+    <symbol id="g-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="intro">
+  <h1>Aanmeldpagina – v2 (variant A)</h1>
+  <p>Nu met "gratis tijdens de opstart" en sobere lijn-iconen in dezelfde stijl als de app (24 × 24, dunne lijn, één kleur). Twee iconen komen rechtstreeks uit de app: <i>live</i> en <i>verslag</i>. Vorige versie: <a href="aanmelden.html">twee voorstellen</a>.</p>
+  <div class="legend">
+    <span><svg class="ico"><use href="#g-club"/></svg>clubstijl</span><span><svg class="ico"><use href="#g-home"/></svg>beginscherm</span><span><svg class="ico"><use href="#g-team"/></svg>alle ploegen</span>
+    <span><svg class="ico"><use href="#g-live"/></svg>live</span><span><svg class="ico"><use href="#g-report"/></svg>verslag</span><span><svg class="ico"><use href="#g-mail"/></svg>welkomstmail</span>
+  </div>
+</div>
+
+<div class="frame">
+  <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span><a class="lnk" href="#">Handleiding</a><a class="navbtn" href="#">▶ Video</a></div>
+  <main>
+    <div class="eyebrow">Club aanmelden</div>
+    <h1 class="t">Je club in de Match Tracker</h1>
+    <div class="free"><b>GRATIS</b> tijdens de opstart</div>
+    <p class="lead">Meld je club aan en je trainers kunnen meteen aan de slag, in jullie eigen clubkleuren.</p>
+
+    <div class="card">
+      <h2 class="c">Wat je club krijgt</h2>
+      <ul class="gets">
+        <li><span class="tile"><svg class="ico"><use href="#g-club"/></svg></span><div><b>Eigen link in clubstijl</b><span>Clubnaam, logo en kleuren in de app, het verslag en de handleiding.</span></div></li>
+        <li><span class="tile"><svg class="ico"><use href="#g-home"/></svg></span><div><b>App op het beginscherm</b><span>Met het clubicoon, zonder app-store. Werkt ook offline langs het veld.</span></div></li>
+        <li><span class="tile"><svg class="ico"><use href="#g-team"/></svg></span><div><b>Voor alle ploegen</b><span>Elke trainer van elke ploeg gebruikt dezelfde link.</span></div></li>
+        <li><span class="tile"><svg class="ico"><use href="#g-live"/></svg></span><div><b>Live voor de ouders</b><span>Een link in de groepschat: score, klok en GOAL-animatie. Zonder account.</span></div></li>
+        <li><span class="tile"><svg class="ico"><use href="#g-report"/></svg></span><div><b>Verslag na elke match</b><span>PDF met verloop, doelpuntenmakers en assists, in clubkleuren.</span></div></li>
+        <li><span class="tile"><svg class="ico"><use href="#g-mail"/></svg></span><div><b>Welkomstmail en hulp</b><span>Je link, de video-uitleg en de handleiding. Vragen? Gewoon mailen.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="freebox"><div class="big"><strong>€ 0</strong>tijdens de opstart</div>
+      <ul><li>Geen kosten voor de club tijdens de opstart</li><li>Ook gratis voor de ouders: geen app, geen account</li><li>Geen reclame, geen verkoop van gegevens</li></ul></div>
+
+    <h2 class="c" style="margin-top:22px">Zo gaat het</h2>
+    <ol class="steps"><li><span>Je vult het formulier in (1 minuut).</span></li><li><span>We zetten naam, logo en kleuren van je club klaar.</span></li><li><span>Je krijgt een mail met jullie eigen link om met de trainers te delen.</span></li></ol>
+
+    <div class="card"><h2 class="c">Contactgegevens</h2><label>Naam</label><div class="inp"></div><label>E-mailadres</label><div class="inp"></div><label>Telefoon (optioneel)</label><div class="inp"></div></div>
+    <div class="card"><h2 class="c">Club</h2><label>Naam van de club</label><div class="inp"></div><label>Website van de club</label><div class="inp"></div></div>
+    <div class="btn">Club aanmelden</div>
+    <div class="fine">Gratis tijdens de opstart. Je zit nergens aan vast: we nemen eerst contact op.</div>
+  </main>
+</div>
+</body>
+</html>
