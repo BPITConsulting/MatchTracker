@@ -123,6 +123,10 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - *Club aanmelden* (`aanmelden.html`): wat de club krijgt, gratis tijdens de opstart, en een formulier dat via een Azure Function mailt (code in de privé-repo `MatchTracker-admin`).
 - Homepagina, privacy, aanmelden en de handleiding vanaf de homepagina hebben dezelfde nachtblauwe Match Tracker-stijl; het generieke logo staat in `brand/`.
 
+**Licht of donker thema**
+- Zon/maan-icoon op het instellingenscherm (naast *Mijn wedstrijden*), op het wedstrijdscherm (naast live delen) en op de live pagina van de ouders. Standaard donker; de keuze wordt per toestel onthouden (`kwsc.theme`).
+- In licht houden knoppen en vlakken de clubkleur; tekst in de clubkleur gebruikt de donkere variant uit `clubs.js` (`pdfDark`), en ploegkleuren als tekst worden donkerder gemengd. De ingebedde demo op de homepagina blijft donker.
+
 **Live link voor ouders**
 - Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>&club=<club>`), te delen via WhatsApp, Signal, Messenger, Telegram, sms, Teams, een club-app of e-mail. Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
 - **Live voorbeeld** (`?volg=demo`, ook via de handleiding en ingebed in de homepagina met `&embed`): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchtracker.bpitconsulting.be/?volg=demo
@@ -213,7 +217,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v72` → `v73`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v73` → `v74`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 

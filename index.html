@@ -28,6 +28,10 @@
 </script>
 <script src="clubs.js"></script>
 <script>
+/* Licht of donker thema (standaard donker), per toestel onthouden; de ingebedde demo op de homepagina blijft donker. */
+try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<script>
 /* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
    (pas achteraf wisselen is te laat: dan pint de telefoon soms index.html zonder ?club=). */
 (function(){
@@ -43,6 +47,7 @@
     --bg:#0a0a0a; --card:#161616; --card2:#222; --line:#2e2e2e;
     --text:#f6f6f6; --muted:#a6a6a6; --accent:#ffd400; --on-accent:#111; --warn:#ff9f1a; --danger:#ff5a5f;
     --us:#ffd400; --them:#9ca3af; --team:var(--us); --accent-rgb:255,212,0;
+    --accent-text:var(--accent); --icon:#b4b4b4; --tk:100%;   /* tekst in clubkleur, iconen, mengfactor voor ploegkleur als tekst */
     --r:16px;
     --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   }
@@ -56,8 +61,8 @@
   .brand{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
   .brand img{width:58px;height:58px}
   .brand b{display:block;font-size:22px;letter-spacing:.02em}
-  .brand span{color:var(--accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 10px;font-weight:800}
+  .brand span{color:var(--accent-text);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text);margin:0 0 10px;font-weight:800}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
   label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
   label.f:first-of-type{margin-top:0}
@@ -94,7 +99,7 @@
   .num b{font-size:22px;line-height:1;color:var(--muted)}
   .num span{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
   .num.has{border-color:var(--accent);background:rgba(var(--accent-rgb),.10)}
-  .num.has b{color:var(--accent)}
+  .num.has b{color:var(--accent-text)}
   .num.add b{font-size:26px}
 
   /* ---------- LIVE ---------- */
@@ -103,10 +108,10 @@
   .legal{text-align:center;font-size:12.5px;color:var(--muted);margin:18px 0 4px}
   .legal a{color:var(--muted)}
   .demo-note[hidden]{display:none}   /* anders wint display:flex van het hidden-attribuut */
-  .demo-note b{color:var(--accent)}
+  .demo-note b{color:var(--accent-text)}
   .demo-note a{color:var(--text);font-weight:700}
   .pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
-  .pill.live{border-color:var(--accent);color:var(--accent)}
+  .pill.live{border-color:var(--accent);color:var(--accent-text)}
   .pill.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 6px rgba(255,59,48,.7);margin-right:7px;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.25}}
   .iconbtn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px;flex:none}
@@ -123,14 +128,14 @@
   .opp-sug .it{display:flex;align-items:center;gap:6px;padding:0 4px 0 12px;min-height:46px;border-top:1px solid var(--line)}
   .opp-sug .pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);text-align:left;font:inherit;padding:10px 0;cursor:pointer}
   .opp-sug .pick span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .opp-sug .pick b{color:var(--accent);font-weight:800}
+  .opp-sug .pick b{color:var(--accent-text);font-weight:800}
   .opp-sug .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #555}
   .opp-sug .del{flex:none;width:40px;height:40px;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
   .sw{width:40px;height:40px;border-radius:50%;border:2px solid #555;flex:none}
   .sw.on{outline:3px solid var(--accent);outline-offset:3px}
   .sw.custom{position:relative;overflow:hidden;cursor:pointer}
   .sw.custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
-  .tname.us{color:var(--accent)}
+  .tname.us{color:var(--accent-text)}
   .goals{font-size:56px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1}
   .goals span{color:var(--muted);margin:0 6px;font-weight:600}
   .clock{margin-top:12px;text-align:center;padding:8px 0 4px;border-radius:16px;background:rgba(0,0,0,.35);border:1px dashed transparent}
@@ -155,7 +160,7 @@
         background:color-mix(in srgb,var(--team) 7%,var(--card));border:1px solid color-mix(in srgb,var(--team) 35%,var(--line));margin-bottom:14px}
   .ev{aspect-ratio:1/1;min-height:72px;border-radius:14px;background:var(--bg);border:1px solid var(--line);
       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:700;line-height:1.1;text-align:center;padding:4px}
-  .ico{width:22px;height:22px;flex:none;color:#b4b4b4;vertical-align:-4px}
+  .ico{width:22px;height:22px;flex:none;color:var(--icon);vertical-align:-4px}
   .ev .ico{width:28px;height:28px}
   /* overige symbolen in knoppen, menu's en labels */
   .btn .ico,.seg .ico{width:20px;height:20px}
@@ -226,7 +231,7 @@
   .hm-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:var(--card2);color:var(--muted);white-space:nowrap}
   .hm-chip.live{color:#4caf6a;border-color:rgba(76,175,106,.5);background:rgba(76,175,106,.12)}
   .hm-chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#4caf6a}
-  .hm-chip.busy{color:var(--accent);border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.1)}
+  .hm-chip.busy{color:var(--accent-text);border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.1)}
   .hm-r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
   .hm-teams div{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;line-height:1.5;min-width:0}
   .hm-teams i{width:9px;height:9px;border-radius:50%;flex:none}
@@ -253,7 +258,7 @@
   .gs-team i{width:9px;height:9px;border-radius:50%;display:inline-block}
   .gs-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
   .gs-team + .gs-row{border-top:0}
-  .gs-num{display:inline-block;min-width:26px;color:var(--accent);font-weight:800}
+  .gs-num{display:inline-block;min-width:26px;color:var(--accent-text);font-weight:800}
   .gs-stats{display:flex;gap:6px;flex:none}
   .gs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:800;font-size:13.5px}
   .gs-badge .ico{width:15px;height:15px}
@@ -289,11 +294,11 @@
   .sheet-x .ico{width:20px;height:20px;color:var(--text)}
   .sheet-x:active{background:#333}
   .sheet .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
-  .sheet .q{font-size:17px;font-weight:800;margin:4px 0 10px;color:var(--accent)}
+  .sheet .q{font-size:17px;font-weight:800;margin:4px 0 10px;color:var(--accent-text)}
   .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .pcard{min-height:76px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;
          align-items:center;justify-content:center;padding:6px 4px;min-width:0}
-  .pcard b{font-size:26px;line-height:1;color:var(--accent);font-weight:900}
+  .pcard b{font-size:26px;line-height:1;color:var(--accent-text);font-weight:900}
   .pcard span{font-size:13px;font-weight:700;margin-top:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pcard:active{background:rgba(var(--accent-rgb),.18);border-color:var(--accent)}
   .pcard.on{background:var(--accent);border-color:var(--accent)}
@@ -304,7 +309,7 @@
   #l-field .ico,#w-field .small .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px}
   .fchips{display:flex;flex-wrap:wrap;gap:6px}
   .fchip{padding:7px 10px;border-radius:10px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.5);font-weight:700;font-size:14px}
-  .fchip b{color:var(--accent);margin-right:5px}
+  .fchip b{color:var(--accent-text);margin-right:5px}
   .fchip .yc .ico{margin:0 0 0 5px;width:13px;height:13px;vertical-align:-2px}
   .fchip.gk{background:rgba(46,158,79,.18);border-color:#2e9e4f}
   .pcard{position:relative}
@@ -332,6 +337,23 @@
   .toast span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toast button{flex:none}
   .toast button{color:#111;font-weight:900;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.12)}
+
+  /* ---------- licht thema ---------- */
+  html[data-theme=light]{--bg:#f3f5f8;--card:#ffffff;--card2:#eef1f5;--line:#d6dde6;--text:#141a22;--muted:#5d6b7c;--icon:#5d6b7c;--tk:58%;color-scheme:light}
+  html[data-theme=light] input[type=date],html[data-theme=light] input[type=time]{color-scheme:light}
+  html[data-theme=light] .board{background:linear-gradient(180deg,#ffffff,#f0f3f7)}
+  html[data-theme=light] .clock{background:var(--card2)}
+  html[data-theme=light] .bar{background:var(--line)}
+  html[data-theme=light] .tname .crest.opp{background:#e4e8ee;border-color:#b8c1cc;color:#5d6b7c}
+  html[data-theme=light] .opp-sug{box-shadow:0 12px 30px rgba(16,33,58,.16)}
+  html[data-theme=light] .opp-sug .dot,html[data-theme=light] .sw{border-color:#b8c1cc}
+  html[data-theme=light] .banner{background:#fff3e0;border-color:#f0c27a;color:#8a4b00}
+  html[data-theme=light] .banner .ico{color:#8a4b00}
+  html[data-theme=light] .fchip .ico,html[data-theme=light] .tl li.sys.lineup .lk .ico{color:#2e8a48}
+  html[data-theme=light] .sheet-x:active{background:#e4e8ee}
+  html[data-theme=light] .scrim{background:rgba(16,33,58,.35)}
+  html[data-theme=light] .w,html[data-theme=light] .hm-chip.live{color:#2e8a48}
+  html[data-theme=light] .pcard.off b,html[data-theme=light] #im-err{color:#c43c40 !important}
 </style>
 </head>
 <body>
@@ -403,6 +425,8 @@
     <symbol id="s-busy" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="s-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="s-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></g></symbol>
+    <symbol id="s-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 <div class="wrap">
@@ -411,6 +435,7 @@
   <section id="v-setup" class="view">
     <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1"><span id="s-clubname">KWSC Lauwe</span><b>Match Tracker</b></div>
       <div class="row" style="gap:8px;flex:none">
+        <button class="iconbtn themebtn" id="s-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button>
         <button class="iconbtn" id="s-histbtn" aria-label="Mijn wedstrijden" title="Mijn wedstrijden"><svg class="ico" aria-hidden="true"><use href="#s-lineup"/></svg></button>
         <a class="iconbtn" href="handleiding.html" aria-label="Handleiding" title="Handleiding"><svg class="ico" aria-hidden="true"><use href="#s-help"/></svg></a>
       </div></div>
@@ -480,7 +505,7 @@
     </div>
 
     <button class="btn primary big block" id="s-go">Naar de wedstrijd</button>
-    <div class="hint" style="text-align:center;margin-top:14px"><a href="tutorial.html" style="color:var(--accent);font-weight:700;text-decoration:none">&#9654; Video-uitleg (1 min)</a></div>
+    <div class="hint" style="text-align:center;margin-top:14px"><a href="tutorial.html" style="color:var(--accent-text);font-weight:700;text-decoration:none">&#9654; Video-uitleg (1 min)</a></div>
     <div class="hint" id="s-version" style="text-align:center;margin-top:6px"></div>
     <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
   </section>
@@ -490,6 +515,7 @@
     <div class="topbar">
       <span class="pill" id="l-status">Klaar</span>
       <div class="row" style="gap:8px">
+        <button class="iconbtn themebtn" id="l-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button>
         <button class="iconbtn livebtn" id="l-live" aria-label="Live link delen"><svg class="ico" aria-hidden="true"><use href="#s-live"/></svg></button>
         <button class="iconbtn" id="l-menu" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#s-more"/></svg></button>
       </div>
@@ -532,7 +558,7 @@
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
     <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
-      <button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten" style="align-self:flex-start"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+      <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
       <span class="pill" id="w-status">Verbinden…</span>
@@ -620,7 +646,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v72';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v73';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -636,7 +662,30 @@ function useClub(id){
   const r = document.documentElement.style, hex = CLUB.color.replace('#', '');
   r.setProperty('--accent', CLUB.color); r.setProperty('--us', CLUB.color); r.setProperty('--on-accent', CLUB.on);
   r.setProperty('--accent-rgb', [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(','));
+  applyTheme();
 }
+/* Licht/donker: in licht krijgt tekst in de clubkleur de donkere variant (pdfDark), want geel op wit leest niet.
+   Vlakken en knoppen houden de echte clubkleur. Het icoon toont waar je naartoe gaat: zon = naar licht, maan = naar donker. */
+const THEME_KEY = 'kwsc.theme';
+const isLight = () => document.documentElement.dataset.theme === 'light';
+function applyTheme(){
+  const light = isLight();
+  if (CLUB) document.documentElement.style.setProperty('--accent-text', light ? (CLUB.pdfDark || CLUB.pdf) : CLUB.color);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? '#f3f5f8' : '#0a0a0a';
+  document.querySelectorAll('.themebtn').forEach(b => {
+    b.querySelector('use').setAttribute('href', light ? '#s-moon' : '#s-sun');
+    b.title = b.ariaLabel = light ? 'Donker thema' : 'Licht thema';
+  });
+}
+function toggleTheme(){
+  const light = !isLight();
+  if (light) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+  try { light ? localStorage.setItem(THEME_KEY, 'light') : localStorage.removeItem(THEME_KEY); } catch {}
+  applyTheme();
+}
+document.addEventListener('click', e => { if (e.target.closest('.themebtn')) toggleTheme(); });
+/* ploegkleur als tekst: in licht donkerder gemengd, zodat bv. geel leesbaar blijft */
+const tc = c => `color-mix(in srgb,${c} var(--tk),#000)`;
 { // welke club? live link: die van de link (niet onthouden); trainer: van de link, anders de onthouden club
   const viewing = new URLSearchParams(location.search).has('volg');
   let id = urlClub;
@@ -1093,7 +1142,7 @@ function renderTimeline(ul, newestFirst){
     return `<li class="tap" data-id="${e.id}">
       <div class="tm"><b>${matchMinute(e)}</b>${pShort(e.period)} ${mmss(e.sec)}</div>
       <div class="ic">${ico(e.type)}</div>
-      <div class="tx"><div class="who"><i style="background:${sideColor(e.team)}"></i>${esc(sideName(e.team))}${run[e.id] ? ` · <span style="color:var(--accent)">${run[e.id]}</span>` : ''}</div>
+      <div class="tx"><div class="who"><i style="background:${sideColor(e.team)}"></i>${esc(sideName(e.team))}${run[e.id] ? ` · <span style="color:var(--accent-text)">${run[e.id]}</span>` : ''}</div>
       <div class="d">${esc(describe(e))}</div></div></li>`;
   }).join('');
 }
@@ -1360,7 +1409,7 @@ function openPicker(type, side, when, fields){
   const t = TYPES[type], data = {};
   let step = 0, manual = false;
   const head = () => `<h3>${ico(type)} ${t.label}</h3>
-    <div class="sub"><span style="color:${sideColor(side)};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})${data.player ? ' · ' + esc(data.player) : ''}${data.in ? ' · erin: ' + esc(data.in) : ''}</div>`;
+    <div class="sub"><span style="color:${tc(sideColor(side))};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})${data.player ? ' · ' + esc(data.player) : ''}${data.in ? ' · erin: ' + esc(data.in) : ''}</div>`;
   const draw = () => {
     const f = fields[step], q = (QUESTION_BY_TYPE[type] || {})[f] || QUESTION[f];
     const optional = f === 'assist';
@@ -1412,7 +1461,7 @@ function openPicker(type, side, when, fields){
 
 function openNoteSheet(side, when){
   openSheet(`<h3>📝 Notitie</h3>
-    <div class="sub"><span style="color:${sideColor(side)};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})</div>
+    <div class="sub"><span style="color:${tc(sideColor(side))};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})</div>
     <textarea id="nt-tx" placeholder="Wat gebeurde er?"></textarea>
     <div class="row" style="margin-top:14px"><button class="btn" id="nt-cancel">Annuleer</button><button class="btn primary grow" id="nt-ok">Opslaan</button></div>`);
   setTimeout(() => $('#nt-tx').focus(), 280);
@@ -1643,7 +1692,7 @@ function openHistoryEntry(id){
   const i = histInfo(e), cur = (realSt || st).live, active = e.live && liveState[e.live] === true;
   openSheet(`<h3>${esc(i.hn)} – ${esc(i.an)}</h3>
     <div class="sub">${esc(i.meta)}</div>
-    <div class="hm-big"><span style="color:${i.hc}">${esc(i.hn)}</span><b>${i.sh}–${i.sa}</b><span style="color:${i.ac}">${esc(i.an)}</span></div>
+    <div class="hm-big"><span style="color:${tc(i.hc)}">${esc(i.hn)}</span><b>${i.sh}–${i.sa}</b><span style="color:${tc(i.ac)}">${esc(i.an)}</span></div>
     <button class="btn primary block" id="hd-report">${sym('report')}Verslag bekijken</button>
     <div class="row" style="margin-top:8px">
       <button class="btn grow" id="hd-pdf">${sym('share')}PDF delen</button>
@@ -2420,7 +2469,7 @@ function startDemo(){
   // ?embed: ingebed in de homepagina (in een telefoon): zonder demomelding, sluitknop en voettekst
   const embed = new URLSearchParams(location.search).has('embed');
   $('#w-demo').hidden = embed; watchConnected = true;
-  if (embed){ $('#w-close').style.display = 'none'; $$('#v-watch .legal').forEach(e => e.style.display = 'none');
+  if (embed){ $('#w-close').style.display = 'none'; $('#w-theme').style.display = 'none'; $$('#v-watch .legal').forEach(e => e.style.display = 'none');
     const css = document.createElement('style'); css.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}'; document.head.appendChild(css); }
   $('#w-demo-share').addEventListener('click', e => {
     e.preventDefault();
