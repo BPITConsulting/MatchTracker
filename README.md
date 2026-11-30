@@ -50,6 +50,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `privacy.html` | Privacyverklaring (wat staat waar, live delen, kijkers, hosting, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
 | `handleiding.html` | Korte handleiding voor gebruikers, te openen via het **?**-menu op het instellingenscherm en via *Menu → Handleiding*. Ook offline beschikbaar. |
 | `nieuw.html` | *Wat is er nieuw*: nieuwe functies, verbeteringen en opgeloste fouten per dag (nieuwste bovenaan), met uitsnedes in de clubkleuren. Te openen via het **?**-menu en *Menu → Wat is er nieuw*. Ook offline beschikbaar. |
+| `versie.js` | Het versienummer van de app (`APP_VERSION`), op één plek; elke pagina toont het onderaan (`class="app-version"`). |
 | `nieuw.js` | De inhoud van *Wat is er nieuw* (`NEWS`) en de laatste nieuwsversie (`NEWS_LATEST`), gedeeld met de app voor het bolletje op het vraagteken. |
 | `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
 | `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±9 MB), om te downloaden of door te sturen via WhatsApp: **https://matchtracker.bpitconsulting.be/tutorial.mp4**. |
@@ -238,7 +239,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v88` → `v89`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v89` → `v90`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
@@ -298,3 +299,4 @@ node tools/tutorial-video.mjs
 - Live wedstrijden en hun kijkers- en reactiegegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*.
 - Aanmeldingen van clubs (naam, e-mail, telefoon, club, website) gaan als mail via de eigen Microsoft 365-omgeving naar hello@bpitconsulting.be; de aanvrager krijgt een bevestiging. Niets daarvan komt in de app of in Firebase.
 - Volledige privacyverklaring: [`privacy.html`](privacy.html), gelinkt onderaan elke pagina.
+- Onderaan elke pagina (app, handleiding, *Wat is er nieuw*, homepagina, privacy, aanmelden, video-uitleg) staat de versie uit `versie.js`.

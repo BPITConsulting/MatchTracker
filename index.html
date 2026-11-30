@@ -27,6 +27,7 @@
 })();
 </script>
 <script src="clubs.js"></script>
+<script src="versie.js"></script>
 <script src="nieuw.js"></script>
 <script>
 /* Licht of donker thema (standaard donker), per toestel onthouden; de ingebedde demo op de homepagina blijft donker. */
@@ -604,7 +605,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
       <h2>Tijdlijn</h2>
       <ul class="tl" id="l-tl"></ul>
     </div>
-    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
   </section>
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
@@ -635,7 +636,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
     <div class="card"><h2>Doelpunten</h2><div class="rx-hint" id="w-rxhint" hidden><span>👆 Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt om te reageren</span><button type="button" id="w-rxhint-x" aria-label="Sluiten">✕</button></div><div id="w-scorers"></div></div>
     <div class="card"><h2>Tijdlijn</h2><ul class="tl" id="w-tl"></ul></div>
     <button class="btn block" id="w-pdf"><svg class="ico" aria-hidden="true"><use href="#s-download"/></svg>Verslag downloaden (PDF)</button>
-    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
   </section>
 
   <!-- ================= VERSLAG ================= -->
@@ -650,7 +651,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
     <div class="seg" id="h-filter" style="margin:10px 0 12px"><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="won">Gewonnen</button></div>
     <div id="h-list"></div>
     <div class="hint" style="text-align:center;margin-top:12px">De laatste 30 wedstrijden worden op deze telefoon bewaard.<br>Een oudere live wedstrijd toevoegen? Tik op ＋ en plak de live link.</div>
-    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
   </section>
 
   <section id="v-summary" class="view">
@@ -679,7 +680,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
     <div class="card"><h2>Doelpunten</h2><div id="r-scorers"></div></div>
     <div class="card"><h2>Alle acties</h2><ul class="tl" id="r-tl"></ul></div>
     <button class="btn block" id="r-new"><svg class="ico" aria-hidden="true"><use href="#s-plus"/></svg>Nieuwe wedstrijd</button>
-    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
   </section>
 </div>
 
@@ -698,7 +699,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v88';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+// APP_VERSION staat in versie.js (samen met CACHE in sw.js verhogen); onderaan het instellingenscherm en elke pagina
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
