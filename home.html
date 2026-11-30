@@ -97,19 +97,19 @@
   footer a{color:var(--soft)}
   @media (max-width:760px){
     .hero{padding:28px 0 30px;gap:30px} h1{font-size:34px} .hero p{font-size:17px}
-    .share{grid-template-columns:1fr;padding:20px} .nav .hide-m{display:none}
+    .share{grid-template-columns:1fr;padding:20px} .nav .hide-m{display:none} .logo-name{display:none}   /* telefoon: enkel het logo */
     .phone{--k:.6667;--ih:810px;width:280px;height:560px}
   }
   .logo{white-space:nowrap}
   @media (max-width:440px){
-    .nav .wrap{gap:4px} .logo{font-size:16px;gap:8px} .logo img{width:30px;height:30px}
+    .nav .wrap{gap:4px} .logo img{width:34px;height:34px} .logo-name{display:none}   /* telefoon: enkel het logo */
     .lnk{padding:8px 6px;font-size:14px} .btn.sm{padding:0 10px;font-size:13.5px;min-height:38px}
   }
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="./home.html"><img src="brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span>
+  <a class="logo" href="./home.html" aria-label="Match Tracker"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match Tracker</span></a><span class="sp"></span>
   <a class="lnk hide-m" href="tutorial.html">Video</a>
   <a class="lnk" href="handleiding.html?club=neutraal">Handleiding</a>
   <a class="btn p sm" href="aanmelden.html">Club aanmelden</a>
