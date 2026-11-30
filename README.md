@@ -64,6 +64,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
+| `tools/welkom.mjs` | Welkomstmail voor een nieuwe club met de gepersonaliseerde link, in de clubstijl. Maakt een voorbeeld en een Outlook-concept (`_welkom/`, niet in git), of verstuurt meteen via Microsoft 365 (`--send`). |
 | `tools/brand.mjs` | Maakt de afbeeldingen in `brand/` opnieuw uit `brand/logo.svg` (Chrome/Edge op de achtergrond, geen webserver nodig). |
 | `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
 | `tools/mp4-faststart.mjs` | Zet de opname van Chrome om naar een gewone MP4 (juiste lengte, spoelen werkt); wordt door `tutorial-video.mjs` gebruikt. |
@@ -220,7 +221,14 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder iets in de link
 **Een club toevoegen**
 1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit).
 2. Maak `clubs/<id>/logo.png` (vierkant, liefst 512 × 512, transparante achtergrond) en kopieer `clubs/voorbeeld/manifest.webmanifest` met de juiste naam en `start_url`.
-3. Verhoog de versie (`CACHE` en `APP_VERSION`) en stuur de trainer de link `?club=<id>`.
+3. Verhoog de versie (`CACHE` en `APP_VERSION`), commit en push.
+4. Stuur de contactpersoon de **welkomstmail** met de link, in de clubstijl:
+
+   ```powershell
+   node tools/welkom.mjs --club <id> --to <e-mail> --naam <voornaam>
+   ```
+
+   Dat maakt `_welkom/welkom-<id>.html` (voorbeeld) en `_welkom/welkom-<id>.eml`: dubbelklik opent een concept in Outlook, kies als afzender matchtracker@ en verstuur. Of verstuur meteen via Microsoft 365 met `--send` (vanuit matchtracker@, met de instellingen uit `api/local.settings.json`). Het clublogo moet een PNG zijn.
 
 ### Screenshots vernieuwen
 Na een zichtbare wijziging kan je de screenshots in `docs/screenshots/` opnieuw laten maken. Start de lokale webserver en draai daarna het script (Node 22+ en Chrome of Edge nodig):
