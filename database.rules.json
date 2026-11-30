@@ -1,10 +1,14 @@
 {
   "rules": {
+    "clubs": {
+      ".read": true,
+      ".write": false
+    },
     "matches": {
       "$id": {
         ".read": true,
         ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
-        ".validate": "newData.child('uid').val() === auth.uid && newData.child('setup').child('club').val() !== 'neutraal' && newData.child('setup').child('club').val() !== 'matchtracker' && newData.child('setup').child('club').val() !== 'voorbeeld'"
+        ".validate": "newData.child('uid').val() === auth.uid && newData.child('setup').child('club').val() !== 'neutraal' && newData.child('setup').child('club').val() !== 'matchtracker' && newData.child('setup').child('club').val() !== 'voorbeeld' && (root.child('clubs').child(newData.child('setup').child('club').val()).child('onbeperkt').val() === true || root.child('clubs').child(newData.child('setup').child('club').val()).child('tot').val() > now)"
       }
     },
     "viewers": {

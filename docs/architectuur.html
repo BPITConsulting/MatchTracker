@@ -78,7 +78,7 @@
   <header>
     <img src="../brand/icon-192.png" style="border-radius:16px" alt="Logo Match Tracker">
     <div>
-      <div class="eyebrow">Match Tracker v93</div>
+      <div class="eyebrow">Match Tracker v94</div>
       <h1>Onder de motorkap</h1>
     </div>
     <p class="lead">De app is <b>één webpagina zonder server</b>. Alles over de wedstrijd staat op de telefoon van de coach. Firebase is enkel een doorgeefluik als je live deelt, en GitHub Pages levert alleen de bestanden. Hieronder zie je hoe die stukken samenwerken, wat er tijdens een wedstrijd gebeurt en welk bestand wat doet.</p>
@@ -86,7 +86,7 @@
       <span><b>1</b> HTML-bestand voor de hele app</span>
       <span><b>0</b> externe bibliotheken</span>
       <span><b>3</b> online diensten</span>
-      <span><b>13</b> opslagsleutels op het toestel</span>
+      <span><b>15</b> opslagsleutels op het toestel</span>
     </div>
   </header>
 
@@ -436,6 +436,7 @@
           <div><dt>kwsc.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (ook gebruikt voor de emoji-reacties).</dd></div>
           <div><dt>kwsc.rx · kwsc.rxHint</dt><dd>De eigen emoji-reacties per live wedstrijd en of de hint al gezien is.</dd></div>
           <div><dt>kwsc.club · kwsc.theme</dt><dd>De onthouden club (trainer) en licht of donker thema.</dd></div>
+          <div><dt>kwsc.lic · kwsc.timeSeen</dt><dd>Laatst opgehaalde licentie per club en de laatst geziene tijd (tegen de klok terugzetten).</dd></div>
           <div><dt>kwsc.newsSeen · kwsc.newsSeenOuders</dt><dd>Laatst bekeken versie van Wat is er nieuw (trainer en ouders), voor het bolletje.</dd></div>
         </dl>
       </div>
@@ -446,7 +447,7 @@
           <div><dt>Azure Function (aanmelden)</dt><dd>Mailt aanmeldingen van clubs via Microsoft Graph vanuit matchtracker@ naar hello@bpitconsulting.be. Enkel mailen vanuit die ene mailbox (Exchange RBAC).</dd></div>
           <div><dt>DNS bpitconsulting.be</dt><dd>CNAME matchtracker → bertpinoy.github.io, plus een TXT-record dat het domein verifieert.</dd></div>
           <div><dt>Firebase Authentication</dt><dd>Anonieme login via REST (signUp en token vernieuwen), geen SDK.</dd></div>
-          <div><dt>Firebase Realtime Database</dt><dd>/matches, /viewers en /reactions in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
+          <div><dt>Firebase Realtime Database</dt><dd>/clubs (licentie per club), /matches, /viewers en /reactions in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
         </dl>
       </div>
       <div class="group">
@@ -481,7 +482,8 @@
       <div class="group">
         <h3>Afspraken &amp; regels</h3>
         <dl>
-          <div><dt>Schrijven</dt><dd>Enkel de telefoon die de wedstrijd aanmaakte (zelfde uid) mag ze wijzigen of verwijderen. Wedstrijden van voorbeeldclubs worden geweigerd.</dd></div>
+          <div><dt>Schrijven</dt><dd>Enkel de telefoon die de wedstrijd aanmaakte (zelfde uid) mag ze wijzigen of verwijderen. Wedstrijden van voorbeeldclubs of van clubs zonder geldige licentie worden geweigerd.</dd></div>
+          <div><dt>Licentie</dt><dd>/clubs/&lt;id&gt; met een einddatum (tot, proef) of onbeperkt; enkel de beheerder schrijft. De app bewaart de status voor offline gebruik en blokkeert na de vervaldatum live delen en verslagen.</dd></div>
           <div><dt>Lezen</dt><dd>Wie de link heeft, kan meekijken. Zonder link vind je niets.</dd></div>
           <div><dt>Kijkers</dt><dd>Iedereen mag één tijdstip zetten, enkel bij een bestaande wedstrijd en niet in de toekomst.</dd></div>
           <div><dt>Reacties</dt><dd>Iedereen mag per actie één eigen emoji-code zetten of wissen, enkel uit de vaste lijst en enkel bij acties die de coach in react vrijgeeft (eigen doelpunt, redding, mooie actie).</dd></div>
@@ -492,7 +494,7 @@
     <div class="note"><span><b>Privacy.</b> De volledige spelerslijst verlaat de coach-telefoon nooit. Bij live delen gaan alleen de voornamen mee die bij een actie of in de opstelling gekozen zijn. Kijkers zijn een willekeurige code met een tijdstip, en eventueel een emoji-reactie bij diezelfde code, zonder naam.</span></div>
   </section>
 
-  <footer>Gebaseerd op <code>index.html</code> v93 van de repo bertpinoy/MatchTracker. Live op matchtracker.bpitconsulting.be. · <a href="../privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@bpitconsulting.be" style="color:inherit">Contact</a> · <a href="../aanmelden.html" style="color:inherit">Club aanmelden</a></footer>
+  <footer>Gebaseerd op <code>index.html</code> v94 van de repo bertpinoy/MatchTracker. Live op matchtracker.bpitconsulting.be. · <a href="../privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@bpitconsulting.be" style="color:inherit">Contact</a> · <a href="../aanmelden.html" style="color:inherit">Club aanmelden</a></footer>
 </div>
 
 </body>

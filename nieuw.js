@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v87', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST = 'v94', NEWS_KEY = 'kwsc.newsSeen';
 var NEWS_LATEST_OUDERS = 'v86', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
 var NEWS = [
- {day:'30 november 2026', ver:'v53 – v87', items:[
+ {day:'30 november 2026', ver:'v53 – v94', items:[
+  {t:'new', h:'Licentie en proefperiode', p:'Bovenaan het eerste scherm zie je hoe lang de proefperiode of licentie van je club nog loopt; de laatste dagen in oranje. Na de vervaldatum stoppen live delen en verslagen, tot de licentie verlengd is (knop Licentie verlengen).'},
   {t:'imp', h:'Exportcode met je club', p:'De code bij Exporteren begint nu met je eigen club (bv. KFCHEIST1:…) in plaats van altijd KWSC1. Oudere codes blijven gewoon werken bij Importeren.'},
   {t:'new', o:1, h:'Kapitein', p:'Duid bij de opstelling ook een kapitein aan (dat mag de keeper zijn). Hij krijgt een C bij "Op het veld" en in de tijdlijn, ook bij de ouders.', op:'De kapitein staat met een C bij "Op het veld" en in de tijdlijn.'},
   {t:'imp', o:1, h:'Aftrap in de klok bij de ouders', p:'Voor de aftrap staat in de klok bij de ouders "Aftrap om 15:30" in plaats van enkel het uur.', oh:'Aftrap in de klok', op:'Voor de aftrap staat in de klok "Aftrap om 15:30" in plaats van enkel het uur.'},

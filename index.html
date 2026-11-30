@@ -144,6 +144,25 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .clock:active{border-color:var(--line)}
   .clock .t{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.05}
   .clock .t.over{color:var(--warn)}
+  /* licentie / proefperiode (enkel voor de trainer): info in clubkleur, laatste dagen oranje, verlopen rood */
+  .lic{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.4}
+  .lic:empty{display:none}
+  .lic .t{flex:1;min-width:0} .lic .t b{display:block;font-size:14.5px}
+  .lic a{font-weight:800;color:inherit;text-decoration:underline}
+  .lic .days{flex:none;min-width:46px;text-align:center;border-radius:10px;padding:4px 6px;font-weight:900;font-size:19px;line-height:1.05;background:var(--accent);color:var(--on-accent)}
+  .lic .days small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.04em}
+  .lic.info{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--text)}
+  .lic.info b{color:var(--accent-text)}
+  .lic.warn{background:#3a2607;border:1px solid #8a5a12;color:#ffd9a0}
+  .lic.warn b{color:#ffb547} .lic.warn .days{background:#ffb547;color:#2a1600}
+  .lic.end{background:#3a0f12;border:1px solid #8a2a30;color:#ffc4c7}
+  .lic.end b{color:#ff8a8d}
+  html[data-theme=light] .lic.warn{background:#fff3e0;border-color:#f0c27a;color:#6b3d00} html[data-theme=light] .lic.warn b{color:#8a4b00}
+  html[data-theme=light] .lic.end{background:#fdecec;border-color:#f0a3a6;color:#7a1c20} html[data-theme=light] .lic.end b{color:#b3262c}
+  .lock{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 16px;border:1px dashed #8a2a30;border-radius:16px;background:rgba(255,90,95,.07);margin-bottom:12px}
+  .lock .pad{width:46px;height:46px;border-radius:50%;background:rgba(255,90,95,.15);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .lock b{font-size:16px} .lock span{color:var(--muted);font-size:14px}
+  .btn.locked{opacity:.45}
   /* reacties met een emoji (eigen doelpunt, redding, mooie actie): tellers, lang drukken, emojibalk */
   .rx{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
   .rx>*{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font:inherit;font-size:13px;font-weight:800;color:var(--text);line-height:1.6}
@@ -492,6 +511,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
             <a href="nieuw.html"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg>Wat is er nieuw<span class="badge" id="s-newsbadge" hidden>Nieuw</span></a>
           </div></div>
       </div></div>
+    <div class="lic" id="s-lic"></div>
 
     <div class="card">
       <h2>Wedstrijd</h2>
@@ -588,6 +608,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
       </div>
     </div>
 
+    <div class="lic" id="l-lic"></div>
     <div class="banner" id="l-banner"><span id="l-bannerTx"></span><button class="btn" style="min-height:40px" id="l-bannerBtn"></button></div>
 
     <div class="controls" id="l-controls">
@@ -668,6 +689,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
       </div>
       <div class="small muted" id="r-meta" style="margin-top:10px;text-align:center"></div>
     </div>
+    <div id="r-lock"></div>
     <div class="actions" style="margin-bottom:12px">
       <button class="btn primary big" id="r-pdf"><svg class="ico" aria-hidden="true"><use href="#s-share"/></svg>PDF-verslag delen</button>
       <div class="row">
@@ -814,6 +836,7 @@ function defaultSetup(){
 function newMatch(){ return {setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
 const VOLG = new URLSearchParams(location.search).get('volg');
+const PROEF_TEST = new URLSearchParams(location.search).get('proef');   // ?club=voorbeeld&proef=5: test van de proefmeldingen
 const VIEWER = !!VOLG;
 const DEMO = VOLG === 'demo';   // ?volg=demo: fictieve wedstrijd voor de handleiding, zonder Firebase
 /* ---------- reacties met een emoji ----------
@@ -1030,6 +1053,7 @@ function crest(side){
 function show(v){ st.view = v; save(); render(); window.scrollTo(0, 0); }
 function render(){
   $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + st.view));
+  if (!VIEWER){ renderLic('setup'); renderLic('live'); }
   if (st.view === 'setup') renderSetup();
   if (st.view === 'live') renderLive();
   if (st.view === 'summary') renderSummary();
@@ -2053,6 +2077,13 @@ function renderSummary(){
     <div class="v">${r[a]}</div></div>`; }).join('');
   $('#r-scorers').innerHTML = goalsCompactHtml(true, true);   // zelfde overzicht en volgorde als in de ouderview
   renderTimeline($('#r-tl'), false);
+  // licentie afgelopen: geen verslag (een oud verslag uit Mijn wedstrijden blijft leesbaar, maar zonder PDF of tekst)
+  const L = lic(), off = L.state === 'expired';
+  ['#r-pdf', '#r-dl', '#r-txt'].forEach(q => $(q).classList.toggle('locked', off));
+  $$('#v-summary > .card').forEach(c => c.style.display = off && !st._history ? 'none' : '');
+  $('#r-lock').innerHTML = off ? `<div class="lock"><div class="pad">🔒</div><b>${st._history ? 'PDF en tekst niet beschikbaar' : 'Verslag en PDF niet beschikbaar'}</b>
+    <span>${L.proef ? 'De proefperiode' : 'De licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}. Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF's.</span>
+    <a class="btn primary block" href="${licMail()}" style="text-decoration:none;margin-top:4px">Licentie verlengen</a></div>` : '';
 }
 $('#r-back').addEventListener('click', () => st._history ? closeHistoryReport() : show('live'));
 $('#r-new').addEventListener('click', newMatchFlow);
@@ -2061,6 +2092,7 @@ $('#r-dl').addEventListener('click', () => exportPdf(false));
 $('#r-txt').addEventListener('click', shareText);
 
 function shareText(){
+  if (!licOk()){ openLicSheet('report'); return; }
   const sc = score(), run = runningScores(), [h, a] = order();
   const lines = [`⚽ ${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}`, metaLine().join(' · '), ''];
   sortedEvents().forEach(e => { if (e.sys) return; lines.push(`${matchMinute(e)} ${TYPES[e.type].icon} ${sideName(e.team)}: ${describe(e)}${run[e.id] ? ' (' + run[e.id] + ')' : ''}`); });
@@ -2250,6 +2282,7 @@ function pdfName(){
   return `${st.date || today()}_${clean(sideName(h))}_vs_${clean(sideName(a))}.pdf`;
 }
 async function exportPdf(share){
+  if (!licOk()){ openLicSheet('report'); return; }
   const blob = await buildPdf(), name = pdfName();
   const file = new File([blob], name, {type:'application/pdf'});
   if (share && navigator.canShare && navigator.canShare({files:[file]})){
@@ -2321,7 +2354,7 @@ async function endLive(){
     await fetch(`${LIVE.dbUrl}/matches/${id}.json?auth=${encodeURIComponent(a.id)}`, {method:'PUT', body:JSON.stringify(liveBody(a.uid, true))});
   } catch (e) { console.warn('Live afsluiten mislukt', e); }   // offline: ouders zien gewoon de laatste stand
 }
-function schedulePublish(){ if (!st.live || VIEWER || !liveReady() || NO_LIVE_CLUBS.includes(CLUB.id)) return; clearTimeout(pubTimer); pubTimer = setTimeout(publish, 500); }
+function schedulePublish(){ if (!st.live || VIEWER || !liveReady() || NO_LIVE_CLUBS.includes(CLUB.id) || !licOk()) return; clearTimeout(pubTimer); pubTimer = setTimeout(publish, 500); }
 let srvKnown = false;
 async function publish(){
   if (!st.live || !liveReady()) return;
@@ -2373,6 +2406,80 @@ function rememberLive(id){
 }
 function newLiveId(){ const id = uid() + uid(); rememberLive(id); return id; }
 
+/* ---------- licentie: proefperiode of seizoen per club (roadmap #13) ----------
+   Bron: /clubs/<id> in Firebase: {tot: <ms>, proef: true} of {onbeperkt: true}; alleen de beheerder schrijft (console).
+   De app haalt de status op als er internet is en bewaart ze (kwsc.lic), zodat de blokkering ook offline werkt.
+   Klok terugzetten helpt niet: we rekenen met de laatste tijd die dit toestel al zag (kwsc.timeSeen).
+   Na de vervaldatum: geen live delen en geen verslag/PDF; een wedstrijd bijhouden kan nog. De regels weigeren live delen ook.
+   Nooit opgehaald (nieuw toestel zonder internet): alles toegelaten. Club niet gevonden in Firebase: verlopen.
+   Voorbeeldclubs: voorbeeld = altijd verlopen (of ?proef=N dagen om te testen); neutraal en matchtracker = onbeperkt. */
+const LIC_KEY = 'kwsc.lic', SEEN_KEY = 'kwsc.timeSeen', DAY = 864e5, LIC_MAIL = 'hello@bpitconsulting.be';
+function safeNow(){
+  let seen = 0; try { seen = +localStorage.getItem(SEEN_KEY) || 0; } catch {}
+  const n = Math.max(Date.now(), seen, srvKnown ? Date.now() + srvOffset : 0);
+  if (n > seen + 60000) try { localStorage.setItem(SEEN_KEY, String(n)); } catch {}
+  return n;
+}
+function licData(){
+  if (CLUB.id === 'voorbeeld') return PROEF_TEST !== null && !isNaN(+PROEF_TEST) && +PROEF_TEST > 0
+    ? {tot: Date.now() + (+PROEF_TEST) * DAY - 60000, proef: true} : {tot: 1, proef: true};
+  if (CLUB.id === 'neutraal' || CLUB.id === 'matchtracker') return {onbeperkt: true};
+  try { return (JSON.parse(localStorage.getItem(LIC_KEY)) || {})[CLUB.id] || null; } catch { return null; }
+}
+function lic(){
+  if (VIEWER) return {state: 'unlimited'};   // ouders: niets van licenties
+  const d = licData();
+  if (!d) return {state: 'unknown'};
+  if (d.onbeperkt === true) return {state: 'unlimited'};
+  if (d.missing) return {state: 'expired', proef: false, tot: 0};
+  const tot = +d.tot || 0, now = safeNow();
+  return {state: tot > now ? 'active' : 'expired', tot, days: Math.max(0, Math.ceil((tot - now) / DAY)), proef: !!d.proef};
+}
+const licOk = () => lic().state !== 'expired';
+async function fetchLic(){
+  if (VIEWER || !liveReady() || ['voorbeeld', 'neutraal', 'matchtracker'].includes(CLUB.id)) return;
+  try {
+    const r = await fetch(`${LIVE.dbUrl}/clubs/${encodeURIComponent(CLUB.id)}.json`); if (!r.ok) return;
+    const d = await r.json(), all = (() => { try { return JSON.parse(localStorage.getItem(LIC_KEY)) || {}; } catch { return {}; } })();
+    all[CLUB.id] = d && (d.onbeperkt === true || d.tot) ? {tot: +d.tot || null, onbeperkt: d.onbeperkt === true, proef: !!d.proef, at: Date.now()} : {missing: true, at: Date.now()};
+    localStorage.setItem(LIC_KEY, JSON.stringify(all));
+    render();
+  } catch {}
+}
+const licDate = t => new Date(t).toLocaleDateString('nl-BE', {day: 'numeric', month: 'long'});
+const licMail = () => `mailto:${LIC_MAIL}?subject=${encodeURIComponent('Licentie verlengen – ' + CLUB.name)}&body=${encodeURIComponent(`Hallo,\n\nWe willen de licentie van de Match Tracker verlengen voor ${CLUB.name} (${CLUB.id}).\n\nNaam:\nFunctie in de club:\nFacturatie (naam vzw, adres, ondernemingsnummer):\n\nGroeten,`)}`;
+const licLink = () => `<a href="${licMail()}">Licentie verlengen</a>`;
+const daysBox = n => `<div class="days">${n}<small>${n === 1 ? 'DAG' : 'DAGEN'}</small></div>`;
+function licHtml(where){
+  const L = lic(), kind = L.proef ? 'Proefperiode' : 'Licentie';
+  if (L.state === 'expired') return `<div class="t"><b>${L.proef ? 'Proefperiode afgelopen' : L.tot ? 'Licentie verlopen' : 'Geen geldige licentie'}</b>Live delen en verslagen zijn uitgeschakeld. Je kan nog wel een wedstrijd bijhouden. ${licLink()}</div>`;
+  if (L.state !== 'active') return '';
+  if (L.days <= 5) return daysBox(L.days) + `<div class="t"><b>${L.days <= 1 ? `Nog ${L.days === 0 ? 'vandaag' : '1 dag'} ${L.proef ? 'proef' : 'licentie'}` : `${kind === 'Proefperiode' ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`}</b>Daarna stoppen live delen en verslagen.${where === 'setup' ? ' Vraag je bestuur om de licentie te verlengen.' : ''} ${licLink()}</div>`;
+  if (where !== 'setup') return '';
+  if (L.proef) return daysBox(L.days) + `<div class="t"><b>Proefperiode tot ${licDate(L.tot)}</b>Alles werkt, voor alle ploegen. Daarna: € 99 per seizoen (excl. btw). <a href="aanmelden.html">Meer info</a></div>`;
+  if (L.days <= 14) return daysBox(L.days) + `<div class="t"><b>Licentie loopt tot ${licDate(L.tot)}</b>Verlengen voor het nieuwe seizoen? ${licLink()}</div>`;
+  return '';
+}
+function renderLic(where){
+  const box = $(where === 'setup' ? '#s-lic' : '#l-lic'); if (!box) return;
+  const L = lic(), html = licHtml(where);
+  box.className = 'lic ' + (L.state === 'expired' ? 'end' : L.state === 'active' && L.days <= 5 ? 'warn' : 'info');
+  box.innerHTML = html;
+  // de laatste dagen: één keer per dag ook als melding onderaan
+  if (L.state === 'active' && L.days <= 5){
+    const k = 'kwsc.licToast', today = new Date().toDateString();
+    try { if (localStorage.getItem(k) !== today){ localStorage.setItem(k, today); setTimeout(() => toast(`${L.proef ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`), 600); } } catch {}
+  }
+}
+function openLicSheet(what){
+  const L = lic();
+  openSheet(`<h3>${sym(what === 'live' ? 'live' : 'report')} ${what === 'live' ? 'Live link voor ouders' : 'Verslag en PDF'}</h3>
+    <div class="sub">${what === 'live' ? 'Live delen' : 'Verslagen en PDF\'s maken'} is uitgeschakeld: ${L.proef ? 'de proefperiode' : 'de licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}.
+    ${what === 'live' ? 'Met een licentie kunnen de ouders weer live meevolgen.' : 'Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF\'s.'}</div>
+    <div class="row" style="margin-top:12px"><button class="btn grow" id="lic-close">Sluiten</button><a class="btn primary grow" href="${licMail()}" style="text-decoration:none">Licentie verlengen</a></div>`);
+  $('#sheetBody').onclick = e => { if (e.target.closest('#lic-close')) closeSheet(); };
+}
+
 /* ---------- kijkers tellen (anoniem) ----------
    Elke ouder-telefoon krijgt een willekeurige code en schrijft elke 30 s enkel een (server)tijdstip
    naar /viewers/<wedstrijd>/<code>. Wie de laatste 70 s een seintje gaf, telt als kijker. */
@@ -2421,6 +2528,7 @@ function openLiveSheet(){
     $('#sheetBody').onclick = e => { if (e.target.closest('#lv-close')) closeSheet(); };
     return;
   }
+  if (!st.live && !NO_LIVE_CLUBS.includes(CLUB.id) && !licOk()){ openLicSheet('live'); return; }   // licentie afgelopen
   if (!st.live && NO_LIVE_CLUBS.includes(CLUB.id)){   // voorbeeldclub: geen live delen (zie clubs.js en de regels)
     openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
       <div class="sub">Live delen kan niet met een voorbeeldclub. Open de app via de link van je eigen club, of meld je club aan en probeer 1 maand gratis.</div>
@@ -2748,6 +2856,8 @@ else if (VIEWER){
 else {
   if (st.runStart) keepAwake(true);
   render();
+  // licentie van de club ophalen (bij het openen, bij terug online en bij terugkomen in de app)
+  fetchLic(); window.addEventListener('online', fetchLic); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchLic(); });
   if (st.live){ rememberLive(st.live); setPub('busy'); publish(); }
 }
 /* Updates: bij elke terugkeer naar de app nakijken of er een nieuwe versie is; zo ja, herladen
