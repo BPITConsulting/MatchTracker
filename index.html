@@ -352,6 +352,10 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .fchip.gk{background:rgba(46,158,79,.18);border-color:#2e9e4f}
   .pcard{position:relative}
   .gkmark{position:absolute;top:4px;right:6px;font-style:normal;font-size:16px}
+  /* kapitein: kleine C-badge in de clubkleur (ook samen met het keeper-icoon) */
+  .cap{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border-radius:5px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;font-style:normal;line-height:1;margin:0 4px 0 0;vertical-align:1px}
+  .capmark{position:absolute;top:5px;left:6px}
+  .pcard.on .cap,.chip.on .cap{background:var(--on-accent);color:var(--accent)}
   .menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 6px;border-bottom:1px solid var(--line);font-weight:700;text-align:left}
   .menu button:last-child{border-bottom:0}
   .menu button .e{font-size:20px;width:28px;text-align:center}
@@ -694,7 +698,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v85';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v86';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -999,7 +1003,7 @@ function score(onlyPeriod){
 function describe(e){
   const t = TYPES[e.type];
   if (e.type === 'lineup') return (e.start ? `Opstelling ${pLong(e.period)}` : 'Opstelling aangepast') + ': ' + (e.players || []).join(', ')
-    + (e.keeper ? ` · keeper: ${e.keeper}` : '');
+    + (e.keeper ? ` · keeper: ${e.keeper}` : '') + (e.captain ? ` · kapitein: ${e.captain}` : '');
   if (!t) return (e.type === 'period_start' ? 'Start ' : 'Einde ') + pLong(e.period);
   let d = isSecondYellow(e) ? 'Tweede gele kaart (uitgesloten)' : e.type === 'red' ? 'Rode kaart (uitgesloten)' : t.label;
   if (e.type === 'sub'){ const p = []; if (e.in) p.push('erin: ' + e.in); if (e.out) p.push('eruit: ' + e.out); if (p.length) d += ' – ' + p.join(', '); }
@@ -1292,7 +1296,8 @@ function renderTimeline(ul, newestFirst){
       const nm = l => esc(String(l).replace(/^#/, ''));
       return `<li class="sys lineup"><div><b>${sym('lineup')}${e.start ? 'Opstelling ' + pShort(e.period) : 'Opstelling aangepast ' + mmss(e.sec)}</b>
         ${(e.players || []).map((l, i, all) => {   // nummer + naam blijven samen op één regel, komma hoort bij de speler
-          const txt = e.keeper && pnum(l) === pnum(e.keeper) ? `<span class="lk">${sym('keeper')}${nm(l)}</span>` : nm(l);
+          const c = e.captain && pnum(l) === pnum(e.captain) ? '<i class="cap" title="Kapitein">C</i>' : '';
+          const txt = e.keeper && pnum(l) === pnum(e.keeper) ? `<span class="lk">${sym('keeper')}${c}${nm(l)}</span>` : c + nm(l);
           return `<span class="lp">${txt}${i < all.length - 1 ? ',' : ''}</span>`;
         }).join(' ')}</div></li>`;
     }
@@ -1359,11 +1364,11 @@ function sentOffNow(){
   return off;
 }
 function lineupNow(){
-  let m = null, keeper = null;
+  let m = null, keeper = null, captain = null;
   const yellows = {}, off = new Set();
   const sendOff = n => { off.add(n); if (m) m.delete(n); if (keeper && pnum(keeper) === n) keeper = null; };
   for (const e of sortedEvents()){
-    if (e.type === 'lineup'){ m = new Map((e.players || []).map(l => [pnum(l), l]).filter(([n]) => !off.has(n))); keeper = e.keeper || null; }
+    if (e.type === 'lineup'){ m = new Map((e.players || []).map(l => [pnum(l), l]).filter(([n]) => !off.has(n))); keeper = e.keeper || null; captain = e.captain || null; }
     else if (e.type === 'sub' && e.team === 'us' && m){
       if (e.out) m.delete(pnum(e.out)); if (e.in && !off.has(pnum(e.in))) m.set(pnum(e.in), e.in);
       if (keeper && e.out && pnum(e.out) === pnum(keeper)) keeper = e.in || null;   // wie de keeper vervangt, gaat in doel
@@ -1375,7 +1380,11 @@ function lineupNow(){
       if (e.type === 'red' || yellows[n] >= 2) sendOff(n);
     }
   }
-  if (m) m.keeper = keeper && m.has(pnum(keeper)) ? m.get(pnum(keeper)) : null;
+  if (m){
+    m.keeper = keeper && m.has(pnum(keeper)) ? m.get(pnum(keeper)) : null;
+    m.cap = captain && !off.has(pnum(captain)) ? captain : null;              // kapitein van de laatste opstelling (ook even op de bank)
+    m.captain = m.cap && m.has(pnum(m.cap)) ? m.get(pnum(m.cap)) : null;      // ... en op het veld
+  }
   return m;
 }
 /* Is dit de tweede gele kaart voor dezelfde speler van dezelfde ploeg? */
@@ -1408,7 +1417,8 @@ function renderField(box, editable){
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${title} (${on.length})</h2>
       ${editable ? `<button class="chip" data-lineup>${sym('edit')}Wijzig</button>` : ''}</div>
     <div class="fchips">${on.map(([n, l]) => { const name = String(l).replace(/^#\d+\s*/, ''), gk = lu.keeper && pnum(lu.keeper) === n;
-      return `<span class="fchip${gk ? ' gk' : ''}">${gk ? sym('keeper') : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
+      const cp = lu.captain && pnum(lu.captain) === n;
+      return `<span class="fchip${gk ? ' gk' : ''}">${gk ? sym('keeper') : ''}${cp ? '<i class="cap" title="Kapitein">C</i>' : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
     ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num} ${esc(p.name)}`).join(' · ')}</div>` : ''}${offHtml}`;
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
@@ -1416,18 +1426,23 @@ function openLineupSheet({title, period, start, primary, skip, onDone}){
   const cur = lineupNow(), off = sentOffNow();
   const sel = new Set(cur ? cur.keys() : []);
   let gk = cur && cur.keeper ? pnum(cur.keeper) : null;
+  let cap = cur && cur.cap ? pnum(cur.cap) : null;   // kapitein (mag ook de keeper zijn)
   const max = S().fieldSize || 8;
   const draw = () => {
     const list = squadList();
     if (gk && !sel.has(gk)) gk = null;
+    if (cap && !sel.has(cap)) cap = null;
     const chosen = list.filter(p => sel.has(p.num));
     openSheet(`<h3>${sym('lineup')} ${title}</h3>
       <div class="sub">Tik de spelers aan die op het veld staan · <b style="color:${sel.size === max ? 'var(--accent)' : 'var(--warn)'}">${sel.size} / ${max} gekozen</b></div>
       <div class="pgrid">${list.map(p => off.has(p.num)
         ? `<button class="pcard off" data-off="${p.num}"><i class="gkmark">${ico('red')}</i><b>${p.num}</b><span>${p.name ? esc(p.name) : 'uitgesloten'}</span></button>`
-        : `<button class="pcard ${sel.has(p.num) ? 'on' : ''}" data-n="${p.num}">${gk === p.num ? '<i class="gkmark">' + sym('keeper') + '</i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
+        : `<button class="pcard ${sel.has(p.num) ? 'on' : ''}" data-n="${p.num}">${gk === p.num ? '<i class="gkmark">' + sym('keeper') + '</i>' : ''}${cap === p.num ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
       <div class="q" style="margin-top:16px">${sym('keeper')} Keeper</div>
       ${chosen.length ? `<div class="chips">${chosen.map(p => `<button class="chip ${gk === p.num ? 'on' : ''}" data-gk="${p.num}">${p.num}${p.name ? ' ' + esc(p.name) : ''}</button>`).join('')}</div>`
+        : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
+      <div class="q" style="margin-top:16px"><i class="cap">C</i> Kapitein</div>
+      ${chosen.length ? `<div class="chips">${chosen.map(p => `<button class="chip ${cap === p.num ? 'on' : ''}" data-cap="${p.num}">${p.num}${p.name ? ' ' + esc(p.name) : ''}</button>`).join('')}</div>`
         : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
     $('#sheetBody').onclick = e => {
@@ -1439,13 +1454,16 @@ function openLineupSheet({title, period, start, primary, skip, onDone}){
         sel.has(n) ? sel.delete(n) : sel.add(n); const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
       const g = e.target.closest('[data-gk]');
       if (g){ const n = Number(g.dataset.gk); gk = gk === n ? null : n; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
+      const k = e.target.closest('[data-cap]');
+      if (k){ const n = Number(k.dataset.cap); cap = cap === n ? null : n; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
       if (e.target.closest('#lu-skip')){ closeSheet(); onDone && onDone(false); }
       if (e.target.closest('#lu-ok')){
         if (sel.size > max){ toast(`Te veel spelers: maximum ${max}`); return; }   // bv. na verlagen van het aantal
         const players = [...sel].sort((a, b) => a - b).map(n => plabel(n, (S().players[n] || '').trim()));
         if (start) st.events = st.events.filter(x => !(x.type === 'lineup' && x.start && x.period === period));
         const keeper = gk ? plabel(gk, (S().players[gk] || '').trim()) : null;
-        st.events.push({id:uid(), sys:true, type:'lineup', team:'us', start:!!start, players, keeper, period, sec: start ? 0 : capture().sec, ts:Date.now()});
+        const captain = cap ? plabel(cap, (S().players[cap] || '').trim()) : null;
+        st.events.push({id:uid(), sys:true, type:'lineup', team:'us', start:!!start, players, keeper, captain, period, sec: start ? 0 : capture().sec, ts:Date.now()});
         save(); closeSheet(); renderLive(); onDone && onDone(true);
       }
     };
@@ -2617,7 +2635,7 @@ function demoScript(cycle, c0){
     const rot = outfield.slice((p - 1) * 3).concat(outfield.slice(0, (p - 1) * 3));
     const onField = rot.slice(0, field), bench = rot.slice(field);
     at(p, 0, {sys:true, type:'period_start', team:null});
-    at(p, 0, {sys:true, type:'lineup', team:'us', start:true, players:[keeper, ...onField], keeper});
+    at(p, 0, {sys:true, type:'lineup', team:'us', start:true, players:[keeper, ...onField], keeper, captain: p === 4 ? keeper : onField[0]});
     const subOut = pick(onField.slice(2)), subIn = pick(bench);
     at(p, 140 + Math.floor(R() * 40), {type:'sub', team:'us', out:subOut, in:subIn});
     used.add(p + ':' + ev[ev.length - 1].sec);

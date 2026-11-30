@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v84', NEWS_KEY = 'kwsc.newsSeen';
-var NEWS_LATEST_OUDERS = 'v84', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
+var NEWS_LATEST = 'v86', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST_OUDERS = 'v86', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
 var NEWS = [
- {day:'30 november 2026', ver:'v53 – v84', items:[
+ {day:'30 november 2026', ver:'v53 – v86', items:[
+  {t:'new', o:1, h:'Kapitein', p:'Duid bij de opstelling ook een kapitein aan (dat mag de keeper zijn). Hij krijgt een C bij "Op het veld" en in de tijdlijn, ook bij de ouders.', op:'De kapitein staat met een C bij "Op het veld" en in de tijdlijn.'},
   {t:'imp', o:1, h:'Aftrap in de klok bij de ouders', p:'Voor de aftrap staat in de klok bij de ouders "Aftrap om 15:30" in plaats van enkel het uur.', oh:'Aftrap in de klok', op:'Voor de aftrap staat in de klok "Aftrap om 15:30" in plaats van enkel het uur.'},
   {t:'fix', o:1, h:'Gekleurde balk in Safari', p:'Na een melding kleurde de balk onderaan in Safari (iPhone) mee in de clubkleur tot je de pagina opnieuw laadde.'},
   {t:'imp', o:1, h:'Nieuwste doelpunt bovenaan bij de ouders', p:'In het verloop op de live pagina staat het meest recente doelpunt nu bovenaan. Bij de trainer, in het verslag en de PDF blijft het chronologisch.', oh:'Nieuwste doelpunt bovenaan', op:'In het verloop van de doelpunten staat het meest recente doelpunt nu bovenaan.'},

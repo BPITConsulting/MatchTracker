@@ -115,10 +115,10 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Elk keuzevenster sluit met de ✕ rechtsboven, door het naar beneden te vegen of door ernaast te tikken.
 
 **Opstelling**
-- Bij de aftrap en op het einde van elke periode kies je wie (start) op het veld staat, en duid je een keeper aan. Nooit meer spelers dan ingesteld.
+- Bij de aftrap en op het einde van elke periode kies je wie (start) op het veld staat, en duid je een keeper en een kapitein aan (de keeper mag ook kapitein zijn). Nooit meer spelers dan ingesteld.
 - Wissels werken de opstelling automatisch bij (erin = bank, eruit = veld). Een redding wordt meteen aan de keeper gekoppeld; wie de keeper vervangt wordt keeper.
 - Rood of twee keer geel haalt een speler van het veld; uitgesloten spelers kunnen niet meer terugkomen.
-- In de tijdlijn staat elke opstelling met nummer en naam; de keeper is in de lijst gemarkeerd.
+- In de tijdlijn staat elke opstelling met nummer en naam; de keeper en de kapitein (C-badge in de clubkleur) zijn gemarkeerd, ook bij *Op het veld* en bij de ouders. De kapitein blijft dat tot de volgende opstelling; op de bank of uitgesloten verdwijnt de C.
 
 **Na de wedstrijd**
 - Verslag met eindstand, score per periode, statistieken, doelpunten (eerst het verloop met tussenstand, dan de rangschikking van doelpuntenmakers en assistgevers) en alle acties. Tijdens de match te openen via *Menu → Verslag & PDF*.
@@ -177,7 +177,7 @@ Alles staat in `localStorage` van de browser; er is geen eigen server.
 Een wedstrijd is een lijst **acties** (`events`). Score, statistieken, opstelling, keeper en uitsluitingen worden telkens **uit die lijst afgeleid** in plaats van apart bijgehouden. Daardoor blijft alles kloppen na ongedaan maken, bewerken of verwijderen.
 
 - Gewone actie: `{type, team:'us'|'them', period, sec, player, assist, in, out, note}`
-- Systeemactie (`sys:true`): `period_start`, `period_end` en `lineup` (opstelling met `players` en `keeper`).
+- Systeemactie (`sys:true`): `period_start`, `period_end` en `lineup` (opstelling met `players`, `keeper` en `captain`).
 - Spelers worden opgeslagen als label, bv. `"#7 Lucas"`.
 
 ### Live delen (Firebase)
@@ -238,7 +238,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v85` → `v86`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v86` → `v87`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
