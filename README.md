@@ -108,7 +108,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Klok per periode met pauze, aanpassen (±10 s, ±1 min, exact instellen) en een alarm (geluid + trillen) als de tijd om is. De klok blijft correct lopen als de telefoon vergrendeld wordt; het scherm blijft aan zolang de klok loopt.
 - 16 acties voor beide ploegen: doelpunt (met optionele assist), strafschop raak/gemist, eigen doelpunt, schot, redding, hoekschop, vrije trap, buitenspel, gele/rode kaart, wissel, blessure, grote kans, mooie actie, notitie.
 - Voor onze ploeg verschijnt een keuzevenster met rugnummers en namen; voor de tegenstander alleen een optioneel rugnummer.
-- Na elke actie verschijnt onderaan een korte melding in de clubkleur met *Ongedaan* (ook in Safari op iPhone goed zichtbaar, boven de browserbalk).
+- Na elke actie verschijnt onderaan een korte melding in de clubkleur met *Ongedaan* (ook in Safari op iPhone goed zichtbaar, boven de browserbalk). De melding staat in een doorzichtige vaste houder (`.toastwrap`) en is onzichtbaar als ze weg is: Safari 26 kleurt anders zijn balk onderaan in de kleur van een vast element aan de onderrand en houdt die kleur tot een herlaadbeurt.
 - Elke actie kan ongedaan gemaakt, bewerkt (ploeg, tijd, spelers, notitie) of verwijderd worden.
 - Zodra er gescoord is, toont de wedstrijdpagina een kaart met doelpuntenmakers en assistgevers; onze ploeg staat daarin altijd eerst (ook in de ouderview, het verslag en de PDF), ook bij een uitwedstrijd.
 - Op de kaart *Op het veld* staat een gele kaart naast spelers die al geel kregen.
