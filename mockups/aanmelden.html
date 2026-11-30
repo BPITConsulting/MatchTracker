@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – aanmeldpagina met voordelen</title>
+<style>
+  :root{--bg:#0b1626;--card:#16304f;--line:#2c4f7a;--text:#f6f8fb;--muted:#a9c1e0;--accent:#4fa3ff;--on-accent:#0b1a2e;--ok:#5bd38a;--navy:#10213a;--live:#ff3b30}
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--accent)}
+  .intro{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+  .intro h1{margin:0 0 6px;font-size:24px} .intro p{margin:0 0 6px;color:#a6a6a6;max-width:860px}
+  .tag{display:inline-block;background:#ffd400;color:#111;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
+  .variant{max-width:1100px;margin:22px auto 44px;padding:0 16px}
+  .variant > h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 8px}
+  .variant > p.why{color:#a6a6a6;margin:0 0 12px;max-width:820px}
+  .frame{border:1px solid #2a2f38;border-radius:18px;overflow:hidden;background:var(--navy)}
+
+  .nav{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+  .logo img{width:36px;height:36px;border-radius:9px}
+  .sp{flex:1}
+  .lnk{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px}
+  .navbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none;background:var(--accent);color:var(--on-accent)}
+  main{max-width:640px;margin:0 auto;padding:30px 20px 36px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1.t{font-size:38px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.5px}
+  .lead{margin:0 0 16px;font-size:17px;color:#e6edf6}
+  .free{display:inline-flex;align-items:center;gap:8px;background:rgba(91,211,138,.14);border:1px solid rgba(91,211,138,.5);color:#bff2d3;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;margin:0 0 16px}
+  .free b{color:var(--ok);font-size:16px;letter-spacing:.04em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  h2.c{margin:0 0 10px;font-size:19px}
+  .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .gets li{display:flex;gap:12px;align-items:flex-start;background:#0f2742;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .gets .ic{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(79,163,255,.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:17px}
+  .gets b{display:block;font-size:15px} .gets span{color:var(--muted);font-size:14px}
+  .freebox{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:linear-gradient(120deg,rgba(91,211,138,.12),rgba(79,163,255,.10));border:1px solid rgba(91,211,138,.45);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  .freebox .big{font-size:26px;font-weight:900;color:var(--ok);letter-spacing:.02em}
+  .freebox ul{margin:0;padding-left:18px;color:#dbe5f1;font-size:14.5px} .freebox li{margin:2px 0}
+  .steps{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none;counter-reset:s}
+  .steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+  label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+  .inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:48px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:17px;margin-top:6px}
+  .btn small{font-weight:600;opacity:.8;margin-left:8px;font-size:14px}
+  .fine{text-align:center;color:var(--muted);font-size:13.5px;margin-top:8px}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;max-width:1020px;margin:0 auto;padding:30px 24px 36px;align-items:start}
+  .two .side{position:sticky;top:16px}
+  @media (max-width:820px){ .two{grid-template-columns:1fr} .two .side{position:static} h1.t{font-size:30px} }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Aanmeldpagina – met wat de club krijgt <span style="color:#5bd38a">· gratis</span></h1>
+  <p>Twee voorstellen. In beide staat duidelijk wat een club krijgt en dat het gratis is (voor club, trainers en ouders). Het formulier zelf blijft hetzelfde. Bekijk deze pagina ook op je telefoon.</p>
+</div>
+
+<!-- ================= A ================= -->
+<section class="variant">
+  <h2>A · Alles onder elkaar <span class="tag">Voorstel</span></h2>
+  <p class="why">Een groene "Gratis"-badge bovenaan, dan een blok "Wat je club krijgt" met zes voordelen, daarna het formulier. Werkt op elke schermbreedte hetzelfde.</p>
+  <div class="frame">
+    <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span><a class="lnk" href="#">Handleiding</a><a class="navbtn" href="#">▶ Video</a></div>
+    <main>
+      <div class="eyebrow">Club aanmelden</div>
+      <h1 class="t">Je club in de Match Tracker</h1>
+      <div class="free"><b>GRATIS</b> voor de club, de trainers en de ouders</div>
+      <p class="lead">Meld je club aan en je trainers kunnen meteen aan de slag, in jullie eigen clubkleuren.</p>
+
+      <div class="card">
+        <h2 class="c">Wat je club krijgt</h2>
+        <ul class="gets">
+          <li><span class="ic">🏟</span><div><b>Eigen link in clubstijl</b><span>Clubnaam, logo en kleuren in de app, het verslag en de handleiding.</span></div></li>
+          <li><span class="ic">📱</span><div><b>App op het beginscherm</b><span>Met het clubicoon, zonder app-store. Werkt ook offline langs het veld.</span></div></li>
+          <li><span class="ic">👥</span><div><b>Voor alle ploegen</b><span>Elke trainer van elke ploeg gebruikt dezelfde link, zoveel als je wil.</span></div></li>
+          <li><span class="ic"><span style="width:10px;height:10px;border-radius:50%;background:#ff3b30;display:inline-block"></span></span><div><b>Live voor de ouders</b><span>Een link in de groepschat: score, klok en GOAL-animatie. Zonder account.</span></div></li>
+          <li><span class="ic">📄</span><div><b>Verslag na elke match</b><span>PDF met verloop, doelpuntenmakers en assists, in clubkleuren.</span></div></li>
+          <li><span class="ic">✉</span><div><b>Welkomstmail en hulp</b><span>Je link, de video-uitleg en de handleiding. Vragen? Gewoon mailen.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="freebox"><div class="big">€ 0</div>
+        <ul><li>Geen abonnement en geen kosten per ploeg</li><li>Geen account of wachtwoord nodig</li><li>Geen reclame, geen verkoop van gegevens</li></ul></div>
+
+      <h2 class="c" style="margin-top:22px">Zo gaat het</h2>
+      <ol class="steps"><li><span>Je vult het formulier in (1 minuut).</span></li><li><span>We zetten naam, logo en kleuren van je club klaar.</span></li><li><span>Je krijgt een mail met jullie eigen link om met de trainers te delen.</span></li></ol>
+
+      <div class="card"><h2 class="c">Contactgegevens</h2><label>Naam</label><div class="inp"></div><label>E-mailadres</label><div class="inp"></div><label>Telefoon (optioneel)</label><div class="inp"></div></div>
+      <div class="card"><h2 class="c">Club</h2><label>Naam van de club</label><div class="inp"></div><label>Website van de club</label><div class="inp"></div></div>
+      <div class="btn">Gratis aanmelden</div>
+      <div class="fine">Je zit nergens aan vast: we nemen eerst contact op.</div>
+    </main>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="variant">
+  <h2>B · Twee kolommen: voordelen links, formulier rechts</h2>
+  <p class="why">Op een computer zie je de voordelen en het formulier naast elkaar; de voordelen blijven staan terwijl je invult. Op een telefoon komt alles onder elkaar, zoals A.</p>
+  <div class="frame">
+    <div class="nav"><a class="logo" href="#"><img src="../brand/icon-192.png" alt="">Match Tracker</a><span class="sp"></span><a class="lnk" href="#">Handleiding</a><a class="navbtn" href="#">▶ Video</a></div>
+    <div class="two">
+      <div class="side">
+        <div class="eyebrow">Club aanmelden</div>
+        <h1 class="t">Gratis voor je hele club</h1>
+        <p class="lead">Eén link voor alle ploegen, in jullie eigen clubkleuren. Geen abonnement, geen account, geen kosten voor de ouders.</p>
+        <ul class="gets" style="grid-template-columns:1fr">
+          <li><span class="ic">🏟</span><div><b>Eigen link in clubstijl</b><span>Naam, logo en kleuren in de app, het verslag en de handleiding.</span></div></li>
+          <li><span class="ic">👥</span><div><b>Alle ploegen en trainers</b><span>Zoveel als je wil, iedereen op zijn eigen telefoon.</span></div></li>
+          <li><span class="ic"><span style="width:10px;height:10px;border-radius:50%;background:#ff3b30;display:inline-block"></span></span><div><b>Live voor de ouders</b><span>Score, klok en verloop via één link, zonder account.</span></div></li>
+          <li><span class="ic">📄</span><div><b>Verslag en hulp</b><span>PDF na elke match, video-uitleg, handleiding en een welkomstmail.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="freebox"><div class="big">€ 0</div><ul><li>Geen abonnement, geen kosten per ploeg</li><li>Geen account, geen reclame</li></ul></div>
+        <div class="card"><h2 class="c">Contactgegevens</h2><label>Naam</label><div class="inp"></div><label>E-mailadres</label><div class="inp"></div><label>Telefoon (optioneel)</label><div class="inp"></div></div>
+        <div class="card"><h2 class="c">Club</h2><label>Naam van de club</label><div class="inp"></div><label>Website van de club</label><div class="inp"></div></div>
+        <div class="btn">Gratis aanmelden</div>
+        <div class="fine">Je krijgt meteen een bevestiging; daarna volgt jullie eigen link.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
