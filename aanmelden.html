@@ -114,7 +114,7 @@
 'use strict';
 /* Adres van de Azure Function (zie api/README.md). Zolang dit leeg is of het versturen mislukt,
    opent de knop een ingevulde mail in de mail-app van de aanvrager (aan hello@bpitconsulting.be). */
-const API_URL = '';
+const API_URL = 'https://func-bpitmatchtracker.azurewebsites.net/api/aanmelden';
 const FALLBACK_TO = 'hello@bpitconsulting.be';
 const opened = Date.now();
 const $ = s => document.querySelector(s);
