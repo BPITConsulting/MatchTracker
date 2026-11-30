@@ -102,7 +102,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Eerdere tegenstanders: de app onthoudt elke tegenstander met zijn kleur (bij *Naar de wedstrijd* en bij het einde van een wedstrijd) en toont suggesties tijdens het typen; aantikken vult naam en kleur in. De lijst wordt de eerste keer aangevuld uit *Mijn wedstrijden*.
 - Speelwijze: aantal periodes, minuten per periode, aantal spelers op het veld (incl. keeper), klok toont gespeelde of resterende tijd.
 - Spelers: raster van rugnummers waar je een naam aan koppelt; het aantal rugnummers in de selectie is instelbaar. Spelers worden onthouden voor volgende wedstrijden.
-- Overzetten: *Exporteren* geeft een code (`KWSC1:…`) met spelers, ploegnaam, speelwijze en eerdere tegenstanders; die plak je op een ander toestel of nieuw adres bij *Importeren*.
+- Overzetten: *Exporteren* geeft een code met de clubcode vooraan (bv. `KWSCLAUWE1:…`, `KFCHEIST1:…`) met spelers, ploegnaam, speelwijze en eerdere tegenstanders; die plak je op een ander toestel of nieuw adres bij *Importeren*. Oude codes (`KWSC1:…`) en codes van een andere club worden ook gelezen; bij een andere club vermeldt de bevestiging van welke club de code is.
 
 **Tijdens de wedstrijd**
 - Klok per periode met pauze, aanpassen (±10 s, ±1 min, exact instellen) en een alarm (geluid + trillen) als de tijd om is. De klok blijft correct lopen als de telefoon vergrendeld wordt; het scherm blijft aan zolang de klok loopt.
@@ -238,7 +238,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v86` → `v87`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v87` → `v88`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
