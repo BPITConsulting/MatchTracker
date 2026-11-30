@@ -683,7 +683,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v78';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v79';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -1276,7 +1276,9 @@ function tick(){
   if (st.view === 'live'){
     const over = el > L;
     const txt = S().countDown ? (over ? '+' + mmss((el - L) / 1000) : mmss(Math.ceil((L - el) / 1000))) : mmss(el / 1000);
-    const t = $('#l-time'); t.textContent = txt; t.classList.toggle('over', over);
+    // tijdens de rust: geen stilstaande tijd, maar dezelfde tekst als bij de ouders (bv. "Rust na K1")
+    const brk = st.status === 'break';
+    const t = $('#l-time'); t.textContent = brk ? `Rust na ${pShort(st.period)}` : txt; t.classList.toggle('over', over && !brk); t.classList.toggle('msg', brk);
     $('#l-bar').style.width = Math.min(100, el / L * 100) + '%';
     $('#l-bar').style.background = over ? 'var(--warn)' : '';
     $('#l-sub').textContent = st.status === 'ready' ? `${S().periods} × ${S().periodMin} min · tik om aan te passen`
