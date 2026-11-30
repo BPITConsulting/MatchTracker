@@ -11,7 +11,7 @@ Om te delen met trainers en ouders:
 - **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
 - **Hoe werkt de app?** (architectuur en onderdelen): <https://matchtracker.bpitconsulting.be/docs/architectuur.html>
 
-Geschikt voor elk jeugdteam: elke trainer vult zijn eigen ploegnaam en spelers in, alles staat per telefoon.
+Geschikt voor elk jeugdteam: elke trainer vult zijn eigen ploegnaam en spelers in, alles staat per telefoon. Andere clubs krijgen hun eigen naam, logo en kleur via een eigen link (zie [Andere clubs](#andere-clubs)).
 
 Op een telefoon openen en via *Deel → Zet op beginscherm* (iPhone) of *⋮ → Toevoegen aan startscherm* (Android) installeren. Daarna werkt de app als een gewone app, ook zonder internet op het veld.
 
@@ -66,6 +66,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `logo.png` | Clublogo van KWSC Lauwe (app-icoon, kop van de app en van het PDF-verslag). |
 | `database.rules.json` | Beveiligingsregels van de Firebase Realtime Database voor het live delen. Ter referentie: de regels moeten met de hand in de Firebase-console geplakt worden. |
 | `ROADMAP.md` | Mogelijke uitbreidingen (o.a. speelminuten per speler), met links naar de roadmap-issues op GitHub. |
+| `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub. |
 | `CNAME` | Eigen domein voor GitHub Pages: `matchtracker.bpitconsulting.be` (niet verwijderen). |
 | `.gitignore` | Sluit lokale instellingen (`.claude/`) uit. |
 
@@ -191,9 +192,25 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v52` → `v53`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v53` → `v54`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
+
+### Andere clubs
+
+Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder iets in de link is het KWSC Lauwe.
+
+- Link voor de trainer: `https://matchtracker.bpitconsulting.be/?club=<id>` (bv. [`?club=voorbeeld`](https://matchtracker.bpitconsulting.be/?club=voorbeeld), een fictieve testclub). De telefoon onthoudt de club, ook op het beginscherm.
+- Naam, logo en hoofdkleur veranderen overal: schermen, live link, GOAL-animatie, PDF-verslag en het icoon op het beginscherm. Onderaan het instellingenscherm staat de club naast het versienummer.
+- De live link bevat de club (`&club=<id>`) en de club zit ook in de wedstrijdgegevens: ouders zien dus altijd de juiste huisstijl. Een ouder die een link van een andere club opent, houdt zijn eigen instelling.
+- Terug naar KWSC Lauwe: `?club=kwsc`.
+- Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
+- Nog niet per club: de handleiding, de video-uitleg en de voorbeeldafbeelding bij gedeelde links (WhatsApp) blijven in KWSC-stijl.
+
+**Een club toevoegen**
+1. Voeg in `index.html` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit).
+2. Maak `clubs/<id>/logo.png` (vierkant, liefst 512 × 512, transparante achtergrond) en kopieer `clubs/voorbeeld/manifest.webmanifest` met de juiste naam en `start_url`.
+3. Verhoog de versie (`CACHE` en `APP_VERSION`) en stuur de trainer de link `?club=<id>`.
 
 ### Screenshots vernieuwen
 Na een zichtbare wijziging kan je de screenshots in `docs/screenshots/` opnieuw laten maken. Start de lokale webserver en draai daarna het script (Node 22+ en Chrome of Edge nodig):

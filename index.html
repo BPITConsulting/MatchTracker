@@ -6,21 +6,21 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KWSC Match">
+<meta name="apple-mobile-web-app-title" id="h-apptitle" content="KWSC Match">
 <title>KWSC Lauwe – Match Tracker</title>
-<meta name="description" content="Volg de wedstrijden van KWSC Lauwe live: score, klok, doelpunten en opstelling.">
-<meta property="og:title" content="KWSC Lauwe – Match Tracker">
+<meta name="description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
+<meta property="og:title" content="Match Tracker – volg de wedstrijd live">
 <meta property="og:description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
 <meta property="og:image" content="https://matchtracker.bpitconsulting.be/logo.png">
 <meta property="og:type" content="website">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="logo.png" type="image/png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" id="h-manifest" href="manifest.webmanifest">
+<link rel="icon" id="h-icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" id="h-touch" href="logo.png">
 <style>
   :root{
     --bg:#0a0a0a; --card:#161616; --card2:#222; --line:#2e2e2e;
     --text:#f6f6f6; --muted:#a6a6a6; --accent:#ffd400; --on-accent:#111; --warn:#ff9f1a; --danger:#ff5a5f;
-    --us:#ffd400; --them:#9ca3af; --team:var(--us);
+    --us:#ffd400; --them:#9ca3af; --team:var(--us); --accent-rgb:255,212,0;
     --r:16px;
     --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   }
@@ -71,13 +71,13 @@
        align-items:center;justify-content:center;padding:2px;min-width:0}
   .num b{font-size:22px;line-height:1;color:var(--muted)}
   .num span{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
-  .num.has{border-color:var(--accent);background:rgba(255,212,0,.10)}
+  .num.has{border-color:var(--accent);background:rgba(var(--accent-rgb),.10)}
   .num.has b{color:var(--accent)}
   .num.add b{font-size:26px}
 
   /* ---------- LIVE ---------- */
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
-  .demo-note{display:flex;gap:10px;align-items:flex-start;background:rgba(255,212,0,.08);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
+  .demo-note{display:flex;gap:10px;align-items:flex-start;background:rgba(var(--accent-rgb),.08);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
   .demo-note[hidden]{display:none}   /* anders wint display:flex van het hidden-attribuut */
   .demo-note b{color:var(--accent)}
   .demo-note a{color:var(--text);font-weight:700}
@@ -202,7 +202,7 @@
   .hm-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:var(--card2);color:var(--muted);white-space:nowrap}
   .hm-chip.live{color:#4caf6a;border-color:rgba(76,175,106,.5);background:rgba(76,175,106,.12)}
   .hm-chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#4caf6a}
-  .hm-chip.busy{color:var(--accent);border-color:rgba(255,212,0,.5);background:rgba(255,212,0,.1)}
+  .hm-chip.busy{color:var(--accent);border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.1)}
   .hm-r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
   .hm-teams div{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;line-height:1.5;min-width:0}
   .hm-teams i{width:9px;height:9px;border-radius:50%;flex:none}
@@ -245,7 +245,7 @@
   .gs-chrono b + .gs-r{border-top:0}
   .gs-s{justify-self:start;min-width:48px;text-align:center;padding:2px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);
         color:var(--text);font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
-  .gs-s.us{border-color:rgba(255,212,0,.6);background:rgba(255,212,0,.12)}
+  .gs-s.us{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
   .gs-p{color:var(--text);font-weight:700;font-size:14.5px} .gs-t{color:var(--muted);font-weight:800;margin-right:6px;font-variant-numeric:tabular-nums}
   .gs-as{font-size:13px;color:var(--muted)}
 
@@ -271,7 +271,7 @@
          align-items:center;justify-content:center;padding:6px 4px;min-width:0}
   .pcard b{font-size:26px;line-height:1;color:var(--accent);font-weight:900}
   .pcard span{font-size:13px;font-weight:700;margin-top:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pcard:active{background:rgba(255,212,0,.18);border-color:var(--accent)}
+  .pcard:active{background:rgba(var(--accent-rgb),.18);border-color:var(--accent)}
   .pcard.on{background:var(--accent);border-color:var(--accent)}
   .pcard.on b,.pcard.on span{color:#111}
   .pcard.bench{opacity:.45}
@@ -279,7 +279,7 @@
   .pcard.off .gkmark .ico{color:inherit}
   #l-field .ico,#w-field .small .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px}
   .fchips{display:flex;flex-wrap:wrap;gap:6px}
-  .fchip{padding:7px 10px;border-radius:10px;background:rgba(255,212,0,.12);border:1px solid rgba(255,212,0,.5);font-weight:700;font-size:14px}
+  .fchip{padding:7px 10px;border-radius:10px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.5);font-weight:700;font-size:14px}
   .fchip b{color:var(--accent);margin-right:5px}
   .fchip .yc .ico{margin:0 0 0 5px;width:13px;height:13px;vertical-align:-2px}
   .fchip.gk{background:rgba(46,158,79,.18);border-color:#2e9e4f}
@@ -299,7 +299,7 @@
          display:flex;gap:12px;align-items:center;justify-content:space-between;
          transform:translateY(calc(-100% - 30px - var(--safe-t)));transition:transform .25s;box-shadow:0 8px 30px rgba(0,0,0,.5)}
   .toast.on{transform:none}
-  .livebtn.on{border-color:var(--accent);background:rgba(255,212,0,.15)}
+  .livebtn.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}
   .livebtn{position:relative}
   .livebtn[data-count]:not([data-count=""])::after{content:attr(data-count);position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;
      border-radius:10px;background:var(--accent);color:#111;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
@@ -385,7 +385,7 @@
 
   <!-- ================= INSTELLEN ================= -->
   <section id="v-setup" class="view">
-    <div class="brand"><img src="logo.png" alt="KWSC Lauwe"><div style="flex:1"><span>KWSC Lauwe</span><b>Match Tracker</b></div>
+    <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1"><span id="s-clubname">KWSC Lauwe</span><b>Match Tracker</b></div>
       <div class="row" style="gap:8px;flex:none">
         <button class="iconbtn" id="s-histbtn" aria-label="Mijn wedstrijden" title="Mijn wedstrijden"><svg class="ico" aria-hidden="true"><use href="#s-lineup"/></svg></button>
         <a class="iconbtn" href="handleiding.html" aria-label="Handleiding" title="Handleiding"><svg class="ico" aria-hidden="true"><use href="#s-help"/></svg></a>
@@ -505,7 +505,7 @@
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
-    <div class="brand"><img src="logo.png" alt="KWSC Lauwe"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
+    <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
       <button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten" style="align-self:flex-start"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
@@ -514,7 +514,7 @@
     </div>
     <div class="board" id="w-board">
       <!-- animatie bij een doelpunt van onze ploeg (variant 6 uit mockups/goal-animaties.html) -->
-      <div class="goalfx" id="w-goalfx" aria-live="polite"><img src="logo.png" alt=""><div class="big">GOAL!</div><div class="small" id="w-gfx-who"></div><div class="sc" id="w-gfx-sc"></div></div>
+      <div class="goalfx" id="w-goalfx" aria-live="polite"><img class="club-logo" src="logo.png" alt=""><div class="big">GOAL!</div><div class="small" id="w-gfx-who"></div><div class="sc" id="w-gfx-sc"></div></div>
       <div class="score">
         <div class="tname" id="w-home"></div>
         <div class="goals"><b id="w-hs">0</b><span>–</span><b id="w-as">0</b></div>
@@ -591,9 +591,48 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v52';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
-const US_COLOR = '#ffd400', THEM_COLOR = '#9ca3af';         // scherm
-const US_PDF = '#e0b400', THEM_PDF = '#8b939e';             // PDF (op wit)
+const APP_VERSION = 'v53';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+/* ---------- huisstijl per club ----------
+   Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
+   een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
+   Nieuwe club: een regel hieronder + map clubs/<id>/ met logo.png en manifest.webmanifest. Zonder ?club= blijft het KWSC Lauwe. */
+const CLUBS = {
+  kwsc:      {name:'KWSC Lauwe',   short:'KWSC Match', team:'KWSC Lauwe',   logo:'logo.png',                 color:'#ffd400', on:'#111111', pdf:'#e0b400', pdfDark:'#7a6400'},
+  voorbeeld: {name:'VV Voorbeeld', short:'VV Match',   team:'VV Voorbeeld', logo:'clubs/voorbeeld/logo.png', color:'#4fa3ff', on:'#0b1a2e', pdf:'#1e63d6', pdfDark:'#123c7a'},
+};
+const DEFAULT_CLUB = 'kwsc', CLUB_KEY = 'kwsc.club';
+const urlClub = new URLSearchParams(location.search).get('club');
+let CLUB = null, US_COLOR = '#ffd400', US_PDF = '#e0b400';
+const THEM_COLOR = '#9ca3af', THEM_PDF = '#8b939e';
+function useClub(id){
+  if (!CLUBS[id]) id = DEFAULT_CLUB;
+  CLUB = {id, ...CLUBS[id]}; US_COLOR = CLUB.color; US_PDF = CLUB.pdf;
+  const r = document.documentElement.style, hex = CLUB.color.replace('#', '');
+  r.setProperty('--accent', CLUB.color); r.setProperty('--us', CLUB.color); r.setProperty('--on-accent', CLUB.on);
+  r.setProperty('--accent-rgb', [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(','));
+}
+{ // welke club? live link: die van de link (niet onthouden); trainer: van de link, anders de onthouden club
+  const viewing = new URLSearchParams(location.search).has('volg');
+  let id = urlClub && CLUBS[urlClub] ? urlClub : null;
+  if (!viewing){
+    if (id) localStorage.setItem(CLUB_KEY, id); else id = localStorage.getItem(CLUB_KEY);
+  }
+  useClub(id || DEFAULT_CLUB);
+}
+/* logo, namen en iconen in de pagina (na het laden van de HTML) */
+function brandPage(){
+  $$('img.club-logo').forEach(i => { i.src = CLUB.logo; i.alt = CLUB.name; });
+  $('#s-clubname').textContent = CLUB.name;
+  $('#s-team').placeholder = CLUB.team;
+  $('#h-icon').href = CLUB.logo; $('#h-touch').href = CLUB.logo;
+  $('#h-apptitle').content = CLUB.short;
+  $('#h-manifest').href = CLUB.id === DEFAULT_CLUB ? 'manifest.webmanifest' : `clubs/${CLUB.id}/manifest.webmanifest`;
+  if (!VIEWER){
+    document.title = `${CLUB.name} – Match Tracker`;
+    // de club in het adres houden: zo neemt "Zet op beginscherm" (iPhone) de juiste club mee
+    if (CLUB.id !== DEFAULT_CLUB && urlClub !== CLUB.id){ const u = new URL(location.href); u.searchParams.set('club', CLUB.id); history.replaceState(null, '', u); }
+  }
+}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -639,7 +678,7 @@ function loadPrefs(){ try { return JSON.parse(localStorage.getItem(PREF)) || {};
 function defaultSetup(){
   const p = loadPrefs();
   // klok start altijd op "gespeeld"; tijdens de match kan je wisselen
-  return Object.assign({team:'KWSC Lauwe', opponent:'', weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, players:{}}, p, {opponent:'', oppColor:THEM_COLOR, countDown:false, kickoff:nextHalfHour(), whenTouched:false});
+  return Object.assign({team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, players:{}}, p, {opponent:'', oppColor:THEM_COLOR, countDown:false, kickoff:nextHalfHour(), whenTouched:false});
 }
 function newMatch(){ return {setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
@@ -648,7 +687,7 @@ const VIEWER = !!VOLG;
 const DEMO = VOLG === 'demo';   // ?volg=demo: fictieve wedstrijd voor de handleiding, zonder Firebase
 let st;
 if (VIEWER){
-  st = {setup:{team:'KWSC Lauwe', opponent:'', weAreHome:true, periods:4, periodMin:15, countDown:false, squadSize:12, players:{}},
+  st = {setup:{team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, countDown:false, squadSize:12, players:{}},
         status:'ready', view:'watch', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'};
 } else {
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch { st = null; }
@@ -672,7 +711,7 @@ function save(){
 /* ---------- helpers ---------- */
 const S = () => st.setup;
 const other = s => s === 'us' ? 'them' : 'us';
-const sideName = s => s === 'us' ? (S().team.trim() || 'KWSC Lauwe') : (S().opponent.trim() || 'Tegenstander');
+const sideName = s => s === 'us' ? (S().team.trim() || CLUB.team) : (S().opponent.trim() || 'Tegenstander');
 /* Kleuren tegenstander (geel is van ons). Zwart/wit worden aangepast waar ze anders onzichtbaar zijn. */
 const OPP_COLORS = [['#9ca3af','Grijs'],['#ffffff','Wit'],['#111111','Zwart'],['#e53935','Rood'],['#8b1e3f','Bordeaux'],['#ff7a1a','Oranje'],
   ['#1e63d6','Blauw'],['#4fc3f7','Lichtblauw'],['#2e9e4f','Groen'],['#8e44ad','Paars']];
@@ -741,7 +780,7 @@ function runningScores(){
   return map;
 }
 function crest(side){
-  if (side === 'us') return `<img class="crest" src="logo.png" alt="">`;
+  if (side === 'us') return `<img class="crest" src="${CLUB.logo}" alt="">`;
   const c = oppColor();
   return `<span class="crest opp" style="background:${c};color:${lum(c) > 0.6 ? '#111' : '#fff'}">${esc(sideName('them').charAt(0).toUpperCase())}</span>`;
 }
@@ -1589,7 +1628,7 @@ function openHistoryEntry(id){
       : active ? `${e.match.status === 'finished' ? 'De wedstrijd is afgelopen, maar de link werkt nog: ouders kunnen de uitslag en het verloop nog bekijken. ' : 'De live link staat nog in de database. '}`
         + 'De link blijft bestaan tot je hem hier verwijdert.'
       : liveState[e.live] === false ? 'De live link is niet meer beschikbaar.' : 'Live-status wordt gecontroleerd…'}</div>`);
-  const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}`;
+  const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}${CLUB.id !== DEFAULT_CLUB ? '&club=' + CLUB.id : ''}`;
   $('#sheetBody').onclick = async ev => {
     if (ev.target.closest('#hd-report')) openHistoryReport(e);
     if (ev.target.closest('#hd-pdf')){ openHistoryReport(e); exportPdf(true); }
@@ -1785,7 +1824,7 @@ function wrap(s, size, maxW){
 }
 async function logoJpeg(bg){
   try {
-    const img = new Image(); img.src = 'logo.png'; await img.decode();
+    const img = new Image(); img.src = CLUB.logo; await img.decode();
     const c = document.createElement('canvas'); c.width = c.height = 240;
     const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 240, 240);
     const h = 240 * img.naturalHeight / img.naturalWidth; x.drawImage(img, 0, (240 - h) / 2, 240, h);
@@ -1804,20 +1843,20 @@ async function buildPdf(){
   const R = (x, yy, w, h, col) => ops.push(`${hex2rgb(col)} rg ${x.toFixed(1)} ${(H - yy - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
   const newPage = () => { pages.push(ops = []); y = M; };
   const need = h => { if (y + h > H - M - 24) newPage(); };
-  const section = title => { need(40); y += 14; T(M, y + 10, title.toUpperCase(), 9, true, '#7a6400'); y += 16; R(M, y, CW, 1.2, '#ffd400'); y += 10; };
+  const section = title => { need(40); y += 14; T(M, y + 10, title.toUpperCase(), 9, true, CLUB.pdfDark); y += 16; R(M, y, CW, 1.2, CLUB.color); y += 10; };
 
   const sc = score(), [h, a] = order(), hn = sideName(h), an = sideName(a), mid = W / 2;
   newPage();
   // kop
-  R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, '#ffd400');
+  R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color);
   if (logo) ops.push(`q 64 0 0 64 ${M} ${H - 22 - 64} cm /Im1 Do Q`);
-  T(M + 78, 44, 'WEDSTRIJDVERSLAG', 9, true, '#ffd400');
+  T(M + 78, 44, 'WEDSTRIJDVERSLAG', 9, true, CLUB.color);
   T(M + 78, 64, fit(`${hn} - ${an}`, 15, true, CW - 80), 15, true, '#ffffff');
   T(M + 78, 80, fit(metaLine().join('  ·  '), 9.5, false, CW - 80), 9.5, false, '#bdbdbd');
   const nameW = CW / 2 - 64;
   const nsz = Math.max(10, Math.min(16, 16 * nameW / Math.max(textW(hn, 16, true), textW(an, 16, true), 1)));
-  T(M, 128, fit(hn, nsz, true, nameW), nsz, true, h === 'us' ? '#ffd400' : '#ffffff');
-  TR(W - M, 128, fit(an, nsz, true, nameW), nsz, true, a === 'us' ? '#ffd400' : '#ffffff');
+  T(M, 128, fit(hn, nsz, true, nameW), nsz, true, h === 'us' ? CLUB.color : '#ffffff');
+  TR(W - M, 128, fit(an, nsz, true, nameW), nsz, true, a === 'us' ? CLUB.color : '#ffffff');
   TC(mid, 134, `${sc[h]} - ${sc[a]}`, 32, true, '#ffffff');
   y = 170;
 
@@ -1894,7 +1933,7 @@ async function buildPdf(){
     need(hh);
     if (zebra) R(M, y - 3, CW, hh, '#fafafa'); zebra = !zebra;
     const isGoal = !!TYPES[e.type].score;
-    if (isGoal) R(M, y - 3, 3, hh, '#ffd400');
+    if (isGoal) R(M, y - 3, 3, hh, CLUB.color);
     T(M + 6, y + 8, matchMinute(e), 10, true);
     T(M + 44, y + 8, `${pShort(e.period)} ${mmss(e.sec)}`, 8.5, false, '#777777');
     R(M + 100, y + 1, 7, 7, pdfColor(e.team));
@@ -1904,7 +1943,7 @@ async function buildPdf(){
   });
 
   const gen = new Date().toLocaleString('nl-BE');
-  pages.forEach((p, i) => { ops = p; T(M, H - 22, `KWSC Lauwe Match Tracker · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `Pagina ${i + 1} / ${pages.length}`, 8, false, '#999999'); });
+  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Match Tracker · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `Pagina ${i + 1} / ${pages.length}`, 8, false, '#999999'); });
   return pdfAssemble(pages, `${hn} - ${an}`, logo);
 }
 function pdfAssemble(pageOps, title, logo){
@@ -1912,7 +1951,7 @@ function pdfAssemble(pageOps, title, logo){
   add('<< /Type /Catalog /Pages 2 0 R >>'); add(null);
   const f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   const f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  const info = add(`<< /Title (${pdfStr('Wedstrijdverslag ' + title)}) /Producer (KWSC Lauwe Match Tracker) >>`);
+  const info = add(`<< /Title (${pdfStr('Wedstrijdverslag ' + title)}) /Producer (Match Tracker) >>`);
   const im = logo ? add(`<< /Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.data.length} >>\nstream\n${logo.data}\nendstream`) : 0;
   const kids = [];
   pageOps.forEach(ops => {
@@ -1990,7 +2029,7 @@ function liveBody(uidv, ended){
   const s = S();
   return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, date:st.date, status:st.status, period:st.period,
     acc: ended ? elapsed() : st.acc, runStart: ended ? null : st.runStart, liveEnded: !!ended,
-    setup:{team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown},
+    setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown},
     events:st.events};
 }
 /* Live delen afsluiten: laatste stand doorsturen met 'liveEnded' (klok bevroren bij de ouders). */
@@ -2091,7 +2130,7 @@ function leaveViewer(){ if (VIEWER && liveReady()) fetch(viewerUrl(), {method:'D
 const wUpdText = () => [viewerText(viewerCount), lastUpdate ? 'Bijgewerkt ' + new Date(lastUpdate).toLocaleTimeString('nl-BE', {hour:'2-digit', minute:'2-digit'}) : '']
   .filter(Boolean).join(' · ');
 
-const liveUrl = () => `${location.origin}${location.pathname}?volg=${st.live}`;
+const liveUrl = () => `${location.origin}${location.pathname}?volg=${st.live}${CLUB.id !== DEFAULT_CLUB ? '&club=' + CLUB.id : ''}`;
 const liveStateHtml = () => pubState === 'ok' ? sym('ok') + 'Verbonden – ouders zien elke actie meteen'
   : pubState === 'err' ? sym('warn') + 'Geen verbinding – nieuwe acties worden doorgestuurd zodra er weer internet is'
   : pubState === 'denied' ? sym('denied') + 'Deze link kan niet meer bijgewerkt worden. Tik op "Nieuwe link" en deel die opnieuw.'
@@ -2206,6 +2245,9 @@ function applyRemote(d, fresh){
       watchAnchor = {el: elPub + Math.max(0, Date.now() - (d.updated || Date.now())), at: Date.now()};
   }
   if (!d){ $('#w-status').textContent = 'Wedstrijd niet gevonden'; return; }
+  // huisstijl van de club van deze wedstrijd (oudere wedstrijden zonder club: die van de link)
+  const dc = d.setup && d.setup.club;
+  if (dc && CLUBS[dc] && dc !== CLUB.id){ useClub(dc); brandPage(); }
   Object.assign(st.setup, d.setup || {});
   st.status = d.status || 'ready'; st.period = d.period || 1; st.acc = d.acc || 0; st.runStart = d.runStart || null;
   st.events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
@@ -2339,7 +2381,7 @@ function demoState(now){
   const wave = Math.round(2 * Math.sin(now / 47000) + Math.sin(now / 13000));
   viewerCount = t < DEMO_PRE ? 3 + Math.floor(t / 30) : status === 'finished' ? Math.max(2, 9 - Math.floor((t - demoPStart(DEMO_N) - DEMO_PER) / 40)) : 11 + wave + (cycle % 4);
   return {updated: now, date: today(), status, period, acc, runStart, liveEnded:false,
-    setup:{team:'KWSC Lauwe U10', opponent:demoCache.opp, oppColor:demoCache.col, kickoff:pad(k.getHours()) + ':' + pad(k.getMinutes()),
+    setup:{club:CLUB.id, team:CLUB.name + ' U10', opponent:demoCache.opp, oppColor:demoCache.col, kickoff:pad(k.getHours()) + ':' + pad(k.getMinutes()),
       weAreHome:demoCache.home, periods:DEMO_N, periodMin:DEMO_PER / 60, countDown:false},
     events: demoCache.ev.filter(e => e.ts <= now)};
 }
@@ -2347,8 +2389,8 @@ function startDemo(){
   $('#w-demo').hidden = false; watchConnected = true;
   $('#w-demo-share').addEventListener('click', e => {
     e.preventDefault();
-    const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo`;
-    if (navigator.share) navigator.share({title:'KWSC Lauwe Match Tracker – demo', text:'Zo volg je een wedstrijd live:', url}).catch(() => {});
+    const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo${CLUB.id !== DEFAULT_CLUB ? '&club=' + CLUB.id : ''}`;
+    if (navigator.share) navigator.share({title:`${CLUB.name} Match Tracker – demo`, text:'Zo volg je een wedstrijd live:', url}).catch(() => {});
     else navigator.clipboard.writeText(url).then(() => toast('Link gekopieerd'), () => prompt('Kopieer de link:', url));
   });
   let sig = '', lastFull = 0;
@@ -2373,7 +2415,8 @@ $('#w-close').addEventListener('click', () => {
 });
 
 /* ---------- start ---------- */
-$('#s-version').textContent = `Match Tracker ${APP_VERSION}`;
+brandPage();
+$('#s-version').textContent = `Match Tracker ${APP_VERSION}` + (CLUB.id !== DEFAULT_CLUB ? ` · ${CLUB.name}` : '');
 if (DEMO){ render(); startDemo(); }
 else if (VIEWER){
   render(); startWatch();
