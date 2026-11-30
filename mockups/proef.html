@@ -78,13 +78,13 @@
 </div>
 <div class="sec"><h2 class="s">1 · Tijdens de proef (instellingenscherm)</h2><div class="row" id="r1"></div></div>
 <div class="sec"><h2 class="s">2 · Na de vervaldatum</h2><div class="row" id="r2"></div></div>
-<div class="sec"><h2 class="s">3 · Na een betaald seizoen: herinnering voor de verlenging</h2><div class="row" id="r3"></div></div>
+<div class="sec"><h2 class="s">3 · Bij een betaalde licentie: herinnering voor de verlenging</h2><div class="row" id="r3"></div></div>
 <div class="sec">
   <h2 class="s">Nog te beslissen</h2>
   <table class="k">
     <tr><td>Bijhouden na de proef</td><td>In deze mockup kan de trainer na de vervaldatum nog een wedstrijd bijhouden (klok, score, acties), maar zonder live link en zonder verslag/PDF. Alternatief: ook het starten van een wedstrijd blokkeren.</td></tr>
     <tr><td>Oude verslagen</td><td>In deze mockup blijven verslagen in Mijn wedstrijden die tijdens de proef gemaakt zijn leesbaar, maar opnieuw een PDF maken kan niet meer.</td></tr>
-    <tr><td>Knop "Seizoen aanvragen"</td><td>Opent een mail naar hello@bpitconsulting.be met de clubnaam ingevuld (of later een formulier).</td></tr>
+    <tr><td>Knop "Licentie verlengen"</td><td>Opent voorlopig een mail naar hello@bpitconsulting.be met de clubnaam ingevuld.</td></tr>
   </table>
 </div>
 <script>
@@ -101,26 +101,26 @@ const phone = (c, inner, cap, extra = '') => `<div class="col"><div class="phone
 const K = CL.kwsc, H = CL.heist, V = CL.vlier;
 
 const info = (n, tot) => `<div class="tb info"><div class="days">${n}<small>DAGEN</small></div><div class="t"><b>Proefperiode tot ${tot}</b>Alles werkt, voor alle ploegen. <a href="#">Meer info</a></div></div>`;
-const warn = (n, tot) => `<div class="tb warn"><div class="days">${n}<small>DAGEN</small></div><div class="t"><b>Proef loopt af op ${tot}</b>Daarna stoppen live delen en verslagen. Vraag je bestuur om een seizoen. <a href="#">Seizoen aanvragen</a></div></div>`;
-const end = `<div class="tb end"><div class="t"><b>Proefperiode afgelopen</b>Live delen en verslagen zijn uitgeschakeld. Je kan nog wel een wedstrijd bijhouden. <a href="#">Seizoen aanvragen</a></div></div>`;
+const warn = (n, tot) => `<div class="tb warn"><div class="days">${n}<small>DAGEN</small></div><div class="t"><b>Proef loopt af op ${tot}</b>Daarna stoppen live delen en verslagen. Vraag je bestuur om de licentie te verlengen. <a href="#">Licentie verlengen</a></div></div>`;
+const end = `<div class="tb end"><div class="t"><b>Proefperiode afgelopen</b>Live delen en verslagen zijn uitgeschakeld. Je kan nog wel een wedstrijd bijhouden. <a href="#">Licentie verlengen</a></div></div>`;
 
 document.getElementById('r1').innerHTML =
   phone(K, head(K) + info(18, '18 januari') + setupBody + `<div class="btn p">Naar de wedstrijd</div>`, 'Tijdens de proef: rustige melding in de clubkleur met het aantal resterende dagen. Tik op "Meer info" voor wat er na de proef gebeurt.') +
-  phone(H, head(H) + warn(3, '18 januari') + setupBody + `<div class="btn p">Naar de wedstrijd</div>`, 'De laatste 5 dagen: oranje, met de knop "Seizoen aanvragen". Verschijnt ook één keer als melding onderaan bij het openen van de app.') +
+  phone(H, head(H) + warn(3, '18 januari') + setupBody + `<div class="btn p">Naar de wedstrijd</div>`, 'De laatste 5 dagen: oranje, met de knop "Licentie verlengen". Verschijnt ook één keer als melding onderaan bij het openen van de app.') +
   phone(V, head(V) + `<div class="board"><div class="t"><span style="color:var(--ac)">KSK Vlierzele</span><span>FC De Kamp.</span></div><div class="g">2–1</div><div class="muted" style="font-size:10px">K3 · 06:12</div></div>` +
-    `<div class="tb warn" style="margin-top:6px"><div class="days">1<small>DAG</small></div><div class="t"><b>Nog 1 dag proef</b>Morgen stoppen live delen en verslagen. <a href="#">Seizoen aanvragen</a></div></div>` +
+    `<div class="tb warn" style="margin-top:6px"><div class="days">1<small>DAG</small></div><div class="t"><b>Nog 1 dag proef</b>Morgen stoppen live delen en verslagen. <a href="#">Licentie verlengen</a></div></div>` +
     `<div class="card"><h3>Op het veld (8)</h3><div class="muted">…</div></div>`, 'Op het wedstrijdscherm enkel de laatste dagen, compact onder het scorebord, zodat het niet stoort tijdens de match.');
 
 document.getElementById('r2').innerHTML =
   phone(K, head(K) + end + setupBody + `<div class="btn p">Naar de wedstrijd</div>`, 'Na de vervaldatum: rode melding op het instellingenscherm. Een wedstrijd bijhouden kan nog (zie "Nog te beslissen").') +
   phone(H, `<div class="brand"><span class="pill" style="border-color:#2e2e2e">Einde wedstrijd</span><span style="flex:1"></span><span class="ib">${ico('s-sun')}</span><span class="ib" style="opacity:.5">${ico('s-live')}</span><span class="ib">${ico('s-more')}</span></div>
     <div class="board"><div class="t"><span style="color:var(--ac)">KFC Heist</span><span>FC De Kamp.</span></div><div class="g">3–1</div></div>
-    <div class="lock"><div class="pad">🔒</div><b>Verslag en PDF niet beschikbaar</b><span>De proefperiode van KFC Heist is afgelopen op 18 januari. Met een seizoen (€ 99 excl. btw) maak je weer verslagen en PDF's.</span><div class="btn p" style="width:100%;margin-top:4px">Seizoen aanvragen</div></div>
+    <div class="lock"><div class="pad">🔒</div><b>Verslag en PDF niet beschikbaar</b><span>De proefperiode van KFC Heist is afgelopen op 18 januari. Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF's.</span><div class="btn p" style="width:100%;margin-top:4px">Licentie verlengen</div></div>
     <div class="btn off">${ico('s-download')} Verslag delen (PDF)</div>`, 'Het verslag na de match: in plaats van het verslag een slotje met uitleg; de PDF-knop is uitgeschakeld.') +
-  phone(V, head(V) + setupBody + `<div class="sheet"><div class="grip"></div><h4>${ico('s-live')} Live link voor ouders</h4><p>Live delen is uitgeschakeld: de proefperiode van KSK Vlierzele is afgelopen. Met een seizoen kunnen de ouders weer live meevolgen.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn">Sluiten</div><div class="btn p">Seizoen aanvragen</div></div></div>`, 'Tik op het live-icoon na de vervaldatum: uitleg en "Seizoen aanvragen". De Firebase-regels weigeren het ook.', 'dim');
+  phone(V, head(V) + setupBody + `<div class="sheet"><div class="grip"></div><h4>${ico('s-live')} Live link voor ouders</h4><p>Live delen is uitgeschakeld: de proefperiode van KSK Vlierzele is afgelopen. Met een licentie kunnen de ouders weer live meevolgen.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn">Sluiten</div><div class="btn p">Licentie verlengen</div></div></div>`, 'Tik op het live-icoon na de vervaldatum: uitleg en "Licentie verlengen". De Firebase-regels weigeren het ook.', 'dim');
 
 document.getElementById('r3').innerHTML =
-  phone(K, head(K) + `<div class="tb info"><div class="days">14<small>DAGEN</small></div><div class="t"><b>Seizoen loopt tot 30 juni</b>Verlengen voor het nieuwe seizoen? <a href="#">Seizoen aanvragen</a></div></div>` + setupBody + `<div class="btn p">Naar de wedstrijd</div>`, 'Zelfde aanpak bij een betaald seizoen: pas 14 dagen voor het einde een melding, daarna oranje en rood zoals bij de proef.');
+  phone(K, head(K) + `<div class="tb info"><div class="days">14<small>DAGEN</small></div><div class="t"><b>Licentie loopt tot 30 juni</b>Verlengen voor het nieuwe seizoen? <a href="#">Licentie verlengen</a></div></div>` + setupBody + `<div class="btn p">Naar de wedstrijd</div>`, 'Zelfde aanpak bij een betaald seizoen: pas 14 dagen voor het einde een melding, daarna oranje en rood zoals bij de proef.');
 </script>
 </body>
 </html>
