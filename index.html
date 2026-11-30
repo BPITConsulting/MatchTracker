@@ -620,7 +620,7 @@
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v68';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v69';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -2412,7 +2412,7 @@ function demoState(now){
   return {updated: now, date: today(), status, period, acc, runStart, liveEnded:false,
     // op de homepagina (blauwe voorbeeldclub) altijd dezelfde, herkenbare tegenstander
     setup:{club:CLUB.id, team:CLUB.name + ' U10', opponent: CLUB.id === 'matchtracker' ? 'FC De Kampioenen' : demoCache.opp,
-      oppColor: CLUB.id === 'matchtracker' ? '#1f7a34' : demoCache.col, kickoff:pad(k.getHours()) + ':' + pad(k.getMinutes()),
+      oppColor: CLUB.id === 'matchtracker' ? '#fad800' : demoCache.col, kickoff:pad(k.getHours()) + ':' + pad(k.getMinutes()),
       weAreHome:demoCache.home, periods:DEMO_N, periodMin:DEMO_PER / 60, countDown:false},
     events: demoCache.ev.filter(e => e.ts <= now)};
 }
