@@ -77,11 +77,37 @@ Liever het geheim in Key Vault: zet `CLIENT_SECRET` dan als Key Vault-referentie
 
 ### 4. Publiceren
 
+Met de Azure Functions Core Tools (`winget install Microsoft.Azure.FunctionsCoreTools`, daarna een nieuw PowerShell-venster):
+
 ```powershell
 cd api
 npm install
 func azure functionapp publish $fn
-az functionapp show -g $rg -n $fn --query defaultHostName -o tsv
+```
+
+Of zonder Core Tools, als zip via de Azure CLI. Gebruik `tar` en **niet** `Compress-Archive`: Windows PowerShell 5.1 zet backslashes in de paden, waardoor de Function (op Linux) haar code niet vindt en de lijst met functies leeg blijft.
+
+```powershell
+cd api
+npm install --omit=dev
+tar -a -c -f ..\api.zip host.json package.json src node_modules
+az functionapp deployment source config-zip -g $rg -n $fn --src ..\api.zip
+Remove-Item ..\api.zip
+```
+
+Controle (toont de functie `aanmelden` en haar adres):
+
+```powershell
+az functionapp function list -g $rg -n $fn --query "[].{naam:name, adres:invokeUrlTemplate}" -o table
+```
+
+Bij een nieuw abonnement eerst eenmalig de diensten activeren, anders volgt een misleidende fout *SubscriptionNotFound*:
+
+```powershell
+az provider register --namespace Microsoft.Storage
+az provider register --namespace Microsoft.Web
+az provider register --namespace Microsoft.Insights
+az provider register --namespace Microsoft.OperationalInsights
 ```
 
 ### 5. De pagina koppelen
