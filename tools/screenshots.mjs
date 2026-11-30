@@ -21,6 +21,8 @@ import { fileURLToPath } from 'node:url';
 const ARGS = process.argv.slice(2), opt = k => { const i = ARGS.indexOf(k); return i >= 0 ? ARGS[i + 1] : null; };
 const BASE = (ARGS.find(a => /^https?:/.test(a)) || 'http://localhost:5173').replace(/\/$/, '');
 const CLUB = opt('--club') || 'neutraal';
+// --opp "naam" en --oppcolor #kleur: tegenstander in de schermen (standaard FC Voorbeeld, rood)
+const OPP = opt('--opp') || 'FC Voorbeeld', OPPCOLOR = opt('--oppcolor') || '#e53935';
 const OUTROOT = opt('--out');
 const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const OUT = OUTROOT || join(DOCS, 'screenshots');
@@ -74,7 +76,7 @@ async function shot(name){   // schermafbeelding van wat zichtbaar is (390 × 84
 const DEMO = `
   window.confirm = () => true;
   const S2 = st.setup;
-  Object.assign(S2, {team:'Onze club U10', opponent:'FC Voorbeeld', oppColor:'#e53935', weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
+  Object.assign(S2, {team:'Onze club U10', opponent:${JSON.stringify(OPP)}, oppColor:${JSON.stringify(OPPCOLOR)}, weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
     kickoff:'10:30', whenTouched:true, players:{1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
   save(); render();
 `;
