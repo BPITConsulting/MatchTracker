@@ -134,6 +134,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Het aantal (anonieme) kijkers is zichtbaar voor ouders en coach.
 - Een knipperend rood bolletje toont dat de klok loopt; ouders sluiten de live pagina met ✕ rechtsboven (terug naar de vorige pagina, of het venster sluiten).
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
+- Is de live wedstrijd verwijderd (of klopt de link niet), dan ziet de ouder enkel het clublogo, de titel en "Wedstrijd niet gevonden"; geen leeg scorebord of kaarten.
 - Tijdens de rust na een kwart of helft toont de grote klok bij de ouders geen stilstaande tijd, maar dezelfde tekst als linksboven (bv. "Rust na K2").
 - Elke andere nieuwe actie van onze ploeg op de tijdlijn (schot, redding, kaart, wissel …) toont bij de ouders een korte melding onderaan in de clubkleur, net als bij de trainer. Geen melding voor doelpunten, acties van de tegenstander of bij het eerste laden.
 - Een nieuwe wedstrijd starten of *Stop live delen* sluit het delen netjes af ("Live gestopt").
@@ -220,7 +221,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v75` → `v76`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v76` → `v77`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 

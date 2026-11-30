@@ -142,6 +142,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .clock:active{border-color:var(--line)}
   .clock .t{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.05}
   .clock .t.over{color:var(--warn)}
+  #v-watch.gone > .board,#v-watch.gone > .card,#v-watch.gone > #w-pdf{display:none !important}
   .clock .t.msg{font-size:34px;letter-spacing:0;padding:10px 0 6px}   /* ouderview tijdens de rust: tekst i.p.v. tijd */
   .clock .s{font-size:13px;color:var(--muted)}
   .bar{height:6px;background:#222;border-radius:6px;overflow:hidden;margin:8px 14px 2px}
@@ -647,7 +648,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v75';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v76';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -2331,7 +2332,9 @@ function applyRemote(d, fresh){
     else if (!watchAnchor || d.updated !== lastUpdate)                         // oudere momentopname: beste schatting
       watchAnchor = {el: elPub + Math.max(0, Date.now() - (d.updated || Date.now())), at: Date.now()};
   }
-  if (!d){ $('#w-status').textContent = 'Wedstrijd niet gevonden'; return; }
+  // verwijderd of verkeerde link: enkel kop (logo, titel) en de melding, geen leeg scorebord of kaarten
+  $('#v-watch').classList.toggle('gone', !d);
+  if (!d){ $('#w-status').textContent = 'Wedstrijd niet gevonden'; $('#w-upd').textContent = ''; document.title = 'Wedstrijd niet gevonden'; return; }
   // huisstijl van de club van deze wedstrijd (oudere wedstrijden zonder club: die van de link)
   const dc = d.setup && d.setup.club;
   const dk = clubKey(dc);
