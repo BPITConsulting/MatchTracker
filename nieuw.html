@@ -13,6 +13,10 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <script src="clubs.js"></script>
 <script src="nieuw.js"></script>
+<script>
+/* zelfde licht/donker thema als de app (zon/maan-knop), meteen bij het laden */
+try { if (localStorage.getItem('kwsc.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 <style>
   :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400;--on-accent:#111;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
   *{box-sizing:border-box}
@@ -21,11 +25,11 @@
   .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
   .brand{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
   .brand img{width:52px;height:52px}
-  .brand span{display:block;color:var(--accent);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+  .brand span{display:block;color:var(--accent-text,var(--accent));font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
   .brand b{font-size:22px}
   .intro{color:var(--muted);margin:0 0 16px;font-size:14.5px}
   .day{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}
-  .day h2{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .day h2{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
   .day small{color:var(--muted);font-size:12.5px}
   .day::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
   .it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
@@ -33,10 +37,10 @@
   .it p{margin:0;color:var(--muted);font-size:14.5px}
   .tag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
   .tag.new{background:var(--accent);color:var(--on-accent);border-color:transparent}
-  .tag.fix{border-color:#2e9e4f;color:#7fc792}
+  .tag.fix{border-color:#2e9e4f;color:var(--fix,#7fc792)}
   .it img{display:block;max-width:100%;height:auto;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
   .it img.narrow{max-width:78%}
-  .ico{width:18px;height:18px;color:#b4b4b4;vertical-align:-4px}
+  .ico{width:18px;height:18px;color:var(--icon,#b4b4b4);vertical-align:-4px}
   .legal{text-align:center;font-size:12.5px;color:var(--muted);margin:18px 0 4px} .legal a{color:var(--muted)}
 </style>
 </head>
@@ -55,6 +59,9 @@
 <script>
 const TAG = {new:'Nieuw', imp:'Verbeterd', fix:'Opgelost'};
 const id = clubId(), c = CLUBS[id], r = document.documentElement.style;
+// ?volg=<code>: geopend vanaf de live pagina van de ouders → enkel wat ouders aanbelangt, "Terug naar de wedstrijd"
+const VOLG = new URLSearchParams(location.search).get('volg'), OUDERS = !!VOLG;
+const LIGHT = document.documentElement.dataset.theme === 'light';
 r.setProperty('--accent', c.color); r.setProperty('--on-accent', c.on);
 document.querySelectorAll('img.club-logo').forEach(i => { i.src = c.logo; i.alt = c.name; });
 const demoClub = id === 'neutraal' || id === 'matchtracker';   // voorbeeldclub: stijl van de homepagina
@@ -64,12 +71,24 @@ if (demoClub){
   document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10213a');
   document.querySelectorAll('img.club-logo').forEach(i => { i.src = 'brand/icon-192.png'; i.alt = 'Match Tracker'; i.style.borderRadius = '12px'; });
 }
+if (LIGHT){   // licht thema: lichte vlakken, tekst in de clubkleur in de donkere variant (zoals in de app)
+  const light = {'--bg':'#f3f5f8', '--card':'#ffffff', '--line':'#d6dde6', '--text':'#141a22', '--muted':'#5d6b7c', '--icon':'#5d6b7c', '--fix':'#2e8a48', '--accent-text': c.pdfDark || c.pdf};
+  if (demoClub){ light['--accent'] = '#4fa3ff'; light['--on-accent'] = '#0b1a2e'; }
+  Object.keys(light).forEach(k => r.setProperty(k, light[k]));
+  document.documentElement.style.colorScheme = 'light';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f5f8');
+}
 document.title = demoClub ? 'Wat is er nieuw – Match Tracker' : 'Wat is er nieuw – ' + c.name + ' Match Tracker';
-document.getElementById('ver').textContent = NEWS_LATEST;
-document.querySelectorAll('a.back').forEach(a => a.href = 'index.html?club=' + id);
-document.getElementById('list').innerHTML = NEWS.map(d => `<div class="day"><h2>${d.day}</h2><small>${d.ver}</small></div>` +
-  d.items.map(x => `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${x.h}</h3><p>${x.p}</p>${x.img ? `<img class="${x.narrow ? 'narrow' : ''}" src="docs/nieuw/${id}/${x.img}" alt="" loading="lazy">` : ''}</div>`).join('')).join('');
-newsSeen();   // gelezen: het bolletje op het vraagteken in de app verdwijnt
+document.getElementById('ver').textContent = OUDERS ? NEWS_LATEST_OUDERS : NEWS_LATEST;
+if (OUDERS){
+  document.querySelector('.intro').innerHTML = 'Nieuw voor wie de wedstrijd live volgt, de nieuwste bovenaan. Updates komen vanzelf binnen.';
+  document.querySelectorAll('a.back').forEach(a => { a.href = 'index.html?volg=' + encodeURIComponent(VOLG) + '&club=' + id; a.lastChild.textContent = 'Terug naar de wedstrijd'; });
+} else document.querySelectorAll('a.back').forEach(a => a.href = 'index.html?club=' + id);
+const days = NEWS.map(d => ({...d, items: OUDERS ? d.items.filter(x => x.o) : d.items})).filter(d => d.items.length);
+document.getElementById('list').innerHTML = days.map(d => `<div class="day"><h2>${d.day}</h2>${OUDERS ? '' : `<small>${d.ver}</small>`}</div>` +
+  d.items.map(x => { const h = OUDERS && x.oh || x.h, t = OUDERS && x.op || x.p;
+    return `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${h}</h3><p>${t}</p>${x.img ? `<img class="${x.narrow ? 'narrow' : ''}" src="docs/nieuw/${id}/${LIGHT ? 'licht/' : ''}${x.img}" alt="" loading="lazy">` : ''}</div>`; }).join('')).join('');
+newsSeen(OUDERS);   // gelezen: het bolletje op het vraagteken (trainer) of het nieuws-icoon (ouders) verdwijnt
 </script>
 </body>
 </html>

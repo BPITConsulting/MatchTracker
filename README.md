@@ -77,7 +77,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
 | `tools/nieuw-shots.mjs` | Script dat per club de uitsnedes voor *Wat is er nieuw* maakt (`docs/nieuw/<club>/`), in de kleuren van die club. |
-| `docs/nieuw/<club>/` | Uitsnedes voor *Wat is er nieuw*, per club in de clubkleuren (enkel het stuk waar het nieuwtje over gaat). |
+| `docs/nieuw/<club>/` | Uitsnedes voor *Wat is er nieuw*, per club in de clubkleuren (enkel het stuk waar het nieuwtje over gaat); `licht/` bevat dezelfde in het lichte thema. |
 | `tools/brand.mjs` | Maakt de afbeeldingen in `brand/` opnieuw uit `brand/logo.svg` (Chrome/Edge op de achtergrond, geen webserver nodig). |
 | `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
 | `tools/mp4-faststart.mjs` | Zet de opname van Chrome om naar een gewone MP4 (juiste lengte, spoelen werkt); wordt door `tutorial-video.mjs` gebruikt. |
@@ -137,6 +137,8 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 **Hulp en nieuws**
 - Het **?**-icoon op het instellingenscherm opent een klein menu: *Handleiding*, *Video-uitleg* en *Wat is er nieuw*. Ook in *Menu* (⋯) op het wedstrijdscherm staat *Wat is er nieuw*.
+- Op de live pagina van de ouders staat tussen het zon/maan-icoon en de sluitknop een ✦-icoon: `nieuw.html?club=<club>&volg=<code>` toont enkel de punten met `o:1` (eventueel met eigen titel/tekst `oh`/`op`) en *Terug naar de wedstrijd*. Bolletje zolang `NEWS_LATEST_OUDERS` niet gezien is (`kwsc.newsSeenOuders`).
+- *Wat is er nieuw* volgt het licht/donker thema van de app, met uitsnedes in dat thema (`docs/nieuw/<club>/` en `docs/nieuw/<club>/licht/`).
 - *Wat is er nieuw* (`nieuw.html`) toont per dag de nieuwe functies, verbeteringen en opgeloste fouten, met uitsnedes in de clubkleuren. Is er nieuws sinds het laatste bezoek, dan krijgt het vraagteken een bolletje in de clubkleur en staat er *Nieuw* bij de optie (`kwsc.newsSeen`).
 
 **Live link voor ouders**
@@ -234,9 +236,9 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v80` → `v81`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v81` → `v82`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
-**Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
+**Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 

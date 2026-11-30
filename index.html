@@ -603,7 +603,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
     <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
-      <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
+      <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
       <span class="pill" id="w-status">Verbinden…</span>
@@ -691,7 +691,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v80';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v81';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -1931,7 +1931,8 @@ function renderSetupHistory(){
 }
 $('#s-histbtn').addEventListener('click', () => show('history'));
 /* vraagteken: klein menu; bolletje en "Nieuw" zolang de pagina Wat is er nieuw niet bekeken is (zie nieuw.js) */
-function showNews(){ const u = newsUnseen(); $('#s-helpbtn .newsdot').hidden = !u; $('#s-newsbadge').hidden = !u; }
+function showNews(){ const u = newsUnseen(); $('#s-helpbtn .newsdot').hidden = !u; $('#s-newsbadge').hidden = !u; $('#w-news .newsdot').hidden = !newsUnseen(true); }
+$('#w-news').addEventListener('click', () => { location.href = `nieuw.html?club=${CLUB.id}&volg=${encodeURIComponent(VOLG)}`; });
 function helpMenu(open){ $('#s-helpmenu').hidden = !open; $('#s-helpbtn').classList.toggle('open', open); $('#s-helpbtn').setAttribute('aria-expanded', open); }
 $('#s-helpbtn').addEventListener('click', e => { e.stopPropagation(); helpMenu($('#s-helpmenu').hidden); });
 document.addEventListener('click', e => { if (!e.target.closest('.helpwrap')) helpMenu(false); });
@@ -2671,7 +2672,7 @@ function startDemo(){
   // ?embed: ingebed in de homepagina (in een telefoon): zonder demomelding, sluitknop en voettekst
   const embed = new URLSearchParams(location.search).has('embed');
   $('#w-demo').hidden = embed; watchConnected = true;
-  if (embed){ $('#w-close').style.display = 'none'; $('#w-theme').style.display = 'none'; $$('#v-watch .legal').forEach(e => e.style.display = 'none');
+  if (embed){ $('#w-close').style.display = 'none'; $('#w-theme').style.display = 'none'; $('#w-news').style.display = 'none'; $$('#v-watch .legal').forEach(e => e.style.display = 'none');
     const css = document.createElement('style'); css.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}'; document.head.appendChild(css); }
   $('#w-demo-share').addEventListener('click', e => {
     e.preventDefault();

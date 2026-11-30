@@ -1,19 +1,23 @@
 /* "Wat is er nieuw": inhoud van nieuw.html, gedeeld met de app (bolletje op het vraagteken).
    Nieuwste dag bovenaan. t: new = Nieuw, imp = Verbeterd, fix = Opgelost.
    img = uitsnede in docs/nieuw/<club>/ (per club in de clubkleuren, gemaakt met tools/nieuw-shots.mjs).
-   Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje. */
-var NEWS_LATEST = 'v80', NEWS_KEY = 'kwsc.newsSeen';
+   o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
+   Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
+   Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
+var NEWS_LATEST = 'v81', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST_OUDERS = 'v81', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
 var NEWS = [
- {day:'30 november 2026', ver:'v53 – v80', items:[
-  {t:'new', h:'Meer emoji', p:'Met de + in de emojibalk kies je uit 24 extra emoji, zoals 🏆 🙌 💯 🧤 of een hartje in je clubkleur. Zijn er veel verschillende reacties, dan zie je de 4 meest gekozen en tik je op +N voor de rest.', img:'N-meer-emoji.png'},
+ {day:'30 november 2026', ver:'v53 – v81', items:[
+  {t:'new', o:1, h:'Wat is er nieuw ook voor ouders', p:'Op de live pagina staat nu een eigen nieuws-icoon met enkel wat ouders aanbelangt, in het licht of donker thema dat ze gekozen hebben.', oh:'Wat is er nieuw', op:'Via het ✦-icoon bovenaan de live pagina zie je wat er nieuw is voor wie meekijkt. Een bolletje betekent dat er iets nieuws is.'},
+  {t:'new', o:1, h:'Meer emoji', p:'Met de + in de emojibalk kies je uit 24 extra emoji, zoals 🏆 🙌 💯 🧤 of een hartje in je clubkleur. Zijn er veel verschillende reacties, dan zie je de 4 meest gekozen en tik je op +N voor de rest.', img:'N-meer-emoji.png'},
   {t:'imp', h:'Rust ook in de klok van de trainer', p:'Na "Einde K1" staat ook op het scherm van de trainer "Rust na K1" in de klok, net als bij de ouders.'},
-  {t:'new', h:'Reageren met een emoji', p:'Ouders houden een doelpunt, redding of mooie actie van de eigen ploeg ingedrukt en kiezen 👏 🔥 ⚽ 😍 💪 of 😮. De tellers staan bij de ouders én bij de trainer.', img:'N-reacties.png'},
+  {t:'new', o:1, op:'Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt en kies 👏 🔥 ⚽ 😍 💪 of 😮, zoals bij WhatsApp. Nog eens tikken haalt je reactie weg. Iedereen ziet hoeveel reacties er zijn, geen namen.', h:'Reageren met een emoji', p:'Ouders houden een doelpunt, redding of mooie actie van de eigen ploeg ingedrukt en kiezen 👏 🔥 ⚽ 😍 💪 of 😮. De tellers staan bij de ouders én bij de trainer.', img:'N-reacties.png'},
   {t:'new', h:'Wat is er nieuw', p:'Via het vraagteken rechtsboven zie je voortaan wat er veranderd is. Een bolletje op het vraagteken betekent dat er iets nieuws is.'},
-  {t:'new', h:'Wedstrijd niet gevonden', p:'Verwijdert de trainer de live wedstrijd, dan zien ouders die de link nog openen enkel deze melding, geen leeg scorebord.', img:'N-niet-gevonden.png'},
-  {t:'imp', h:'Rust in de klok bij de ouders', p:'Na "Einde K1" staat in de klok bij de ouders "Rust na K1" in plaats van een stilstaande tijd.', img:'N-rust.png'},
-  {t:'new', h:'Ouders zien elke actie', p:'Schot, redding, kaart, wissel … van je eigen ploeg verschijnt bij de ouders als korte melding onderaan.', img:'N-ouder-melding.png'},
+  {t:'new', o:1, op:'Heeft de trainer de live wedstrijd verwijderd, dan zie je enkel deze melding in plaats van een leeg scorebord.', h:'Wedstrijd niet gevonden', p:'Verwijdert de trainer de live wedstrijd, dan zien ouders die de link nog openen enkel deze melding, geen leeg scorebord.', img:'N-niet-gevonden.png'},
+  {t:'imp', o:1, oh:'Rust in de klok', op:'Na een kwart staat in de klok "Rust na K1" in plaats van een stilstaande tijd.', h:'Rust in de klok bij de ouders', p:'Na "Einde K1" staat in de klok bij de ouders "Rust na K1" in plaats van een stilstaande tijd.', img:'N-rust.png'},
+  {t:'new', o:1, oh:'Elke actie als melding', op:'Schot, redding, kaart, wissel … van je ploeg verschijnt meteen als korte melding onderaan in de clubkleur.', h:'Ouders zien elke actie', p:'Schot, redding, kaart, wissel … van je eigen ploeg verschijnt bij de ouders als korte melding onderaan.', img:'N-ouder-melding.png'},
   {t:'imp', h:'Melding onderaan', p:'Na elke actie verschijnt de melding nu onderaan in de clubkleur, met Ongedaan binnen handbereik.', img:'N-melding.png'},
-  {t:'new', h:'Licht of donker', p:'Met het zon/maan-icoon wissel je naar een licht scherm, beter leesbaar in fel zonlicht.', img:'N-licht.png'},
+  {t:'new', o:1, h:'Licht of donker', p:'Met het zon/maan-icoon wissel je naar een licht scherm, beter leesbaar in fel zonlicht.', img:'N-licht.png'},
   {t:'new', h:'Je eigen club', p:'Elke club heeft een eigen link met naam, logo en kleuren, ook als icoon op het beginscherm, in de handleiding en in het PDF-verslag.', img:'N-thema-knop.png', narrow:1},
   {t:'new', h:'Homepagina en Club aanmelden', p:'Op matchtracker.bpitconsulting.be staat nu uitleg met een live voorbeeld, en andere clubs kunnen zich gratis aanmelden.'}
  ]},
@@ -21,22 +25,22 @@ var NEWS = [
   {t:'new', h:'Mijn wedstrijden', p:'Je vorige wedstrijden blijven op je telefoon: verslag en PDF opnieuw openen, of een live link verwijderen.', img:'N-mijn-wedstrijden.png'},
   {t:'new', h:'Tegenstanders onthouden', p:'Eerdere tegenstanders worden voorgesteld terwijl je typt, met hun kleur.', img:'N-tegenstanders.png'},
   {t:'new', h:'Live voorbeeld en video-uitleg', p:'In de handleiding: een live voorbeeld van wat ouders zien, en een video van 1 minuut.'},
-  {t:'imp', h:'Live pagina', p:'Rood knipperend live-bolletje en een sluitknop rechtsboven.', img:'N-live.png'},
-  {t:'imp', h:'Gele kaart op het veld', p:'Spelers met een gele kaart krijgen een geel kaartje op de kaart "Op het veld"; je eigen ploeg staat altijd eerst bij de doelpunten.', img:'N-geel-veld.png'},
+  {t:'imp', o:1, h:'Live pagina', p:'Rood knipperend live-bolletje en een sluitknop rechtsboven.', img:'N-live.png'},
+  {t:'imp', o:1, op:'Spelers met een gele kaart krijgen een geel kaartje bij "Op het veld", en je eigen ploeg staat altijd eerst bij de doelpunten.', h:'Gele kaart op het veld', p:'Spelers met een gele kaart krijgen een geel kaartje op de kaart "Op het veld"; je eigen ploeg staat altijd eerst bij de doelpunten.', img:'N-geel-veld.png'},
   {t:'imp', h:'Zuiniger live delen', p:'Live delen gebruikt minder data en verbindingen, zonder dat de klok bij de ouders minder juist loopt.'},
-  {t:'fix', h:'Demomelding op echte live links', p:'De melding "Demo" stond soms ook op een echte live wedstrijd.'}
+  {t:'fix', o:1, h:'Demomelding op echte live links', p:'De melding "Demo" stond soms ook op een echte live wedstrijd.'}
  ]},
  {day:'28 november 2026', ver:'tot v37', items:[
-  {t:'new', h:'GOAL! bij de ouders', p:'Scoort je ploeg, dan kleurt het scorebord bij de ouders even in de clubkleur met de scorer en de nieuwe stand.', img:'N-goal.png'},
-  {t:'new', h:'Verloop van de doelpunten', p:'Stand, minuut, scorer en assist onder elkaar, bij de trainer, de ouders en in het verslag.', img:'N-verloop.png'},
+  {t:'new', o:1, oh:'GOAL!', op:'Scoort je ploeg, dan kleurt het scorebord even in de clubkleur met de scorer en de nieuwe stand.', h:'GOAL! bij de ouders', p:'Scoort je ploeg, dan kleurt het scorebord bij de ouders even in de clubkleur met de scorer en de nieuwe stand.', img:'N-goal.png'},
+  {t:'new', o:1, h:'Verloop van de doelpunten', p:'Stand, minuut, scorer en assist onder elkaar, bij de trainer, de ouders en in het verslag.', img:'N-verloop.png'},
   {t:'new', h:'Datum en aanvangsuur', p:'Ook in het verslag en de PDF.', img:'N-datum.png'},
   {t:'new', h:'Spelers overzetten', p:'Exporteer spelers en instellingen als code en importeer ze op een andere telefoon.'},
   {t:'fix', h:'Importeren', p:'Een geplakte code met regeleindes, spaties of tekst errond wordt nu ook herkend.'}
  ]},
  {day:'27 november 2026', ver:'eerste versie', items:[
-  {t:'new', h:'Match Tracker', p:'Klok, score, 16 acties voor beide ploegen, opstelling met keeper, wissels, kaarten en een live link voor de ouders.'},
-  {t:'fix', h:'Live link na de aftrap', p:'De live link werd na de aftrap niet meer bijgewerkt; de klok bij de ouders loopt nu gelijk met de trainer.'}
+  {t:'new', o:1, oh:'Live volgen', op:'Volg de wedstrijd live in je browser: klok, score, doelpunten, opstelling en tijdlijn, zonder app of account.', h:'Match Tracker', p:'Klok, score, 16 acties voor beide ploegen, opstelling met keeper, wissels, kaarten en een live link voor de ouders.'},
+  {t:'fix', o:1, op:'De live pagina werd na de aftrap niet meer bijgewerkt; de klok loopt nu gelijk met die van de trainer.', h:'Live link na de aftrap', p:'De live link werd na de aftrap niet meer bijgewerkt; de klok bij de ouders loopt nu gelijk met de trainer.'}
  ]}
 ];
-function newsUnseen(){ try { return localStorage.getItem(NEWS_KEY) !== NEWS_LATEST; } catch (e) { return false; } }
-function newsSeen(){ try { localStorage.setItem(NEWS_KEY, NEWS_LATEST); } catch (e) {} }
+function newsUnseen(ouders){ try { return ouders ? localStorage.getItem(NEWS_KEY_OUDERS) !== NEWS_LATEST_OUDERS : localStorage.getItem(NEWS_KEY) !== NEWS_LATEST; } catch (e) { return false; } }
+function newsSeen(ouders){ try { ouders ? localStorage.setItem(NEWS_KEY_OUDERS, NEWS_LATEST_OUDERS) : localStorage.setItem(NEWS_KEY, NEWS_LATEST); } catch (e) {} }

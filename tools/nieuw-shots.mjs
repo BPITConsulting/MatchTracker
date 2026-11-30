@@ -1,4 +1,4 @@
-// Maakt de uitsnedes voor "Wat is er nieuw" (docs/nieuw/<club>/*.png): per club, in de kleuren van die club,
+// Maakt de uitsnedes voor "Wat is er nieuw" (docs/nieuw/<club>/*.png en het lichte thema in docs/nieuw/<club>/licht/): per club, in de kleuren van die club,
 // enkel het stuk van het scherm waar het nieuwtje over gaat. Fictieve demodata, tegenstander FC De Kampioenen (geel).
 //
 // Gebruik (vanuit de projectmap, met een lokale webserver op poort 5173):
@@ -76,13 +76,15 @@ async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {})
   console.log('✔', OUT.split(/[\\/]/).slice(-1)[0] + '/' + name);
 }
 const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
-const LIGHT = on => `${on ? "document.documentElement.dataset.theme = 'light'" : 'delete document.documentElement.dataset.theme'}; applyTheme();`;
+let THEME_LIGHT = false;   // tweede ronde: alles in het lichte thema (docs/nieuw/<club>/licht/)
+const LIGHT = on => `${on || THEME_LIGHT ? "document.documentElement.dataset.theme = 'light'" : 'delete document.documentElement.dataset.theme'}; applyTheme();`;
 
-async function club(id){
-  OUT = join(ROOT, 'docs', 'nieuw', id); mkdirSync(OUT, { recursive: true });
+async function club(id, light){
+  THEME_LIGHT = light;
+  OUT = light ? join(ROOT, 'docs', 'nieuw', id, 'licht') : join(ROOT, 'docs', 'nieuw', id); mkdirSync(OUT, { recursive: true });
   // ---- trainer ----
   await go(`${BASE}/index.html`);
-  await evaluate(`localStorage.clear();`);
+  await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('kwsc.theme', 'light');" : ''}`);
   await go(`${BASE}/index.html?club=${id}`);
   await evaluate(`window.confirm = () => true;
     Object.assign(st.setup, {team: CLUB.team + ' U10', opponent: ${JSON.stringify(OPP)}, oppColor: ${JSON.stringify(OPPCOLOR)}, weAreHome: true, periods: 4, periodMin: 15, fieldSize: 8, squadSize: 12,
@@ -160,7 +162,7 @@ try {
   await connect();
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  for (const id of CLUBS) await club(id);
+  for (const id of CLUBS){ await club(id, false); await club(id, true); }
 } catch (e) {
   console.error('Fout:', e.message); process.exitCode = 1;
 } finally {
