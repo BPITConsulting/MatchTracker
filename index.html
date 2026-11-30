@@ -98,6 +98,8 @@ var CLUBS = {
   /* ---------- LIVE ---------- */
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
   .demo-note{display:flex;gap:10px;align-items:flex-start;background:rgba(var(--accent-rgb),.08);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
+  .legal{text-align:center;font-size:12.5px;color:var(--muted);margin:18px 0 4px}
+  .legal a{color:var(--muted)}
   .demo-note[hidden]{display:none}   /* anders wint display:flex van het hidden-attribuut */
   .demo-note b{color:var(--accent)}
   .demo-note a{color:var(--text);font-weight:700}
@@ -478,6 +480,7 @@ var CLUBS = {
     <button class="btn primary big block" id="s-go">Naar de wedstrijd</button>
     <div class="hint" style="text-align:center;margin-top:14px"><a href="tutorial.html" style="color:var(--accent);font-weight:700;text-decoration:none">&#9654; Video-uitleg (1 min)</a></div>
     <div class="hint" id="s-version" style="text-align:center;margin-top:6px"></div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a></div>
   </section>
 
   <!-- ================= LIVE ================= -->
@@ -521,6 +524,7 @@ var CLUBS = {
       <h2>Tijdlijn</h2>
       <ul class="tl" id="l-tl"></ul>
     </div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a></div>
   </section>
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
@@ -551,6 +555,7 @@ var CLUBS = {
     <div class="card"><h2>Doelpunten</h2><div id="w-scorers"></div></div>
     <div class="card"><h2>Tijdlijn</h2><ul class="tl" id="w-tl"></ul></div>
     <button class="btn block" id="w-pdf"><svg class="ico" aria-hidden="true"><use href="#s-download"/></svg>Verslag downloaden (PDF)</button>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a></div>
   </section>
 
   <!-- ================= VERSLAG ================= -->
@@ -565,6 +570,7 @@ var CLUBS = {
     <div class="seg" id="h-filter" style="margin:10px 0 12px"><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="won">Gewonnen</button></div>
     <div id="h-list"></div>
     <div class="hint" style="text-align:center;margin-top:12px">De laatste 30 wedstrijden worden op deze telefoon bewaard.<br>Een oudere live wedstrijd toevoegen? Tik op ＋ en plak de live link.</div>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a></div>
   </section>
 
   <section id="v-summary" class="view">
@@ -593,6 +599,7 @@ var CLUBS = {
     <div class="card"><h2>Doelpunten</h2><div id="r-scorers"></div></div>
     <div class="card"><h2>Alle acties</h2><ul class="tl" id="r-tl"></ul></div>
     <button class="btn block" id="r-new"><svg class="ico" aria-hidden="true"><use href="#s-plus"/></svg>Nieuwe wedstrijd</button>
+    <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a></div>
   </section>
 </div>
 
@@ -611,7 +618,7 @@ var CLUBS = {
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v59';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v60';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Privacy – Match Tracker</title>
+<meta name="description" content="Welke gegevens de Match Tracker bewaart, waar, hoe lang en wie ze kan zien.">
+<meta property="og:title" content="Privacy – Match Tracker">
+<meta property="og:description" content="Welke gegevens de Match Tracker bewaart, waar, hoe lang en wie ze kan zien.">
+<meta property="og:image" content="https://matchtracker.bpitconsulting.be/brand/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matchtracker.bpitconsulting.be/privacy.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="brand/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#4fa3ff;--live:#ff3b30;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px calc(32px + var(--safe-b))}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
+  .brand{display:flex;align-items:center;gap:12px;margin:16px 0 6px}
+  .brand img{width:52px;height:52px;border-radius:12px}
+  .brand span{display:block;color:var(--muted);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+  .brand b{font-size:22px}
+  .upd{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .lead{margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+  h2{margin:0 0 8px;font-size:17px}
+  p{margin:6px 0} ul{margin:6px 0;padding-left:20px} li{margin:5px 0}
+  .muted{color:var(--muted)} a{color:var(--accent)}
+  .sum{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+  .sum li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+  .sum li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:9px}
+  code{font:13.5px ui-monospace,Consolas,monospace;background:#0f0f0f;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Terug naar de app</a>
+  <div class="brand"><img src="brand/icon-192.png" alt=""><div><span>Privacy</span><b>Match Tracker</b></div></div>
+  <p class="upd">Laatst bijgewerkt: 30 november 2026</p>
+
+  <p class="lead">De Match Tracker is een web-app om jeugdwedstrijden bij te houden vanaf de zijlijn en live te delen met de ouders. We bewaren zo weinig mogelijk. Kort samengevat:</p>
+  <ul class="sum">
+    <li><span>Geen account, geen e-mailadres, geen wachtwoord.</span></li>
+    <li><span>Wedstrijden en spelers staan op de telefoon van de trainer, niet bij ons.</span></li>
+    <li><span>Enkel bij <b>live delen</b> gaan de wedstrijdgegevens naar een online database, zodat ouders kunnen meekijken.</span></li>
+    <li><span>Geen cookies, geen tracking, geen advertenties, geen verkoop van gegevens.</span></li>
+  </ul>
+
+  <div class="card">
+    <h2>Wie is verantwoordelijk?</h2>
+    <p>De Match Tracker wordt beheerd door BP IT Consulting (<a href="https://bpitconsulting.be">bpitconsulting.be</a>). Vragen over privacy: <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a>.</p>
+    <p>De trainer of de club bepaalt welke spelers en namen in de app komen. Gaat het over de gegevens van een speler, neem dan eerst contact op met de trainer of de club.</p>
+  </div>
+
+  <div class="card">
+    <h2>Wat staat er op de telefoon van de trainer?</h2>
+    <p>In de opslag van de browser (localStorage) op het toestel zelf:</p>
+    <ul>
+      <li>de wedstrijd: ploegen, datum, aanvangsuur, klok en alle acties;</li>
+      <li>de spelers: rugnummer en de naam die de trainer invult (bv. enkel een voornaam);</li>
+      <li>instellingen, de club, eerdere tegenstanders en <i>Mijn wedstrijden</i> (de laatste 30 wedstrijden);</li>
+      <li>een anonieme sleutel voor live delen (zie hieronder).</li>
+    </ul>
+    <p>Dit verlaat de telefoon niet, behalve wat je zelf deelt: een PDF-verslag, een tekstverslag of een exportcode, via je eigen apps (WhatsApp, mail…).</p>
+    <p>Wissen: verwijder een wedstrijd in <i>Mijn wedstrijden</i>, gebruik <i>Alle namen wissen</i>, of wis de websitegegevens van <code>matchtracker.bpitconsulting.be</code> in je browser.</p>
+  </div>
+
+  <div class="card">
+    <h2>Live delen</h2>
+    <p>Start de trainer <b>live delen</b>, dan gaat de wedstrijd naar een database bij Firebase (Google), in de EU (regio europe-west1):</p>
+    <ul>
+      <li>ploegnamen, kleur, aanvangsuur, stand, klok en de acties;</li>
+      <li>de <b>namen</b> die bij een actie of in de opstelling gekozen werden (de volledige spelerslijst gaat niet mee);</li>
+      <li>een willekeurige, anonieme gebruikerscode van het toestel van de trainer (geen naam of e-mail), zodat enkel dat toestel de wedstrijd kan wijzigen of verwijderen.</li>
+    </ul>
+    <p><b>Wie kan meekijken?</b> Iedereen die de link heeft. De link bevat een willekeurige code en is niet te raden, maar wie hem doorstuurt, deelt hem verder. Tip: kies in de app enkel voornamen of rugnummers.</p>
+    <p><b>Hoe lang?</b> Tot de trainer de live wedstrijd verwijdert via <i>Mijn wedstrijden</i> (bij het verwijderen uit de lijst vraagt de app of dat ook live moet). Er wordt niets automatisch gewist.</p>
+  </div>
+
+  <div class="card">
+    <h2>Kijkers</h2>
+    <p>Om het aantal kijkers te tonen, krijgt elke kijker een willekeurige code die op zijn toestel bewaard wordt. Zolang de live pagina openstaat, wordt bij de wedstrijd elke 30 seconden enkel die code met een tijdstip bewaard. Er wordt geen naam, IP-adres of toestelinformatie bijgehouden. Bij het sluiten van de pagina wordt het tijdstip gewist; de rest verdwijnt samen met de live wedstrijd.</p>
+  </div>
+
+  <div class="card">
+    <h2>Hosting en andere partijen</h2>
+    <ul>
+      <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
+      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen.</li>
+      <li>De pagina <i>Hoe werkt de app?</i> laadt lettertypes van Google Fonts; daarbij ziet Google je IP-adres. De app zelf doet dat niet.</li>
+    </ul>
+    <p>We gebruiken geen analysediensten, geen advertentienetwerken en geen sociale-mediaknoppen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cookies</h2>
+    <p>De Match Tracker gebruikt geen cookies. Enkel de opslag van je browser (localStorage) om de app te laten werken, ook offline. Daarom is er geen cookiebanner.</p>
+  </div>
+
+  <div class="card">
+    <h2>Je rechten</h2>
+    <p>Je hebt het recht om je gegevens in te kijken, te laten verbeteren of te laten wissen, en om bezwaar te maken. De meeste gegevens staan op je eigen toestel en kan je zelf wissen. Voor een live wedstrijd: vraag het aan de trainer, of mail <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a> met de link van de wedstrijd.</p>
+    <p>Ben je het niet eens met hoe we met gegevens omgaan, dan kan je een klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be">Gegevensbeschermingsautoriteit</a>.</p>
+  </div>
+
+  <div class="foot"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a></div>
+</div>
+</body>
+</html>
