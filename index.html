@@ -1052,8 +1052,10 @@ function crest(side){
 /* ---------- views ---------- */
 function show(v){ st.view = v; save(); render(); window.scrollTo(0, 0); }
 function render(){
+  // licentie afgelopen en de wedstrijd is nog niet begonnen: terug naar het instellingenscherm (een lopende wedstrijd mag uit)
+  if (!VIEWER && st.view === 'live' && st.status === 'ready' && !licOk()) st.view = 'setup';
   $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + st.view));
-  if (!VIEWER){ renderLic('setup'); renderLic('live'); }
+  if (!VIEWER){ renderLic('setup'); renderLic('live'); $('#s-go').classList.toggle('locked', !licOk()); }
   if (st.view === 'setup') renderSetup();
   if (st.view === 'live') renderLive();
   if (st.view === 'summary') renderSummary();
@@ -1244,6 +1246,7 @@ $('#s-resetPlayers').addEventListener('click', () => {
   S().players = {}; save(); renderSetup(); toast('Alle namen gewist');
 });
 $('#s-go').addEventListener('click', () => {
+  if (!licOk()){ openLicSheet('match'); return; }   // licentie afgelopen: geen wedstrijd starten
   rememberOpp();
   if (st.status === 'setup') st.status = 'ready';
   if (st.period > S().periods) st.period = S().periods;
@@ -2410,7 +2413,7 @@ function newLiveId(){ const id = uid() + uid(); rememberLive(id); return id; }
    Bron: /clubs/<id> in Firebase: {tot: <ms>, proef: true} of {onbeperkt: true}; alleen de beheerder schrijft (console).
    De app haalt de status op als er internet is en bewaart ze (kwsc.lic), zodat de blokkering ook offline werkt.
    Klok terugzetten helpt niet: we rekenen met de laatste tijd die dit toestel al zag (kwsc.timeSeen).
-   Na de vervaldatum: geen live delen en geen verslag/PDF; een wedstrijd bijhouden kan nog. De regels weigeren live delen ook.
+   Na de vervaldatum: geen wedstrijd starten (een lopende wedstrijd mag uit), geen live delen en geen verslag/PDF. De regels weigeren live delen ook.
    Nooit opgehaald (nieuw toestel zonder internet): alles toegelaten. Club niet gevonden in Firebase: verlopen.
    Voorbeeldclubs: voorbeeld = altijd verlopen (of ?proef=N dagen om te testen); neutraal en matchtracker = onbeperkt. */
 const LIC_KEY = 'kwsc.lic', SEEN_KEY = 'kwsc.timeSeen', DAY = 864e5, LIC_MAIL = 'hello@bpitconsulting.be';
@@ -2452,9 +2455,9 @@ const licLink = () => `<a href="${licMail()}">Licentie verlengen</a>`;
 const daysBox = n => `<div class="days">${n}<small>${n === 1 ? 'DAG' : 'DAGEN'}</small></div>`;
 function licHtml(where){
   const L = lic(), kind = L.proef ? 'Proefperiode' : 'Licentie';
-  if (L.state === 'expired') return `<div class="t"><b>${L.proef ? 'Proefperiode afgelopen' : L.tot ? 'Licentie verlopen' : 'Geen geldige licentie'}</b>Live delen en verslagen zijn uitgeschakeld. Je kan nog wel een wedstrijd bijhouden. ${licLink()}</div>`;
+  if (L.state === 'expired') return `<div class="t"><b>${L.proef ? 'Proefperiode afgelopen' : L.tot ? 'Licentie verlopen' : 'Geen geldige licentie'}</b>Wedstrijden bijhouden, live delen en verslagen zijn uitgeschakeld. Oude verslagen in Mijn wedstrijden blijven leesbaar. ${licLink()}</div>`;
   if (L.state !== 'active') return '';
-  if (L.days <= 5) return daysBox(L.days) + `<div class="t"><b>${L.days <= 1 ? `Nog ${L.days === 0 ? 'vandaag' : '1 dag'} ${L.proef ? 'proef' : 'licentie'}` : `${kind === 'Proefperiode' ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`}</b>Daarna stoppen live delen en verslagen.${where === 'setup' ? ' Vraag je bestuur om de licentie te verlengen.' : ''} ${licLink()}</div>`;
+  if (L.days <= 5) return daysBox(L.days) + `<div class="t"><b>${L.days <= 1 ? `Nog ${L.days === 0 ? 'vandaag' : '1 dag'} ${L.proef ? 'proef' : 'licentie'}` : `${kind === 'Proefperiode' ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`}</b>Daarna stoppen het bijhouden van wedstrijden, live delen en verslagen.${where === 'setup' ? ' Vraag je bestuur om de licentie te verlengen.' : ''} ${licLink()}</div>`;
   if (where !== 'setup') return '';
   if (L.proef) return daysBox(L.days) + `<div class="t"><b>Proefperiode tot ${licDate(L.tot)}</b>Alles werkt, voor alle ploegen. Daarna: € 99 per seizoen (excl. btw). <a href="aanmelden.html">Meer info</a></div>`;
   if (L.days <= 14) return daysBox(L.days) + `<div class="t"><b>Licentie loopt tot ${licDate(L.tot)}</b>Verlengen voor het nieuwe seizoen? ${licLink()}</div>`;
@@ -2472,10 +2475,12 @@ function renderLic(where){
   }
 }
 function openLicSheet(what){
-  const L = lic();
-  openSheet(`<h3>${sym(what === 'live' ? 'live' : 'report')} ${what === 'live' ? 'Live link voor ouders' : 'Verslag en PDF'}</h3>
-    <div class="sub">${what === 'live' ? 'Live delen' : 'Verslagen en PDF\'s maken'} is uitgeschakeld: ${L.proef ? 'de proefperiode' : 'de licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}.
-    ${what === 'live' ? 'Met een licentie kunnen de ouders weer live meevolgen.' : 'Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF\'s.'}</div>
+  const L = lic(), T = {live: ['live', 'Live link voor ouders', 'Live delen', 'Met een licentie kunnen de ouders weer live meevolgen.'],
+    report: ['report', 'Verslag en PDF', 'Verslagen en PDF\'s maken', 'Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF\'s.'],
+    match: ['play', 'Wedstrijd starten', 'Een wedstrijd bijhouden', 'Met een licentie (€ 99 per seizoen, excl. btw) hou je weer wedstrijden bij, deel je ze live en maak je verslagen.']}[what] || [];
+  openSheet(`<h3>${sym(T[0])} ${T[1]}</h3>
+    <div class="sub">${T[2]} is uitgeschakeld: ${L.proef ? 'de proefperiode' : 'de licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}.
+    ${T[3]}</div>
     <div class="row" style="margin-top:12px"><button class="btn grow" id="lic-close">Sluiten</button><a class="btn primary grow" href="${licMail()}" style="text-decoration:none">Licentie verlengen</a></div>`);
   $('#sheetBody').onclick = e => { if (e.target.closest('#lic-close')) closeSheet(); };
 }

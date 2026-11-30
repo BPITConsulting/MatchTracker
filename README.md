@@ -198,7 +198,7 @@ Configuratie staat bovenaan het blok *LIVE DELEN* in `index.html` (`LIVE.apiKey`
 Per club staat in Firebase `/clubs/<id>`: ofwel `{tot: <tijdstip in ms>, proef: true|false}`, ofwel `{onbeperkt: true}` (uitzondering, bv. KWSC Lauwe). Alleen de beheerder past dit aan in de Firebase-console (*Realtime Database → Data*); de regels laten niemand anders schrijven.
 - De trainer-app haalt de status op bij het openen, bij terug online en bij terugkomen in de app, en bewaart ze (`kwsc.lic`), zodat het ook offline werkt. De klok terugzetten helpt niet: de app rekent met de laatst geziene tijd (`kwsc.timeSeen`).
 - Meldingen bovenaan het instellingenscherm: tijdens de proef met het aantal resterende dagen; de laatste 5 dagen oranje (ook op het wedstrijdscherm en één keer per dag als melding onderaan); bij een betaalde licentie pas 14 dagen voor het einde; na de vervaldatum rood.
-- Na de vervaldatum: geen live delen (ook de regels weigeren het) en geen verslag, PDF of tekst; een wedstrijd bijhouden kan nog, oude verslagen in *Mijn wedstrijden* blijven leesbaar. De knop *Licentie verlengen* opent een mail naar hello@bpitconsulting.be.
+- Na de vervaldatum: geen nieuwe wedstrijd starten (de knop *Naar de wedstrijd* is uitgeschakeld; een lopende wedstrijd mag uit), geen live delen (ook de regels weigeren het) en geen verslag, PDF of tekst; oude verslagen in *Mijn wedstrijden* blijven leesbaar. De knop *Licentie verlengen* opent een mail naar hello@bpitconsulting.be.
 - Club niet gevonden in `/clubs`: verlopen. Toestel dat de status nog nooit kon ophalen: alles toegelaten.
 - Testen: `?club=voorbeeld` is altijd verlopen, `?club=voorbeeld&proef=5` toont 5 resterende dagen. `neutraal` en `matchtracker` zijn onbeperkt (homepagina, screenshots).
 - Een licentie verlengen: zet `tot` op het einde van het seizoen (bv. 30 juni) en `proef` op `false`. Publiceren is niet nodig; de app neemt de nieuwe datum over bij het volgende openen.
@@ -254,7 +254,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v94` → `v95`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v95` → `v96`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
