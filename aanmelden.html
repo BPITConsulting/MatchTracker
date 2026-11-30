@@ -64,11 +64,48 @@
   footer{border-top:1px solid rgba(255,255,255,.08);padding:20px 0 calc(24px + var(--safe-b))}
   footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--muted);font-size:14px}
   footer a{color:var(--muted)}
+  /* gratis-badge, wat de club krijgt (sobere lijn-iconen zoals in de app) en het gratis-blok */
+  .free{display:inline-flex;align-items:center;gap:8px;background:rgba(91,211,138,.14);border:1px solid rgba(91,211,138,.5);color:#bff2d3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin:0 0 16px}
+  .free b{color:var(--ok);font-size:15px;letter-spacing:.06em}
+  .ico{width:24px;height:24px;color:#c9d6e8;flex:none}
+  .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .gets li{display:flex;gap:12px;align-items:flex-start;background:#0f2742;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .gets .tile{flex:none;width:40px;height:40px;border-radius:11px;background:#0b1e35;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .gets b{display:block;font-size:15px} .gets span{color:var(--muted);font-size:14px}
+  .freebox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(91,211,138,.12),rgba(79,163,255,.10));border:1px solid rgba(91,211,138,.45);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  .freebox .big{font-size:15px;font-weight:900;color:var(--ok);letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center}
+  .freebox .big strong{display:block;font-size:30px;letter-spacing:0}
+  .freebox ul{margin:0;padding-left:18px;color:#dbe5f1;font-size:14.5px} .freebox li{margin:2px 0}
+  @media (max-width:560px){ .freebox{grid-template-columns:1fr;gap:10px} .freebox .big{display:flex;align-items:baseline;gap:10px;text-align:left} .freebox .big strong{font-size:26px} }
+  h2.sec{margin:22px 0 10px;font-size:19px}
+  .fine{text-align:center;color:var(--muted);font-size:13.5px;margin-top:8px}
   @media (max-width:760px){ h1{font-size:30px} .logo-name{display:none} }
   @media (max-width:440px){ .nav .wrap{gap:4px} .lnk{padding:8px 6px;font-size:14px} .navbtn{padding:0 10px;font-size:13.5px;min-height:38px} }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- eigen link in clubstijl: schild met ster -->
+    <symbol id="g-club" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 4.5 5.5v6c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5v-6z"/><path d="m12 8.3 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></g></symbol>
+    <!-- app op het beginscherm: telefoon met icoontjes -->
+    <symbol id="g-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.2 7h1.6v1.6H9.2zM13.2 7h1.6v1.6h-1.6zM9.2 11h1.6v1.6H9.2zM13.2 11h1.6v1.6h-1.6z"/><path d="M10.5 18.5h3"/></g></symbol>
+    <!-- alle ploegen: drie personen -->
+    <symbol id="g-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3"/><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="5.5" cy="10" r="2.2"/><path d="M2.5 17.5a3.6 3.6 0 0 1 4-3.4"/><circle cx="18.5" cy="10" r="2.2"/><path d="M21.5 17.5a3.6 3.6 0 0 0-4-3.4"/></g></symbol>
+    <!-- live voor de ouders: zelfde als het live-icoon in de app -->
+    <symbol id="g-live" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></g></symbol>
+    <!-- verslag: zelfde als het verslag-icoon in de app -->
+    <symbol id="g-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12v18H6z"/><path d="M9.5 17v-3M12 17v-7M14.5 17v-5"/></g></symbol>
+    <!-- welkomstmail en hulp: envelop -->
+    <symbol id="g-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+  </defs>
+</svg>
 <header class="nav"><div class="wrap">
   <a class="logo" href="home.html" aria-label="Match Tracker"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match Tracker</span></a><span class="sp"></span>
   <a class="lnk" href="handleiding.html?club=matchtracker">Handleiding</a>
@@ -81,11 +118,29 @@
   <h1>Je club in de Match Tracker</h1>
 
   <div id="intro">
-    <p class="lead">Wil je club de Match Tracker gebruiken, met de eigen naam, het logo en de clubkleuren? Laat je gegevens achter, dan nemen we contact op.</p>
+    <div class="free"><b>GRATIS</b> tijdens de opstart</div>
+    <p class="lead">Meld je club aan en je trainers kunnen meteen aan de slag, in jullie eigen clubkleuren.</p>
+
+    <div class="card">
+      <h2>Wat je club krijgt</h2>
+      <ul class="gets" style="margin-top:10px">
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-club"/></svg></span><div><b>Eigen link in clubstijl</b><span>Clubnaam, logo en kleuren in de app, het verslag en de handleiding.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-home"/></svg></span><div><b>App op het beginscherm</b><span>Met het clubicoon, zonder app-store. Werkt ook offline langs het veld.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-team"/></svg></span><div><b>Voor alle ploegen</b><span>Elke trainer van elke ploeg gebruikt dezelfde link.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-live"/></svg></span><div><b>Live voor de ouders</b><span>Een link in de groepschat: score, klok en GOAL-animatie. Zonder account.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-report"/></svg></span><div><b>Verslag na elke match</b><span>PDF met verloop, doelpuntenmakers en assists, in clubkleuren.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-mail"/></svg></span><div><b>Welkomstmail en hulp</b><span>Je link, de video-uitleg en de handleiding. Vragen? Gewoon mailen.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="freebox"><div class="big"><strong>€ 0</strong>tijdens de opstart</div>
+      <ul><li>Geen kosten voor de club tijdens de opstart</li><li>Ook gratis voor de ouders: geen app, geen account</li><li>Geen reclame, geen verkoop van gegevens</li></ul></div>
+
+    <h2 class="sec">Zo gaat het</h2>
     <ol class="steps">
-      <li><span>Je vult dit formulier in.</span></li>
+      <li><span>Je vult het formulier in (1 minuut).</span></li>
       <li><span>We halen het logo en de kleuren van de website van je club en zetten de club in de app.</span></li>
-      <li><span>Je krijgt een eigen link, bv. <b style="color:var(--text)">matchtracker.bpitconsulting.be/?club=jouwclub</b>, om met je trainers te delen.</span></li>
+      <li><span>Je krijgt een mail met jullie eigen link, bv. <b style="color:var(--text)">matchtracker.bpitconsulting.be/?club=jouwclub</b>, om met de trainers te delen.</span></li>
     </ol>
   </div>
 
@@ -119,7 +174,8 @@
         <span>Ik heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen. De club gaat akkoord met het gebruik van haar naam en logo in de app.</span></label>
     </div>
 
-    <button class="btn" type="submit" id="f-send">Aanmelding versturen</button>
+    <button class="btn" type="submit" id="f-send">Club aanmelden</button>
+    <div class="fine">Gratis tijdens de opstart. Je zit nergens aan vast: we nemen eerst contact op.</div>
     <div class="msg" id="f-msg" role="alert"></div>
   </form>
 
@@ -181,7 +237,7 @@ $('#f').addEventListener('submit', async e => {
     if (r.status === 400 && err) showErr(err + '.');
     else fallback(d, 'Versturen lukte niet.');
   } catch { fallback(d, 'Geen verbinding.'); }
-  finally { btn.disabled = false; btn.textContent = 'Aanmelding versturen'; }
+  finally { btn.disabled = false; btn.textContent = 'Club aanmelden'; }
 });
 </script>
 </body>
