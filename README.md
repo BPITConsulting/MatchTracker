@@ -101,6 +101,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Klok per periode met pauze, aanpassen (±10 s, ±1 min, exact instellen) en een alarm (geluid + trillen) als de tijd om is. De klok blijft correct lopen als de telefoon vergrendeld wordt; het scherm blijft aan zolang de klok loopt.
 - 16 acties voor beide ploegen: doelpunt (met optionele assist), strafschop raak/gemist, eigen doelpunt, schot, redding, hoekschop, vrije trap, buitenspel, gele/rode kaart, wissel, blessure, grote kans, mooie actie, notitie.
 - Voor onze ploeg verschijnt een keuzevenster met rugnummers en namen; voor de tegenstander alleen een optioneel rugnummer.
+- Na elke actie verschijnt onderaan een korte melding in de clubkleur met *Ongedaan* (ook in Safari op iPhone goed zichtbaar, boven de browserbalk).
 - Elke actie kan ongedaan gemaakt, bewerkt (ploeg, tijd, spelers, notitie) of verwijderd worden.
 - Zodra er gescoord is, toont de wedstrijdpagina een kaart met doelpuntenmakers en assistgevers; onze ploeg staat daarin altijd eerst (ook in de ouderview, het verslag en de PDF), ook bij een uitwedstrijd.
 - Op de kaart *Op het veld* staat een gele kaart naast spelers die al geel kregen.
@@ -245,7 +246,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo en de nachtblauwe stijl (`brand/`).
 
 **Een club toevoegen**
-1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit).
+1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit). `pdfDark` is ook de tekstkleur in de clubkleur bij het lichte thema; kies dus een donkere variant die leesbaar is op wit.
 2. Maak `clubs/<id>/logo.png` (vierkant, liefst 512 × 512, transparante achtergrond) en kopieer `clubs/voorbeeld/manifest.webmanifest` met de juiste naam en `start_url`.
 3. Verhoog de versie (`CACHE` en `APP_VERSION`), commit en push.
 4. Stuur de contactpersoon de **welkomstmail** met de link, in de clubstijl. Dat script en de Azure Function voor de aanmeldpagina staan in de privé-repo `MatchTracker-admin`.
