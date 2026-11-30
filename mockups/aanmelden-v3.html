@@ -93,7 +93,7 @@
   .trial ul{margin:0;padding-left:18px;color:#dbe5f1;font-size:14.5px} .trial li{margin:3px 0}
   @media (max-width:560px){ .trial{grid-template-columns:1fr} }
   .prices{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 10px}
-  @media (min-width:700px){ .prices{grid-template-columns:repeat(2,1fr)} }
+  .price .cols{display:grid;grid-template-columns:1fr;gap:6px 24px} @media (min-width:700px){ .price .cols{grid-template-columns:auto 1fr;align-items:center} }
   .price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
   .price.hl{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
   .price .tag{position:absolute;top:-11px;left:16px;background:var(--accent);color:var(--on-accent);font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
@@ -145,7 +145,7 @@
 </div></header>
 
 <main class="wrap">
-  <div class="mock"><b>Mockup</b> · aanmeldpagina met een proefmaand in plaats van "gratis tijdens de opstart", alle functies en twee prijsvoorstellen (A en B) om te kiezen. Het formulier verstuurt niets.</div>
+  <div class="mock"><b>Mockup</b> · aanmeldpagina met een proefmaand in plaats van "gratis tijdens de opstart", alle functies en één prijs per seizoen (voorstel A). Het formulier verstuurt niets.</div>
   <a class="back" href="../home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
   <div class="eyebrow">Club aanmelden</div>
   <h1>Je club in de Match Tracker</h1>
@@ -173,26 +173,22 @@
     </div>
 
     <div class="trial"><div class="big"><strong>1 maand</strong>gratis proberen</div>
-      <ul><li>Alle functies, voor alle ploegen van de club</li><li>Geen betaalgegevens nodig om te starten</li><li>Na de proefmaand beslist de club zelf; je zit nergens aan vast</li><li>Altijd gratis voor de ouders: geen app, geen account, geen reclame</li></ul></div>
+      <ul><li>Alle functies, voor alle ploegen van de club</li><li>Geen betaalgegevens nodig om te starten</li><li>Na de proefmaand beslist de club zelf; je zit nergens aan vast</li><li><b style="color:#fff">Zonder seizoen stoppen daarna live delen en het maken van verslagen en PDF's</b></li><li>Altijd gratis voor de ouders: geen app, geen account, geen reclame</li></ul></div>
 
     <h2 class="sec">Na de proefmaand</h2>
     <div class="prices">
-      <div class="price hl"><span class="tag">Voorstel A · één prijs</span><h3>Per club, per seizoen</h3>
-        <div class="amt">€ 99 <small>per seizoen</small></div><div class="was">Opstartclubs: eerste seizoen € 49</div>
-        <ul><li>Alle ploegen van de club, onbeperkt</li><li>Alle functies, ook live delen en emoji-reacties</li><li>± € 8 per maand; met 10 jeugdploegen ± € 10 per ploeg per seizoen</li></ul></div>
-      <div class="price"><span class="tag">Voorstel B · volgens grootte</span><h3>Per club, per seizoen</h3>
-        <div class="tiers"><div><b>Kleine club</b><span>€ 59</span><br><small>tot 4 ploegen</small></div><div><b>Club</b><span>€ 119</span><br><small>onbeperkt ploegen</small></div></div>
-        <div class="was" style="margin-top:8px">Opstartclubs: eerste seizoen −50 %</div>
-        <ul><li>Zelfde functies in beide formules</li><li>Ideaal voor een club met enkel een paar jeugdploegen</li></ul></div>
+      <div class="price hl"><span class="tag">Eén prijs voor de hele club</span><h3>Per club, per seizoen</h3>
+        <div class="cols"><div><div class="amt">€ 99 <small>per seizoen</small></div><div class="was">Opstartclubs: eerste seizoen € 49</div></div>
+        <ul><li>Alle ploegen van de club, onbeperkt</li><li>Alle functies, ook live delen, emoji-reacties, verslagen en PDF</li><li>± € 8 per maand; met 10 jeugdploegen ± € 10 per ploeg per seizoen</li></ul></div></div>
     </div>
-    <p class="terms">Een seizoen loopt van juli tot juni. Factuur op naam van de vzw, betalen via overschrijving, geen automatische verlenging. Prijzen incl. btw.</p>
+    <p class="terms">Een seizoen loopt van juli tot juni. Factuur op naam van de vzw, betalen via overschrijving, geen automatische verlenging. Prijzen incl. btw. Kiest de club na de proefmaand (of na een seizoen) niet voor een nieuw seizoen, dan kunnen de trainers geen live link meer delen en geen verslagen of PDF's meer maken, ook niet offline. Verslagen die al gedeeld zijn, blijven natuurlijk bij wie ze ontving.</p>
 
     <h2 class="sec">Zo gaat het</h2>
     <ol class="steps">
       <li><span>Je vult het formulier in (1 minuut).</span></li>
       <li><span>We halen het logo en de kleuren van de website van je club en zetten de club in de app.</span></li>
       <li><span>Je krijgt een mail met jullie eigen link, bv. <b style="color:var(--text)">matchtracker.bpitconsulting.be/?club=jouwclub</b>, om met de trainers te delen. De proefmaand start op dat moment.</span></li>
-      <li><span>Na een maand vragen we of jullie verder willen. Ja: je krijgt een factuur voor het seizoen. Nee: live delen stopt; de verslagen op de telefoons blijven.</span></li>
+      <li><span>Na een maand vragen we of jullie verder willen. Ja: je krijgt een factuur voor het seizoen. Nee: dan stoppen live delen en het maken van verslagen en PDF's, ook offline.</span></li>
     </ol>
   </div>
 
@@ -227,7 +223,7 @@
     </div>
 
     <button class="btn" type="submit" id="f-send">Club aanmelden</button>
-    <div class="fine">1 maand gratis proberen. Je zit nergens aan vast: we nemen eerst contact op.</div>
+    <div class="fine">1 maand gratis proberen, daarna € 99 per seizoen. Je zit nergens aan vast: we nemen eerst contact op.</div>
     <div class="msg" id="f-msg" role="alert"></div>
   </form>
 
