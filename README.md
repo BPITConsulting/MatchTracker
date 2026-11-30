@@ -44,6 +44,8 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | Bestand | Wat het is |
 |---|---|
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
+| `aanmelden.html` | Aanmeldpagina voor clubs (contactgegevens, club, website). Verstuurt via de Azure Function in `api/`; zolang die niet gekoppeld is, opent een ingevulde mail. Gelinkt onderaan alle pagina's (*Club aanmelden*). |
+| `api/` | Azure Function die een aanmelding mailt via Microsoft Graph, vanuit matchtracker@bpitconsulting.be naar hello@bpitconsulting.be. Stappenplan: [`api/README.md`](api/README.md). |
 | `privacy.html` | Privacyverklaring (wat staat waar, live delen, kijkers, hosting, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
 | `handleiding.html` | Korte handleiding voor gebruikers, te openen via het **?**-icoon op het instellingenscherm en via *Menu → Handleiding*. Ook offline beschikbaar. |
 | `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
@@ -198,7 +200,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v61` → `v62`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v62` → `v63`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 

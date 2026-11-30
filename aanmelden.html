@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Club aanmelden – Match Tracker</title>
+<meta name="description" content="Wil je club de Match Tracker gebruiken? Meld je club hier aan.">
+<meta property="og:title" content="Club aanmelden – Match Tracker">
+<meta property="og:description" content="Wil je club de Match Tracker gebruiken? Meld je club hier aan.">
+<meta property="og:image" content="https://matchtracker.bpitconsulting.be/brand/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matchtracker.bpitconsulting.be/aanmelden.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="brand/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#4fa3ff;--on-accent:#0b1a2e;--danger:#ff8a8d;--ok:#5bd38a;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px calc(32px + var(--safe-b))}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
+  .brand{display:flex;align-items:center;gap:12px;margin:16px 0 10px}
+  .brand img{width:52px;height:52px;border-radius:12px}
+  .brand span{display:block;color:var(--muted);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+  .brand b{font-size:22px}
+  .lead{margin:0 0 14px}
+  .steps{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none;counter-reset:s}
+  .steps li{display:flex;word-break:break-word;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  h2{margin:0 0 4px;font-size:16px}
+  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 6px}
+  label .opt{font-weight:400;opacity:.8}
+  input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;outline:none;min-height:48px}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--accent)}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 0;color:var(--text);font-size:14.5px}
+  .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--accent)}
+  .check a{color:var(--accent)}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:6px}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .msg{display:none;border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:14.5px}
+  .msg.err{display:block;background:rgba(255,90,95,.1);border:1px solid rgba(255,90,95,.4);color:var(--danger)}
+  .done{text-align:center;padding:26px 16px}
+  .done .ic{width:56px;height:56px;border-radius:50%;background:rgba(91,211,138,.15);color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px}
+  .done p{color:var(--muted);margin:6px 0}
+  .foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Terug naar de app</a>
+  <div class="brand"><img src="brand/icon-192.png" alt=""><div><span>Club aanmelden</span><b>Match Tracker</b></div></div>
+
+  <div id="intro">
+    <p class="lead">Wil je club de Match Tracker gebruiken, met de eigen naam, het logo en de clubkleuren? Laat je gegevens achter, dan nemen we contact op.</p>
+    <ol class="steps">
+      <li><span>Je vult dit formulier in.</span></li>
+      <li><span>We halen het logo en de kleuren van de website van je club en zetten de club in de app.</span></li>
+      <li><span>Je krijgt een eigen link, bv. <b style="color:var(--text)">matchtracker.bpitconsulting.be/?club=jouwclub</b>, om met je trainers te delen.</span></li>
+    </ol>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <h2>Contactgegevens</h2>
+      <label for="f-name">Naam</label>
+      <input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100">
+      <label for="f-email">E-mailadres</label>
+      <input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200">
+      <label for="f-phone">Telefoon <span class="opt">(optioneel)</span></label>
+      <input type="tel" id="f-phone" name="phone" autocomplete="tel" maxlength="40">
+    </div>
+
+    <div class="card">
+      <h2>Club</h2>
+      <label for="f-club">Naam van de club</label>
+      <input type="text" id="f-club" name="club" autocomplete="organization" required maxlength="120" placeholder="bv. KFC Voorbeeld">
+      <label for="f-website">Website van de club</label>
+      <input type="url" id="f-website" name="website" inputmode="url" autocapitalize="off" maxlength="300" placeholder="bv. www.kfcvoorbeeld.be">
+      <div class="hint">Daar halen we het logo en de clubkleuren. Geen website? Vermeld de kleuren hieronder.</div>
+      <label for="f-message">Opmerking <span class="opt">(optioneel)</span></label>
+      <textarea id="f-message" name="message" maxlength="2000" placeholder="bv. welke ploegen, clubkleuren, vragen…"></textarea>
+    </div>
+
+    <!-- spamval: onzichtbaar voor mensen -->
+    <div class="hp" aria-hidden="true"><label for="f-website2">Laat leeg</label><input type="text" id="f-website2" name="website2" tabindex="-1" autocomplete="off"></div>
+
+    <div class="card">
+      <label class="check"><input type="checkbox" id="f-consent" name="consent" required>
+        <span>Ik heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen. De club gaat akkoord met het gebruik van haar naam en logo in de app.</span></label>
+    </div>
+
+    <button class="btn" type="submit" id="f-send">Aanmelding versturen</button>
+    <div class="msg" id="f-msg" role="alert"></div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="ic">✓</div>
+    <h2>Bedankt voor je aanmelding!</h2>
+    <p>We nemen contact op via <b id="d-email" style="color:var(--text)"></b>.</p>
+    <p>Intussen kan je al kijken hoe de app werkt: <a href="tutorial.html" style="color:var(--accent)">video-uitleg</a> · <a href="index.html?volg=demo" style="color:var(--accent)">live voorbeeld</a></p>
+  </div>
+
+  <div class="foot"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
+</div>
+
+<script>
+'use strict';
+/* Adres van de Azure Function (zie api/README.md). Zolang dit leeg is of het versturen mislukt,
+   opent de knop een ingevulde mail in de mail-app van de aanvrager (aan hello@bpitconsulting.be). */
+const API_URL = '';
+const FALLBACK_TO = 'hello@bpitconsulting.be';
+const opened = Date.now();
+const $ = s => document.querySelector(s);
+
+function readForm(){
+  return { name: $('#f-name').value.trim(), email: $('#f-email').value.trim(), phone: $('#f-phone').value.trim(),
+    club: $('#f-club').value.trim(), website: $('#f-website').value.trim(), message: $('#f-message').value.trim(),
+    consent: $('#f-consent').checked, website2: $('#f-website2').value, opened };
+}
+function check(d){
+  if (!d.name) return ['#f-name', 'Vul je naam in.'];
+  if (!/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return ['#f-email', 'Vul een geldig e-mailadres in.'];
+  if (!d.club) return ['#f-club', 'Vul de naam van de club in.'];
+  if (d.website && !/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(d.website)) return ['#f-website', 'Vul een geldig webadres in, bv. www.mijnclub.be.'];
+  if (!d.consent) return ['#f-consent', 'Vink aan dat je de privacyverklaring gelezen hebt.'];
+  return null;
+}
+function showErr(text){ const m = $('#f-msg'); m.className = 'msg err'; m.innerHTML = text; }
+function done(d){ $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }
+function mailtoUrl(d){
+  const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, '', d.message || ''].join('\n');
+  return `mailto:${FALLBACK_TO}?subject=${encodeURIComponent('Aanmelding Match Tracker: ' + d.club)}&body=${encodeURIComponent(body)}`;
+}
+function fallback(d, why){
+  showErr(`${why} Je kan de aanmelding ook <a href="${mailtoUrl(d)}" style="color:inherit;font-weight:700">via je mail-app versturen</a>, of rechtstreeks mailen naar <b>${FALLBACK_TO}</b>.`);
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = readForm(), bad = check(d);
+  if (bad){ showErr(bad[1]); $(bad[0]).focus(); return; }
+  if (!API_URL){ location.href = mailtoUrl(d); showErr('Je mail-app opent met een ingevulde mail. Tik daar nog op <b>Versturen</b>. Opent er niets? Mail dan naar <b>' + FALLBACK_TO + '</b>.'); return; }
+  const btn = $('#f-send'); btn.disabled = true; btn.textContent = 'Bezig met versturen…'; $('#f-msg').className = 'msg';
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) return done(d);
+    let err = ''; try { err = (await r.json()).error || ''; } catch {}
+    if (r.status === 400 && err) showErr(err + '.');
+    else fallback(d, 'Versturen lukte niet.');
+  } catch { fallback(d, 'Geen verbinding.'); }
+  finally { btn.disabled = false; btn.textContent = 'Aanmelding versturen'; }
+});
+</script>
+</body>
+</html>
