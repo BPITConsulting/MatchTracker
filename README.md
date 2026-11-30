@@ -61,6 +61,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
+| `tools/brand.mjs` | Maakt de afbeeldingen in `brand/` opnieuw uit `brand/logo.svg` (Chrome/Edge op de achtergrond, geen webserver nodig). |
 | `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
 | `tools/mp4-faststart.mjs` | Zet de opname van Chrome om naar een gewone MP4 (juiste lengte, spoelen werkt); wordt door `tutorial-video.mjs` gebruikt. |
 | `sw.js` | Service worker: bewaart de app offline en zorgt dat nieuwe versies meteen binnenkomen. |
@@ -69,6 +70,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `database.rules.json` | Beveiligingsregels van de Firebase Realtime Database voor het live delen. Ter referentie: de regels moeten met de hand in de Firebase-console geplakt worden. |
 | `ROADMAP.md` | Mogelijke uitbreidingen (o.a. speelminuten per speler), met links naar de roadmap-issues op GitHub. |
 | `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub; `clubs/kfcheist/` is KFC Heist (logo en kleuren van kfcheist.be, met hun akkoord). |
+| `brand/` | Generiek logo van de Match Tracker: `logo.svg` (bron) en de afbeeldingen die daaruit gemaakt worden: iconen (512, 192, 180, 32 px, maskable) en `og.png` (1200 × 630, voorbeeld bij delen via WhatsApp). |
 | `CNAME` | Eigen domein voor GitHub Pages: `matchtracker.bpitconsulting.be` (niet verwijderen). |
 | `.gitignore` | Sluit lokale instellingen (`.claude/`) uit. |
 
@@ -194,7 +196,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v55` → `v56`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v56` → `v57`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -208,7 +210,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder iets in de link
 - Terug naar KWSC Lauwe: `?club=kwsc`.
 - Clubs nu: KWSC Lauwe (standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), en de testclub VV Voorbeeld (`?club=voorbeeld`).
 - Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
-- Nog niet per club: de handleiding, de video-uitleg en de voorbeeldafbeelding bij gedeelde links (WhatsApp) blijven in KWSC-stijl.
+- Het clublogo staat in de app en op het beginscherm. De voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de handleiding, video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo (`brand/`), voor elke club hetzelfde.
 
 **Een club toevoegen**
 1. Voeg in `index.html` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit).

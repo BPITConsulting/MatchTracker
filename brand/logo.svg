@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- Match Tracker – generiek logo (concept A, kleuren B, variant V4). Bron voor brand/*.png: node tools/brand.mjs -->
+      <defs><clipPath id="ball"><circle cx="256" cy="256" r="93"/></clipPath></defs>
+      <rect width="512" height="512" fill="#10213a"/><circle cx="256" cy="256" r="214" fill="#16304f"/>
+      <g fill="none" stroke-width="34" stroke-linecap="round"><path d="M280.2 83.7 A174 174 0 0 1 428.3 231.8" stroke="#ffffff"/><path d="M428.3 280.2 A174 174 0 0 1 280.2 428.3" stroke="#ffffff"/><path d="M231.8 428.3 A174 174 0 0 1 83.7 280.2" stroke="#ffffff"/><path d="M83.7 231.8 A174 174 0 0 1 231.8 83.7" stroke="#2c4f7a"/></g>
+      <circle cx="256" cy="256" r="104" fill="#ffffff"/>
+      <g clip-path="url(#ball)" fill="#10213a"><path d="M256.0 216.0 L294.0 243.6 L279.5 288.4 L232.5 288.4 L218.0 243.6Z"/><path d="M332.4 150.8 L343.3 184.4 L314.8 205.1 L286.2 184.4 L297.1 150.8Z M379.6 296.2 L351.1 316.9 L322.6 296.2 L333.5 262.6 L368.7 262.6Z M256.0 386.0 L227.5 365.3 L238.4 331.7 L273.6 331.7 L284.5 365.3Z M132.4 296.2 L143.3 262.6 L178.5 262.6 L189.4 296.2 L160.9 316.9Z M179.6 150.8 L214.9 150.8 L225.8 184.4 L197.2 205.1 L168.7 184.4Z"/></g>
+      <circle cx="256" cy="256" r="104" fill="none" stroke="#10213a" stroke-width="6"/>
+      <circle cx="405" cy="107" r="34" fill="#ff3b30" stroke="#10213a" stroke-width="10"/>
+    </svg>
