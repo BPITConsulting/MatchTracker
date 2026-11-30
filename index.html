@@ -694,7 +694,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v83';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v84';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -1324,11 +1324,10 @@ function tick(){
   }
   if (st.view === 'watch'){
     const over = el > L, running = st.status === 'running' || st.status === 'paused';
-    // voor de aftrap toont de grote klok het aanvangsuur
-    // tijdens de rust: geen stilstaande tijd, maar dezelfde tekst als linksboven (bv. "Rust na K1")
-    const brk = st.status === 'break';
+    // voor de aftrap en tijdens de rust: geen tijd, maar dezelfde tekst als linksboven (bv. "Aftrap om 15:30", "Rust na K1")
+    const brk = st.status === 'break' || st.status === 'ready';
     const txt = brk ? watchStatusText()
-      : !running ? (st.status === 'finished' ? 'Einde' : (S().kickoff || '00:00'))
+      : !running ? 'Einde'
       : S().countDown ? (over ? '+' + mmss((el - L) / 1000) : mmss(Math.ceil((L - el) / 1000))) : mmss(el / 1000);
     const t = $('#w-time'); t.textContent = txt; t.classList.toggle('over', over && running); t.classList.toggle('msg', brk);
     $('#w-bar').style.width = (st.status === 'ready' ? 0 : Math.min(100, el / L * 100)) + '%';
