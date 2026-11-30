@@ -150,6 +150,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Is de live wedstrijd verwijderd (of klopt de link niet), dan ziet de ouder enkel het clublogo, de titel en "Wedstrijd niet gevonden"; geen leeg scorebord of kaarten.
 - Tijdens de rust na een kwart of helft toont de grote klok bij de ouders én bij de trainer geen stilstaande tijd, maar dezelfde tekst als linksboven (bv. "Rust na K2").
 - **Reageren met een emoji**: ouders houden een doelpunt (ook strafschop raak), redding of mooie actie van onze ploeg ingedrukt en kiezen 👏 🔥 ⚽ 😍 💪 of 😮, of via **+** uit een raster met 24 extra emoji (één per ouder per actie; nog eens tikken haalt ze weg, een teller aantikken kiest die emoji). Opslag in `/reactions/<wedstrijd>/<actie>/<kijker-ID>` met een code (`clap`, `fire`, `ball`, `love`, `strong`, `wow` en de 24 extra codes uit `RX_EXTRA` in `index.html`); de regels laten enkel die codes toe en enkel bij acties die de trainer in `react` van de wedstrijd vrijgeeft. De telefoon van de trainer haalt de reacties elke 15 s op en stuurt ze mee in de wedstrijd (`rx`), zodat ouders de tellers krijgen zonder extra verbinding; de trainer ziet ze in de tijdlijn en het verloop. Onder een actie staan de 4 meest gekozen emoji en "+N" voor de rest (tik om alles te tonen). Het live voorbeeld toont fictieve reacties.
+- In het verloop van de doelpunten bij de ouders staat het meest recente doelpunt bovenaan; bij de trainer, in het verslag en de PDF blijft het chronologisch.
 - Elke andere nieuwe actie van onze ploeg op de tijdlijn (schot, redding, kaart, wissel …) toont bij de ouders een korte melding onderaan in de clubkleur, net als bij de trainer. Geen melding voor doelpunten, acties van de tegenstander of bij het eerste laden.
 - Een nieuwe wedstrijd starten of *Stop live delen* sluit het delen netjes af ("Live gestopt").
 - Live wedstrijden blijven in de database tot je ze verwijdert via *Mijn wedstrijden* → *Live wedstrijd verwijderen* (er wordt niets automatisch gewist).
@@ -236,7 +237,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v81` → `v82`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v82` → `v83`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 

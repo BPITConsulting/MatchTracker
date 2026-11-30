@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v81', NEWS_KEY = 'kwsc.newsSeen';
-var NEWS_LATEST_OUDERS = 'v81', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
+var NEWS_LATEST = 'v82', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST_OUDERS = 'v82', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
 var NEWS = [
- {day:'30 november 2026', ver:'v53 – v81', items:[
+ {day:'30 november 2026', ver:'v53 – v82', items:[
+  {t:'imp', o:1, h:'Nieuwste doelpunt bovenaan bij de ouders', p:'In het verloop op de live pagina staat het meest recente doelpunt nu bovenaan. Bij de trainer, in het verslag en de PDF blijft het chronologisch.', oh:'Nieuwste doelpunt bovenaan', op:'In het verloop van de doelpunten staat het meest recente doelpunt nu bovenaan.'},
   {t:'new', o:1, h:'Wat is er nieuw ook voor ouders', p:'Op de live pagina staat nu een eigen nieuws-icoon met enkel wat ouders aanbelangt, in het licht of donker thema dat ze gekozen hebben.', oh:'Wat is er nieuw', op:'Via het ✦-icoon bovenaan de live pagina zie je wat er nieuw is voor wie meekijkt. Een bolletje betekent dat er iets nieuws is.'},
   {t:'new', o:1, h:'Meer emoji', p:'Met de + in de emojibalk kies je uit 24 extra emoji, zoals 🏆 🙌 💯 🧤 of een hartje in je clubkleur. Zijn er veel verschillende reacties, dan zie je de 4 meest gekozen en tik je op +N voor de rest.', img:'N-meer-emoji.png'},
   {t:'imp', h:'Rust ook in de klok van de trainer', p:'Na "Einde K1" staat ook op het scherm van de trainer "Rust na K1" in de klok, net als bij de ouders.'},

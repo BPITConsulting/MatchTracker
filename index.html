@@ -691,7 +691,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    verliest niets.
    ===================================================================== */
 const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
-const APP_VERSION = 'v81';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
+const APP_VERSION = 'v82';   // samen met CACHE in sw.js verhogen; staat onderaan het instellingenscherm
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
@@ -2453,7 +2453,8 @@ function goalsCompactHtml(withChrono = true, chronoFirst = false){
     const who = e.team === 'us' ? (e.player || 'Onbekend') : `${e.player ? e.player + ' ' : ''}${sideName(e.team)}`;
     return [who + (e.type === 'pen_goal' ? ' (pen.)' : ''), e.assist ? 'assist ' + e.assist : ''];
   };
-  const chrono = goals.length ? `<div class="gs-chrono"><b>Verloop</b>${goals.map(e => { const [who, sub] = parts(e);
+  // ouderview (chronoFirst): meest recente doelpunt bovenaan; trainer, verslag en PDF blijven chronologisch
+  const chrono = goals.length ? `<div class="gs-chrono"><b>Verloop</b>${(chronoFirst ? [...goals].reverse() : goals).map(e => { const [who, sub] = parts(e);
     return `<div class="gs-r"${VIEWER && canReact(e) ? ` data-rx="${e.id}"` : ''}><span class="gs-s${scoringSide(e) === 'us' ? ' us' : ''}">${run[e.id]}</span>
       <div><div class="gs-p"><span class="gs-t">${matchMinute(e)}</span>${esc(who)}</div>${sub ? `<div class="gs-as">${esc(sub)}</div>` : ''}${rxHtml(e)}</div></div>`; }).join('')}</div>` : '';
   if (withChrono && chronoFirst)   // ouderview: eerst het verloop, daaronder de rangschikking
