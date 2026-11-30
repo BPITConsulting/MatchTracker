@@ -384,8 +384,8 @@
         <h3>Schermen in de app</h3>
         <dl>
           <div><dt>Homepagina (home.html)</dt><dd>Voor bezoekers zonder clublink: uitleg, live voorbeeld en Club aanmelden. Trainers en ouders gaan meteen naar de app.</dd></div>
-          <div><dt>Instellen</dt><dd>Ploegen, kleur tegenstander met suggesties, datum en aanvangsuur, speelwijze, spelers, export/import.</dd></div>
-          <div><dt>Wedstrijd</dt><dd>Klok, score, actieknoppen per ploeg, opstelling op het veld, wissels, live delen.</dd></div>
+          <div><dt>Instellen</dt><dd>Ploegen, kleur tegenstander met suggesties, datum en aanvangsuur, speelwijze, spelers, export/import (code per club). Rechtsboven licht/donker, Mijn wedstrijden en het vraagteken-menu (handleiding, video, Wat is er nieuw).</dd></div>
+          <div><dt>Wedstrijd</dt><dd>Klok (met "Rust na K1" tijdens de rust), score, actieknoppen per ploeg, melding onderaan met Ongedaan, opstelling met keeper en kapitein, wissels, live delen, emoji-tellers in de tijdlijn.</dd></div>
           <div><dt>Verslag</dt><dd>Doelpunten en verloop, topscorers en assists, alle acties per periode, PDF.</dd></div>
           <div><dt>Mijn wedstrijden</dt><dd>De laatste 30 wedstrijden op dit toestel: verslag, PDF, live link, live wedstrijd verwijderen.</dd></div>
           <div><dt>Ouderview (?volg=)</dt><dd>Live score en klok, goal-animatie, verloop (nieuwste bovenaan), wie er op het veld staat (met keeper en kapitein), aantal kijkers, meldingen bij acties en emoji-reacties (lang drukken).</dd></div>
@@ -420,11 +420,16 @@
       <div class="group">
         <h3>Bestanden in de repo</h3>
         <dl>
-          <div><dt>index.html</dt><dd>De volledige app: HTML, CSS, JavaScript, iconen en PDF-generator.</dd></div>
-          <div><dt>sw.js</dt><dd>Service worker: offline werken en updates.</dd></div>
-          <div><dt>manifest.webmanifest · logo.png</dt><dd>Installeren op het beginscherm, clublogo.</dd></div>
-          <div><dt>handleiding.html</dt><dd>Korte handleiding, ook offline.</dd></div>
+          <div><dt>index.html</dt><dd>De volledige app: HTML, CSS, JavaScript, iconen en PDF-generator; trainer, ouderview en live voorbeeld.</dd></div>
+          <div><dt>clubs.js</dt><dd>De clubs: naam, logo, kleuren (ook de donkere tekstkleur voor licht thema en PDF). Gedeeld door app, handleiding en nieuws.</dd></div>
+          <div><dt>versie.js</dt><dd>Het versienummer op één plek; elke pagina toont het onderaan.</dd></div>
+          <div><dt>sw.js</dt><dd>Service worker: offline werken en updates (CACHE samen met versie.js verhogen).</dd></div>
+          <div><dt>clubs/&lt;id&gt;/</dt><dd>Per club logo.png en manifest.webmanifest: icoon en naam op het beginscherm.</dd></div>
+          <div><dt>handleiding.html</dt><dd>Korte handleiding in clubstijl, ook offline.</dd></div>
+          <div><dt>nieuw.html · nieuw.js</dt><dd>Wat is er nieuw, voor trainers en (gefilterd) voor ouders, in licht of donker thema.</dd></div>
+          <div><dt>home.html · aanmelden.html · privacy.html</dt><dd>Homepagina met live voorbeeld, Club aanmelden (via de Azure Function) en de privacyverklaring.</dd></div>
           <div><dt>tutorial.html · tutorial.mp4</dt><dd>Video-uitleg van één minuut om te delen.</dd></div>
+          <div><dt>brand/</dt><dd>Het generieke Match Tracker-logo (logo.svg) met iconen en de deelafbeelding (og.png).</dd></div>
           <div><dt>database.rules.json</dt><dd>Firebase-regels; met de hand in de console geplakt.</dd></div>
           <div><dt>CNAME</dt><dd>Koppelt de repo aan het eigen domein.</dd></div>
         </dl>
@@ -435,8 +440,10 @@
           <div><dt>tools/screenshots.mjs</dt><dd>Maakt met Chrome op de achtergrond de screenshots en tutorialschermen, met fictieve data.</dd></div>
           <div><dt>tools/tutorial-video.mjs</dt><dd>Neemt de video-uitleg op als MP4.</dd></div>
           <div><dt>tools/mp4-faststart.mjs</dt><dd>Maakt van Chrome's opname een gewone MP4 waarin je kan spoelen.</dd></div>
-          <div><dt>docs/</dt><dd>Screenshots voor de README en schermen voor de tutorial.</dd></div>
-          <div><dt>mockups/</dt><dd>Zeven ontwerpvoorstellen: iconen, symbolen, ouderview, goal-animaties, verloop, Mijn wedstrijden.</dd></div>
+          <div><dt>tools/nieuw-shots.mjs</dt><dd>Maakt per club de uitsnedes voor Wat is er nieuw, in donker en licht thema.</dd></div>
+          <div><dt>tools/brand.mjs</dt><dd>Maakt de iconen en de deelafbeelding uit brand/logo.svg.</dd></div>
+          <div><dt>docs/</dt><dd>Screenshots voor de README, uitsnedes voor de handleiding, schermen voor de tutorial, homepagina-beelden en de nieuws-uitsnedes per club.</dd></div>
+          <div><dt>mockups/</dt><dd>Ontwerpvoorstellen (18 pagina's): iconen, symbolen, ouderview, goal-animaties, verloop, Mijn wedstrijden, logo, homepagina, aanmelden, licht/donker thema, Wat is er nieuw en emoji-reacties.</dd></div>
         </dl>
       </div>
       <div class="group">
@@ -445,7 +452,8 @@
           <div><dt>Schrijven</dt><dd>Enkel de telefoon die de wedstrijd aanmaakte (zelfde uid) mag ze wijzigen of verwijderen.</dd></div>
           <div><dt>Lezen</dt><dd>Wie de link heeft, kan meekijken. Zonder link vind je niets.</dd></div>
           <div><dt>Kijkers</dt><dd>Iedereen mag één tijdstip zetten, enkel bij een bestaande wedstrijd en niet in de toekomst.</dd></div>
-          <div><dt>Opruimen</dt><dd>Live wedstrijden blijven staan tot de coach ze verwijdert via Mijn wedstrijden.</dd></div>
+          <div><dt>Reacties</dt><dd>Iedereen mag per actie één eigen emoji-code zetten of wissen, enkel uit de vaste lijst en enkel bij acties die de coach in react vrijgeeft (eigen doelpunt, redding, mooie actie).</dd></div>
+          <div><dt>Opruimen</dt><dd>Live wedstrijden blijven staan tot de coach ze verwijdert via Mijn wedstrijden; kijkers en reacties gaan dan mee weg.</dd></div>
         </dl>
       </div>
     </div>
