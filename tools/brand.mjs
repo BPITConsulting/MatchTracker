@@ -39,13 +39,11 @@ const ASSETS = [
   ['favicon-32.png', 32, 32, `<img src="${src}" width="32" height="32">`],
   // Android "maskable": alles binnen de veilige cirkel (80 %), zodat niets wegvalt bij ronde of andere vormen
   ['icon-maskable-512.png', 512, 512, `<img src="${src}" width="410" height="410" style="margin:51px">`],
-  ['og.png', 1200, 630, `<div style="display:flex;align-items:center;gap:56px;height:630px;padding:0 90px;box-sizing:border-box;
-      font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 26% 50%,#16304f 0,#10213a 60%)">
-      <img src="${src}" width="400" height="400" style="border-radius:84px;flex:none">
-      <div><div style="font-size:92px;font-weight:800;line-height:1;letter-spacing:-1px">Match Tracker</div>
-        <div style="font-size:42px;color:#a9c1e0;margin-top:22px;display:flex;align-items:center;gap:16px">
-          <span style="width:22px;height:22px;border-radius:50%;background:#ff3b30;display:inline-block"></span>Volg de wedstrijd live</div>
-        <div style="font-size:30px;color:#7f9bbf;margin-top:26px">Klok · score · opstelling · verslag</div></div></div>`],
+  // Deelafbeelding: enkel het logo, gecentreerd. WhatsApp toont vaak een vierkante uitsnede uit het midden
+  // (en de titel staat al naast de afbeelding), dus tekst of een logo aan de zijkant zou weggesneden worden.
+  ['og.png', 1200, 630, `<div style="display:flex;align-items:center;justify-content:center;height:630px;
+      background:#10213a">
+      <img src="${src}" width="520" height="520"></div>`],
 ];
 
 try {
