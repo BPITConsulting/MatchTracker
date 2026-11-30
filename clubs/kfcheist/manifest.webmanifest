@@ -1,6 +1,6 @@
 {
   "name": "KFC Heist Match Tracker",
-  "short_name": "KFC Heist",
+  "short_name": "Matchtracker",
   "lang": "nl",
   "start_url": "../../index.html?club=kfcheist",
   "scope": "../../",
