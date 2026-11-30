@@ -276,7 +276,7 @@
     a.href = 'home.html'; var t = a.lastChild; if (t && t.nodeType === 3) t.textContent = 'Terug naar de homepagina';
   });
   // club altijd meegeven in de links naar de app
-  document.querySelectorAll('a[href^="index.html"]').forEach(function(a){
+  document.querySelectorAll('a[href^="index.html"], a[href^="nieuw.html"]').forEach(function(a){
     a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') < 0 ? '?' : '&') + 'club=' + id;
   });
 })();
