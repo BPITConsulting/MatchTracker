@@ -1,18 +1,20 @@
 # KWSC Lauwe – Match Tracker
 
-Een mobiele web-app om een jeugdvoetbalwedstrijd van KWSC Lauwe bij te houden vanaf de zijlijn: klok, score, acties per ploeg, opstelling en wissels, een PDF-verslag achteraf en een live link waarmee andere ouders kunnen meekijken.
+Een mobiele web-app om een jeugdvoetbalwedstrijd bij te houden vanaf de zijlijn: klok, score, acties per ploeg, opstelling en wissels, een PDF-verslag achteraf en een live link waarmee de ouders kunnen meekijken. Ontstaan bij KWSC Lauwe, nu bruikbaar voor elke club met een eigen link in de clubkleuren.
 
-**Live:** <https://matchtracker.bpitconsulting.be/>
+**Live:** <https://matchtracker.bpitconsulting.be/> (homepagina voor bezoekers; KWSC Lauwe: <https://matchtracker.bpitconsulting.be/?club=KWSCLauwe>)
 
 Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <https://matchtracker.bpitconsulting.be/handleiding.html>.
 
 Om te delen met trainers en ouders:
+- **Homepagina** met uitleg en live voorbeeld: <https://matchtracker.bpitconsulting.be/>
+- **Club aanmelden** (gratis tijdens de opstart): <https://matchtracker.bpitconsulting.be/aanmelden.html>
 - **Video-uitleg** (1 minuut): <https://matchtracker.bpitconsulting.be/tutorial.html>
 - **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
 
 Geschikt voor elk jeugdteam: elke trainer vult zijn eigen ploegnaam en spelers in, alles staat per telefoon. Andere clubs krijgen hun eigen naam, logo en kleur via een eigen link (zie [Andere clubs](#andere-clubs)).
 
-Op een telefoon openen en via *Deel → Zet op beginscherm* (iPhone) of *⋮ → Toevoegen aan startscherm* (Android) installeren. Daarna werkt de app als een gewone app, ook zonder internet op het veld.
+De clublink op een telefoon openen en via *Deel → Zet op beginscherm* (iPhone) of *⋮ → Toevoegen aan startscherm* (Android) installeren; icoon en naam komen van de club. Daarna werkt de app als een gewone app, ook zonder internet op het veld.
 
 ---
 
@@ -114,9 +116,15 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - PDF-verslag (A4, met clublogo, aanvangsuur en een overzicht van doelpuntenmakers en assistgevers) delen of downloaden, of het verslag als tekst delen (bv. WhatsApp).
 - *Mijn wedstrijden*: de laatste 30 wedstrijden van dit toestel (bewaard op de telefoon, ook zonder live delen). Per wedstrijd: verslag terug openen, PDF of live link opnieuw delen, de live wedstrijd uit de database verwijderen (alleen als dit toestel de eigenaar is) of uit de lijst halen. Bij *Uit mijn lijst verwijderen* van een wedstrijd die nog live staat, vraagt de app of hij ook uit de database moet (*Ook live verwijderen*) of enkel uit de lijst; in dat laatste geval blijft de ouderlink werken. Met ＋ voeg je een oudere live wedstrijd toe via de live link.
 
+**Homepagina, clubs en aanmelden**
+- Bezoekers zonder clublink krijgen de homepagina (`home.html`): uitleg, het live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Trainers, ouders met een live link en apps op het beginscherm gaan meteen naar de app (zie [Homepagina of app?](#homepagina-of-app)).
+- Elke club heeft een eigen link (`?club=<code>`) met naam, logo, kleuren, en icoon en naam op het beginscherm; ook de handleiding en het PDF-verslag volgen de club (zie [Andere clubs](#andere-clubs)).
+- *Club aanmelden* (`aanmelden.html`): wat de club krijgt, gratis tijdens de opstart, en een formulier dat via een Azure Function mailt (code in de privé-repo `MatchTracker-admin`).
+- Homepagina, privacy, aanmelden en de handleiding vanaf de homepagina hebben dezelfde nachtblauwe Match Tracker-stijl; het generieke logo staat in `brand/`.
+
 **Live link voor ouders**
-- Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>`). Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
-- **Live voorbeeld** (`?volg=demo`, ook via de handleiding): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchtracker.bpitconsulting.be/?volg=demo
+- Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>&club=<club>`), te delen via WhatsApp, Signal, Messenger, Telegram, sms, Teams, een club-app of e-mail. Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
+- **Live voorbeeld** (`?volg=demo`, ook via de handleiding en ingebed in de homepagina met `&embed`): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchtracker.bpitconsulting.be/?volg=demo
 - Het aantal (anonieme) kijkers is zichtbaar voor ouders en coach.
 - Een knipperend rood bolletje toont dat de klok loopt; ouders sluiten de live pagina met ✕ rechtsboven (terug naar de vorige pagina, of het venster sluiten).
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
@@ -204,7 +212,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v71` → `v72`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v72` → `v73`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -260,3 +268,5 @@ node tools/tutorial-video.mjs
 - Bij live delen gaan alleen de wedstrijdgegevens naar Firebase, inclusief de voornamen die bij acties of in de opstelling gekozen zijn; niet de volledige spelerslijst. Wie de link heeft, kan meekijken.
 - Kijkers zijn anoniem: alleen een willekeurige code met een tijdstip.
 - Live wedstrijden en hun kijkersgegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*.
+- Aanmeldingen van clubs (naam, e-mail, telefoon, club, website) gaan als mail via de eigen Microsoft 365-omgeving naar hello@bpitconsulting.be; de aanvrager krijgt een bevestiging. Niets daarvan komt in de app of in Firebase.
+- Volledige privacyverklaring: [`privacy.html`](privacy.html), gelinkt onderaan elke pagina.
