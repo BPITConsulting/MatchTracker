@@ -1,0 +1,40 @@
+# Roadmap
+
+Mogelijke uitbreidingen van de Match Tracker, zodat interessante ideeën niet verloren gaan. Niets hiervan is al gebouwd of gepland: elk punt is een [issue op GitHub](https://github.com/bertpinoy/MatchTracker/issues?q=is%3Aissue+label%3Aroadmap) met het label `roadmap`, waar de uitleg, open vragen en discussie staan.
+
+De horizon is een [mijlpaal](https://github.com/bertpinoy/MatchTracker/milestones):
+
+- **Volgende**: eerstvolgende kandidaten om te bouwen.
+- **Later**: interessant, maar eerst de volgende stappen.
+- **Ideeën**: nog niet beslist; vooral om niet uit het oog te verliezen.
+
+## Volgende
+
+| # | Wat | Thema |
+|---|---|---|
+| [#1](https://github.com/bertpinoy/MatchTracker/issues/1) | **Speelminuten per speler**: berekend uit opstelling, wissels en klok; in verslag en PDF | coach |
+| [#2](https://github.com/bertpinoy/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
+| [#4](https://github.com/bertpinoy/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze voornamen of enkel rugnummers in de live link, bewaartermijn | privacy |
+
+## Later
+
+| # | Wat | Thema |
+|---|---|---|
+| [#3](https://github.com/bertpinoy/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
+| [#5](https://github.com/bertpinoy/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van KWSC Lauwe | ouders |
+| [#6](https://github.com/bertpinoy/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
+| [#7](https://github.com/bertpinoy/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
+| [#12](https://github.com/bertpinoy/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |
+
+## Ideeën
+
+| # | Wat | Thema |
+|---|---|---|
+| [#8](https://github.com/bertpinoy/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
+| [#9](https://github.com/bertpinoy/MatchTracker/issues/9) | **Huisstijl per club** (naam, logo, kleuren) bij gebruik buiten KWSC Lauwe | club |
+| [#10](https://github.com/bertpinoy/MatchTracker/issues/10) | **Eigen naam** bij een bredere uitrol (matchtracker.be bestaat al) | club |
+| [#11](https://github.com/bertpinoy/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
+
+## Een idee toevoegen
+
+Maak een issue aan met het label `roadmap`, een `thema:`-label en een mijlpaal (horizon), en zet het in de tabel hierboven. Schuift een punt op of wordt het gebouwd, pas dan de mijlpaal aan of sluit het issue en haal het hier weg.
