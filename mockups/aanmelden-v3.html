@@ -67,6 +67,7 @@
   /* gratis-badge, wat de club krijgt (sobere lijn-iconen zoals in de app) en het gratis-blok */
   .free{display:inline-block;max-width:100%;background:rgba(91,211,138,.14);border:1px solid rgba(91,211,138,.5);color:#bff2d3;border-radius:18px;padding:6px 14px;font-weight:700;font-size:14px;line-height:1.45;margin:0 0 16px}
   .free b{color:var(--ok);font-size:15px;letter-spacing:.06em;white-space:nowrap;margin-right:6px}   /* tekst loopt gewoon door op een smalle telefoon */
+  @media (max-width:560px){ .free{padding:8px 14px} .free b{display:block;margin:0 0 1px} }   /* telefoon: "1 MAAND GRATIS" op de eerste regel, de rest eronder */
   .ico{width:24px;height:24px;color:#c9d6e8;flex:none}
   .gets{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
   @media (min-width:600px){ .gets{grid-template-columns:repeat(2,1fr)} }
