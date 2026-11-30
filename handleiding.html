@@ -243,8 +243,6 @@
     <p class="tip">Alles via het menu <svg class="ico"><use href="#s-more"/></svg>: teams en spelers aanpassen, laatste actie ongedaan maken, live link voor ouders, verslag, wedstrijd beëindigen en deze handleiding.</p>
   </div>
 
-  <a class="video" href="docs/architectuur.html"><span class="play" style="font-size:18px">&#9881;</span><span><b>Hoe werkt de app?</b><small>Grafisch overzicht van alle onderdelen: telefoon, live delen, opslag en updates</small></span></a>
-
   <a class="back" href="index.html" style="width:100%;justify-content:center"><svg class="ico" style="color:inherit"><use href="#s-undo"/></svg>Terug naar de app</a>
   <p class="muted" style="text-align:center;font-size:13.5px;margin-top:18px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@bpitconsulting.be" style="color:inherit">Contact</a> · <a href="aanmelden.html" style="color:inherit">Club aanmelden</a></p>
 </div>
@@ -256,6 +254,12 @@
   document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = c.logo; i.alt = c.name; });
   document.querySelectorAll('.club-name').forEach(function(e){ e.textContent = c.name; });
   var demoClub = id === 'neutraal' || id === 'matchtracker';   // geopend vanaf de homepagina (voorbeeldclub)
+  if (demoClub){   // stijl van de homepagina: nachtblauw, generiek logo, blauwe accenten
+    var navy = {'--bg':'#10213a', '--card':'#16304f', '--line':'#2c4f7a', '--text':'#f6f8fb', '--muted':'#a9c1e0', '--accent':'#4fa3ff', '--on-accent':'#0b1a2e'};
+    Object.keys(navy).forEach(function(k){ r.setProperty(k, navy[k]); });
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10213a');
+    document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = 'brand/icon-192.png'; i.alt = 'Match Tracker'; i.style.borderRadius = '12px'; });
+  }
   document.title = demoClub ? 'Handleiding – Match Tracker' : 'Handleiding – ' + c.name + ' Match Tracker';
   // club uit de link onthouden (zoals de app), ook als het de standaardclub is
   // (behalve de voorbeeldclubs van de homepagina en de schermafbeeldingen)

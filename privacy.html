@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#10213a">
 <title>Privacy – Match Tracker</title>
 <meta name="description" content="Welke gegevens de Match Tracker bewaart, waar, hoe lang en wie ze kan zien.">
 <meta property="og:title" content="Privacy – Match Tracker">
@@ -16,34 +16,55 @@
 <link rel="icon" href="brand/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <style>
-  :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#4fa3ff;--live:#ff3b30;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  /* zelfde stijl als de homepagina (home.html) */
+  :root{--navy:#10213a;--navy2:#16304f;--steel:#2c4f7a;--blue:#4fa3ff;--on-blue:#0b1a2e;--soft:#a9c1e0;--live:#ff3b30;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:640px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px calc(32px + var(--safe-b))}
-  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
-  .brand{display:flex;align-items:center;gap:12px;margin:16px 0 6px}
-  .brand img{width:52px;height:52px;border-radius:12px}
-  .brand span{display:block;color:var(--muted);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
-  .brand b{font-size:22px}
-  .upd{color:var(--muted);font-size:14px;margin:0 0 16px}
-  .lead{margin:0 0 16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
-  h2{margin:0 0 8px;font-size:17px}
-  p{margin:6px 0} ul{margin:6px 0;padding-left:20px} li{margin:5px 0}
-  .muted{color:var(--muted)} a{color:var(--accent)}
-  .sum{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-  .sum li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
-  .sum li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:9px}
-  code{font:13.5px ui-monospace,Consolas,monospace;background:#0f0f0f;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-  .foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center}
-  .foot a{color:var(--muted)}
+  html,body{margin:0;background:var(--navy);color:#f6f8fb;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(16,33,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);padding-top:var(--safe-t)}
+  .nav .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff;white-space:nowrap}
+  .logo img{width:36px;height:36px;border-radius:9px}
+  .sp{flex:1}
+  .lnk{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:10px}
+  .lnk:hover{background:rgba(255,255,255,.06);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap;background:var(--blue);color:var(--on-blue)}
+  .btn:focus-visible,.lnk:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  main{max-width:760px;margin:0 auto;padding:30px 0 40px}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14.5px;margin-bottom:14px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  h1{font-size:40px;line-height:1.1;margin:8px 0 6px;letter-spacing:-.5px}
+  .upd{color:var(--soft);font-size:14px;margin:0 0 20px}
+  .lead{font-size:17px;color:#e6edf6;margin:0 0 14px}
+  .sum{display:grid;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .sum li{display:flex;gap:12px;align-items:flex-start;background:var(--navy2);border:1px solid var(--steel);border-radius:14px;padding:12px 14px;margin:0}
+  .sum li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:9px}
+  .card{background:var(--navy2);border:1px solid var(--steel);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  h2{margin:0 0 8px;font-size:19px}
+  p{margin:8px 0} ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+  .card p,.card li{color:#dbe5f1}
+  code{font:13.5px ui-monospace,Consolas,monospace;background:#0b1626;border:1px solid var(--steel);border-radius:6px;padding:1px 5px}
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:20px 0 calc(24px + var(--safe-b))}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--soft);font-size:14px}
+  footer a{color:var(--soft)}
+  @media (max-width:760px){ h1{font-size:32px} .logo-name{display:none} }
+  @media (max-width:440px){ .nav .wrap{gap:4px} .lnk{padding:8px 6px;font-size:14px} .btn{padding:0 10px;font-size:13.5px;min-height:38px} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="index.html">← Terug naar de app</a>
-  <div class="brand"><img src="brand/icon-192.png" alt=""><div><span>Privacy</span><b>Match Tracker</b></div></div>
-  <p class="upd">Laatst bijgewerkt: 30 november 2026 (aanmelden toegevoegd)</p>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="home.html" aria-label="Match Tracker"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match Tracker</span></a><span class="sp"></span>
+  <a class="lnk" href="handleiding.html?club=matchtracker">Handleiding</a>
+  <a class="btn" href="aanmelden.html">Club aanmelden</a>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
+  <div class="eyebrow">Privacy</div>
+  <h1>Zo gaan we om met je gegevens</h1>
+  <p class="upd">Laatst bijgewerkt: 30 november 2026</p>
 
   <p class="lead">De Match Tracker is een web-app om jeugdwedstrijden bij te houden vanaf de zijlijn en live te delen met de ouders. We bewaren zo weinig mogelijk. Kort samengevat:</p>
   <ul class="sum">
@@ -53,7 +74,7 @@
     <li><span>Geen cookies, geen tracking, geen advertenties, geen verkoop van gegevens.</span></li>
   </ul>
 
-  <div class="card">
+<div class="card">
     <h2>Wie is verantwoordelijk?</h2>
     <p>De Match Tracker wordt beheerd door BP IT Consulting (<a href="https://bpitconsulting.be">bpitconsulting.be</a>). Vragen over privacy: <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a>.</p>
     <p>De trainer of de club bepaalt welke spelers en namen in de app komen. Gaat het over de gegevens van een speler, neem dan eerst contact op met de trainer of de club.</p>
@@ -101,7 +122,6 @@
       <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
       <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen.</li>
       <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, in de eigen omgeving van BP IT Consulting.</li>
-      <li>De pagina <i>Hoe werkt de app?</i> laadt lettertypes van Google Fonts; daarbij ziet Google je IP-adres. De app zelf doet dat niet.</li>
     </ul>
     <p>We gebruiken geen analysediensten, geen advertentienetwerken en geen sociale-mediaknoppen.</p>
   </div>
@@ -117,7 +137,11 @@
     <p>Ben je het niet eens met hoe we met gegevens omgaan, dan kan je een klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be">Gegevensbeschermingsautoriteit</a>.</p>
   </div>
 
-  <div class="foot"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a></div>
-</div>
+</main>
+
+<footer><div class="wrap">
+  <a href="home.html">Homepagina</a><a href="handleiding.html?club=matchtracker">Handleiding</a><a href="tutorial.html">Video-uitleg</a>
+  <a href="privacy.html">Privacy</a><a href="mailto:hello@bpitconsulting.be">Contact</a><a href="aanmelden.html">Club aanmelden</a>
+</div></footer>
 </body>
 </html>

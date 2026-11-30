@@ -21,8 +21,8 @@ import { fileURLToPath } from 'node:url';
 const ARGS = process.argv.slice(2), opt = k => { const i = ARGS.indexOf(k); return i >= 0 ? ARGS[i + 1] : null; };
 const BASE = (ARGS.find(a => /^https?:/.test(a)) || 'http://localhost:5173').replace(/\/$/, '');
 const CLUB = opt('--club') || 'neutraal';
-// --opp "naam" en --oppcolor #kleur: tegenstander in de schermen (standaard FC Voorbeeld, rood)
-const OPP = opt('--opp') || 'FC Voorbeeld', OPPCOLOR = opt('--oppcolor') || '#e53935';
+// --opp "naam" en --oppcolor #kleur: tegenstander in de schermen (standaard FC De Kampioenen, geel)
+const OPP = opt('--opp') || 'FC De Kampioenen', OPPCOLOR = opt('--oppcolor') || '#fad800';
 const OUTROOT = opt('--out');
 const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const OUT = OUTROOT || join(DOCS, 'screenshots');
@@ -127,10 +127,10 @@ try {
   await tshot('T01-instellen.png');
 
   // handleiding: eerdere tegenstanders als suggestie
-  await evaluate(`localStorage.setItem('kwsc.opponents', JSON.stringify([{name:'FC Voorbeeld', color:'#e53935', used:3}, {name:'SK Westrand', color:'#1e63d6', used:2}, {name:'VV Zuidhoek', color:'#2e9e4f', used:1}]));
+  await evaluate(`localStorage.setItem('kwsc.opponents', JSON.stringify([{name:${JSON.stringify(OPP)}, color:${JSON.stringify(OPPCOLOR)}, used:3}, {name:'SK Westrand', color:'#1e63d6', used:2}, {name:'VV Zuidhoek', color:'#2e9e4f', used:1}]));
     const i = document.querySelector('#s-opponent'); i.value = ''; i.focus(); renderOppSug();`);
   await crop('H01-tegenstanders.png', ['label.f:has(+ .opp-wrap)', '#s-opponent', '#s-oppSug']);
-  await evaluate(`const i = document.querySelector('#s-opponent'); i.value = 'FC Voorbeeld'; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);`);
+  await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);`);
 
   // tutorial: spelers invullen
   await evaluate(`window.scrollTo(0, document.querySelector('#s-nums').closest('.card').getBoundingClientRect().top + scrollY - 12);`);

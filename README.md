@@ -9,7 +9,6 @@ Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <ht
 Om te delen met trainers en ouders:
 - **Video-uitleg** (1 minuut): <https://matchtracker.bpitconsulting.be/tutorial.html>
 - **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
-- **Hoe werkt de app?** (architectuur en onderdelen): <https://matchtracker.bpitconsulting.be/docs/architectuur.html>
 
 Geschikt voor elk jeugdteam: elke trainer vult zijn eigen ploegnaam en spelers in, alles staat per telefoon. Andere clubs krijgen hun eigen naam, logo en kleur via een eigen link (zie [Andere clubs](#andere-clubs)).
 
@@ -62,7 +61,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/logo.html` | Mockup met vier voorstellen voor een generiek logo (icoon op het startscherm, tabblad, voorbeeld bij delen via WhatsApp). |
 | `mockups/logo-v2.html` | Mockup v2: concept A (vier kwarten rond een bal) in de kleuren van B (nachtblauw), in vier varianten. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
-| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
+| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
@@ -203,7 +202,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v69` → `v70`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `index.html` (bv. `v70` → `v71`; de versie staat onderaan het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Firebase-regels wijzigen:** pas `database.rules.json` aan en plak de inhoud in de Firebase-console (*Realtime Database → Regels → Publiceren*). De repo publiceert de regels niet automatisch.
 
@@ -214,7 +213,7 @@ Wie naar <https://matchtracker.bpitconsulting.be> surft, krijgt de homepagina (`
 - de app vanaf het beginscherm start;
 - of deze telefoon de app al gebruikte (een wedstrijd of een onthouden club).
 
-In al die gevallen opent gewoon de app. De homepagina gebruikt de blauwe voorbeeldclub `matchtracker` voor het live voorbeeld; de handleiding opent ze in het neutrale thema (`?club=neutraal`). Die twee voorbeeldclubs worden nooit op de telefoon van een bezoeker onthouden.
+In al die gevallen opent gewoon de app. De homepagina gebruikt de blauwe voorbeeldclub `matchtracker` voor het live voorbeeld en opent de handleiding in dezelfde nachtblauwe stijl (`?club=matchtracker`). De privacypagina heeft ook die stijl. Die twee voorbeeldclubs worden nooit op de telefoon van een bezoeker onthouden.
 
 ### Andere clubs
 
