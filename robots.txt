@@ -1,0 +1,8 @@
+# Match Tracker: alles mag gecrawld worden, behalve ontwerpen en beheerpagina's.
+# De app zelf (index.html, live links ?volg=) staat op noindex: enkel de homepagina en de infopagina's horen in Google.
+User-agent: *
+Disallow: /mockups/
+Disallow: /tools/
+Disallow: /docs/architectuur.html
+
+Sitemap: https://matchtracker.bpitconsulting.be/sitemap.xml
