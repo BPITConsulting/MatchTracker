@@ -1,0 +1,35 @@
+# Match Tracker – instructies voor Claude
+
+Mobiele web-app (PWA) om jeugdvoetbalwedstrijden bij te houden, met live delen via Firebase.
+Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel en de afspraken. `ROADMAP.md` verwijst naar de roadmap-issues.
+
+## Belangrijk
+
+- **Een push naar `main` staat binnen een minuut live** op https://matchtracker.bpitconsulting.be (GitHub Pages), en clubs gebruiken de app tijdens wedstrijden.
+  Werk daarom op een aparte branch en maak een pull request. Push nooit rechtstreeks naar `main`, tenzij ik dat expliciet vraag.
+- Verwijder of hernoem nooit `CNAME` of `google52d7d830d9411f84.html`.
+- Geen build-stap en geen externe bibliotheken: de app is één `index.html` met HTML, CSS en JS. Hou dat zo.
+- De Azure Function, het welkomstmail-script en de administratie staan in de privé-repo `MatchTracker-admin`, niet hier.
+
+## Bij elke wijziging aan de app
+
+1. Verhoog `CACHE` in `sw.js` **én** `APP_VERSION` in `versie.js` naar hetzelfde nummer (bv. `v101` → `v102`). Anders krijgen de telefoons de nieuwe versie niet.
+2. Merkt een trainer of ouder het verschil? Zet dan een punt bovenaan `NEWS` in `nieuw.js` en zet `NEWS_LATEST` op de nieuwe versie (zie README).
+3. Verandert het gebruik? Werk dan ook `handleiding.html` bij.
+
+## Firebase
+
+- `database.rules.json` is enkel ter referentie. Ik plak de regels zelf in de Firebase-console. Zeg het me als een wijziging nieuwe regels nodig heeft.
+- `tools/firebase-clubs.json` volgt Firebase `/clubs`. Firebase is de bron.
+- Schrijf niets naar de echte Firebase-database tijdens het testen. Gebruik de testclubs (`voorbeeld`, `neutraal`, `matchtracker`); die kunnen niet live delen.
+
+## Lokaal testen
+
+- Webserver: `python -m http.server 5173` (of `python3`), daarna http://localhost:5173. `file://` werkt niet.
+- Screenshots, de video en de brand-afbeeldingen maak je met de scripts in `tools/` (Node 22+ en Chrome; in de cloud staat Chrome op `/usr/bin/google-chrome`).
+- **In een cloudsessie (Linux) zien screenshots er anders uit dan op Windows** (lettertypes en rendering). Commit vernieuwde afbeeldingen in `docs/`, `brand/` of `tutorial.mp4` dus alleen als ik erom vraag.
+
+## Stijl
+
+- Teksten in de app en de documentatie zijn in het Nederlands (Vlaams).
+- Commitberichten: kort, in het Nederlands, met de versie vooraan bij een app-wijziging (bv. `v102: …`).
