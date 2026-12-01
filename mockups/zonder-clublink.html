@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – zonder clublink</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2.s{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#4fa3ff;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:980px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6;max-width:300px;text-align:center}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;font-size:13px;position:relative;min-height:560px}
+  /* homepagina (nachtblauw, zoals home.html) */
+  .home{background:#10213a;color:#f6f8fb;padding:10px 12px 14px}
+  .bar{background:#0b1a2e;color:#a9c1e0;font-size:10.5px;text-align:center;padding:5px;border-radius:8px;margin-bottom:8px}
+  .nav{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+  .nav img{width:26px;height:26px;border-radius:7px}
+  .nav b{font-size:13.5px;flex:1}
+  .nav span{font-size:11px;color:#a9c1e0}
+  .nav em{font-style:normal;background:#4fa3ff;color:#0b1a2e;font-weight:800;font-size:11px;border-radius:9px;padding:5px 8px}
+  .eyebrow{color:#4fa3ff;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .home h3{font-size:19px;line-height:1.15;margin:4px 0 6px}
+  .home p{color:#a9c1e0;font-size:12px;margin:0 0 8px}
+  .home ul{margin:0 0 10px;padding-left:16px;color:#d8e4f3;font-size:11.5px} .home li{margin-bottom:2px}
+  .cta{display:flex;gap:6px;flex-wrap:wrap}
+  .cta span{border-radius:10px;padding:7px 10px;font-weight:800;font-size:11.5px;border:1px solid #2c4f7a;background:#16304f}
+  .cta span.p{background:#4fa3ff;color:#0b1a2e;border-color:transparent}
+  .mini{margin-top:12px;border:1px solid #2c4f7a;border-radius:16px;height:150px;background:linear-gradient(#16304f,#10213a);display:flex;align-items:center;justify-content:center;color:#a9c1e0;font-size:11px}
+  /* nieuwe melding bovenaan */
+  .note{background:#16304f;border:1px solid #4fa3ff;border-radius:13px;padding:10px 11px;margin-bottom:12px;position:relative}
+  .note.hl{outline:2px dashed #ff3b30;outline-offset:3px}
+  .note b{display:block;font-size:13px;margin-bottom:3px}
+  .note p{margin:0 0 7px;font-size:11.5px;color:#d8e4f3}
+  .note code{background:#0b1a2e;border-radius:6px;padding:1px 5px;font-size:10.5px;color:#a9c1e0}
+  .note .x{position:absolute;right:8px;top:6px;color:#a9c1e0;font-size:14px}
+  .note .lk{display:flex;gap:6px;flex-wrap:wrap}
+  .note .lk span{font-size:11px;font-weight:800;border-radius:9px;padding:5px 8px;background:#10213a;border:1px solid #2c4f7a}
+  /* app-kop voor en na */
+  .app{background:#0a0a0a;color:#f6f6f6;padding:12px 10px}
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .brand img{width:36px;height:36px;border-radius:8px}
+  .brand small{display:block;font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+  .brand b{font-size:15px;line-height:1.1}
+  .card{background:#161616;border:1px solid #2e2e2e;border-radius:13px;padding:10px;margin-bottom:8px;color:#777}
+  .strike{position:relative} .strike::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;border-top:2px solid #ff3b30;transform:rotate(-4deg)}
+  /* beginscherm */
+  .home-screen{background:linear-gradient(160deg,#1d3557,#0b1a2e);min-height:560px;padding:40px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;align-content:start}
+  .app-i{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#fff;text-align:center}
+  .app-i i{width:52px;height:52px;border-radius:13px;background:#ffffff22;display:block}
+  .app-i img{width:52px;height:52px;border-radius:13px}
+  .app-i.hl img{outline:2px dashed #ff3b30;outline-offset:3px}
+  table.k{border-collapse:collapse;margin-top:6px;font-size:14px;color:#ccc;max-width:1180px;width:100%}
+  table.k td,table.k th{padding:7px 12px 7px 0;vertical-align:top;text-align:left;border-top:1px solid #222}
+  table.k th{color:#f6f6f6;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  table.k td:first-child{font-weight:800;color:#f6f6f6}
+  .new{color:#5bd38a;font-weight:700} .same{color:#888}
+</style>
+</head>
+<body>
+<div class="sec">
+  <h1>Zonder clublink – mockup</h1>
+  <p class="n">Tot nu toe opende de app als <b>KWSC Lauwe</b> wanneer er geen club in de link stond en de telefoon er geen onthield. Voorstel: zonder club krijg je voortaan de <b>homepagina</b>, met bovenaan een korte uitleg voor trainers die al een clublink hebben. Overal waar nog een standaard nodig is, wordt dat de generieke <b>Match Tracker</b> (nachtblauw, generiek logo) in plaats van KWSC Lauwe.</p>
+</div>
+
+<div class="sec">
+  <h2 class="s">1 · Wie ziet wat?</h2>
+  <table class="k">
+    <tr><th>Situatie</th><th>Nu</th><th>Voorstel</th></tr>
+    <tr><td>Nieuwe bezoeker op matchtracker.bpitconsulting.be</td><td>Homepagina</td><td class="same">Homepagina (ongewijzigd)</td></tr>
+    <tr><td>Trainer opent zijn clublink (<code>?club=kfcheist</code>)</td><td>App in clubstijl, club onthouden</td><td class="same">Ongewijzigd</td></tr>
+    <tr><td>Trainer van wie de telefoon de club onthoudt</td><td>App in die club</td><td class="same">Ongewijzigd</td></tr>
+    <tr><td>Oude KWSC-telefoon: wedstrijden of spelers, maar geen onthouden club (van vóór de clublinks)</td><td>App als KWSC Lauwe (standaardclub)</td><td class="new">App als KWSC Lauwe: de app onthoudt eenmalig <code>kwsclauwe</code>, zodat die trainers niets merken</td></tr>
+    <tr><td>Iemand zonder club en zonder gegevens die toch de app opent (bv. via de knop "Open de app" in de video-uitleg)</td><td>App als KWSC Lauwe</td><td class="new">Homepagina, met de melding "Al een clublink?" (schermen 2a en 2b)</td></tr>
+    <tr><td>App op het beginscherm gezet zonder club (vanaf de homepagina)</td><td>Icoon en naam "KWSC Lauwe", opent als KWSC Lauwe</td><td class="new">Icoon en naam "Match Tracker", opent de homepagina met de melding (scherm 3)</td></tr>
+    <tr><td>Handleiding of Wat is er nieuw zonder club in de link</td><td>KWSC Lauwe-stijl</td><td class="new">Nachtblauwe Match Tracker-stijl (zoals vanaf de homepagina)</td></tr>
+    <tr><td>Live link van een ouder (<code>?volg=…</code>)</td><td>Club van de wedstrijd</td><td class="same">Ongewijzigd: de pagina neemt de club over uit de wedstrijd zelf</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <h2 class="s">2 · Homepagina wanneer je zonder club in de app terechtkomt</h2>
+  <div class="row" id="r2"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">3 · Beginscherm en kop van de app</h2>
+  <div class="row" id="r3"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">4 · Wat er verder generiek wordt</h2>
+  <table class="k">
+    <tr><th>Waar</th><th>Nu</th><th>Voorstel</th></tr>
+    <tr><td><code>clubs.js</code></td><td><code>DEFAULT_CLUB = 'kwsclauwe'</code></td><td class="new"><code>DEFAULT_CLUB = 'matchtracker'</code> (generiek "Onze club" in Match Tracker-blauw); in de app zelf kom je zonder club niet meer, want je gaat naar de homepagina</td></tr>
+    <tr><td><code>index.html</code></td><td>Titel "KWSC Lauwe – Match Tracker", kop met KWSC-logo en "KWSC Lauwe", placeholder "KWSC Lauwe"</td><td class="new">Titel "Match Tracker", kop met het generieke logo, placeholder "Naam van je ploeg" (alles wordt bij het laden toch vervangen door de club)</td></tr>
+    <tr><td><code>manifest.webmanifest</code></td><td>"KWSC Lauwe Match Tracker", KWSC-logo</td><td class="new">"Match Tracker", generiek icoon (<code>brand/</code>); elke club behoudt zijn eigen manifest in <code>clubs/&lt;id&gt;/</code></td></tr>
+    <tr><td><code>handleiding.html</code>, <code>nieuw.html</code></td><td>Standaardtekst "KWSC Lauwe" en KWSC-logo</td><td class="new">"Onze club" en het generieke logo (wordt bij het laden vervangen door de club)</td></tr>
+    <tr><td><code>logo.png</code> (hoofdmap)</td><td>KWSC-logo, overal als standaard</td><td class="new">Blijft staan (oude beginschermen verwijzen ernaar), maar wordt nergens meer als standaard gebruikt</td></tr>
+    <tr><td>README, ROADMAP</td><td>Titel "KWSC Lauwe – Match Tracker", #5 "Clubpagina … van KWSC Lauwe"</td><td class="new">"Match Tracker" en "Clubpagina met alle live wedstrijden van een club"</td></tr>
+  </table>
+</div>
+
+<script>
+const phone = (inner, cap, cls = '') => `<div class="col"><div class="phone"><div class="scr ${cls}">${inner}</div></div><div class="cap">${cap}</div></div>`;
+const nav = `<div class="nav"><img src="../brand/icon-192.png" alt=""><b>Match Tracker</b><span>Handleiding</span><em>Club aanmelden</em></div>`;
+const hero = `<div class="eyebrow">● Live, nu</div><h3>De jeugdwedstrijd bijhouden en live delen met de ouders</h3>
+  <p>Eén web-app voor de trainer langs de lijn. Geen app-store, geen account, en 1 maand gratis proberen.</p>
+  <ul><li>Klok per kwart, doelpunten, wissels en kaarten</li><li>Live link voor de ouders</li><li>PDF-verslag in jullie clubkleuren</li></ul>
+  <div class="cta"><span class="p">Club aanmelden</span><span>▶ Video</span><span>Handleiding</span></div>
+  <div class="mini">live voorbeeld (zoals nu)</div>`;
+const note = hl => `<div class="note ${hl ? 'hl' : ''}"><span class="x">✕</span><b>Al een clublink?</b>
+  <p>Trainers openen de Match Tracker via de link van hun club, bv. <code>…/?club=jouwclub</code>. Vraag hem aan je jeugdverantwoordelijke of open hem opnieuw vanuit WhatsApp of mail; daarna onthoudt deze telefoon je club.</p>
+  <div class="lk"><span>Club aanmelden</span><span>Live voorbeeld</span></div></div>`;
+
+document.getElementById('r2').innerHTML =
+  phone(`<div class="bar">matchtracker.bpitconsulting.be/home.html</div>` + nav + note(true) + hero,
+    '2a · In de browser: wie zonder club in de app terechtkomt, landt op de homepagina met bovenaan de melding "Al een clublink?". Met ✕ verdwijnt ze.', 'home') +
+  phone(`<div class="bar">matchtracker.bpitconsulting.be</div>` + nav + hero,
+    '2b · Een gewone bezoeker van de homepagina ziet geen melding: de homepagina blijft zoals nu.', 'home');
+
+const brand = (logo, small, col, extra = '') => `<div class="brand"><img src="${logo}" alt=""><div><small style="color:${col}" class="${extra}">${small}</small><b>Match Tracker</b></div></div>`;
+document.getElementById('r3').innerHTML =
+  phone(`<div class="home-screen">
+      <div class="app-i"><i></i>Foto's</div><div class="app-i"><i></i>WhatsApp</div><div class="app-i"><i></i>Agenda</div><div class="app-i"><i></i>Kaarten</div>
+      <div class="app-i hl"><img src="../brand/icon-192.png" alt="">Match Tracker</div>
+      <div class="app-i"><img src="../clubs/kwsclauwe/logo.png" alt="" style="background:#0a0a0a">KWSC Lauwe</div>
+      <div class="app-i"><img src="../clubs/kfcheist/logo.png" alt="" style="background:#0a0a0a">KFC Heist</div>
+    </div>`, '3a · Beginscherm: zonder club heet het icoon voortaan "Match Tracker" met het generieke logo en opent het de homepagina met de melding (2a). Met een clublink blijven icoon en naam die van de club.') +
+  phone(`<div class="app">${brand('../logo.png', 'KWSC Lauwe', '#ffd400', 'strike')}<div class="card">Wedstrijd · Ons team <span class="strike" style="color:#aaa">KWSC Lauwe</span></div>
+      <div style="height:16px"></div>${brand('../brand/icon-192.png', 'Onze club', '#4fa3ff')}<div class="card">Wedstrijd · Ons team <span style="color:#888">Naam van je ploeg</span></div>
+      <div class="cap" style="margin-top:10px;max-width:none;text-align:left">Boven: de standaardkop die nu even te zien is voor de club geladen is (KWSC). Onder: generiek. Na het laden staat er altijd de club uit de link.</div></div>`,
+    '3b · Kop en placeholder in index.html: generiek in plaats van KWSC Lauwe.');
+</script>
+</body>
+</html>
