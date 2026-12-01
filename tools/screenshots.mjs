@@ -140,7 +140,7 @@ try {
   // tutorial: opstelling bij de aftrap
   await evaluate(`window.scrollTo(0, 0); document.querySelector('#s-go').click(); document.querySelector('#l-main').click();
     [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
-    document.querySelector('[data-gk="1"]').click(); await new Promise(r => setTimeout(r, 400));
+    document.querySelector('[data-gk="1"]').click(); document.querySelector('[data-cap="10"]').click(); await new Promise(r => setTimeout(r, 400));
     const sh = document.querySelector('#sheet'); sh.scrollTop = sh.scrollHeight;`);
   await tap('T03-opstelling.png', '[data-gk="1"]'); await tap('T03-opstelling.png', '#lu-ok');
   await tshot('T03-opstelling.png');

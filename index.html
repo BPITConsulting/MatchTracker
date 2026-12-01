@@ -377,6 +377,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .cap{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border-radius:5px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;font-style:normal;line-height:1;margin:0 4px 0 0;vertical-align:1px}
   .capmark{position:absolute;top:5px;left:6px}
   .pcard.on .cap,.chip.on .cap{background:var(--on-accent);color:var(--accent)}
+  .cap.kp{padding:0 2px} .cap.kp .ico,.tl li.sys.lineup .cap.kp .ico,.fchip .cap.kp .ico{width:12px;height:12px;margin:0;color:var(--on-accent);vertical-align:0}
   .menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 6px;border-bottom:1px solid var(--line);font-weight:700;text-align:left}
   .menu button:last-child{border-bottom:0}
   .menu button .e{font-size:20px;width:28px;text-align:center}
@@ -1330,7 +1331,8 @@ function renderTimeline(ul, newestFirst){
       return `<li class="sys lineup"><div><b>${sym('lineup')}${e.start ? 'Opstelling ' + pShort(e.period) : 'Opstelling aangepast ' + mmss(e.sec)}</b>
         ${(e.players || []).map((l, i, all) => {   // nummer + naam blijven samen op één regel, komma hoort bij de speler
           const c = e.captain && pnum(l) === pnum(e.captain) ? '<i class="cap" title="Kapitein">C</i>' : '';
-          const txt = e.keeper && pnum(l) === pnum(e.keeper) ? `<span class="lk">${sym('keeper')}${c}${nm(l)}</span>` : c + nm(l);
+          const k = e.keeper && pnum(l) === pnum(e.keeper) ? `<i class="cap kp" title="Keeper">${sym('keeper')}</i>` : '';
+          const txt = k + c + nm(l);
           return `<span class="lp">${txt}${i < all.length - 1 ? ',' : ''}</span>`;
         }).join(' ')}</div></li>`;
     }
@@ -1451,7 +1453,7 @@ function renderField(box, editable){
       ${editable ? `<button class="chip" data-lineup>${sym('edit')}Wijzig</button>` : ''}</div>
     <div class="fchips">${on.map(([n, l]) => { const name = String(l).replace(/^#\d+\s*/, ''), gk = lu.keeper && pnum(lu.keeper) === n;
       const cp = lu.captain && pnum(lu.captain) === n;
-      return `<span class="fchip${gk ? ' gk' : ''}">${gk ? sym('keeper') : ''}${cp ? '<i class="cap" title="Kapitein">C</i>' : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
+      return `<span class="fchip">${gk ? `<i class="cap kp" title="Keeper">${sym('keeper')}</i>` : ''}${cp ? '<i class="cap" title="Kapitein">C</i>' : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
     ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num} ${esc(p.name)}`).join(' · ')}</div>` : ''}${offHtml}`;
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
