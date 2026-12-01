@@ -23,9 +23,10 @@
     --ground:#10213a; --panel:#132a47; --panel2:#16304f; --rule:#2c4f7a;
     --ink:#f6f8fb; --soft:#a9c1e0; --accent:#4fa3ff; --on-accent:#0b1a2e;
     --live:#ff5a5f;
-    --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-    --f-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    /* enkel lettertypes van het systeem: geen externe partijen (zoals Google Fonts) */
+    --f-display:"Arial Narrow","Roboto Condensed","Helvetica Neue",system-ui,sans-serif;
+    --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --f-mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
     color-scheme:dark;
   }
   html,body{background:var(--ground);color:var(--ink);margin:0}
