@@ -16,7 +16,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
 | [#4](https://github.com/BPITConsulting/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze voornamen of enkel rugnummers in de live link, bewaartermijn | privacy |
 | [#24](https://github.com/BPITConsulting/MatchTracker/issues/24) | **Aanwezig vandaag?** Afwezige spelers aanduiden voor de wedstrijd; ze verdwijnen uit opstelling, bank en kiezers, en tellen apart in de speelminuten | coach |
-| [#25](https://github.com/BPITConsulting/MatchTracker/issues/25) | **Uitslag delen als afbeelding** in de clubkleuren (WhatsApp), voor trainer en ouders | ouders |
 
 ## Later
 
@@ -46,6 +45,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Versie |
 |---|---|---|
 | [#9](https://github.com/BPITConsulting/MatchTracker/issues/9) | **Huisstijl per club** via `?club=<id>` (zie README, *Andere clubs*) | v53 |
+| [#25](https://github.com/BPITConsulting/MatchTracker/issues/25) | **Uitslag delen als afbeelding** in de clubkleuren, via het deelmenu (gelijk welk kanaal), voor trainer en ouders | v109 |
 
 ## Een idee toevoegen
 
