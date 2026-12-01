@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – aanwezig vandaag?</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2.s{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:980px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6;max-width:300px;text-align:center}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;background:#0a0a0a;color:#f6f6f6;padding:12px 10px 14px;font-size:13px;position:relative;min-height:600px;--ac:#ffd400;--line:#2e2e2e;--card:#161616}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;color:#777;font-size:12px}
+  .card h3{margin:0 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ddd}
+  .dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:1}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;padding:10px 12px 14px}
+  .grip{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+  .sheet h4{margin:0 0 3px;font-size:15px}
+  .sheet .sub{color:#9a9a9a;font-size:11.5px;margin-bottom:8px} .sheet .sub b{color:var(--ac)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .p{min-height:50px;border-radius:11px;background:#0a0a0a;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;position:relative}
+  .p b{font-size:18px;line-height:1;color:var(--ac);font-weight:900}
+  .p.on{background:var(--ac);border-color:var(--ac)} .p.on b,.p.on span{color:#111}
+  .p.here{border-color:#3d6b45;background:#0f1a11} .p.here b{color:#5bd38a}
+  .p.here::after{content:"✓";position:absolute;top:3px;right:6px;color:#5bd38a;font-size:11px}
+  .p.away{opacity:.5;border-style:dashed} .p.away b{color:#888;text-decoration:line-through}
+  .p.away::after{content:"afwezig";position:absolute;bottom:2px;font-size:8.5px;color:#888;font-weight:600}
+  .p.away span{display:none}
+  .p.hl{outline:2px dashed #ff3b30;outline-offset:2px}
+  .btn{min-height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:12.5px;border:1px solid var(--line);background:#222}
+  .btn.p2{background:var(--ac);color:#111;border-color:transparent}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+  .note{font-size:11px;color:#9a9a9a;margin:2px 0 8px} .note u{color:#ddd}
+  .hlbox{outline:2px dashed #ff3b30;outline-offset:3px;border-radius:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chips span{background:#0a0a0a;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:#ddd} .chips b{color:var(--ac);margin-right:3px}
+  .menu div{display:flex;justify-content:space-between;padding:9px 6px;border-top:1px solid var(--line);font-weight:700;font-size:12.5px;color:#ddd}
+  .menu div:first-child{border-top:0}
+  table.m{width:100%;border-collapse:collapse;font-size:11px;color:#ddd} table.m td,table.m th{padding:4px 2px;border-bottom:1px solid var(--line);text-align:center} table.m td:first-child,table.m th:first-child{text-align:left}
+  table.m td:last-child{font-weight:900}
+  table.k{border-collapse:collapse;margin-top:6px;font-size:14px;color:#ccc;max-width:1180px;width:100%}
+  table.k td,table.k th{padding:7px 12px 7px 0;vertical-align:top;text-align:left;border-top:1px solid #222}
+  table.k th{color:#f6f6f6;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  table.k td:first-child{font-weight:800;color:#f6f6f6;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="sec">
+  <h1>Aanwezig vandaag? – mockup (roadmap #24)</h1>
+  <p class="n">Voor de aftrap duidt de trainer aan wie er vandaag niet is. Standaard is iedereen aanwezig; één tik zet een speler op afwezig. Afwezigen zijn <b>enkel van belang voor de aftrap</b>: ze verdwijnen uit de opstelling, de bank en de spelerkeuze. Tijdens en na de wedstrijd verschijnen hun namen nergens meer (niet op <i>Op het veld</i>, niet in het verslag, de PDF of de live link), behalve wanneer je een <b>laatkomer</b> toevoegt.</p>
+</div>
+
+<div class="sec">
+  <h2 class="s">1 · Voor de aftrap: wie is er vandaag?</h2>
+  <div class="row" id="r1"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">2 · Tijdens de wedstrijd: enkel bij een laatkomer</h2>
+  <div class="row" id="r2"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">3 · Na de wedstrijd: geen afwezigen</h2>
+  <div class="row" id="r3"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">4 · Afspraken</h2>
+  <table class="k">
+    <tr><th>Onderwerp</th><th>Voorstel</th></tr>
+    <tr><td>Wanneer</td><td>Bij de eerste <i>Opstelling kiezen</i> (aftrap) eerst het venster <i>Wie is er vandaag?</i>; met <i>Iedereen is er</i> sla je het in één tik over. Zolang de wedstrijd niet begonnen is, kan je terug via <i>wijzig</i> in het opstellingsvenster.</td></tr>
+    <tr><td>Standaard</td><td>Iedereen aanwezig. De aanwezigheid hoort bij deze wedstrijd: bij een nieuwe wedstrijd is iedereen weer aanwezig.</td></tr>
+    <tr><td>Tijdens de wedstrijd</td><td>Afwezigen staan nergens (niet bij <i>Op het veld</i>, niet bij de bank). Enige uitzondering: <i>Menu → Laatkomer toevoegen</i> (enkel als er afwezigen zijn) toont hun namen om een laatkomer aan te duiden; die gaat naar de bank. Iemand op afwezig zetten kan tijdens de wedstrijd niet meer.</td></tr>
+    <tr><td>Verslag, PDF en tekst</td><td>Afwezigen staan er niet in, ook niet als rij met 0' bij <i>Speelminuten</i>. Een laatkomer staat er gewoon in met zijn minuten.</td></tr>
+    <tr><td>Live link</td><td>Gaat niet mee (ouders zien enkel wie op het veld staat, zoals nu).</td></tr>
+    <tr><td>Reden</td><td>Geen reden (ziek, geblesseerd …): enkel aanwezig of afwezig, zuinig met gegevens over kinderen.</td></tr>
+    <tr><td>Bewaard?</td><td>De aanwezigheid wordt bij de wedstrijd bewaard (nodig om afwezigen weg te laten), maar nergens getoond. Het seizoensoverzicht (#2) kan ze later gebruiken voor "aantal wedstrijden aanwezig", als je dat wil.</td></tr>
+  </table>
+</div>
+
+<script>
+const phone = (inner, cap, cls = '') => `<div class="col"><div class="phone"><div class="scr ${cls}">${inner}</div></div><div class="cap">${cap}</div></div>`;
+const SQUAD = [[1,'Tom'],[2,'Lien'],[3,'Noor'],[4,'Arne'],[5,'Mats'],[6,'Fien'],[7,'Lucas'],[8,'Emma'],[9,'Bram'],[10,'Ruben'],[11,'Sofie'],[12,'Jules']];
+const AWAY = [5, 11];
+const bg = `<div class="card"><h3>Wedstrijd</h3>KWSC Lauwe – FC Test · za 10:00</div><div class="card"><h3>Op het veld</h3>Nog geen opstelling</div>`;
+const pc = (n, nm, cls) => `<div class="p ${cls}"><b>${n}</b><span>${nm}</span></div>`;
+
+const present = `<div class="sheet"><div class="grip"></div><h4>Wie is er vandaag?</h4>
+  <div class="sub">Tik op wie er <b>niet</b> is · <b>10 van 12</b> aanwezig</div>
+  <div class="grid">${SQUAD.map(([n, nm]) => pc(n, nm, AWAY.includes(n) ? 'away' + (n === 5 ? ' hl' : '') : 'here')).join('')}</div>
+  <div class="two"><div class="btn">Iedereen is er</div><div class="btn p2">Verder naar opstelling</div></div></div>`;
+const lineup = `<div class="sheet"><div class="grip"></div><h4>Wie begint de match?</h4>
+  <div class="sub">Tik de spelers aan die op het veld staan · <b>8 / 8 gekozen</b></div>
+  <div class="grid">${SQUAD.filter(([n]) => !AWAY.includes(n)).map(([n, nm]) => pc(n, nm, [1,2,3,4,6,7,8,9].includes(n) ? 'on' : '')).join('')}</div>
+  <div class="note hlbox">Afwezig: #5 Mats, #11 Sofie · <u>wijzig</u></div>
+  <div class="two"><div class="btn">Zonder opstelling</div><div class="btn p2">Opslaan &amp; aftrap</div></div></div>`;
+document.getElementById('r1').innerHTML =
+  phone(bg + present, '1a · Bij de eerste "Opstelling kiezen" komt eerst dit venster. Standaard is iedereen aanwezig (✓); één tik zet iemand op afwezig (doorstreept). "Iedereen is er" slaat het over.', 'dim') +
+  phone(bg + lineup, '1b · Daarna de opstelling zoals nu, maar zonder de afwezigen. Onderaan staat wie er niet is, met "wijzig" om terug te gaan.', 'dim');
+
+const field = `<div class="card" style="color:#ddd"><h3>Op het veld (8)</h3><div class="chips">${[1,2,3,4,6,7,8,9].map(n => `<span><b>${n}</b>${SQUAD[n - 1][1]}</span>`).join('')}</div>
+  <div style="margin-top:8px;color:#9a9a9a;font-size:11px">Bank: 10 Ruben · 12 Jules</div></div>`;
+const menu = `<div class="sheet"><div class="grip"></div><div class="menu"><div>Verslag &amp; PDF</div><div>Live link voor ouders</div><div class="hlbox" style="color:#fff">Laatkomer toevoegen<span style="color:#9a9a9a;font-weight:400">2 afwezig</span></div><div>Instellingen</div><div>Mijn wedstrijden</div></div></div>`;
+const late = `<div class="sheet"><div class="grip"></div><h4>Laatkomer toevoegen</h4>
+  <div class="sub">Wie is er intussen toegekomen? Tik hem aan</div>
+  <div class="grid">${SQUAD.filter(([n]) => AWAY.includes(n)).map(([n, nm]) => pc(n, nm, n === 5 ? 'on hl' : 'away')).join('')}</div>
+  <div class="note">Enkel wie bij de aftrap afwezig was, staat hier. Een laatkomer gaat naar de bank en kan erin bij een wissel.</div>
+  <div class="btn p2">Toevoegen</div></div>`;
+document.getElementById('r2').innerHTML =
+  phone(`<div class="card"><h3>K2 · 06:12</h3><div style="font-size:30px;font-weight:900;color:#fff;text-align:center">1 – 0</div></div>` + field,
+    '2a · "Op het veld" zoals nu: de bank toont enkel wie er is. Afwezigen staan nergens.') +
+  phone(`<div class="card"><h3>K2 · 06:12</h3></div>` + field + menu, '2b · Komt er iemand te laat? Menu → Laatkomer toevoegen (enkel zichtbaar als er afwezigen zijn).', 'dim') +
+  phone(`<div class="card"><h3>K2 · 06:12</h3></div>` + field + late, '2c · Enkel hier staan de namen van de afwezigen. Mats komt te laat: één tik en hij staat op de bank, klaar voor een wissel.', 'dim');
+
+const minutes = `<div class="card" style="color:#ddd"><h3>Speelminuten</h3><table class="m"><tr><th>Speler</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th><th>Tot.</th></tr>
+  ${[[1,'Tom',10,10,10,10],[2,'Lien',10,10,5,10],[3,'Noor',10,10,10,10],[4,'Arne',10,5,10,10],[5,'Mats','–',4,10,10],[6,'Fien',10,10,10,5],[7,'Lucas',10,10,10,10],[8,'Emma',5,10,10,10],[9,'Bram',10,10,10,10],[10,'Ruben',5,5,5,5],[12,'Jules',5,5,5,5]]
+    .map(([n, nm, ...k]) => `<tr><td><b style="color:var(--ac)">${n}</b> ${nm}</td>${k.map(x => `<td>${typeof x === 'number' ? x + "'" : x}</td>`).join('')}<td>${k.reduce((s, x) => s + (typeof x === 'number' ? x : 0), 0)}'</td></tr>`).join('')}
+  </table></div>`;
+document.getElementById('r3').innerHTML =
+  phone(`<div class="card" style="color:#ddd;text-align:center"><div style="font-size:30px;font-weight:900;color:#fff">3 – 1</div>Einde wedstrijd</div>` + minutes,
+    '3 · Verslag (en PDF en tekst): afwezigen staan er niet in, ook niet als rij met 0\'. Laatkomer Mats wel, met zijn minuten vanaf K2.');
+</script>
+</body>
+</html>
