@@ -35,6 +35,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#10](https://github.com/BPITConsulting/MatchTracker/issues/10) | **Eigen naam** bij een bredere uitrol (matchtracker.be bestaat al) | club |
 | [#11](https://github.com/BPITConsulting/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
 | [#13](https://github.com/BPITConsulting/MatchTracker/issues/13) | **Proefperiode per club** (bv. 1 maand gratis): melding in de app en live delen afdwingen via de Firebase-regels; pas als er meer clubs bijkomen | club |
+| [#22](https://github.com/BPITConsulting/MatchTracker/issues/22) | **Acties ingeven met een spraakcommando** (bv. "goal nummer 7"): microfoonknop, eerst een proefpagina om langs het veld te testen; open vragen over privacy (opname naar Google/Apple), bereik en lawaai | coach |
 
 ## Gebouwd
 
