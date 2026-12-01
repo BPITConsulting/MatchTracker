@@ -78,6 +78,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/zonder-clublink.html` | Mockup van wat iemand zonder clublink ziet: de homepagina met de melding *Al een clublink?*, een generiek icoon op het beginscherm en Match Tracker in plaats van KWSC Lauwe als standaard. |
 | `mockups/uitslag-afbeelding.html` | Mockup van *Uitslag delen als afbeelding* (roadmap #25): knop bij trainer en ouders, de kaart in de clubkleuren, delen via het deelmenu (gelijk welk kanaal) of downloaden. |
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |
+| `mockups/meerdere-ploegen.html` | Mockup van *Meerdere ploegen op één toestel* (roadmap #27): ploeg kiezen en beheren op het instellingenscherm, filter per ploeg in *Mijn wedstrijden*. Nog niet gebouwd. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt, in de algemene Match Tracker-stijl: architectuur (met kijkerssignaal en emoji-reacties via `/reactions`), gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
@@ -109,6 +110,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 ## Functies
 
 **Instellen**
+- **Meerdere ploegen** (roadmap #27, `mockups/meerdere-ploegen.html`): bovenaan een ploegkaart met *Wissel*. Elke ploeg (`mt.teams`, gekozen ploeg `mt.team`, max. 8) heeft een korte naam, ploegnaam, spelers, speelwijze en *Enkel rugnummers*; `mt.prefs.v2` blijft de voorkeuren van de gekozen ploeg bevatten. Een wedstrijd onthoudt haar ploeg (`st.teamId`, ook in *Mijn wedstrijden*, met filter per ploeg). Wisselen kan niet terwijl een wedstrijd bezig is. *Exporteren* kan ook alle ploegen samen. Club, tegenstanders, thema en login blijven gedeeld.
 - Datum en aanvangsuur (standaard vandaag en het volgende volle of halve uur, zolang je ze niet zelf aanpast).
 - Ons team (standaard de naam van de club), tegenstander, kleur tegenstander (10 vaste kleuren of een eigen kleur), thuis of uit.
 - Eerdere tegenstanders: de app onthoudt elke tegenstander met zijn kleur (bij *Naar de wedstrijd* en bij het einde van een wedstrijd) en toont suggesties tijdens het typen; aantikken vult naam en kleur in. De lijst wordt de eerste keer aangevuld uit *Mijn wedstrijden*.

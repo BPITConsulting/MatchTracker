@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – meerdere ploegen op één toestel</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2.s{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:980px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6;max-width:300px;text-align:center}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;background:#0a0a0a;color:#f6f6f6;padding:12px 10px 14px;font-size:13px;position:relative;min-height:600px;--ac:#ffd400;--line:#2e2e2e;--card:#161616}
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .brand img{width:36px;height:36px}
+  .brand small{display:block;color:var(--ac);font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+  .brand b{font-size:15px;line-height:1.1}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;color:#777;font-size:12px}
+  .card h3{margin:0 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ddd}
+  .team{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ac);border-radius:13px;padding:9px 10px;margin-bottom:8px}
+  .team .tg{background:var(--ac);color:#111;font-weight:900;border-radius:8px;padding:3px 8px;font-size:12px}
+  .team b{flex:1;font-size:13px} .team small{display:block;color:#9a9a9a;font-weight:400;font-size:10.5px}
+  .team .sw{color:var(--ac);font-weight:800;font-size:12px}
+  .hl{outline:2px dashed #ff3b30;outline-offset:3px}
+  .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+  .nums span{border:1px solid var(--line);border-radius:7px;text-align:center;padding:5px 0;font-weight:800;color:#bbb;font-size:11px}
+  .nums span.h{border-color:var(--ac);color:var(--ac)}
+  .dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:1}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;padding:10px 12px 14px}
+  .grip{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+  .sheet h4{margin:0 0 3px;font-size:15px}
+  .sheet .sub{color:#9a9a9a;font-size:11.5px;margin-bottom:8px}
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:7px;background:#0a0a0a}
+  .opt.on{border-color:var(--ac)}
+  .opt .tg{background:#2a2a2a;color:#ddd;font-weight:900;border-radius:8px;padding:3px 8px;font-size:12px;min-width:44px;text-align:center}
+  .opt.on .tg{background:var(--ac);color:#111}
+  .opt b{flex:1;font-size:12.5px} .opt small{display:block;color:#9a9a9a;font-weight:400;font-size:10.5px}
+  .opt .ck{color:var(--ac);font-weight:900}
+  .opt.add{border-style:dashed;color:#ddd;justify-content:center;font-weight:800}
+  .lbl{color:#9a9a9a;font-size:11px;margin:8px 0 3px}
+  .in{border:1px solid var(--line);border-radius:10px;background:#0a0a0a;padding:8px;color:#ddd;font-size:12.5px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}
+  .seg div{min-height:34px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;color:#9a9a9a;text-align:center;padding:0 4px}
+  .seg div.on{background:var(--ac);color:#111;border-color:transparent}
+  .btn{min-height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:12.5px;border:1px solid var(--line);background:#222;margin-top:8px}
+  .btn.p{background:var(--ac);color:#111;border-color:transparent}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+  .chips span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;color:#bbb}
+  .chips span.on{background:var(--ac);color:#111;border-color:transparent}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:7px}
+  .m .t{display:flex;justify-content:space-between;font-weight:800;font-size:12.5px}
+  .m .d{color:#9a9a9a;font-size:10.5px;margin-top:2px}
+  .m .tg{display:inline-block;background:#2a2a2a;color:#ddd;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800;margin-right:5px}
+  .warn{background:#3a2607;border:1px solid #8a5a12;color:#ffd9a0;border-radius:10px;padding:7px 9px;font-size:11.5px;margin:6px 0}
+  table.k{border-collapse:collapse;margin-top:6px;font-size:14px;color:#ccc;max-width:1180px;width:100%}
+  table.k td,table.k th{padding:7px 12px 7px 0;vertical-align:top;text-align:left;border-top:1px solid #222}
+  table.k th{color:#f6f6f6;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  table.k td:first-child{font-weight:800;color:#f6f6f6;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="sec">
+  <h1>Meerdere ploegen op één toestel – mockup (roadmap #27)</h1>
+  <p class="n">Een trainer of jeugdcoördinator die meer dan één ploeg volgt (bv. U9 A en U11 B), kiest bovenaan het instellingenscherm de <b>ploeg</b>. Elke ploeg heeft een eigen korte naam, ploegnaam, spelers, speelwijze en keuze <i>Enkel rugnummers</i>. <i>Mijn wedstrijden</i> filtert per ploeg. Wie maar één ploeg heeft, merkt bijna niets: er staat enkel een kleine ploegkaart bovenaan.</p>
+</div>
+
+<div class="sec">
+  <h2 class="s">1 · Ploeg kiezen op het instellingenscherm</h2>
+  <div class="row" id="r1"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">2 · Nieuwe ploeg en ploeg beheren</h2>
+  <div class="row" id="r2"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">3 · Mijn wedstrijden en tijdens een wedstrijd</h2>
+  <div class="row" id="r3"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">4 · Afspraken</h2>
+  <table class="k">
+    <tr><th>Onderwerp</th><th>Voorstel</th></tr>
+    <tr><td>Wat hoort bij een ploeg</td><td>Korte naam (bv. "U9 A", op de ploegkaart en in <i>Mijn wedstrijden</i>), ploegnaam (<i>Ons team</i>, bv. "KWSC Lauwe U9"), spelers (rugnummers en namen), aantal spelers in de selectie en op het veld, speelwijze (periodes en minuten) en <i>Enkel rugnummers</i>.</td></tr>
+    <tr><td>Wat gedeeld blijft</td><td>De club (één clublink), eerdere tegenstanders, thema, licentie en de anonieme login voor live delen.</td></tr>
+    <tr><td>Eén ploeg</td><td>Bestaande gebruikers krijgen automatisch één ploeg met hun huidige spelers en speelwijze; de korte naam wordt hun ploegnaam. Met één ploeg verandert er verder niets (geen filter in <i>Mijn wedstrijden</i>).</td></tr>
+    <tr><td>Wisselen tijdens een wedstrijd</td><td>Kan niet terwijl een wedstrijd bezig is (de wedstrijd hoort bij één ploeg): de app vraagt eerst de wedstrijd te beëindigen of een nieuwe te starten. Voor de aftrap mag het wel.</td></tr>
+    <tr><td>Mijn wedstrijden</td><td>Elke wedstrijd onthoudt haar ploeg (korte naam). Filter <i>Alle · U9 A · U11 B</i>, standaard de gekozen ploeg. Oude wedstrijden zonder ploeg horen bij de eerste ploeg.</td></tr>
+    <tr><td>Exporteren</td><td>De exportcode bevat de gekozen ploeg; met een vinkje <i>Alle ploegen</i>. Importeren voegt de ploeg(en) toe (of vervangt een ploeg met dezelfde korte naam).</td></tr>
+    <tr><td>Seizoensoverzicht (#2)</td><td>Per ploeg.</td></tr>
+    <tr><td>Opslag</td><td><code>mt.teams</code>: lijst van ploegen; <code>mt.team</code>: de gekozen ploeg. <code>mt.prefs.v2</code> blijft de instellingen van de gekozen ploeg bevatten (omzetting in <code>opslag.js</code>). Eén ploeg met spelers is maar enkele kB; <i>Mijn wedstrijden</i> blijft samen max. 30 (of 60) wedstrijden.</td></tr>
+    <tr><td>Maximum</td><td>Bv. 8 ploegen per toestel.</td></tr>
+    <tr><td>Live link</td><td>Ongewijzigd: de ouders zien enkel de ploegnaam van de wedstrijd.</td></tr>
+  </table>
+</div>
+
+<script>
+const phone = (inner, cap, cls = '') => `<div class="col"><div class="phone"><div class="scr ${cls}">${inner}</div></div><div class="cap">${cap}</div></div>`;
+const brand = `<div class="brand"><img src="../clubs/kwsclauwe/logo.png" alt=""><div><small>KWSC Lauwe</small><b>Match Tracker</b></div></div>`;
+const teamCard = (tg, name, sub, hl) => `<div class="team ${hl ? 'hl' : ''}"><span class="tg">${tg}</span><b>${name}<small>${sub}</small></b><span class="sw">Wissel ▾</span></div>`;
+const setup = (tg, name, sub, nums, hl) => brand + teamCard(tg, name, sub, hl) +
+  `<div class="card"><h3>Wedstrijd</h3>Ons team: ${name} · Tegenstander …</div><div class="card"><h3>Speelwijze</h3>${sub.split(' · ')[1]}</div>
+   <div class="card"><h3>Onze spelers</h3><div class="nums">${nums.map(([n, h]) => `<span class="${h ? 'h' : ''}">${n}</span>`).join('')}</div></div>`;
+const U9 = [[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,0],[12,0]];
+const U11 = [[1,1],[3,1],[4,1],[6,1],[7,1],[8,1],[10,1],[11,1],[14,1],[17,1]];
+const pick = `<div class="sheet"><div class="grip"></div><h4>Kies een ploeg</h4><div class="sub">Elke ploeg heeft eigen spelers en speelwijze.</div>
+  <div class="opt on"><span class="tg">U9 A</span><b>KWSC Lauwe U9<small>12 spelers · 4 × 10 min · 8 op het veld</small></b><span class="ck">✓</span></div>
+  <div class="opt"><span class="tg">U11 B</span><b>KWSC Lauwe U11<small>10 spelers · 2 × 25 min · 8 op het veld</small></b></div>
+  <div class="opt add">＋ Nieuwe ploeg</div>
+  <div class="btn">Ploegen beheren</div></div>`;
+document.getElementById('r1').innerHTML =
+  phone(setup('U9 A', 'KWSC Lauwe U9', '12 spelers · 4 × 10 min', U9, true), '1a · Bovenaan het instellingenscherm een ploegkaart met de korte naam, het aantal spelers en de speelwijze, en "Wissel".') +
+  phone(setup('U9 A', 'KWSC Lauwe U9', '12 spelers · 4 × 10 min', U9) + pick, '1b · "Wissel" opent de lijst van ploegen. Eén tik en alles (ploegnaam, spelers, speelwijze) staat op die ploeg.', 'dim') +
+  phone(setup('U11 B', 'KWSC Lauwe U11', '10 spelers · 2 × 25 min', U11), '1c · Na het wisselen: andere ploegnaam, andere spelers en speelwijze. "Naar de wedstrijd" start een wedstrijd voor U11 B.');
+
+const nieuw = `<div class="sheet"><div class="grip"></div><h4>Nieuwe ploeg</h4>
+  <div class="lbl">Korte naam</div><div class="in">U7</div>
+  <div class="lbl">Ploegnaam (Ons team)</div><div class="in">KWSC Lauwe U7</div>
+  <div class="lbl">Beginnen met</div><div class="seg"><div class="on">Lege spelerslijst</div><div>Kopie van U9 A</div></div>
+  <div class="two"><div class="btn">Annuleer</div><div class="btn p">Ploeg maken</div></div></div>`;
+const beheer = `<div class="sheet"><div class="grip"></div><h4>Ploegen beheren</h4><div class="sub">Tik op een ploeg om de naam te wijzigen of ze te verwijderen.</div>
+  <div class="opt"><span class="tg" style="background:var(--ac);color:#111">U9 A</span><b>KWSC Lauwe U9<small>12 spelers · 9 wedstrijden</small></b><span style="color:#9a9a9a">›</span></div>
+  <div class="opt"><span class="tg">U11 B</span><b>KWSC Lauwe U11<small>10 spelers · 4 wedstrijden</small></b><span style="color:#9a9a9a">›</span></div>
+  <div class="opt"><span class="tg">U7</span><b>KWSC Lauwe U7<small>0 spelers · 0 wedstrijden</small></b><span style="color:#9a9a9a">›</span></div>
+  <div class="warn">Een ploeg verwijderen wist haar spelers en instellingen. Haar wedstrijden blijven in Mijn wedstrijden staan.</div>
+  <div class="btn">Klaar</div></div>`;
+document.getElementById('r2').innerHTML =
+  phone(setup('U9 A', 'KWSC Lauwe U9', '12 spelers · 4 × 10 min', U9) + nieuw, '2a · "＋ Nieuwe ploeg": korte naam, ploegnaam en beginnen met een lege lijst of een kopie (handig als de speelwijze gelijk is).', 'dim') +
+  phone(setup('U9 A', 'KWSC Lauwe U9', '12 spelers · 4 × 10 min', U9) + beheer, '2b · "Ploegen beheren": hernoemen of verwijderen, met het aantal spelers en wedstrijden per ploeg.', 'dim');
+
+const hist = `<div style="font-size:17px;font-weight:800;margin:4px 0 6px">Mijn wedstrijden</div>
+  <div class="chips hl"><span>Alle</span><span class="on">U9 A</span><span>U11 B</span></div>
+  ${[['KWSC Lauwe U9 3 – 1 FC Test', 'za 29 nov · 10:00'], ['SK Westrand 2 – 2 KWSC Lauwe U9', 'za 22 nov · 11:00'], ['KWSC Lauwe U9 4 – 0 VV Zuidhoek', 'za 15 nov · 10:00']]
+    .map(([t, d]) => `<div class="m"><div class="t"><span>${t}</span></div><div class="d"><span class="tg">U9 A</span>${d}</div></div>`).join('')}
+  <div class="cap" style="max-width:none;margin-top:6px">Filter "Alle": ook de wedstrijden van U11 B, met hun eigen label.</div>`;
+const busy = `<div class="card"><h3>K2 · 06:12 · U9 A</h3><div style="font-size:30px;font-weight:900;color:#fff;text-align:center">1 – 0</div></div>` +
+  `<div class="sheet"><div class="grip"></div><h4>Ploeg wisselen?</h4>
+  <div class="sub">Er is een wedstrijd van <b style="color:var(--ac)">U9 A</b> bezig. Een wedstrijd hoort bij één ploeg.</div>
+  <div class="btn">Terug naar de wedstrijd</div><div class="btn">Wedstrijd beëindigen en wisselen</div></div>`;
+document.getElementById('r3').innerHTML =
+  phone(hist, '3a · Mijn wedstrijden: filter per ploeg (standaard de gekozen ploeg) en een label bij elke wedstrijd. Met één ploeg geen filter.') +
+  phone(busy, '3b · Wisselen terwijl er een wedstrijd bezig is: eerst beëindigen, zodat elke wedstrijd bij één ploeg blijft.', 'dim');
+</script>
+</body>
+</html>

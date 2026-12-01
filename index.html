@@ -303,6 +303,17 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   /* Mijn wedstrijden */
   .hm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:9px}
   .hm:active{border-color:var(--accent)}
+  .teamcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:11px 12px;margin-bottom:12px;color:var(--text)}
+  .teamcard .tg,.topt .tg{background:var(--accent);color:var(--on-accent);font-weight:900;border-radius:9px;padding:4px 9px;font-size:14px;white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis}
+  .teamcard b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .teamcard small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+  .teamcard .tsw{color:var(--accent-text);font-weight:800;font-size:14px;white-space:nowrap}
+  .teamcard .tg.solo,.topt .tg.solo{max-width:none;flex:0 1 auto}
+  .topt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;background:var(--bg);color:var(--text)}
+  .topt.on{border-color:var(--accent)} .topt:not(.on) .tg{background:var(--card2);color:var(--text)}
+  .topt b{flex:1;min-width:0;font-size:14.5px} .topt small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+  .topt .ck{color:var(--accent-text);font-weight:900} .topt.add{border-style:dashed;justify-content:center;font-weight:800}
+  .hm-team{display:inline-block;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:0 6px;font-size:11px;font-weight:800;margin-right:6px}
+  #h-teams{margin:10px 0 0} #h-teams .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .hm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
   .hm-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:var(--card2);color:var(--muted);white-space:nowrap}
   .hm-chip.live{color:#4caf6a;border-color:rgba(76,175,106,.5);background:rgba(76,175,106,.12)}
@@ -542,6 +553,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
           </div></div>
       </div></div>
     <div class="lic" id="s-lic"></div>
+    <button class="teamcard" id="s-teamcard" type="button"></button>
 
     <div class="card">
       <h2>Wedstrijd</h2>
@@ -700,6 +712,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
       <button class="iconbtn" id="h-add" aria-label="Wedstrijd toevoegen via live link"><svg class="ico" aria-hidden="true"><use href="#s-plus"/></svg></button>
     </div>
     <div class="small muted" id="h-count"></div>
+    <div class="chips" id="h-teams" hidden></div>
     <div class="seg" id="h-filter" style="margin:10px 0 12px"><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="won">Gewonnen</button></div>
     <div id="h-list"></div>
     <div class="hint" style="text-align:center;margin-top:12px">De laatste 30 wedstrijden worden op deze telefoon bewaard.<br>Een oudere live wedstrijd toevoegen? Tik op ＋ en plak de live link.</div>
@@ -873,12 +886,33 @@ const SYS = {period_start:'play', period_end:'pause', lineup:'lineup'};
 
 /* ---------- state ---------- */
 function loadPrefs(){ try { return JSON.parse(localStorage.getItem(PREF)) || {}; } catch { return {}; } }
+/* ---------- meerdere ploegen (roadmap #27, mockups/meerdere-ploegen.html) ----------
+   mt.teams = [{id, short, prefs}] en mt.team = de gekozen ploeg. mt.prefs.v2 blijft de voorkeuren van de gekozen ploeg
+   bevatten, zodat defaultSetup() werkt zoals voorheen. Een wedstrijd onthoudt haar ploeg (st.teamId, ook in Mijn
+   wedstrijden); save() werkt de voorkeuren van die ploeg bij. Een telefoon zonder ploegen krijgt bij het eerste gebruik
+   één ploeg met de huidige voorkeuren (korte naam = ploegnaam). Club, tegenstanders, thema en login blijven gedeeld. */
+const TEAMS_KEY = 'mt.teams', TEAM_KEY = 'mt.team', TEAMS_MAX = 8;
+const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly'];
+const prefsOf = s => Object.fromEntries(PREF_KEYS.map(k => [k, k === 'liveNumbersOnly' ? !!s[k] : s[k]]));
+const saveTeams = t => localStorage.setItem(TEAMS_KEY, JSON.stringify(t));
+function loadTeams(){
+  let t = null; try { t = JSON.parse(localStorage.getItem(TEAMS_KEY)); } catch {}
+  if (!Array.isArray(t) || !t.length){
+    const p = loadPrefs(); t = [{id:'t' + uid(), short:String(p.team || CLUB.team || 'Ploeg 1').slice(0, 20), prefs:p}];
+    saveTeams(t); localStorage.setItem(TEAM_KEY, t[0].id);
+  }
+  return t;
+}
+function curTeamId(){ const t = loadTeams(), id = localStorage.getItem(TEAM_KEY); return t.some(x => x.id === id) ? id : t[0].id; }
+const teamById = id => loadTeams().find(x => x.id === id);
+const teamCount = p => Math.max(p.squadSize || 0, Object.keys(p.players || {}).length);
+const teamLong = (t, name) => name && name !== t.short ? esc(name) : '';   // ploegnaam enkel als ze verschilt van de korte naam
 function defaultSetup(){
   const p = loadPrefs();
   // klok start altijd op "gespeeld"; tijdens de match kan je wisselen
   return Object.assign({team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, players:{}}, p, {opponent:'', oppColor:THEM_COLOR, countDown:false, kickoff:nextHalfHour(), whenTouched:false});
 }
-function newMatch(){ return {setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
+function newMatch(){ return {teamId:curTeamId(), setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
 const VOLG = new URLSearchParams(location.search).get('volg');
 const PROEF_TEST = new URLSearchParams(location.search).get('proef');   // ?club=voorbeeld&proef=5: test van de proefmeldingen
@@ -1001,6 +1035,7 @@ if (VIEWER){
 } else {
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch { st = null; }
   if (!st || !st.setup) st = newMatch();
+  if (!st.teamId) st.teamId = curTeamId();   // wedstrijd van vóór de ploegen: hoort bij de gekozen ploeg
   if (!st.setup.squadSize) st.setup.squadSize = 12;   // bestaande wedstrijden van vóór deze versie
   if (!st.setup.fieldSize) st.setup.fieldSize = 8;
   if (st.setup.kickoff === undefined) st.setup.kickoff = nextHalfHour();
@@ -1014,6 +1049,8 @@ function save(){
   localStorage.setItem(KEY, JSON.stringify(st));
   const s = S();
   localStorage.setItem(PREF, JSON.stringify({team:s.team, weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, squadSize:s.squadSize, fieldSize:s.fieldSize, players:s.players, liveNumbersOnly:!!s.liveNumbersOnly}));
+  const teams = loadTeams(), tm = teams.find(x => x.id === (st.teamId || curTeamId()));   // ploeg van deze wedstrijd
+  if (tm){ tm.prefs = prefsOf(s); saveTeams(teams); }
   schedulePublish();
 }
 
@@ -1106,6 +1143,8 @@ function render(){
 
 /* ---------- INSTELLEN ---------- */
 function renderSetup(){
+  { const t = teamById(st.teamId) || teamById(curTeamId()), p = S();
+    $('#s-teamcard').innerHTML = `<span class="tg ${teamLong(t, p.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, p.team)}<small>${squadList().length} spelers · ${p.periods} × ${p.periodMin} min</small></b><span class="tsw">Wissel ▾</span>`; }
   const s = S();
   ['team', 'opponent'].forEach(k => { const el = $('#s-' + k); if (document.activeElement !== el) el.value = s[k] || ''; });
   if (document.activeElement !== $('#s-date')) $('#s-date').value = st.date || today();
@@ -1220,13 +1259,117 @@ function stepSquad(d){
   setSquad(list);
 }
 $('#s-nums').addEventListener('click', e => { const b = e.target.closest('[data-num]'); if (b) openPlayerSheet(b.dataset.num); });
+/* ploeg kiezen, maken en beheren */
+const teamBusy = () => ['running', 'paused', 'break'].includes(st.status) || (st.status === 'ready' && st.events.some(e => !e.sys));
+function selectTeam(id){
+  const t = teamById(id); if (!t) return;
+  if (teamBusy()){   // een wedstrijd hoort bij één ploeg: eerst beëindigen
+    const cur = teamById(st.teamId);
+    openSheet(`<h3>Ploeg wisselen?</h3><div class="sub">Er is een wedstrijd van <b style="color:var(--accent-text)">${esc(cur ? cur.short : 'deze ploeg')}</b> bezig. Een wedstrijd hoort bij één ploeg.</div>
+      <button class="btn block" id="tb-back">Terug naar de wedstrijd</button>
+      <button class="btn block" id="tb-end" style="margin-top:10px">Wedstrijd beëindigen en wisselen</button>`);
+    $('#sheetBody').onclick = e => {
+      if (e.target.closest('#tb-back')){ closeSheet(); show('live'); }
+      if (e.target.closest('#tb-end') && confirm('De wedstrijd nu beëindigen?')){ closeSheet(); finish(); selectTeam(id); show('setup'); }
+    };
+    return;
+  }
+  localStorage.setItem(TEAM_KEY, id); localStorage.setItem(PREF, JSON.stringify(t.prefs || {}));
+  if (st.status === 'finished'){ if (st.live) endLive(); st = newMatch(); }   // de afgelopen wedstrijd staat al in Mijn wedstrijden
+  else {   // nog niet begonnen: speelwijze en spelers van de nieuwe ploeg, tegenstander en uur blijven
+    const s = S(), keep = {opponent:s.opponent, oppColor:s.oppColor, kickoff:s.kickoff, whenTouched:s.whenTouched, countDown:s.countDown};
+    st.setup = Object.assign(defaultSetup(), keep);
+    st.events = st.events.filter(e => e.type !== 'lineup'); st.absent = []; st.presenceAsked = false;
+  }
+  st.teamId = id; save(); render(); toast(`Ploeg: ${t.short}`);
+}
+function openTeamSheet(){
+  const teams = loadTeams(), cur = st.teamId || curTeamId();
+  openSheet(`<h3>Kies een ploeg</h3><div class="sub">Elke ploeg heeft eigen spelers en speelwijze.</div>
+    ${teams.map(t => `<button class="topt ${t.id === cur ? 'on' : ''}" data-t="${t.id}"><span class="tg ${teamLong(t, t.prefs.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, t.prefs.team)}<small>${teamCount(t.prefs)} spelers · ${t.prefs.periods || 4} × ${t.prefs.periodMin || 15} min · ${t.prefs.fieldSize || 8} op het veld</small></b>${t.id === cur ? '<span class="ck">✓</span>' : ''}</button>`).join('')}
+    ${teams.length < TEAMS_MAX ? '<button class="topt add" id="tm-new">＋ Nieuwe ploeg</button>' : ''}
+    <button class="btn block" id="tm-manage">Ploegen beheren</button>`);
+  $('#sheetBody').onclick = e => {
+    const b = e.target.closest('[data-t]');
+    if (b){ closeSheet(); if (b.dataset.t !== cur) setTimeout(() => selectTeam(b.dataset.t), 280); return; }
+    if (e.target.closest('#tm-new')) openNewTeamSheet();
+    if (e.target.closest('#tm-manage')) openManageTeams();
+  };
+}
+function openNewTeamSheet(){
+  const src = teamById(st.teamId) || teamById(curTeamId()); let copy = false;
+  const draw = () => {
+    const keep = {s: $('#nt-short') ? $('#nt-short').value : '', n: $('#nt-name') ? $('#nt-name').value : ''};
+    openSheet(`<h3>Nieuwe ploeg</h3>
+      <label class="f" for="nt-short">Korte naam</label><input type="text" id="nt-short" maxlength="20" placeholder="bv. U7" value="${esc(keep.s)}">
+      <label class="f" for="nt-name">Ploegnaam (Ons team)</label><input type="text" id="nt-name" maxlength="60" placeholder="${esc(CLUB.team)} U7" value="${esc(keep.n)}">
+      <label class="f">Beginnen met</label>
+      <div class="mld-seg"><button type="button" data-copy="0" class="${copy ? '' : 'on'}">Lege spelerslijst</button><button type="button" data-copy="1" class="${copy ? 'on' : ''}">Kopie van ${esc(src.short)}</button></div>
+      <div class="hint" style="margin:-2px 0 10px">${copy ? `Neemt de speelwijze en het aantal spelers van ${esc(src.short)} over, zonder de spelers.` : 'Standaard speelwijze, nog geen spelers.'}</div>
+      <div class="row"><button class="btn grow" id="nt-cancel">Annuleer</button><button class="btn primary grow" id="nt-ok">Ploeg maken</button></div>`);
+    $('#sheetBody').onclick = e => {
+      const c = e.target.closest('[data-copy]'); if (c){ copy = c.dataset.copy === '1'; draw(); return; }
+      if (e.target.closest('#nt-cancel')) openTeamSheet();
+      if (e.target.closest('#nt-ok')){
+        const short = $('#nt-short').value.trim(), name = $('#nt-name').value.trim() || `${CLUB.team} ${short}`;
+        if (!short){ toast('Geef de ploeg een korte naam'); $('#nt-short').focus(); return; }
+        const teams = loadTeams();
+        if (teams.some(t => t.short.toLowerCase() === short.toLowerCase())){ toast('Die korte naam bestaat al'); return; }
+        const sp = src.prefs || {}, base = copy ? {weAreHome:sp.weAreHome !== false, periods:sp.periods, periodMin:sp.periodMin, squadSize:sp.squadSize, fieldSize:sp.fieldSize, liveNumbersOnly:!!sp.liveNumbersOnly}
+          : {weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, liveNumbersOnly:false};
+        const t = {id:'t' + uid(), short, prefs:{...base, team:name, players:{}}};
+        teams.push(t); saveTeams(teams); closeSheet(); setTimeout(() => selectTeam(t.id), 280);
+      }
+    };
+  };
+  draw();
+  setTimeout(() => $('#nt-short') && $('#nt-short').focus(), 280);
+}
+function openManageTeams(){
+  const teams = loadTeams(), hist = loadHist(), cur = st.teamId || curTeamId();
+  const games = id => hist.filter(e => (e.teamId || teams[0].id) === id).length;
+  openSheet(`<h3>Ploegen beheren</h3><div class="sub">Tik op een ploeg om de naam te wijzigen of ze te verwijderen.</div>
+    ${teams.map(t => `<button class="topt ${t.id === cur ? 'on' : ''}" data-t="${t.id}"><span class="tg ${teamLong(t, t.prefs.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, t.prefs.team)}<small>${teamCount(t.prefs)} spelers · ${games(t.id)} wedstrijd${games(t.id) === 1 ? '' : 'en'}</small></b><span class="muted">›</span></button>`).join('')}
+    <div class="mld-warn">Een ploeg verwijderen wist haar spelers en instellingen. Haar wedstrijden blijven in Mijn wedstrijden staan.</div>
+    <button class="btn block" id="mt-done">Klaar</button>`);
+  $('#sheetBody').onclick = e => {
+    const b = e.target.closest('[data-t]'); if (b) return openEditTeam(b.dataset.t);
+    if (e.target.closest('#mt-done')) closeSheet();
+  };
+}
+function openEditTeam(id){
+  const t = teamById(id), cur = st.teamId || curTeamId();
+  openSheet(`<h3>Ploeg ${esc(t.short)}</h3>
+    <label class="f" for="et-short">Korte naam</label><input type="text" id="et-short" maxlength="20" value="${esc(t.short)}">
+    <label class="f" for="et-name">Ploegnaam (Ons team)</label><input type="text" id="et-name" maxlength="60" value="${esc(t.prefs.team || '')}">
+    <div class="row" style="margin-top:14px"><button class="btn danger grow" id="et-del">Verwijderen</button><button class="btn primary grow" id="et-ok">Opslaan</button></div>`);
+  $('#sheetBody').onclick = e => {
+    if (e.target.closest('#et-ok')){
+      const short = $('#et-short').value.trim(), name = $('#et-name').value.trim(), teams = loadTeams(), x = teams.find(y => y.id === id);
+      if (!short){ toast('Geef de ploeg een korte naam'); return; }
+      if (teams.some(y => y.id !== id && y.short.toLowerCase() === short.toLowerCase())){ toast('Die korte naam bestaat al'); return; }
+      x.short = short; if (name) x.prefs.team = name; saveTeams(teams);
+      if (id === cur && name && st.status !== 'finished') S().team = name;   // ploegnaam ook in de huidige wedstrijd
+      save(); renderSetup(); openManageTeams();
+    }
+    if (e.target.closest('#et-del')){
+      const teams = loadTeams();
+      if (teams.length < 2){ toast('Er moet minstens één ploeg blijven'); return; }
+      if (id === cur){ toast('Kies eerst een andere ploeg'); return; }
+      if (!confirm(`Ploeg ${t.short} verwijderen? Haar spelers en instellingen worden gewist; haar wedstrijden blijven in Mijn wedstrijden.`)) return;
+      saveTeams(teams.filter(y => y.id !== id)); openManageTeams();
+    }
+  };
+}
+$('#s-teamcard').addEventListener('click', openTeamSheet);
 /* ---------- export / import van spelers en instellingen ----------
    Een code "<CLUB>1:<base64 van JSON>" (bv. KWSCLAUWE1:…, KFCHEIST1:…) die je kopieert en op een ander toestel
    (of nieuw adres) plakt. Oude codes "KWSC1:…" en codes van een andere club worden ook gelezen. */
 const EXPORT_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly'];
-function exportCode(){
+function exportCode(allTeams){
   const s = S(), data = {v:1};
   EXPORT_KEYS.forEach(k => data[k] = s[k]);
+  if (allTeams) data.teams = loadTeams().map(t => ({short:t.short, prefs:t.id === st.teamId ? prefsOf(s) : t.prefs}));
   data.opponents = loadOpps().map(x => [x.name, x.color]);
   data.club = CLUB.id;
   return CLUB.id.toUpperCase() + '1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
@@ -1247,15 +1390,18 @@ function parseImport(code){
   }
   throw new Error('Geen geldige code');
 }
-$('#s-export').addEventListener('click', () => {
-  const code = exportCode(), n = squadList().length;
+$('#s-export').addEventListener('click', () => openExport(false));
+function openExport(allTeams){
+  const code = exportCode(allTeams), n = squadList().length, nt = loadTeams().length;
   openSheet(`<h3>${sym('share')} Exporteren</h3>
-    <div class="sub">${n} speler${n === 1 ? '' : 's'}, ploegnaam, speelwijze en eerdere tegenstanders. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.</div>
+    <div class="sub">${allTeams ? `Alle ${nt} ploegen` : `${n} speler${n === 1 ? '' : 's'}`}, ploegnaam, speelwijze en eerdere tegenstanders. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.</div>
+    ${nt > 1 ? `<label class="small" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="ex-all" ${allTeams ? 'checked' : ''} style="width:auto"> Alle ploegen (${nt})</label>` : ''}
     <textarea id="ex-code" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:110px;word-break:break-all">${esc(code)}</textarea>
     <div class="row" style="margin-top:12px">
       <button class="btn grow" id="ex-copy">${sym('copy')}Kopieer</button>
       <button class="btn primary grow" id="ex-share">${sym('share')}Delen</button>
     </div>`);
+  $('#sheetBody').onchange = e => { if (e.target.id === 'ex-all') openExport(e.target.checked); };
   $('#sheetBody').onclick = e => {
     if (e.target.closest('#ex-copy')){ const t = $('#ex-code'); t.select(); navigator.clipboard.writeText(code).then(() => toast('Code gekopieerd'), () => { document.execCommand('copy'); toast('Code gekopieerd'); }); }
     if (e.target.closest('#ex-share')){
@@ -1263,7 +1409,7 @@ $('#s-export').addEventListener('click', () => {
       else navigator.clipboard.writeText(code).then(() => toast('Code gekopieerd'));
     }
   };
-});
+}
 $('#s-import').addEventListener('click', () => {
   openSheet(`<h3>${sym('download')} Importeren</h3>
     <div class="sub">Plak hier de code die je op het andere toestel bij <b>Exporteren</b> kreeg. Je huidige spelers en instellingen worden vervangen.</div>
@@ -1286,7 +1432,18 @@ $('#s-import').addEventListener('click', () => {
       const n = Object.keys(d.players || {}).length;
       const other = d.club && clubKey(d.club) && clubKey(d.club) !== CLUB.id ? ` (code van ${CLUBS[clubKey(d.club)].name})` : '';
       if (!confirm(`${n} speler${n === 1 ? '' : 's'} en de instellingen importeren${other}? Je huidige spelers worden vervangen.`)) return;
-      EXPORT_KEYS.forEach(k => { if (d[k] !== undefined) S()[k] = d[k]; });
+      if (Array.isArray(d.teams) && d.teams.length){   // code met alle ploegen: toevoegen, of vervangen bij dezelfde korte naam
+        let teams = loadTeams();
+        // nieuw toestel: de automatisch gemaakte ploeg zonder spelers en zonder wedstrijden maakt plaats
+        if (teams.length === 1 && !Object.keys(teams[0].prefs.players || {}).length && !loadHist().length && !st.events.some(e => !e.sys)) teams = [];
+        d.teams.forEach(x => { if (!x || !x.short || typeof x.prefs !== 'object') return;
+          const same = teams.find(t => t.short.toLowerCase() === String(x.short).toLowerCase());
+          if (same) same.prefs = x.prefs; else if (teams.length < TEAMS_MAX) teams.push({id:'t' + uid(), short:String(x.short).slice(0, 20), prefs:x.prefs}); });
+        saveTeams(teams);
+        if (!teams.some(t => t.id === st.teamId)){ st.teamId = teams[0].id; localStorage.setItem(TEAM_KEY, st.teamId); }
+        const mine = teams.find(t => t.id === st.teamId);
+        if (mine && st.status === 'setup') PREF_KEYS.forEach(k => { if (mine.prefs[k] !== undefined) S()[k] = mine.prefs[k]; });
+      } else EXPORT_KEYS.forEach(k => { if (d[k] !== undefined) S()[k] = d[k]; });
       if (Array.isArray(d.opponents)){   // tegenstanders aanvullen, bestaande blijven staan
         const o = loadOpps(); d.opponents.forEach(([n, c], i) => { if (!o.some(x => oppKey(x.name) === oppKey(n))) mergeOpp(o, n, c, Date.now() - 1000 - i); }); saveOpps(o);
       }
@@ -2009,7 +2166,8 @@ function recordHistory(){
   if (VIEWER || st._history) return;
   if (st.status !== 'finished' && !st.events.some(e => !e.sys)) return;
   if (!st.histId) st.histId = uid() + uid();
-  const entry = {id:st.histId, live:st.live || st.lastLive || null, savedAt:Date.now(),
+  const tm = teamById(st.teamId);
+  const entry = {id:st.histId, live:st.live || st.lastLive || null, savedAt:Date.now(), teamId:st.teamId || null, teamShort:tm ? tm.short : '',
     match:{setup:JSON.parse(JSON.stringify(st.setup)), date:st.date, status:st.status, period:st.period, acc:st.runStart ? elapsed() : st.acc, events:st.events, absent:st.absent || []}};
   const h = loadHist().filter(x => x.id !== st.histId);
   h.push(entry); h.sort((a, b) => histTime(b) - histTime(a));
@@ -2053,9 +2211,15 @@ function liveLabel(e){
   if (liveState[e.live] === false) return ['', 'Niet meer live'];
   return ['', 'Live link…'];
 }
-let histFilter = 'all';
+let histFilter = 'all', histTeam = null;   // histTeam: null = de gekozen ploeg, 'all' = alle ploegen
 function renderHistory(){
-  const all = loadHist();
+  const teams = loadTeams(), multi = teams.length > 1, first = teams[0].id;
+  const tOf = e => e.teamId && teams.some(t => t.id === e.teamId) ? e.teamId : (e.teamId ? 'weg' : first);
+  const shortOf = e => { const t = teams.find(x => x.id === tOf(e)); return t ? t.short : (e.teamShort || ''); };
+  const pickTeam = histTeam || st.teamId || curTeamId();
+  $('#h-teams').hidden = !multi;
+  if (multi) $('#h-teams').innerHTML = [['all', 'Alle'], ...teams.map(t => [t.id, t.short])].map(([id, l]) => `<button class="chip ${pickTeam === id ? 'on' : ''}" data-ht="${id}">${esc(l)}</button>`).join('');
+  const all = loadHist().filter(e => !multi || pickTeam === 'all' || tOf(e) === pickTeam);
   $$('#h-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === histFilter));
   $('#h-count').textContent = `${all.length} wedstrijd${all.length === 1 ? '' : 'en'} op deze telefoon`;
   const list = all.filter(e => {
@@ -2066,7 +2230,7 @@ function renderHistory(){
   $('#h-list').innerHTML = list.length ? list.map(e => {
     const i = histInfo(e), [cls, txt] = liveLabel(e);
     const res = !i.finished ? ['Niet afgewerkt', 'd'] : i.us > i.them ? ['Gewonnen', 'w'] : i.us < i.them ? ['Verloren', 'l'] : ['Gelijk', 'd'];
-    return `<button class="hm" data-h="${e.id}"><div class="hm-t"><span>${esc(i.when)}</span><span class="hm-chip ${cls}">${esc(txt)}</span></div>
+    return `<button class="hm" data-h="${e.id}"><div class="hm-t"><span>${multi && shortOf(e) ? `<span class="hm-team">${esc(shortOf(e))}</span>` : ''}${esc(i.when)}</span><span class="hm-chip ${cls}">${esc(txt)}</span></div>
       <div class="hm-r"><div class="hm-teams"><div><i style="background:${i.hc}"></i>${esc(i.hn)}</div><div><i style="background:${i.ac}"></i>${esc(i.an)}</div></div>
       <div class="hm-sc">${i.sh}–${i.sa}<small class="${res[1]}">${res[0]}</small></div></div></button>`;
   }).join('') : `<div class="empty">${all.length ? 'Geen wedstrijden voor deze filter.' : 'Nog geen wedstrijden. Na "Einde match" verschijnt de wedstrijd hier.'}</div>`;
@@ -2076,6 +2240,7 @@ function renderHistory(){
 }
 $('#h-back').addEventListener('click', () => show(st.status === 'setup' ? 'setup' : 'live'));
 $('#h-filter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b){ histFilter = b.dataset.f; renderHistory(); } });
+$('#h-teams').addEventListener('click', e => { const b = e.target.closest('[data-ht]'); if (b){ histTeam = b.dataset.ht; renderHistory(); } });
 $('#h-list').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) openHistoryEntry(b.dataset.h); });
 $('#h-add').addEventListener('click', openHistoryAdd);
 

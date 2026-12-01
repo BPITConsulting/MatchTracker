@@ -27,7 +27,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |
 | [#14](https://github.com/BPITConsulting/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na 3 maanden, samen met kijkers en reacties: gebouwd (Azure Function, nu in droogloop); nog: echt wissen aanzetten, Zabbix zuiniger laten opvragen | techniek |
 | [#26](https://github.com/BPITConsulting/MatchTracker/issues/26) | **Tornooimodus**: meerdere korte wedstrijden na elkaar, één live link en een overzicht van de hele dag | coach |
-| [#27](https://github.com/BPITConsulting/MatchTracker/issues/27) | **Meerdere ploegen op één toestel** (bv. U9 en U11), elk met eigen spelers, speelwijze en *Mijn wedstrijden* | coach |
 
 ## Ideeën
 
@@ -46,6 +45,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#9](https://github.com/BPITConsulting/MatchTracker/issues/9) | **Huisstijl per club** via `?club=<id>` (zie README, *Andere clubs*) | v53 |
 | [#25](https://github.com/BPITConsulting/MatchTracker/issues/25) | **Uitslag delen als afbeelding** in de clubkleuren, via het deelmenu (gelijk welk kanaal), voor trainer en ouders | v109 |
 | [#24](https://github.com/BPITConsulting/MatchTracker/issues/24) | **Wie is er vandaag?** Afwezigen aanduiden bij de aftrap; ze staan nergens tijdens of na de wedstrijd, behalve bij *Laatkomer toevoegen* | v111 |
+| [#27](https://github.com/BPITConsulting/MatchTracker/issues/27) | **Meerdere ploegen op één toestel**: ploeg kiezen en beheren, eigen spelers en speelwijze, filter in *Mijn wedstrijden* | v112 |
 
 ## Een idee toevoegen
 
