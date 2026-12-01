@@ -15,6 +15,8 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#1](https://github.com/BPITConsulting/MatchTracker/issues/1) | **Speelminuten per speler**: berekend uit opstelling, wissels en klok; in verslag en PDF | coach |
 | [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
 | [#4](https://github.com/BPITConsulting/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze voornamen of enkel rugnummers in de live link, bewaartermijn | privacy |
+| [#24](https://github.com/BPITConsulting/MatchTracker/issues/24) | **Aanwezig vandaag?** Afwezige spelers aanduiden voor de wedstrijd; ze verdwijnen uit opstelling, bank en kiezers, en tellen apart in de speelminuten | coach |
+| [#25](https://github.com/BPITConsulting/MatchTracker/issues/25) | **Uitslag delen als afbeelding** in de clubkleuren (WhatsApp), voor trainer en ouders | ouders |
 
 ## Later
 
@@ -26,6 +28,8 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |
 | [#14](https://github.com/BPITConsulting/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na 3 maanden, samen met kijkers en reacties: gebouwd (Azure Function, nu in droogloop); nog: echt wissen aanzetten, Zabbix zuiniger laten opvragen | techniek |
+| [#26](https://github.com/BPITConsulting/MatchTracker/issues/26) | **Tornooimodus**: meerdere korte wedstrijden na elkaar, één live link en een overzicht van de hele dag | coach |
+| [#27](https://github.com/BPITConsulting/MatchTracker/issues/27) | **Meerdere ploegen op één toestel** (bv. U9 en U11), elk met eigen spelers, speelwijze en *Mijn wedstrijden* | coach |
 
 ## Ideeën
 
