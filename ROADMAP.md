@@ -12,9 +12,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 
 | # | Wat | Thema |
 |---|---|---|
-| [#1](https://github.com/BPITConsulting/MatchTracker/issues/1) | **Speelminuten per speler**: berekend uit opstelling, wissels en klok; in verslag en PDF | coach |
 | [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
-| [#4](https://github.com/BPITConsulting/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze voornamen of enkel rugnummers in de live link, bewaartermijn | privacy |
 
 ## Later
 
@@ -35,7 +33,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#8](https://github.com/BPITConsulting/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
 | [#10](https://github.com/BPITConsulting/MatchTracker/issues/10) | **Eigen naam** bij een bredere uitrol (matchtracker.be bestaat al) | club |
 | [#11](https://github.com/BPITConsulting/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
-| [#13](https://github.com/BPITConsulting/MatchTracker/issues/13) | **Proefperiode per club** (bv. 1 maand gratis): melding in de app en live delen afdwingen via de Firebase-regels; pas als er meer clubs bijkomen | club |
 | [#22](https://github.com/BPITConsulting/MatchTracker/issues/22) | **Acties ingeven met een spraakcommando** (bv. "goal nummer 7"): microfoonknop, eerst een proefpagina om langs het veld te testen; open vragen over privacy (opname naar Google/Apple), bereik en lawaai | coach |
 
 ## Gebouwd
@@ -43,6 +40,9 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Versie |
 |---|---|---|
 | [#9](https://github.com/BPITConsulting/MatchTracker/issues/9) | **Huisstijl per club** via `?club=<id>` (zie README, *Andere clubs*) | v53 |
+| [#13](https://github.com/BPITConsulting/MatchTracker/issues/13) | **Proefperiode per club**: meldingen, live delen en verslagen geblokkeerd na de vervaldatum, `onbeperkt` als uitzondering | v94 |
+| [#1](https://github.com/BPITConsulting/MatchTracker/issues/1) | **Speelminuten per speler** in verslag, PDF en tekst (per periode en totaal), enkel voor de trainer | v105 |
+| [#4](https://github.com/BPITConsulting/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze *Enkel rugnummers* in de live link (v106), bewaartermijn 3 maanden (wissen: #14) | v106 |
 | [#25](https://github.com/BPITConsulting/MatchTracker/issues/25) | **Uitslag delen als afbeelding** in de clubkleuren, via het deelmenu (gelijk welk kanaal), voor trainer en ouders | v109 |
 | [#24](https://github.com/BPITConsulting/MatchTracker/issues/24) | **Wie is er vandaag?** Afwezigen aanduiden bij de aftrap; ze staan nergens tijdens of na de wedstrijd, behalve bij *Laatkomer toevoegen* | v111 |
 | [#27](https://github.com/BPITConsulting/MatchTracker/issues/27) | **Meerdere ploegen op één toestel**: ploeg kiezen en beheren, eigen spelers en speelwijze, filter in *Mijn wedstrijden* | v112 |
