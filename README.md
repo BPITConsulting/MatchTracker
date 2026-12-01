@@ -93,6 +93,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `clubs.js` | De clubs (naam, logo, kleuren) voor de app en de handleiding. Hier voeg je een club toe (zie [Andere clubs](#andere-clubs)). |
 | `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub; `clubs/kfcheist/` is KFC Heist (logo en kleuren van kfcheist.be, met hun akkoord); `clubs/kskvlierzele/` is KSK Vlierzele (logo van kskvlierzele.be, kleur gemeten uit het logo); `clubs/neutraal/` is de grijze fictieve club 'Onze club' voor de schermafbeeldingen. |
 | `brand/` | Generiek logo van de Match Tracker: `logo.svg` (bron) en de afbeeldingen die daaruit gemaakt worden: iconen (512, 192, 180, 32 px, maskable) en `og.png` (1200 × 630, voorbeeld bij delen via WhatsApp). |
+| `google52d7d830d9411f84.html` | Verificatiebestand van Google Search Console. Niet verwijderen. |
 | `robots.txt` · `sitemap.xml` | Voor zoekmachines: wat gecrawld mag worden en welke pagina's in Google horen (zie [Zoekmachines](#zoekmachines-en-google-search-console)). |
 | `CNAME` | Eigen domein voor GitHub Pages: `matchtracker.bpitconsulting.be` (niet verwijderen). |
 | `.gitignore` | Sluit lokale instellingen (`.claude/`) uit. |
@@ -297,6 +298,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - `home.html` heeft gestructureerde gegevens (schema.org `WebApplication` met prijs).
 - **Search Console:** voeg het best een *domeineigendom* toe voor `matchtracker.bpitconsulting.be` en bevestig met het TXT-record bij de domeinbeheerder (geen wijziging in de repo nodig). Alternatief: *URL-voorvoegsel* met een HTML-tag; plak dan de `<meta name="google-site-verification" …>` in de `<head>` van `home.html`. Dien daarna `https://matchtracker.bpitconsulting.be/sitemap.xml` in bij *Sitemaps*.
 - Gekozen: *URL-voorvoegsel* `https://matchtracker.bpitconsulting.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root. **Niet verwijderen**, anders vervalt de verificatie.
+- Status (1/12/2026): eigendom geverifieerd en `sitemap.xml` ingediend in Search Console. `index.html` verschijnt daar onder *Uitgesloten door noindex*; dat is de bedoeling.
 - Pas je een infopagina aan, zet dan in `sitemap.xml` de `lastmod` van die pagina op de datum van vandaag.
 
 ### Screenshots vernieuwen
