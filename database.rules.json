@@ -5,6 +5,8 @@
       ".write": false
     },
     "matches": {
+      ".read": "auth != null && auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913'",
+      ".indexOn": ["srv"],
       "$id": {
         ".read": true,
         ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
