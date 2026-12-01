@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KWSC Lauwe – Match Tracker</title>
+<title>Match Tracker</title>
 <meta name="description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
 <meta name="robots" content="noindex">   <!-- de app en live links niet in Google; de homepagina (home.html) wel -->
 <meta property="og:title" content="Match Tracker – volg de wedstrijd live">
@@ -19,13 +19,14 @@
 <meta property="og:type" content="website">
 <script src="opslag.js"></script>
 <script>
-/* Homepagina: wie zonder clublink (?club=), live link (?volg=) of ?app naar het adres surft, de app nog nooit gebruikte
-   (geen wedstrijd, geen onthouden club) en ze niet vanaf het beginscherm opent, krijgt home.html te zien. Trainers, ouders en gepinde apps komen gewoon in de app. */
+/* Homepagina: zonder clublink (?club=), live link (?volg=) of onthouden club is er geen club om te openen: dan home.html.
+   Kwam iemand vanuit de app (vanaf het beginscherm, of via een link met ?app zoals "Open de app" in de video-uitleg),
+   dan toont de homepagina bovenaan de melding "Al een clublink?" (home.html?geenclub). Trainers met een onthouden club
+   en ouders met een live link komen gewoon in de app. Oude telefoons van vóór de clublinks onthouden KWSC Lauwe (opslag.js). */
 (function(){
-  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  // trainer: heeft al een wedstrijd op dit toestel of ooit een clublink geopend (onthouden club)
-  var used = false; try { used = !!(localStorage.getItem('mt.match.v2') || localStorage.getItem('mt.club')); } catch (e) {}
-  if (!/[?&](club|volg|app)(=|&|$)/.test(location.search) && !standalone && !used) location.replace('home.html');
+  var q = location.search, standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var club = ''; try { club = localStorage.getItem('mt.club') || ''; } catch (e) {}
+  if (!/[?&](club|volg)(=|&|$)/.test(q) && !club) location.replace('home.html' + (standalone || /[?&]app(=|&|$)/.test(q) ? '?geenclub' : ''));
 })();
 </script>
 <script src="clubs.js"></script>
@@ -519,7 +520,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 
   <!-- ================= INSTELLEN ================= -->
   <section id="v-setup" class="view">
-    <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1"><span id="s-clubname">KWSC Lauwe</span><b>Match Tracker</b></div>
+    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Match Tracker"><div style="flex:1"><span id="s-clubname">Onze club</span><b>Match Tracker</b></div>
       <div class="row" style="gap:8px;flex:none">
         <button class="iconbtn themebtn" id="s-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button>
         <button class="iconbtn" id="s-histbtn" aria-label="Mijn wedstrijden" title="Mijn wedstrijden"><svg class="ico" aria-hidden="true"><use href="#s-lineup"/></svg></button>
@@ -536,7 +537,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     <div class="card">
       <h2>Wedstrijd</h2>
       <label class="f">Ons team</label>
-      <input type="text" id="s-team" placeholder="KWSC Lauwe" autocomplete="off">
+      <input type="text" id="s-team" placeholder="Naam van je ploeg" autocomplete="off">
       <label class="f">Tegenstander</label>
       <div class="opp-wrap">
         <input type="text" id="s-opponent" placeholder="bv. SV Wevelgem" autocomplete="off" autocapitalize="words">
@@ -651,7 +652,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
-    <div class="brand"><img class="club-logo" src="logo.png" alt="KWSC Lauwe"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
+    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Match Tracker"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
       <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
@@ -660,7 +661,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     </div>
     <div class="board" id="w-board">
       <!-- animatie bij een doelpunt van onze ploeg (variant 6 uit mockups/goal-animaties.html) -->
-      <div class="goalfx" id="w-goalfx" aria-live="polite"><img class="club-logo" src="logo.png" alt=""><div class="big">GOAL!</div><div class="small" id="w-gfx-who"></div><div class="sc" id="w-gfx-sc"></div></div>
+      <div class="goalfx" id="w-goalfx" aria-live="polite"><img class="club-logo" src="brand/icon-192.png" alt=""><div class="big">GOAL!</div><div class="small" id="w-gfx-who"></div><div class="sc" id="w-gfx-sc"></div></div>
       <div class="score">
         <div class="tname" id="w-home"></div>
         <div class="goals"><b id="w-hs">0</b><span>–</span><b id="w-as">0</b></div>
@@ -737,7 +738,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 <script>
 'use strict';
 /* =====================================================================
-   KWSC Lauwe Match Tracker – mobiele web-app in één bestand.
+   Match Tracker – mobiele web-app in één bestand.
    Alles wordt in localStorage bewaard: herladen of telefoon vergrendelen
    verliest niets.
    ===================================================================== */
@@ -746,7 +747,8 @@ const KEY = 'mt.match.v2', PREF = 'mt.prefs.v2';
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
    een ouder die een live link opent, krijgt de huisstijl van de club van die wedstrijd (zonder iets te onthouden).
-   Nieuwe club: zie clubs.js. Zonder ?club= (en zonder onthouden club) wordt het DEFAULT_CLUB. */
+   Nieuwe club: zie clubs.js. Zonder ?club= (en zonder onthouden club) gaat index.html naar de homepagina;
+   waar toch een club nodig is (bv. een live link zonder club), wordt het DEFAULT_CLUB. */
 // CLUBS, CLUB_ALIASES, DEFAULT_CLUB, CLUB_KEY, clubKey() en clubId(): zie clubs.js
 // clubcode in de link: hoofdletters maken niet uit (?club=KFCHeist = ?club=kfcheist), oude codes worden omgezet
 const urlClub = clubKey(new URLSearchParams(location.search).get('club')) || null;
@@ -2869,7 +2871,7 @@ function openLiveSheet(){
    per ploeg de spelers met bolletjes voor goals en assists, daaronder het verloop per minuut. */
 function goalsCompactHtml(withChrono = true, chronoFirst = false){
   const split = l => { const m = String(l).match(/^#(\d+)\s*(.*)$/); return m ? [m[1], m[2]] : ['', l]; };
-  const teams = ['us', 'them'].map(s => {   // KWSC Lauwe altijd eerst, ook bij een uitwedstrijd
+  const teams = ['us', 'them'].map(s => {   // onze ploeg altijd eerst, ook bij een uitwedstrijd
     const rows = scorerTable(s);
     return `<div class="gs-team"><i style="background:${sideColor(s)}"></i>${esc(sideName(s))}</div>` + (rows.length
       ? rows.map(r => { const [n, name] = split(r.label);

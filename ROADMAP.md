@@ -21,7 +21,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Thema |
 |---|---|---|
 | [#3](https://github.com/BPITConsulting/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
-| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van KWSC Lauwe | ouders |
+| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van een club | ouders |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |

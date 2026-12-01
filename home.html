@@ -72,6 +72,14 @@
   .live .cap a{color:#fff}
 
   .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+  .clubnote{position:relative;margin:24px 0 0;background:var(--navy2);border:1px solid var(--blue);border-radius:18px;padding:18px 48px 18px 20px}
+  .clubnote[hidden]{display:none}
+  .clubnote b{display:block;font-size:18px;margin-bottom:4px}
+  .clubnote p{margin:0 0 12px;color:#d8e4f3;max-width:760px}
+  .clubnote code{background:var(--navy);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--soft);word-break:break-all}
+  .clubnote .row{display:flex;gap:8px;flex-wrap:wrap}
+  .clubnote .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--soft);font-size:18px;cursor:pointer}
+  .clubnote .x:hover{background:rgba(255,255,255,.06);color:#fff}
   .card{background:var(--navy2);border:1px solid var(--steel);border-radius:18px;overflow:hidden}
   .card img{width:100%;height:190px;object-fit:cover;object-position:top}
   .card div{padding:16px 18px} .card b{display:block;font-size:17px;margin-bottom:2px} .card span{color:var(--soft);font-size:15px}
@@ -121,6 +129,14 @@
 </div></header>
 
 <main class="wrap">
+  <div class="clubnote" id="clubnote" hidden>
+    <button class="x" type="button" aria-label="Sluiten">✕</button>
+    <b>Al een clublink?</b>
+    <p>Trainers openen de Match Tracker via de link van hun club, bv. <code>…/?club=jouwclub</code>. Vraag hem aan je jeugdverantwoordelijke of open hem opnieuw vanuit WhatsApp of mail; daarna onthoudt deze telefoon je club.</p>
+    <div class="row"><a class="btn s sm" href="aanmelden.html">Club aanmelden</a><a class="btn s sm" href="index.html?volg=demo&amp;club=matchtracker">Live voorbeeld</a></div>
+  </div>
+  <script>/* enkel wie zonder club vanuit de app kwam (index.html → home.html?geenclub) ziet de melding */
+  (function(){ if (!/[?&]geenclub(=|&|$)/.test(location.search)) return; var n = document.getElementById('clubnote'); n.hidden = false; n.querySelector('.x').onclick = function(){ n.hidden = true; }; })();</script>
   <div class="hero">
     <div class="txt">
       <div class="eyebrow"><span class="dot"></span>Live, nu</div>

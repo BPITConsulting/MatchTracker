@@ -1,4 +1,4 @@
-# KWSC Lauwe – Match Tracker
+# Match Tracker
 
 Een mobiele web-app om een jeugdvoetbalwedstrijd bij te houden vanaf de zijlijn: klok, score, acties per ploeg, opstelling en wissels, een PDF-verslag achteraf en een live link waarmee de ouders kunnen meekijken. Ontstaan bij KWSC Lauwe, nu bruikbaar voor elke club met een eigen link in de clubkleuren.
 
@@ -75,6 +75,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/aanmelden-v3.html` | Mockup van de aanmeldpagina met 1 maand gratis proberen, alle functies (12) en één prijs per seizoen (€ 99; na de proef geen live delen en geen verslagen meer; zie roadmap #13). |
 | `mockups/proef.html` | Mockup van de meldingen voor de trainer tijdens en na de proefperiode, het geblokkeerde verslag en live delen, en de herinnering bij een seizoen (roadmap #13). |
 | `mockups/melden.html` | Mockup van *Idee of probleem melden*: optie in het vraagteken-menu, het venster (A: GitHub of e-mail, B: formulier in de app via de Azure Function) en de formulieren voor issues op GitHub. |
+| `mockups/zonder-clublink.html` | Mockup van wat iemand zonder clublink ziet: de homepagina met de melding *Al een clublink?*, een generiek icoon op het beginscherm en Match Tracker in plaats van KWSC Lauwe als standaard. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
 | `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt, in de algemene Match Tracker-stijl: architectuur (met kijkerssignaal en emoji-reacties via `/reactions`), gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
@@ -107,7 +108,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 **Instellen**
 - Datum en aanvangsuur (standaard vandaag en het volgende volle of halve uur, zolang je ze niet zelf aanpast).
-- Ons team (standaard *KWSC Lauwe*), tegenstander, kleur tegenstander (10 vaste kleuren of een eigen kleur), thuis of uit.
+- Ons team (standaard de naam van de club), tegenstander, kleur tegenstander (10 vaste kleuren of een eigen kleur), thuis of uit.
 - Eerdere tegenstanders: de app onthoudt elke tegenstander met zijn kleur (bij *Naar de wedstrijd* en bij het einde van een wedstrijd) en toont suggesties tijdens het typen; aantikken vult naam en kleur in. De lijst wordt de eerste keer aangevuld uit *Mijn wedstrijden*.
 - Speelwijze: aantal periodes, minuten per periode, aantal spelers op het veld (incl. keeper), klok toont gespeelde of resterende tijd.
 - Spelers: raster van rugnummers waar je een naam aan koppelt; het aantal rugnummers in de selectie is instelbaar. Spelers worden onthouden voor volgende wedstrijden.
@@ -282,14 +283,14 @@ In al die gevallen opent gewoon de app. De homepagina gebruikt de blauwe voorbee
 
 ### Andere clubs
 
-Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de link (en zonder onthouden club) wordt het de standaardclub `DEFAULT_CLUB` in `clubs.js`, nu KWSC Lauwe (`kwsclauwe`). Alle links die de app zelf maakt (live link, handleiding, beginscherm) bevatten altijd de clubcode, zodat ze juist blijven als de standaardclub ooit wijzigt.
+Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de link en zonder onthouden club gaat de app naar de homepagina; kwam je vanuit de app (beginscherm of `?app`), dan staat daar bovenaan *Al een clublink?* (`home.html?geenclub`, zie `mockups/zonder-clublink.html`). Waar toch een club nodig is (bv. de handleiding zonder `?club=`), wordt het `DEFAULT_CLUB` in `clubs.js`: de generieke `matchtracker` (tot v107 KWSC Lauwe). Telefoons van vóór de clublinks, met gegevens maar zonder onthouden club, onthouden eenmalig KWSC Lauwe (`opslag.js`, `mt.clubCheck`). Het oude `manifest.webmanifest` en `logo.png` in de hoofdmap blijven KWSC Lauwe: oude beginscherm-iconen van KWSC verwijzen ernaar. Alle links die de app zelf maakt (live link, handleiding, beginscherm) bevatten altijd de clubcode, zodat ze juist blijven als de standaardclub ooit wijzigt.
 
 - Link voor de trainer: `https://matchtracker.bpitconsulting.be/?club=<id>` (bv. [`?club=voorbeeld`](https://matchtracker.bpitconsulting.be/?club=voorbeeld), een fictieve testclub). De telefoon onthoudt de club, ook op het beginscherm.
 - Naam, logo en hoofdkleur veranderen overal: schermen, live link, GOAL-animatie, PDF-verslag en het icoon op het beginscherm. Onderaan het instellingenscherm staat de club naast het versienummer.
 - De live link bevat de club (`&club=<id>`) en de club zit ook in de wedstrijdgegevens: ouders zien dus altijd de juiste huisstijl. Een ouder die een link van een andere club opent, houdt zijn eigen instelling.
 - KWSC Lauwe: `?club=KWSCLauwe`. De oude code `kwsc` werkt nog: `CLUB_ALIASES` in `clubs.js` zet ze om, ook op telefoons die ze nog onthouden en in oudere live wedstrijden.
 - De voorbeeld- en testclubs (`neutraal`, `matchtracker`, `voorbeeld`) kunnen niet live delen: de app toont dan een melding met *Club aanmelden* en het live voorbeeld, en de Firebase-regels weigeren het ook.
-- Clubs nu: KWSC Lauwe (`?club=KWSCLauwe`, standaard), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), KSK Vlierzele (`?club=KSKVlierzele`), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
+- Clubs nu: KWSC Lauwe (`?club=KWSCLauwe`), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), KSK Vlierzele (`?club=KSKVlierzele`), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
 - Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
 - Het clublogo staat in de app en op het beginscherm. De **handleiding** volgt ook de club: logo, kleur en de clubnaam in de tekst (de app geeft de club mee, en de handleiding kent ook de club die de telefoon onthoudt). Een nieuwe club vraagt daar geen extra werk. Voor *Wat is er nieuw* maak je de uitsnedes van de nieuwe club met `node tools/nieuw-shots.mjs --clubs <id>`.
 - Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo en de nachtblauwe stijl (`brand/`).
