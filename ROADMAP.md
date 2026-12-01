@@ -25,6 +25,7 @@ De horizon is een [mijlpaal](https://github.com/bertpinoy/MatchTracker/milestone
 | [#6](https://github.com/bertpinoy/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/bertpinoy/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
 | [#12](https://github.com/bertpinoy/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |
+| [#14](https://github.com/bertpinoy/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na een bewaartermijn (bv. 12 maanden), samen met kijkers en reacties; Zabbix zuiniger laten opvragen | techniek |
 
 ## Ideeën
 
