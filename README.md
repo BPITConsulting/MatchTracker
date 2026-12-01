@@ -296,6 +296,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - `robots.txt` sluit `mockups/`, `tools/` en `docs/architectuur.html` uit en verwijst naar de sitemap.
 - `home.html` heeft gestructureerde gegevens (schema.org `WebApplication` met prijs).
 - **Search Console:** voeg het best een *domeineigendom* toe voor `matchtracker.bpitconsulting.be` en bevestig met het TXT-record bij de domeinbeheerder (geen wijziging in de repo nodig). Alternatief: *URL-voorvoegsel* met een HTML-tag; plak dan de `<meta name="google-site-verification" …>` in de `<head>` van `home.html`. Dien daarna `https://matchtracker.bpitconsulting.be/sitemap.xml` in bij *Sitemaps*.
+- Gekozen: *URL-voorvoegsel* `https://matchtracker.bpitconsulting.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root. **Niet verwijderen**, anders vervalt de verificatie.
 - Pas je een infopagina aan, zet dan in `sitemap.xml` de `lastmod` van die pagina op de datum van vandaag.
 
 ### Screenshots vernieuwen
