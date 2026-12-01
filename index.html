@@ -797,7 +797,18 @@ const ico = k => `<svg class="ico" aria-hidden="true"><use href="#i-${k}"/></svg
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 /* standaard aanvangsuur: het volgende volle of halve uur (10:12 → 10:30, 10:30 → 11:00) */
 const nextHalfHour = () => { const d = new Date(); let m = d.getHours() * 60 + d.getMinutes(); m = (Math.floor(m / 30) + 1) * 30 % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
-const uid = () => Math.random().toString(36).slice(2, 9);
+const uid = () => Math.random().toString(36).slice(2, 9);   // korte ID binnen één wedstrijd (acties, opstellingen)
+/* Veilige willekeurige code van vaste lengte uit cijfers en letters (crypto, geen Math.random): voor live wedstrijden en kijkers.
+   18 tekens ≈ 107 bits: niet te raden en praktisch nooit dubbel. Enkel tekens die in Firebase-sleutels en links mogen. */
+const RID_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+function rid(n){
+  let out = '';
+  while (out.length < n){
+    const b = crypto.getRandomValues(new Uint8Array(n * 2));
+    for (const x of b) if (x < 248 && out.length < n) out += RID_CHARS[x % 62];   // 248 = 4 × 62: geen voorkeur voor bepaalde tekens
+  }
+  return out;
+}
 
 
 /* Acties. score: 1 = punt voor dit team, -1 = punt voor de tegenstander (eigen doelpunt). */
@@ -2410,7 +2421,20 @@ function rememberLive(id){
   const list = loadPublished();
   if (!list.some(x => x.id === id)){ list.push({id, created:Date.now()}); localStorage.setItem(PUB_KEY, JSON.stringify(list)); }
 }
-function newLiveId(){ const id = uid() + uid(); rememberLive(id); return id; }
+/* Nieuwe live-code: 18 veilige tekens, en eerst nagaan dat ze nog niet bestaat (bestaat ze toch, dan een nieuwe).
+   Lukt die controle niet (geen internet), dan gebruiken we de code gewoon: de regels laten een bestaande wedstrijd
+   van iemand anders nooit overschrijven. */
+async function newLiveId(){
+  let id = rid(18);
+  for (let i = 0; i < 3; i++){
+    try {
+      const r = await fetch(`${LIVE.dbUrl}/matches/${id}.json?shallow=true`);
+      if (!r.ok || (await r.json()) === null) break;   // vrij (of niet na te gaan)
+      id = rid(18);                                     // bestaat al: nieuwe code
+    } catch { break; }
+  }
+  rememberLive(id); return id;
+}
 
 /* ---------- licentie: proefperiode of seizoen per club (roadmap #13) ----------
    Bron: /clubs/<id> in Firebase: {tot: <ms>, proef: true} of {onbeperkt: true}; alleen de beheerder schrijft (console).
@@ -2507,7 +2531,7 @@ async function pollViewers(){            // coach
   } catch {}
 }
 setInterval(pollViewers, 30000);
-function myViewId(){ let v = localStorage.getItem('kwsc.viewerId'); if (!v){ v = uid() + uid(); localStorage.setItem('kwsc.viewerId', v); } return v; }
+function myViewId(){ let v = localStorage.getItem('kwsc.viewerId'); if (!v){ v = rid(20); localStorage.setItem('kwsc.viewerId', v); } return v; }   // bestaande kijkers houden hun code
 const viewerUrl = () => `${LIVE.dbUrl}/viewers/${encodeURIComponent(VOLG)}/${myViewId()}.json`;
 async function viewerBeat(){             // ouder
   if (!VIEWER || !liveReady() || document.visibilityState !== 'visible') return;
@@ -2551,7 +2575,7 @@ function openLiveSheet(){
       Wie de link heeft, ziet de namen van de spelers die je bij acties kiest.</div>
       <button class="btn primary big block" id="lv-start">${sym('live')}Start live delen</button>`);
     $('#sheetBody').onclick = e => {
-      if (e.target.closest('#lv-start')){ st.live = st.lastLive = newLiveId(); setPub('busy'); save(); openLiveSheet(); renderLive(); }
+      if (e.target.closest('#lv-start')){ const b = e.target.closest('#lv-start'); b.disabled = true; newLiveId().then(id => { st.live = st.lastLive = id; setPub('busy'); save(); openLiveSheet(); renderLive(); }); }
     };
     return;
   }
@@ -2574,7 +2598,7 @@ function openLiveSheet(){
     }
     if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast('Link gekopieerd'), () => toast('Kopiëren mislukt'));
     if (e.target.closest('#lv-new') && confirm('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.')){
-      st.live = st.lastLive = newLiveId(); setPub('busy'); save(); openLiveSheet(); return;
+      newLiveId().then(id => { st.live = st.lastLive = id; setPub('busy'); save(); openLiveSheet(); }); return;
     }
     if (e.target.closest('#lv-stop') && confirm('Live delen stoppen? Ouders zien dan geen nieuwe acties meer.')){
       closeSheet(); endLive().then(renderLive); renderLive();
