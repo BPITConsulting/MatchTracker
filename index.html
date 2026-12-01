@@ -17,13 +17,14 @@
 <meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
+<script src="opslag.js"></script>
 <script>
 /* Homepagina: wie zonder clublink (?club=), live link (?volg=) of ?app naar het adres surft, de app nog nooit gebruikte
    (geen wedstrijd, geen onthouden club) en ze niet vanaf het beginscherm opent, krijgt home.html te zien. Trainers, ouders en gepinde apps komen gewoon in de app. */
 (function(){
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   // trainer: heeft al een wedstrijd op dit toestel of ooit een clublink geopend (onthouden club)
-  var used = false; try { used = !!(localStorage.getItem('kwsc.match.v2') || localStorage.getItem('kwsc.club')); } catch (e) {}
+  var used = false; try { used = !!(localStorage.getItem('mt.match.v2') || localStorage.getItem('mt.club')); } catch (e) {}
   if (!/[?&](club|volg|app)(=|&|$)/.test(location.search) && !standalone && !used) location.replace('home.html');
 })();
 </script>
@@ -32,7 +33,7 @@
 <script src="nieuw.js"></script>
 <script>
 /* Licht of donker thema (standaard donker), per toestel onthouden; de ingebedde demo op de homepagina blijft donker. */
-try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.dataset.theme = 'light'; } catch (e) {}
+try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.dataset.theme = 'light'; } catch (e) {}
 </script>
 <script>
 /* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
@@ -740,7 +741,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
    Alles wordt in localStorage bewaard: herladen of telefoon vergrendelen
    verliest niets.
    ===================================================================== */
-const KEY = 'kwsc.match.v2', PREF = 'kwsc.prefs.v2';
+const KEY = 'mt.match.v2', PREF = 'mt.prefs.v2';
 // APP_VERSION staat in versie.js (samen met CACHE in sw.js verhogen); onderaan het instellingenscherm en elke pagina
 /* ---------- huisstijl per club ----------
    Eén app voor meerdere ploegen: de link ?club=<id> kiest naam, logo en kleur. De trainer-telefoon onthoudt de club;
@@ -761,7 +762,7 @@ function useClub(id){
 }
 /* Licht/donker: in licht krijgt tekst in de clubkleur de donkere variant (pdfDark), want geel op wit leest niet.
    Vlakken en knoppen houden de echte clubkleur. Het icoon toont waar je naartoe gaat: zon = naar licht, maan = naar donker. */
-const THEME_KEY = 'kwsc.theme';
+const THEME_KEY = 'mt.theme';
 const isLight = () => document.documentElement.dataset.theme === 'light';
 function applyTheme(){
   const light = isLight();
@@ -881,7 +882,7 @@ const RX = [...RX_BASE, ...RX_EXTRA];
 const RX_EMO = Object.fromEntries(RX);
 const RX_TYPES = ['goal', 'pen_goal', 'save', 'highlight'];
 const canReact = e => !!e && !e.sys && e.team === 'us' && RX_TYPES.includes(e.type);
-const RXMINE_KEY = 'kwsc.rx';
+const RXMINE_KEY = 'mt.rx';
 const loadRxMine = () => { try { return JSON.parse(localStorage.getItem(RXMINE_KEY)) || {}; } catch { return {}; } };
 const myRx = () => (VIEWER && loadRxMine()[VOLG]) || {};
 function rxCounts(id){
@@ -914,7 +915,7 @@ async function setRx(id, code){   // ouder: kiezen, vervangen of (zelfde nog een
   const all = loadRxMine(), m = all[VOLG] = all[VOLG] || {};
   if (m[id] === code) delete m[id]; else { m[id] = code; rxPop = id + code; }
   localStorage.setItem(RXMINE_KEY, JSON.stringify(all));
-  localStorage.setItem('kwsc.rxHint', '1');
+  localStorage.setItem('mt.rxHint', '1');
   if (navigator.vibrate) try { navigator.vibrate(15); } catch {}
   renderWatch(); rxPop = null;
   if (DEMO || !liveReady()) return;
@@ -965,7 +966,7 @@ if (VIEWER){   // lang drukken (± 0,45 s) op een actie met data-rx; tik op een 
   window.addEventListener('scroll', cancel, {passive:true});
   w.addEventListener('contextmenu', e => { if (e.target.closest('[data-rx]')) e.preventDefault(); });
   w.addEventListener('click', e => { const b = e.target.closest('.rx [data-rxe]'); if (b) setRx(b.dataset.rxe, b.dataset.rxc); });
-  $('#w-rxhint-x').addEventListener('click', () => { localStorage.setItem('kwsc.rxHint', '1'); $('#w-rxhint').hidden = true; });
+  $('#w-rxhint-x').addEventListener('click', () => { localStorage.setItem('mt.rxHint', '1'); $('#w-rxhint').hidden = true; });
 }
 async function pollReactions(){   // trainer
   if (VIEWER || !st.live || !liveReady()) return;
@@ -1129,7 +1130,7 @@ $('#s-oppColor').addEventListener('input', e => {
 $('#s-oppColor').addEventListener('change', e => { if (e.target.id === 's-oppCustom') renderSetup(); });
 
 /* ---------- eerdere tegenstanders: onthouden met hun kleur, suggesties tijdens het typen ---------- */
-const OPP_KEY = 'kwsc.opponents', OPP_MAX = 80;
+const OPP_KEY = 'mt.opponents', OPP_MAX = 80;
 const oppKey = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 function loadOpps(){
   try { const o = JSON.parse(localStorage.getItem(OPP_KEY)); if (Array.isArray(o)) return o; } catch {}
@@ -1933,7 +1934,7 @@ async function newMatchFlow(){
    - een oude wedstrijd bekijken = tijdelijk 'st' vervangen (alleen-lezen, niets wordt bewaard)
    - live wedstrijden van dit toestel kunnen uit Firebase verwijderd worden
    ===================================================================== */
-const HIST_KEY = 'kwsc.history', HIST_MAX = 30;
+const HIST_KEY = 'mt.history', HIST_MAX = 30;
 const loadHist = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch { return []; } };
 const saveHist = h => localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, HIST_MAX)));
 const histTime = e => new Date(`${e.match.date || '2000-01-01'}T${e.match.setup.kickoff || '00:00'}`).getTime() || e.savedAt;
@@ -2553,7 +2554,7 @@ const LIVE = {
   token: 'https://securetoken.googleapis.com/v1/token?key=',
 };
 const liveReady = () => !!(LIVE.apiKey && LIVE.dbUrl);
-const AUTH_KEY = 'kwsc.auth';
+const AUTH_KEY = 'mt.auth';
 /* Eén token-aanvraag tegelijk: twee gelijktijdige aanmeldingen gaven twee verschillende
    anonieme accounts, waarna de bewaarde account de wedstrijd niet meer mocht bijwerken. */
 let tokenP = null;
@@ -2657,7 +2658,7 @@ setInterval(clockBeat, 20000);
 /* ---------- live wedstrijden van dit toestel ----------
    De telefoon onthoudt welke live wedstrijden hij aanmaakte. Er wordt niets automatisch gewist:
    verwijderen gebeurt met de hand via Mijn wedstrijden → "Live wedstrijd verwijderen". */
-const PUB_KEY = 'kwsc.published';
+const PUB_KEY = 'mt.published';
 const loadPublished = () => { try { return JSON.parse(localStorage.getItem(PUB_KEY)) || []; } catch { return []; } };
 function rememberLive(id){
   const list = loadPublished();
@@ -2680,12 +2681,12 @@ async function newLiveId(){
 
 /* ---------- licentie: proefperiode of seizoen per club (roadmap #13) ----------
    Bron: /clubs/<id> in Firebase: {tot: <ms>, proef: true} of {onbeperkt: true}; alleen de beheerder schrijft (console).
-   De app haalt de status op als er internet is en bewaart ze (kwsc.lic), zodat de blokkering ook offline werkt.
-   Klok terugzetten helpt niet: we rekenen met de laatste tijd die dit toestel al zag (kwsc.timeSeen).
+   De app haalt de status op als er internet is en bewaart ze (mt.lic), zodat de blokkering ook offline werkt.
+   Klok terugzetten helpt niet: we rekenen met de laatste tijd die dit toestel al zag (mt.timeSeen).
    Na de vervaldatum: geen wedstrijd starten (een lopende wedstrijd mag uit), geen live delen en geen verslag/PDF. De regels weigeren live delen ook.
    Nooit opgehaald (nieuw toestel zonder internet): alles toegelaten. Club niet gevonden in Firebase: verlopen.
    Voorbeeldclubs: voorbeeld = altijd verlopen (of ?proef=N dagen om te testen); neutraal en matchtracker = onbeperkt. */
-const LIC_KEY = 'kwsc.lic', SEEN_KEY = 'kwsc.timeSeen', DAY = 864e5, LIC_MAIL = 'hello@bpitconsulting.be';
+const LIC_KEY = 'mt.lic', SEEN_KEY = 'mt.timeSeen', DAY = 864e5, LIC_MAIL = 'hello@bpitconsulting.be';
 function safeNow(){
   let seen = 0; try { seen = +localStorage.getItem(SEEN_KEY) || 0; } catch {}
   const n = Math.max(Date.now(), seen, srvKnown ? Date.now() + srvOffset : 0);
@@ -2739,7 +2740,7 @@ function renderLic(where){
   box.innerHTML = html;
   // de laatste dagen: één keer per dag ook als melding onderaan
   if (L.state === 'active' && L.days <= 5){
-    const k = 'kwsc.licToast', today = new Date().toDateString();
+    const k = 'mt.licToast', today = new Date().toDateString();
     try { if (localStorage.getItem(k) !== today){ localStorage.setItem(k, today); setTimeout(() => toast(`${L.proef ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`), 600); } } catch {}
   }
 }
@@ -2773,7 +2774,7 @@ async function pollViewers(){            // coach
   } catch {}
 }
 setInterval(pollViewers, 30000);
-function myViewId(){ let v = localStorage.getItem('kwsc.viewerId'); if (!v){ v = rid(20); localStorage.setItem('kwsc.viewerId', v); } return v; }   // bestaande kijkers houden hun code
+function myViewId(){ let v = localStorage.getItem('mt.viewerId'); if (!v){ v = rid(20); localStorage.setItem('mt.viewerId', v); } return v; }   // bestaande kijkers houden hun code
 const viewerUrl = () => `${LIVE.dbUrl}/viewers/${encodeURIComponent(VOLG)}/${myViewId()}.json`;
 async function viewerBeat(){             // ouder
   if (!VIEWER || !liveReady() || document.visibilityState !== 'visible') return;
@@ -2919,7 +2920,7 @@ function renderWatch(){
   $('#w-upd').innerHTML = wUpdText();
   $('#w-scorers').innerHTML = goalsCompactHtml(true, true);
   relift();
-  $('#w-rxhint').hidden = !(st.events.some(canReact) && !localStorage.getItem('kwsc.rxHint') && !new URLSearchParams(location.search).has('embed'));
+  $('#w-rxhint').hidden = !(st.events.some(canReact) && !localStorage.getItem('mt.rxHint') && !new URLSearchParams(location.search).has('embed'));
   // na het einde van de wedstrijd is "Op het veld" niet meer relevant voor de ouders
   $('#w-field').style.display = st.status === 'finished' ? 'none' : '';
   if (st.status !== 'finished') renderField($('#w-field'), false);

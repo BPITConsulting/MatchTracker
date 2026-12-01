@@ -13,12 +13,13 @@
 <link rel="canonical" href="https://matchtracker.bpitconsulting.be/nieuw.html?club=matchtracker">
 <link rel="icon" href="brand/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<script src="opslag.js"></script>
 <script src="clubs.js"></script>
 <script src="nieuw.js"></script>
 <script src="versie.js"></script>
 <script>
 /* zelfde licht/donker thema als de app (zon/maan-knop), meteen bij het laden */
-try { if (localStorage.getItem('kwsc.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+try { if (localStorage.getItem('mt.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
 </script>
 <style>
   :root{--bg:#0a0a0a;--card:#161616;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400;--on-accent:#111;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}

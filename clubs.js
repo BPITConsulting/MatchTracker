@@ -20,7 +20,7 @@ var CLUB_ALIASES = { kwsc: 'kwsclauwe' };
 // achterdeur zijn als er later een proefperiode of betaling per club komt. Pas je deze lijst aan, pas dan ook de regels aan.
 var NO_LIVE_CLUBS = ['neutraal', 'matchtracker', 'voorbeeld'];
 // Standaardclub: zonder ?club= in de link en zonder onthouden club
-var DEFAULT_CLUB = 'kwsclauwe', CLUB_KEY = 'kwsc.club';
+var DEFAULT_CLUB = 'kwsclauwe', CLUB_KEY = 'mt.club';
 /* Clubcode opzoeken: hoofdletters maken niet uit (?club=KWSCLauwe), oude codes worden omgezet. Onbekend: ''. */
 function clubKey(id){
   id = String(id || '').toLowerCase();

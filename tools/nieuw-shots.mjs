@@ -29,7 +29,7 @@ const BROWSERS = [
 const exe = BROWSERS.find(existsSync);
 if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 
-const profile = mkdtempSync(join(tmpdir(), 'kwsc-nieuw-'));
+const profile = mkdtempSync(join(tmpdir(), 'mt-nieuw-'));
 const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -84,7 +84,7 @@ async function club(id, light){
   OUT = light ? join(ROOT, 'docs', 'nieuw', id, 'licht') : join(ROOT, 'docs', 'nieuw', id); mkdirSync(OUT, { recursive: true });
   // ---- trainer ----
   await go(`${BASE}/index.html`);
-  await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('kwsc.theme', 'light');" : ''}`);
+  await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
   await go(`${BASE}/index.html?club=${id}`);
   await evaluate(`window.confirm = () => true;
     Object.assign(st.setup, {team: CLUB.team + ' U10', opponent: ${JSON.stringify(OPP)}, oppColor: ${JSON.stringify(OPPCOLOR)}, weAreHome: true, periods: 4, periodMin: 15, fieldSize: 8, squadSize: 12,
@@ -92,7 +92,7 @@ async function club(id, light){
     save(); render(); window.scrollTo(0, 0);`);
   await crop('N-thema-knop.png', ['#v-setup .brand']);
   await crop('N-datum.png', ['#s-date', '#s-kickoff'], { pad: 12 });
-  await evaluate(`localStorage.setItem('kwsc.opponents', JSON.stringify([{name: ${JSON.stringify(OPP)}, color: ${JSON.stringify(OPPCOLOR)}, used: 3}, {name: 'SK Westrand', color: '#1e63d6', used: 2}, {name: 'VV Zuidhoek', color: '#2e9e4f', used: 1}]));
+  await evaluate(`localStorage.setItem('mt.opponents', JSON.stringify([{name: ${JSON.stringify(OPP)}, color: ${JSON.stringify(OPPCOLOR)}, used: 3}, {name: 'SK Westrand', color: '#1e63d6', used: 2}, {name: 'VV Zuidhoek', color: '#2e9e4f', used: 1}]));
     const i = document.querySelector('#s-opponent'); i.value = ''; i.focus(); renderOppSug();`);
   await crop('N-tegenstanders.png', ['#s-opponent', '#s-oppSug']);
   await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);
@@ -138,7 +138,7 @@ async function club(id, light){
   await evaluate(`await new Promise(r => setTimeout(r, 2600));`);
   await crop('N-verloop.png', ['#w-scorers .gs-chrono']);
   // reacties: emojibalk boven het eerste doelpunt (met fictieve reacties van andere ouders)
-  await evaluate(`localStorage.setItem('kwsc.rxHint', '1');
+  await evaluate(`localStorage.setItem('mt.rxHint', '1');
     const g = window.__b.events.filter(canReact), codes = ['clap', 'fire', 'clap', 'love', 'clap', 'ball', 'strong'];
     window.__b = {...window.__b, rx: Object.fromEntries(g.map((e, i) => [e.id, Object.fromEntries(codes.slice(0, 3 + (i % 4)).map((c, j) => ['o' + j, c]))]))};
     applyRemote(demoState(), false);
