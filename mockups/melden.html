@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – idee of probleem melden</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2.s{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:980px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6;max-width:300px;text-align:center}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;background:#0a0a0a;color:#f6f6f6;padding:12px 10px 14px;font-size:13px;position:relative;min-height:580px;--ac:#12a150;--on:#fff;--card:#161616;--card2:#222;--line:#2e2e2e;--muted:#a6a6a6}
+  .ico{width:18px;height:18px;color:#b4b4b4;flex:none;vertical-align:-4px}
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .brand img{width:36px;height:36px}
+  .brand small{display:block;color:var(--ac);font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+  .brand b{font-size:15px;line-height:1.1}
+  .ib{width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .ib.on{border-color:var(--ac)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;color:#777}
+  .menu{position:absolute;right:10px;top:54px;width:232px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.6);padding:5px;z-index:3}
+  .menu div{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:10px;font-weight:700;font-size:13.5px}
+  .menu div+div{border-top:1px solid var(--line)}
+  .menu div.hl{background:color-mix(in srgb,var(--ac) 14%,var(--card));outline:2px dashed #ff3b30;outline-offset:-2px}
+  .dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:1}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;padding:10px 14px 16px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+  .grip{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+  .sheet h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .sheet p{color:var(--muted);margin:0 0 10px;font-size:12.5px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;background:#0a0a0a}
+  .opt b{display:block;font-size:13.5px} .opt span{color:var(--muted);font-size:12px}
+  .opt .ico{width:22px;height:22px;color:#ddd;margin-top:2px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}
+  .seg div{min-height:34px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;color:var(--muted);gap:6px}
+  .seg div.on{background:var(--ac);color:var(--on);border-color:transparent}
+  .lbl{color:var(--muted);font-size:11px;margin:6px 0 3px}
+  .in{border:1px solid var(--line);border-radius:10px;background:#0a0a0a;padding:8px;color:#ddd;font-size:12.5px}
+  .in.big{min-height:74px}
+  .warn{background:#3a2607;border:1px solid #8a5a12;color:#ffd9a0;border-radius:10px;padding:6px 8px;font-size:11.5px;margin:8px 0}
+  .meta{color:var(--muted);font-size:11px;margin:6px 0 8px}
+  .btn{min-height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--card2)}
+  .btn.p{background:var(--ac);color:var(--on);border-color:transparent}
+  .small{font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px} .small u{color:#ddd}
+  /* GitHub-formulier (licht, GitHub-achtig) */
+  .gh{width:560px;max-width:100%;background:#fff;color:#1f2328;border-radius:12px;border:1px solid #d0d7de;font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+  .gh .top{background:#f6f8fa;border-bottom:1px solid #d0d7de;padding:10px 14px;display:flex;align-items:center;gap:8px;font-weight:600}
+  .gh .top .ico{color:#1f2328;width:20px;height:20px}
+  .gh .body{padding:14px 16px}
+  .gh h3{margin:0 0 4px;font-size:18px}
+  .gh .desc{color:#59636e;margin:0 0 12px;font-size:13.5px}
+  .gh label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px} .gh label i{color:#d1242f;font-style:normal}
+  .gh .help{color:#59636e;font-size:12px;margin:-2px 0 4px}
+  .gh .f{border:1px solid #d0d7de;border-radius:6px;padding:6px 8px;color:#59636e;background:#f6f8fa;font-size:13px}
+  .gh .f.ta{min-height:64px}
+  .gh .note{background:#fff8c5;border:1px solid #d4a72c66;border-radius:6px;padding:8px 10px;font-size:13px;margin:10px 0}
+  .gh .chips{display:flex;gap:6px;margin-top:10px} .gh .chips span{background:#ddf4ff;color:#0969da;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+  .gh .sub{margin-top:14px;display:inline-block;background:#1f883d;color:#fff;border-radius:6px;padding:5px 14px;font-weight:600}
+  .gh .chooser div{border:1px solid #d0d7de;border-radius:6px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .gh .chooser b{display:block} .gh .chooser span{color:#59636e;font-size:13px} .gh .chooser em{font-style:normal;background:#1f883d;color:#fff;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .gh .chooser em.o{background:#f6f8fa;color:#1f2328;border:1px solid #d0d7de}
+  table.k{border-collapse:collapse;margin-top:6px;font-size:14px;color:#ccc;max-width:1100px} table.k td,table.k th{padding:6px 12px 6px 0;vertical-align:top;text-align:left;border-top:1px solid #222} table.k th{color:#ffd400;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  table.k td:first-child{font-weight:800;color:#f6f6f6;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-lineup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M7.5 5H5.5v16h13V5h-2"/><circle cx="9" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></g></symbol>
+<symbol id="s-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></g></symbol>
+<symbol id="s-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+<symbol id="s-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></g></symbol>
+<symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="s-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></g></symbol>
+<symbol id="s-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+<symbol id="s-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+</defs></svg>
+<div class="sec">
+  <h1>Idee of probleem melden – mockup</h1>
+  <p class="n">Een vierde optie in het vraagteken-menu van de trainer opent een venster om een idee of probleem te melden. Twee varianten: <b>A</b> verwijst naar GitHub of e-mail, <b>B</b> is een eigen formulier in de app dat via de bestaande <b>Azure Function</b> mailt (zoals Club aanmelden) en zo nodig zelf een GitHub-issue maakt. Daarnaast twee formulieren in de GitHub-repo voor wie liever rechtstreeks op GitHub meldt.</p>
+</div>
+
+<div class="sec"><h2 class="s">1 · Vraagteken-menu</h2><div class="row" id="r1"></div></div>
+<div class="sec"><h2 class="s">2 · Het venster: variant A (GitHub of e-mail) en variant B (formulier in de app)</h2><div class="row" id="r2"></div></div>
+<div class="sec"><h2 class="s">3 · Formulieren in de GitHub-repo (.github/ISSUE_TEMPLATE)</h2><div class="row" id="r3"></div></div>
+
+<div class="sec">
+  <h2 class="s">Haakt het in op de Azure Function?</h2>
+  <table class="k">
+    <tr><th></th><th>Variant A: GitHub of e-mail</th><th>Variant B: formulier in de app (aanbevolen)</th></tr>
+    <tr><td>Azure Function</td><td>Nee. De GitHub-formulieren staan op GitHub zelf; de e-mailknop opent de mail-app.</td><td>Ja: een tweede HTTP-functie <code>melding</code> naast <code>aanmelden</code>, met dezelfde bouwstenen (herkomstcontrole, spamval, rem per IP-adres, mail via Microsoft Graph vanuit matchtracker@ naar hello@).</td></tr>
+    <tr><td>Account nodig?</td><td>Voor GitHub wel (de meeste trainers hebben er geen); e-mail niet.</td><td>Nee.</td></tr>
+    <tr><td>Openbaar?</td><td>Een GitHub-issue is meteen openbaar.</td><td>Nee: het komt eerst privé binnen. Jij beslist wat op GitHub komt.</td></tr>
+    <tr><td>GitHub-issue</td><td>De melder maakt het zelf.</td><td>Optioneel maakt de Function automatisch een issue met label <code>idee</code> of <code>probleem</code> (vraagt een GitHub-token met enkel issue-rechten op deze repo in de instellingen van de Function), zonder e-mailadres van de melder.</td></tr>
+    <tr><td>Werk</td><td>Klein: venster + twee formulieren in de repo.</td><td>± een halve dag: venster + functie (hergebruik van de aanmeldcode) + formulieren in de repo.</td></tr>
+  </table>
+</div>
+<script>
+const ico = id => `<svg class="ico"><use href="#${id}"/></svg>`;
+const head = (on) => `<div class="brand"><img src="../clubs/kfcheist/logo.png" alt=""><div style="flex:1"><small>KFC Heist</small><b>Match Tracker</b></div><span class="ib">${ico('s-sun')}</span><span class="ib">${ico('s-lineup')}</span><span class="ib ${on ? 'on' : ''}">${ico('s-help')}</span></div>`;
+const body = `<div class="card">Wedstrijd · Ons team · Tegenstander …</div><div class="card">Speelwijze …</div>`;
+const phone = (inner, cap, extra = '') => `<div class="col"><div class="phone"><div class="scr ${extra}">${inner}</div></div><div class="cap">${cap}</div></div>`;
+
+document.getElementById('r1').innerHTML =
+  phone(head(true) + body + `<div class="menu"><div>${ico('s-book')}Handleiding</div><div>${ico('s-play')}Video-uitleg</div><div>${ico('s-spark')}Wat is er nieuw</div><div class="hl">${ico('s-idea')}Idee of probleem melden</div></div>`,
+    'Nieuw: "Idee of probleem melden" als vierde optie, met een lampje als icoon. Ook onderaan "Wat is er nieuw" en in de handleiding een link.');
+
+const sheetA = `<div class="sheet"><div class="grip"></div><h4>${ico('s-idea')} Idee of probleem melden</h4><p>Een idee voor de app, of loopt er iets mis? Laat het ons weten.</p>
+  <div class="opt">${ico('s-mail')}<div><b>Via e-mail</b><span>Naar hello@bpitconsulting.be, met je club en versie al ingevuld. Geen account nodig.</span></div></div>
+  <div class="opt">${ico('s-gh')}<div><b>Via GitHub</b><span>Openbaar, GitHub-account nodig. Vermeld geen namen van spelers.</span></div></div>
+  <div class="btn">Sluiten</div></div>`;
+const sheetB = `<div class="sheet"><div class="grip"></div><h4>${ico('s-idea')} Idee of probleem melden</h4>
+  <div class="seg"><div class="on">${ico('s-idea')}Idee</div><div>Probleem</div></div>
+  <div class="lbl">Wat wil je ons laten weten?</div><div class="in big">Bv. "Graag de speelminuten per speler in het verslag."</div>
+  <div class="lbl">E-mail (optioneel, als je een antwoord wil)</div><div class="in">jan@kfcheist.be</div>
+  <div class="warn">Vermeld geen namen van spelers.</div>
+  <div class="meta">Wordt meegestuurd: Match Tracker v99 · KFC Heist · iPhone · Safari</div>
+  <div class="btn p">Versturen</div>
+  <div class="small">Liever openbaar op GitHub? <u>Open een issue</u></div></div>`;
+const sent = `<div class="sheet"><div class="grip"></div><div style="text-align:center;padding:18px 6px 6px"><div style="width:52px;height:52px;border-radius:50%;background:rgba(91,211,138,.15);color:#5bd38a;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:26px">✓</div>
+  <b style="font-size:15px">Bedankt!</b><p style="margin:6px 0 12px">Je melding is verstuurd. Gaf je je e-mailadres, dan krijg je een antwoord.</p><div class="btn">Sluiten</div></div></div>`;
+document.getElementById('r2').innerHTML =
+  phone(head(false) + body + sheetA, 'Variant A: twee knoppen. E-mail opent de mail-app met onderwerp, club en versie ingevuld; GitHub opent het formulier van de repo (versie en club ingevuld in de link).', 'dim') +
+  phone(head(false) + body + sheetB, 'Variant B: een kort formulier in de app. Versturen gaat naar de Azure Function, die mailt naar hello@ (en eventueel een GitHub-issue maakt). Geen account, niets openbaar.', 'dim') +
+  phone(head(false) + body + sent, 'Variant B na het versturen.', 'dim');
+
+const ghIdea = `<div class="gh"><div class="top">${ico('s-gh')} bertpinoy / MatchTracker · New issue</div><div class="body">
+  <h3>💡 Idee</h3><p class="desc">Een nieuwe functie of verbetering voor de Match Tracker.</p>
+  <div class="note">⚠️ Dit is <b>openbaar</b>. Vermeld <b>geen namen van spelers</b> of andere persoonsgegevens. Liever privé? Mail naar hello@bpitconsulting.be.</div>
+  <label>Titel <i>*</i></label><div class="f">[Idee]: </div>
+  <label>Wat wil je kunnen doen? <i>*</i></label><div class="help">Beschrijf het idee vanuit de trainer of de ouder.</div><div class="f ta">Bv. "Als trainer wil ik de speelminuten per speler zien, zodat iedereen evenveel speelt."</div>
+  <label>Voor wie?</label><div class="f">Trainer ▾</div>
+  <label>Club</label><div class="f">kfcheist</div>
+  <label>Versie</label><div class="f">v99</div>
+  <div class="chips"><span>idee</span></div><span class="sub">Create</span></div></div>`;
+const ghBug = `<div class="gh"><div class="top">${ico('s-gh')} bertpinoy / MatchTracker · New issue</div><div class="body">
+  <h3>🐞 Probleem</h3><p class="desc">Iets werkt niet zoals verwacht.</p>
+  <div class="note">⚠️ Dit is <b>openbaar</b>. Vermeld <b>geen namen van spelers</b> en geen live link van een echte wedstrijd.</div>
+  <label>Wat ging er mis? <i>*</i></label><div class="f ta">Wat deed je, wat verwachtte je en wat gebeurde er?</div>
+  <label>Waar?</label><div class="f">Wedstrijdscherm ▾ (instellen, wedstrijd, verslag, live pagina ouders, Mijn wedstrijden, andere)</div>
+  <label>Toestel en browser</label><div class="f">bv. iPhone 15, Safari</div>
+  <label>Club · versie</label><div class="f">kfcheist · v99</div>
+  <div class="chips"><span>probleem</span></div><span class="sub">Create</span></div></div>`;
+const ghChooser = `<div class="gh"><div class="top">${ico('s-gh')} bertpinoy / MatchTracker · New issue</div><div class="body chooser">
+  <div><span><b>💡 Idee</b><span>Een nieuwe functie of verbetering</span></span><em>Get started</em></div>
+  <div><span><b>🐞 Probleem</b><span>Iets werkt niet zoals verwacht</span></span><em>Get started</em></div>
+  <div><span><b>✉️ Liever mailen?</b><span>Privé, zonder GitHub-account: hello@bpitconsulting.be</span></span><em class="o">Open</em></div></div></div>`;
+document.getElementById('r3').innerHTML =
+  `<div class="col">${ghChooser}<div class="cap" style="max-width:560px">De keuzepagina op GitHub (config.yml): twee formulieren en een link om te mailen. Lege issues zonder formulier worden uitgeschakeld.</div></div>` +
+  `<div class="col">${ghIdea}<div class="cap" style="max-width:560px">Formulier "Idee" (idee.yml): krijgt automatisch het label <code>idee</code>; club en versie worden vanuit de app in de link ingevuld.</div></div>` +
+  `<div class="col">${ghBug}<div class="cap" style="max-width:560px">Formulier "Probleem" (probleem.yml): label <code>probleem</code>, met plaats in de app en toestel.</div></div>`;
+</script>
+</body>
+</html>
