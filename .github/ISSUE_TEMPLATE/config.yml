@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: "✉️ Liever mailen?"
-    url: mailto:hello@bpitconsulting.be
-    about: Privé, zonder GitHub-account. Of gebruik "Idee of probleem melden" in de app (vraagteken rechtsboven).
+  - name: "✉️ Liever privé melden?"
+    url: https://matchtracker.bpitconsulting.be/?club=matchtracker&melden
+    about: "Zonder GitHub-account: het formulier in de app (vraagteken rechtsboven, Idee of probleem melden), of mail naar hello@bpitconsulting.be."

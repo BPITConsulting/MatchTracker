@@ -2023,7 +2023,7 @@ $('#s-helpbtn').addEventListener('click', e => { e.stopPropagation(); helpMenu($
    Formulier in de app; versturen via de Azure Function (privé-repo MatchTracker-admin, functie "melding"), die mailt naar
    hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Niets wordt openbaar. */
 const MELD_URL = 'https://func-bpitmatchtracker.azurewebsites.net/api/melding', MELD_MAIL = 'hello@bpitconsulting.be';
-const GH_NEW = 'https://github.com/bertpinoy/MatchTracker/issues/new/choose';
+const GH_NEW = 'https://github.com/BPITConsulting/MatchTracker/issues/new/choose';
 function toestelInfo(){
   const u = navigator.userAgent;
   const os = /iPhone|iPod/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'ander toestel';
