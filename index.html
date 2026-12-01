@@ -489,6 +489,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     <symbol id="s-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol>
     <symbol id="s-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9.5 17v-3M12 17v-7M14.5 17v-5"/></g></symbol>
     <symbol id="s-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="s-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></g></symbol>
     <symbol id="s-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11"/></g></symbol>
     <symbol id="s-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></g></symbol>
     <symbol id="s-chat" viewBox="0 0 24 24"><path d="M5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 4V5.5A1.5 1.5 0 0 1 5.5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -674,6 +675,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
         <div class="periods" id="w-periods"></div>
       </div>
     </div>
+    <button class="btn primary block" id="w-img" style="display:none;margin:0 0 12px"><svg class="ico" aria-hidden="true"><use href="#s-image"/></svg>Uitslag delen als afbeelding</button>
     <div class="card" id="w-field"></div>
     <div class="card"><h2>Doelpunten</h2><div class="rx-hint" id="w-rxhint" hidden><span>👆 Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt om te reageren</span><button type="button" id="w-rxhint-x" aria-label="Sluiten">✕</button></div><div id="w-scorers"></div></div>
     <div class="card"><h2>Tijdlijn</h2><ul class="tl" id="w-tl"></ul></div>
@@ -713,6 +715,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     <div id="r-lock"></div>
     <div class="actions" style="margin-bottom:12px">
       <button class="btn primary big" id="r-pdf"><svg class="ico" aria-hidden="true"><use href="#s-share"/></svg>PDF-verslag delen</button>
+      <button class="btn block" id="r-img"><svg class="ico" aria-hidden="true"><use href="#s-image"/></svg>Uitslag delen als afbeelding</button>
       <div class="row">
         <button class="btn grow" id="r-dl"><svg class="ico" aria-hidden="true"><use href="#s-download"/></svg>PDF downloaden</button>
         <button class="btn grow" id="r-txt"><svg class="ico" aria-hidden="true"><use href="#s-chat"/></svg>Delen als tekst</button>
@@ -2297,7 +2300,8 @@ function renderSummary(){
   renderTimeline($('#r-tl'), false);
   // licentie afgelopen: geen verslag (een oud verslag uit Mijn wedstrijden blijft leesbaar, maar zonder PDF of tekst)
   const L = lic(), off = L.state === 'expired';
-  ['#r-pdf', '#r-dl', '#r-txt'].forEach(q => $(q).classList.toggle('locked', off));
+  ['#r-pdf', '#r-dl', '#r-txt', '#r-img'].forEach(q => $(q).classList.toggle('locked', off));
+  $('#r-img').style.display = st.status === 'finished' ? '' : 'none';   // enkel de eindstand
   $$('#v-summary > .card').forEach(c => c.style.display = off && !st._history ? 'none' : '');
   $('#r-lock').innerHTML = off ? `<div class="lock"><div class="pad">🔒</div><b>${st._history ? 'PDF en tekst niet beschikbaar' : 'Verslag en PDF niet beschikbaar'}</b>
     <span>${L.proef ? 'De proefperiode' : 'De licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}. Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF's.</span>
@@ -2308,6 +2312,7 @@ $('#r-new').addEventListener('click', newMatchFlow);
 $('#r-pdf').addEventListener('click', () => exportPdf(true));
 $('#r-dl').addEventListener('click', () => exportPdf(false));
 $('#r-txt').addEventListener('click', shareText);
+$('#r-img').addEventListener('click', () => shareResultImage(true));
 
 function shareText(){
   if (!licOk()){ openLicSheet('report'); return; }
@@ -2542,6 +2547,95 @@ async function exportPdf(share){
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   if (share) toast('Delen niet mogelijk – PDF gedownload');
+}
+
+/* =====================================================================
+   UITSLAG ALS AFBEELDING (roadmap #25, zie mockups/uitslag-afbeelding.html)
+   Een PNG in de clubkleuren met de eindstand, de score per periode en de doelpunten, op het toestel getekend
+   (canvas, geen server of bibliotheek, ook offline) en gedeeld via het deelmenu van de telefoon (gelijk welk kanaal);
+   zonder deelmenu wordt ze gedownload. Enkel de eindstand. De hoogte past zich aan het aantal doelpunten aan.
+   Namen volgen "Enkel rugnummers" (bij de ouders zitten er dan al geen namen in de gegevens).
+   ===================================================================== */
+const IMG_FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+/* regels voor de doelpunten: {m: minuut of "3×", who, sub, them}; meer dan 8 doelpunten: per speler samengevat */
+function resultRows(){
+  const nm = l => !l ? '' : (S().liveNumbersOnly ? numOnly(l) : l);
+  const row = e => scoringSide(e) === 'them' ? {m:matchMinute(e), who:'Tegenstander', sub:'', them:1}
+    : e.type === 'own_goal' ? {m:matchMinute(e), who:'Eigen doelpunt tegenstander', sub:'', them:0}
+    : {m:matchMinute(e), who:(nm(e.player) || 'Onbekend') + (e.type === 'pen_goal' ? ' (pen.)' : ''), sub:e.assist ? 'assist ' + nm(e.assist) : '', them:0};
+  const goals = sortedEvents().filter(e => scoringSide(e)).map(row);
+  if (goals.length <= 8) return goals;
+  const per = new Map();
+  goals.forEach(r => { const k = r.who.replace(/ \(pen\.\)$/, ''), x = per.get(k) || {who:k, n:0, them:r.them}; x.n++; per.set(k, x); });
+  return [...per.values()].sort((x, y) => x.them - y.them || y.n - x.n).map(x => ({m:x.n + '×', who:x.who, sub:'', them:x.them}));
+}
+async function buildResultImage(){
+  const W = 1080, P = 76, rows = resultRows(), sc = score(), [h, a] = order(), ROW = 60, TOP = 618;
+  const H = Math.max(900, TOP + Math.max(rows.length, 1) * ROW + 150);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), F = (w, s) => `${w} ${s}px ${IMG_FONT}`, ac = CLUB.color;
+  const txt = (t, x, y, font, col, align = 'left') => { c.font = font; c.fillStyle = col; c.textAlign = align; c.fillText(t, x, y); };
+  const fit = (t, font, max) => { c.font = font; if (c.measureText(t).width <= max) return t; while (t.length > 1 && c.measureText(t + '…').width > max) t = t.slice(0, -1); return t.trimEnd() + '…'; };
+  c.fillStyle = '#0d0d0d'; c.fillRect(0, 0, W, H);
+  c.fillStyle = ac; c.fillRect(0, 0, W, 18);
+  const [logo, icon] = await Promise.all([loadImg(CLUB.logo), loadImg('brand/icon-192.png')]);
+  if (logo){ const lw = logo.naturalWidth || 120, lh = logo.naturalHeight || 120, s = Math.min(120 / lw, 120 / lh);
+    c.drawImage(logo, P + (120 - lw * s) / 2, 84 + (120 - lh * s) / 2, lw * s, lh * s); }
+  txt('EINDSTAND', P + 150, 138, F(900, 30), ac);
+  const d = new Date((st.date || today()) + 'T12:00').toLocaleDateString('nl-BE', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
+  txt(fit(d + (S().kickoff ? ` · aftrap ${S().kickoff}` : ''), F(400, 30), W - 2 * P - 150), P + 150, 182, F(400, 30), '#bdbdbd');
+  // ploegen en score
+  const scoreTxt = `${sc[h]}–${sc[a]}`; c.font = F(900, 190); const sw = c.measureText(scoreTxt).width;
+  txt(scoreTxt, W / 2, 404, F(900, 190), '#ffffff', 'center');
+  const nw = (W - 2 * P - sw - 60) / 2;
+  const name = (t, x, align, col) => {   // grootste letter (46 → 28) waarbij de naam in 2 regels past
+    let size = 46, lines;
+    const wrap = s => { c.font = F(900, s); const out = []; let cur = '';
+      for (const w of t.split(/\s+/)){ const tst = cur ? cur + ' ' + w : w; if (c.measureText(tst).width <= nw || !cur) cur = tst; else { out.push(cur); cur = w; } }
+      if (cur) out.push(cur); return out; };
+    for (; size >= 28; size -= 2){ lines = wrap(size); if (lines.length <= 2 && lines.every(l => c.measureText(l).width <= nw)) break; }
+    if (size < 28){ size = 28; const all = wrap(28); lines = [fit(all[0], F(900, 28), nw)]; if (all.length > 1) lines.push(all.length > 2 ? fit(all.slice(1).join(' ') + ' ', F(900, 28), nw) : fit(all[1], F(900, 28), nw)); }
+    const lh = size * 1.12, y0 = 334 - (lines.length * lh) / 2 + size * .8;
+    lines.forEach((l, i) => txt(l, x, y0 + i * lh, F(900, size), col, align));
+  };
+  name(sideName(h), P, 'left', h === 'us' ? ac : '#ffffff');
+  name(sideName(a), W - P, 'right', a === 'us' ? ac : '#ffffff');
+  // score per periode
+  const ps = Array.from({length:S().periods}, (_, i) => [pShort(i + 1) + ' ', `${score(i + 1)[h]}–${score(i + 1)[a]}`]);
+  const gap = ps.length > 4 ? 22 : 34; c.font = F(400, 30); const lw = ps.map(([l]) => c.measureText(l).width); c.font = F(800, 30);
+  const vw = ps.map(([, v]) => c.measureText(v).width), tot = lw.reduce((s, x, i) => s + x + vw[i], 0) + gap * (ps.length - 1);
+  let x = (W - tot) / 2;
+  ps.forEach(([l, v], i) => { txt(l, x, 486, F(400, 30), '#cfcfcf'); txt(v, x + lw[i], 486, F(800, 30), '#ffffff'); x += lw[i] + vw[i] + gap; });
+  c.fillStyle = '#333333'; c.fillRect(P, 540, W - 2 * P, 3);
+  // doelpunten
+  if (!rows.length) txt('Geen doelpunten', P, TOP, F(400, 36), '#8a8a8a');
+  rows.forEach((r, i) => {
+    const y = TOP + i * ROW, x0 = P + 120;
+    txt(r.m, P, y, F(900, 36), ac);
+    const who = fit(r.who, F(r.them ? 400 : 600, 36), W - P - x0); txt(who, x0, y, F(r.them ? 400 : 600, 36), r.them ? '#a8a8a8' : '#ffffff');
+    if (r.sub){ c.font = F(600, 36); const wx = x0 + c.measureText(who).width, room = W - P - wx - 20;
+      if (room > 120) txt(fit(' · ' + r.sub, F(400, 32), room), wx, y, F(400, 32), '#a8a8a8'); }
+  });
+  // voet
+  if (icon) c.drawImage(icon, P, H - 92, 44, 44);
+  txt('Match Tracker', P + (icon ? 58 : 0), H - 60, F(600, 26), '#8a8a8a');
+  txt('matchtracker.bpitconsulting.be', W - P, H - 60, F(400, 26), '#8a8a8a', 'right');
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+async function shareResultImage(trainer){
+  if (trainer && !licOk()){ openLicSheet('report'); return; }   // bij de ouders altijd
+  const sc = score(), [h, a] = order(), text = `${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}`;
+  const blob = await buildResultImage().catch(() => null);
+  if (!blob){ toast('De afbeelding maken lukte niet'); return; }
+  const name = text.replace(/[\\/:*?"<>|]+/g, '').trim() + '.png', file = new File([blob], name, {type:'image/png'});
+  if (navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob), el = document.createElement('a');
+  el.href = url; el.download = name; document.body.appendChild(el); el.click(); el.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  toast('Afbeelding gedownload');
 }
 
 /* =====================================================================
@@ -2928,6 +3022,7 @@ function renderWatch(){
   if (st.status !== 'finished') renderField($('#w-field'), false);
   renderTimeline($('#w-tl'), true);
   $('#w-pdf').style.display = st.status === 'finished' ? '' : 'none';
+  $('#w-img').style.display = st.status === 'finished' ? '' : 'none';
   tick();
 }
 function applyRemote(d, fresh){
@@ -3020,6 +3115,7 @@ function startWatch(){
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchOnce().then(manageWatch); else closeStream(); });
 }
 $('#w-pdf').addEventListener('click', () => exportPdf(false));
+$('#w-img').addEventListener('click', () => shareResultImage(false));
 
 /* ---------- demo: fictieve wedstrijd die 24/7 loopt (?volg=demo) ----------
    Geen server en geen Firebase: de stand volgt uit de klok. Elke ronde van 30 min heeft een eigen
