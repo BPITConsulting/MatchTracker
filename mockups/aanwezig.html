@@ -52,7 +52,7 @@
 <body>
 <div class="sec">
   <h1>Aanwezig vandaag? – mockup (roadmap #24)</h1>
-  <p class="n">Voor de aftrap duidt de trainer aan wie er vandaag niet is. Standaard is iedereen aanwezig; één tik zet een speler op afwezig. Afwezigen verdwijnen uit de opstelling, de bank en de spelerkeuze, en tellen apart in de speelminuten (niet als 0'). Enkel voor de trainer: niets in de live link.</p>
+  <p class="n">Voor de aftrap duidt de trainer aan wie er vandaag niet is. Standaard is iedereen aanwezig; één tik zet een speler op afwezig. Afwezigen zijn <b>enkel van belang voor de aftrap</b>: ze verdwijnen uit de opstelling, de bank en de spelerkeuze. Tijdens en na de wedstrijd verschijnen hun namen nergens meer (niet op <i>Op het veld</i>, niet in het verslag, de PDF of de live link), behalve wanneer je een <b>laatkomer</b> toevoegt.</p>
 </div>
 
 <div class="sec">
@@ -61,12 +61,12 @@
 </div>
 
 <div class="sec">
-  <h2 class="s">2 · Tijdens de wedstrijd</h2>
+  <h2 class="s">2 · Tijdens de wedstrijd: enkel bij een laatkomer</h2>
   <div class="row" id="r2"></div>
 </div>
 
 <div class="sec">
-  <h2 class="s">3 · Na de wedstrijd</h2>
+  <h2 class="s">3 · Na de wedstrijd: geen afwezigen</h2>
   <div class="row" id="r3"></div>
 </div>
 
@@ -74,14 +74,13 @@
   <h2 class="s">4 · Afspraken</h2>
   <table class="k">
     <tr><th>Onderwerp</th><th>Voorstel</th></tr>
-    <tr><td>Wanneer</td><td>Bij de eerste <i>Opstelling kiezen</i> (aftrap) eerst het venster <i>Wie is er vandaag?</i>; met <i>Iedereen is er</i> sla je het in één tik over. Later aan te passen via <i>Menu → Aanwezigen</i>.</td></tr>
+    <tr><td>Wanneer</td><td>Bij de eerste <i>Opstelling kiezen</i> (aftrap) eerst het venster <i>Wie is er vandaag?</i>; met <i>Iedereen is er</i> sla je het in één tik over. Zolang de wedstrijd niet begonnen is, kan je terug via <i>wijzig</i> in het opstellingsvenster.</td></tr>
     <tr><td>Standaard</td><td>Iedereen aanwezig. De aanwezigheid hoort bij deze wedstrijd: bij een nieuwe wedstrijd is iedereen weer aanwezig.</td></tr>
-    <tr><td>Wie komt te laat</td><td>Via <i>Menu → Aanwezigen</i> terug op aanwezig zetten; daarna staat hij op de bank en kan hij erin bij een wissel.</td></tr>
-    <tr><td>Afwezig maar op het veld?</td><td>Kan niet: wie in de huidige opstelling staat, kan je niet op afwezig zetten (eerst wisselen). Zo blijven de speelminuten kloppen.</td></tr>
-    <tr><td>Verslag en PDF</td><td>Bij <i>Speelminuten</i> een regel "Afwezig: #5 Mats, #11 Lien" in plaats van een rij met 0' per afwezige. In de tekst idem.</td></tr>
+    <tr><td>Tijdens de wedstrijd</td><td>Afwezigen staan nergens (niet bij <i>Op het veld</i>, niet bij de bank). Enige uitzondering: <i>Menu → Laatkomer toevoegen</i> (enkel als er afwezigen zijn) toont hun namen om een laatkomer aan te duiden; die gaat naar de bank. Iemand op afwezig zetten kan tijdens de wedstrijd niet meer.</td></tr>
+    <tr><td>Verslag, PDF en tekst</td><td>Afwezigen staan er niet in, ook niet als rij met 0' bij <i>Speelminuten</i>. Een laatkomer staat er gewoon in met zijn minuten.</td></tr>
     <tr><td>Live link</td><td>Gaat niet mee (ouders zien enkel wie op het veld staat, zoals nu).</td></tr>
     <tr><td>Reden</td><td>Geen reden (ziek, geblesseerd …): enkel aanwezig of afwezig, zuinig met gegevens over kinderen.</td></tr>
-    <tr><td>Seizoensoverzicht (#2)</td><td>Later bruikbaar: per speler het aantal wedstrijden aanwezig.</td></tr>
+    <tr><td>Bewaard?</td><td>De aanwezigheid wordt bij de wedstrijd bewaard (nodig om afwezigen weg te laten), maar nergens getoond. Het seizoensoverzicht (#2) kan ze later gebruiken voor "aantal wedstrijden aanwezig", als je dat wil.</td></tr>
   </table>
 </div>
 
@@ -106,27 +105,26 @@ document.getElementById('r1').innerHTML =
   phone(bg + lineup, '1b · Daarna de opstelling zoals nu, maar zonder de afwezigen. Onderaan staat wie er niet is, met "wijzig" om terug te gaan.', 'dim');
 
 const field = `<div class="card" style="color:#ddd"><h3>Op het veld (8)</h3><div class="chips">${[1,2,3,4,6,7,8,9].map(n => `<span><b>${n}</b>${SQUAD[n - 1][1]}</span>`).join('')}</div>
-  <div style="margin-top:8px;color:#9a9a9a;font-size:11px">Bank: 10 Ruben · 12 Jules</div>
-  <div class="hlbox" style="margin-top:4px;color:#777;font-size:11px">Afwezig: 5 Mats · 11 Sofie</div></div>`;
-const menu = `<div class="sheet"><div class="grip"></div><div class="menu"><div>Verslag &amp; PDF</div><div>Live link voor ouders</div><div class="hlbox" style="color:#fff">Aanwezigen<span style="color:#9a9a9a;font-weight:400">10 van 12</span></div><div>Instellingen</div><div>Mijn wedstrijden</div></div></div>`;
-const late = `<div class="sheet"><div class="grip"></div><h4>Aanwezigen</h4>
-  <div class="sub">Komt iemand later toe? Tik hem aan · <b>11 van 12</b> aanwezig</div>
-  <div class="grid">${SQUAD.map(([n, nm]) => pc(n, nm, n === 11 ? 'away' : n === 5 ? 'here hl' : 'here')).join('')}</div>
-  <div class="note">Wie op het veld staat, kan je niet op afwezig zetten.</div>
-  <div class="btn p2">Klaar</div></div>`;
+  <div style="margin-top:8px;color:#9a9a9a;font-size:11px">Bank: 10 Ruben · 12 Jules</div></div>`;
+const menu = `<div class="sheet"><div class="grip"></div><div class="menu"><div>Verslag &amp; PDF</div><div>Live link voor ouders</div><div class="hlbox" style="color:#fff">Laatkomer toevoegen<span style="color:#9a9a9a;font-weight:400">2 afwezig</span></div><div>Instellingen</div><div>Mijn wedstrijden</div></div></div>`;
+const late = `<div class="sheet"><div class="grip"></div><h4>Laatkomer toevoegen</h4>
+  <div class="sub">Wie is er intussen toegekomen? Tik hem aan</div>
+  <div class="grid">${SQUAD.filter(([n]) => AWAY.includes(n)).map(([n, nm]) => pc(n, nm, n === 5 ? 'on hl' : 'away')).join('')}</div>
+  <div class="note">Enkel wie bij de aftrap afwezig was, staat hier. Een laatkomer gaat naar de bank en kan erin bij een wissel.</div>
+  <div class="btn p2">Toevoegen</div></div>`;
 document.getElementById('r2').innerHTML =
   phone(`<div class="card"><h3>K2 · 06:12</h3><div style="font-size:30px;font-weight:900;color:#fff;text-align:center">1 – 0</div></div>` + field,
-    '2a · "Op het veld": de bank toont enkel wie er is; afwezigen staan klein en grijs eronder.') +
-  phone(`<div class="card"><h3>K2 · 06:12</h3></div>` + field + menu, '2b · Menu → Aanwezigen (met het aantal).', 'dim') +
-  phone(`<div class="card"><h3>K2 · 06:12</h3></div>` + field + late, '2c · Mats komt te laat: één tik en hij staat op de bank, klaar voor een wissel.', 'dim');
+    '2a · "Op het veld" zoals nu: de bank toont enkel wie er is. Afwezigen staan nergens.') +
+  phone(`<div class="card"><h3>K2 · 06:12</h3></div>` + field + menu, '2b · Komt er iemand te laat? Menu → Laatkomer toevoegen (enkel zichtbaar als er afwezigen zijn).', 'dim') +
+  phone(`<div class="card"><h3>K2 · 06:12</h3></div>` + field + late, '2c · Enkel hier staan de namen van de afwezigen. Mats komt te laat: één tik en hij staat op de bank, klaar voor een wissel.', 'dim');
 
 const minutes = `<div class="card" style="color:#ddd"><h3>Speelminuten</h3><table class="m"><tr><th>Speler</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th><th>Tot.</th></tr>
   ${[[1,'Tom',10,10,10,10],[2,'Lien',10,10,5,10],[3,'Noor',10,10,10,10],[4,'Arne',10,5,10,10],[5,'Mats','–',4,10,10],[6,'Fien',10,10,10,5],[7,'Lucas',10,10,10,10],[8,'Emma',5,10,10,10],[9,'Bram',10,10,10,10],[10,'Ruben',5,5,5,5],[12,'Jules',5,5,5,5]]
     .map(([n, nm, ...k]) => `<tr><td><b style="color:var(--ac)">${n}</b> ${nm}</td>${k.map(x => `<td>${typeof x === 'number' ? x + "'" : x}</td>`).join('')}<td>${k.reduce((s, x) => s + (typeof x === 'number' ? x : 0), 0)}'</td></tr>`).join('')}
-  </table><div class="hlbox" style="margin-top:8px;color:#9a9a9a;font-size:11px">Afwezig: #11 Sofie</div></div>`;
+  </table></div>`;
 document.getElementById('r3').innerHTML =
   phone(`<div class="card" style="color:#ddd;text-align:center"><div style="font-size:30px;font-weight:900;color:#fff">3 – 1</div>Einde wedstrijd</div>` + minutes,
-    '3 · Verslag (en PDF en tekst): afwezigen staan niet als rij met 0\', maar in één regel eronder. Mats kwam in K2 en speelde dus K2–K4.');
+    '3 · Verslag (en PDF en tekst): afwezigen staan er niet in, ook niet als rij met 0\'. Laatkomer Mats wel, met zijn minuten vanaf K2.');
 </script>
 </body>
 </html>
