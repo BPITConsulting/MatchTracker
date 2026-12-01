@@ -4,8 +4,8 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v106', NEWS_KEY = 'kwsc.newsSeen';
-var NEWS_LATEST_OUDERS = 'v86', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
+var NEWS_LATEST = 'v106', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v86', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
  {day:'1 december 2026', ver:'v95 – v106', items:[
   {t:'new', h:'Enkel rugnummers in de live link', p:'Bij Live link voor ouders kies je of ouders de voornamen zien (zoals voorheen) of enkel rugnummers. Met enkel rugnummers gaan de namen niet mee naar de server; op je eigen telefoon, in het verslag en de PDF blijven ze staan.'},

@@ -137,7 +137,7 @@
           <!-- Firebase -->
           <rect x="400" y="128" width="200" height="500" rx="18" fill="#132a47" stroke="#2c4f7a" stroke-width="1.5"/>
           <text x="420" y="156" class="disp" font-size="16" fill="currentColor">FIREBASE</text>
-          <text x="420" y="174" class="mono" font-size="11" fill="#a9c1e0">kwsc-matchtracker · europe-west1</text>
+          <text x="420" y="174" class="mono" font-size="11" fill="#a9c1e0">kwsc-matchtracker (historische naam) · europe-west1</text>
           <rect x="416" y="190" width="168" height="62" rx="10" fill="#16304f" stroke="#2c4f7a"/>
           <text x="428" y="212" font-size="12" font-weight="600" fill="currentColor">Anonieme login</text>
           <text x="428" y="231" font-size="11.5" fill="#a9c1e0">geeft de coach een uid,</text>
@@ -223,7 +223,7 @@
         <h3>Waar de clubcode vandaan komt</h3>
         <dl>
           <div><dt>clubs.js</dt><dd>Lijst van clubs met id, naam, korte naam, logo en kleuren (clubkleur, tekst op die kleur, PDF-kleuren; de donkere variant is ook de tekstkleur in licht thema).</dd></div>
-          <div><dt>?club=&lt;id&gt;</dt><dd>De link van de club. De trainer-telefoon onthoudt de club (kwsc.club), zodat de app daarna ook zonder link de juiste club opent.</dd></div>
+          <div><dt>?club=&lt;id&gt;</dt><dd>De link van de club. De trainer-telefoon onthoudt de club (mt.club), zodat de app daarna ook zonder link de juiste club opent.</dd></div>
           <div><dt>clubs/&lt;id&gt;/manifest.webmanifest</dt><dd>Al in de &lt;head&gt; gekozen, zodat "Zet op beginscherm" meteen icoon, naam en start-link (?club=&lt;id&gt;) van de club neemt.</dd></div>
         </dl>
       </div>
@@ -388,7 +388,7 @@
             <text x="446" y="76" font-size="11" fill="#a9c1e0">sw.js vraagt eerst online,</text><text x="446" y="91" font-size="11" fill="#a9c1e0">zonder browsercache</text>
             <rect x="635" y="30" width="170" height="70" rx="12" fill="#16304f" stroke="#2c4f7a"/>
             <text x="651" y="56" font-weight="600">Nieuwe cache</text>
-            <text x="651" y="76" class="mono" font-size="11" fill="#a9c1e0">kwsc-match-v42</text><text x="651" y="91" font-size="11" fill="#a9c1e0">oude cache weg</text>
+            <text x="651" y="76" class="mono" font-size="11" fill="#a9c1e0">matchtracker-v107</text><text x="651" y="91" font-size="11" fill="#a9c1e0">oude cache weg</text>
             <rect x="840" y="30" width="140" height="70" rx="12" fill="#4fa3ff"/>
             <text x="856" y="56" font-weight="700" fill="#0b1a2e">App herlaadt</text>
             <text x="856" y="76" font-size="11" fill="#0b1a2e">wedstrijd blijft</text><text x="856" y="91" font-size="11" fill="#0b1a2e">gewoon staan</text>
@@ -425,17 +425,17 @@
       <div class="group">
         <h3>Opslag op het toestel</h3>
         <dl>
-          <div><dt>kwsc.match.v2</dt><dd>De lopende wedstrijd: instellingen, status, klok en de lijst acties.</dd></div>
-          <div><dt>kwsc.prefs.v2</dt><dd>Ploegnaam, speelwijze en spelers, voor de volgende wedstrijd.</dd></div>
-          <div><dt>kwsc.history</dt><dd>Mijn wedstrijden (max. 30).</dd></div>
-          <div><dt>kwsc.opponents</dt><dd>Eerdere tegenstanders met hun kleur (max. 80).</dd></div>
-          <div><dt>kwsc.auth</dt><dd>Anonieme Firebase-login van de coach.</dd></div>
-          <div><dt>kwsc.published</dt><dd>Live wedstrijden die dit toestel gepubliceerd heeft.</dd></div>
-          <div><dt>kwsc.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (20 tekens, crypto; ook gebruikt voor de emoji-reacties).</dd></div>
-          <div><dt>kwsc.rx · kwsc.rxHint</dt><dd>De eigen emoji-reacties per live wedstrijd en of de hint al gezien is.</dd></div>
-          <div><dt>kwsc.club · kwsc.theme</dt><dd>De onthouden club (trainer) en licht of donker thema.</dd></div>
-          <div><dt>kwsc.lic · kwsc.timeSeen</dt><dd>Laatst opgehaalde licentie per club en de laatst geziene tijd (tegen de klok terugzetten).</dd></div>
-          <div><dt>kwsc.newsSeen · kwsc.newsSeenOuders</dt><dd>Laatst bekeken versie van Wat is er nieuw (trainer en ouders), voor het bolletje.</dd></div>
+          <div><dt>mt.match.v2</dt><dd>De lopende wedstrijd: instellingen, status, klok en de lijst acties.</dd></div>
+          <div><dt>mt.prefs.v2</dt><dd>Ploegnaam, speelwijze en spelers, voor de volgende wedstrijd.</dd></div>
+          <div><dt>mt.history</dt><dd>Mijn wedstrijden (max. 30).</dd></div>
+          <div><dt>mt.opponents</dt><dd>Eerdere tegenstanders met hun kleur (max. 80).</dd></div>
+          <div><dt>mt.auth</dt><dd>Anonieme Firebase-login van de coach.</dd></div>
+          <div><dt>mt.published</dt><dd>Live wedstrijden die dit toestel gepubliceerd heeft.</dd></div>
+          <div><dt>mt.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (20 tekens, crypto; ook gebruikt voor de emoji-reacties).</dd></div>
+          <div><dt>mt.rx · mt.rxHint</dt><dd>De eigen emoji-reacties per live wedstrijd en of de hint al gezien is.</dd></div>
+          <div><dt>mt.club · mt.theme</dt><dd>De onthouden club (trainer) en licht of donker thema.</dd></div>
+          <div><dt>mt.lic · mt.timeSeen</dt><dd>Laatst opgehaalde licentie per club en de laatst geziene tijd (tegen de klok terugzetten).</dd></div>
+          <div><dt>mt.newsSeen · mt.newsSeenOuders</dt><dd>Laatst bekeken versie van Wat is er nieuw (trainer en ouders), voor het bolletje.</dd></div>
         </dl>
       </div>
       <div class="group">
@@ -452,6 +452,7 @@
         <h3>Bestanden in de repo</h3>
         <dl>
           <div><dt>index.html</dt><dd>De volledige app: HTML, CSS, JavaScript, iconen en PDF-generator; trainer, ouderview en live voorbeeld.</dd></div>
+          <div><dt>opslag.js</dt><dd>Wordt als eerste geladen: zet de oude opslagsleutels (kwsc.…, uit de tijd dat de app enkel voor KWSC Lauwe was) om naar mt.…</dd></div>
           <div><dt>clubs.js</dt><dd>De clubs: naam, logo, kleuren (ook de donkere tekstkleur voor licht thema en PDF). Gedeeld door app, handleiding en nieuws.</dd></div>
           <div><dt>versie.js</dt><dd>Het versienummer op één plek; elke pagina toont het onderaan.</dd></div>
           <div><dt>sw.js</dt><dd>Service worker: offline werken en updates (CACHE samen met versie.js verhogen).</dd></div>

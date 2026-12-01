@@ -37,7 +37,7 @@ const exe = BROWSERS.find(existsSync);
 if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 mkdirSync(OUT, { recursive: true });
 
-const profile = mkdtempSync(join(tmpdir(), 'kwsc-shots-'));
+const profile = mkdtempSync(join(tmpdir(), 'mt-shots-'));
 const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -127,7 +127,7 @@ try {
   await tshot('T01-instellen.png');
 
   // handleiding: eerdere tegenstanders als suggestie
-  await evaluate(`localStorage.setItem('kwsc.opponents', JSON.stringify([{name:${JSON.stringify(OPP)}, color:${JSON.stringify(OPPCOLOR)}, used:3}, {name:'SK Westrand', color:'#1e63d6', used:2}, {name:'VV Zuidhoek', color:'#2e9e4f', used:1}]));
+  await evaluate(`localStorage.setItem('mt.opponents', JSON.stringify([{name:${JSON.stringify(OPP)}, color:${JSON.stringify(OPPCOLOR)}, used:3}, {name:'SK Westrand', color:'#1e63d6', used:2}, {name:'VV Zuidhoek', color:'#2e9e4f', used:1}]));
     const i = document.querySelector('#s-opponent'); i.value = ''; i.focus(); renderOppSug();`);
   await crop('H01-tegenstanders.png', ['label.f:has(+ .opp-wrap)', '#s-opponent', '#s-oppSug']);
   await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);`);

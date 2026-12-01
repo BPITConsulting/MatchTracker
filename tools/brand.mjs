@@ -19,7 +19,7 @@ const PORT = 9335;
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
-const profile = mkdtempSync(join(tmpdir(), 'kwsc-brand-'));
+const profile = mkdtempSync(join(tmpdir(), 'mt-brand-'));
 const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run',
   '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));

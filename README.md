@@ -50,6 +50,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `privacy.html` | Privacyverklaring (verantwoordelijke en rollen, wat staat waar, live delen met bewaartermijn van 3 maanden, kijkers en reacties, licentie en facturatie, partijen en doorgifte buiten de EU, monitoring, rechtsgronden, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
 | `handleiding.html` | Korte handleiding voor gebruikers, te openen via het **?**-menu op het instellingenscherm en via *Menu → Handleiding*. Ook offline beschikbaar. |
 | `nieuw.html` | *Wat is er nieuw*: nieuwe functies, verbeteringen en opgeloste fouten per dag (nieuwste bovenaan), met uitsnedes in de clubkleuren. Te openen via het **?**-menu en *Menu → Wat is er nieuw*. Ook offline beschikbaar. |
+| `opslag.js` | Wordt als eerste geladen (app, handleiding, nieuws): kopieert de oude opslagsleutels `kwsc.…` naar `mt.…` (zie [Opslag op de telefoon](#opslag-op-de-telefoon)). |
 | `versie.js` | Het versienummer van de app (`APP_VERSION`), op één plek; elke pagina toont het onderaan (`class="app-version"`). |
 | `nieuw.js` | De inhoud van *Wat is er nieuw* (`NEWS`) en de laatste nieuwsversie (`NEWS_LATEST`), gedeeld met de app voor het bolletje op het vraagteken. |
 | `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
@@ -142,15 +143,15 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Homepagina, privacy, aanmelden en de handleiding vanaf de homepagina hebben dezelfde nachtblauwe Match Tracker-stijl; het generieke logo staat in `brand/`. Enkel de club `matchtracker` geeft de handleiding en *Wat is er nieuw* die stijl; de grijze club `neutraal` krijgt er zijn eigen clubstijl (logo en kleur), zoals elke andere club.
 
 **Licht of donker thema**
-- Zon/maan-icoon op het instellingenscherm (naast *Mijn wedstrijden*), op het wedstrijdscherm (naast live delen) en op de live pagina van de ouders. Standaard donker; de keuze wordt per toestel onthouden (`kwsc.theme`).
+- Zon/maan-icoon op het instellingenscherm (naast *Mijn wedstrijden*), op het wedstrijdscherm (naast live delen) en op de live pagina van de ouders. Standaard donker; de keuze wordt per toestel onthouden (`mt.theme`).
 - In licht houden knoppen en vlakken de clubkleur; tekst in de clubkleur gebruikt de donkere variant uit `clubs.js` (`pdfDark`), en ploegkleuren als tekst worden donkerder gemengd. De ingebedde demo op de homepagina blijft donker.
 
 **Hulp en nieuws**
 - Het **?**-icoon op het instellingenscherm opent een klein menu: *Handleiding*, *Video-uitleg* en *Wat is er nieuw*. Ook in *Menu* (⋯) op het wedstrijdscherm staat *Wat is er nieuw*.
-- Op de live pagina van de ouders staat tussen het zon/maan-icoon en de sluitknop een ✦-icoon: `nieuw.html?club=<club>&volg=<code>` toont enkel de punten met `o:1` (eventueel met eigen titel/tekst `oh`/`op`) en *Terug naar de wedstrijd*. Bolletje zolang `NEWS_LATEST_OUDERS` niet gezien is (`kwsc.newsSeenOuders`).
+- Op de live pagina van de ouders staat tussen het zon/maan-icoon en de sluitknop een ✦-icoon: `nieuw.html?club=<club>&volg=<code>` toont enkel de punten met `o:1` (eventueel met eigen titel/tekst `oh`/`op`) en *Terug naar de wedstrijd*. Bolletje zolang `NEWS_LATEST_OUDERS` niet gezien is (`mt.newsSeenOuders`).
 - *Wat is er nieuw* volgt het licht/donker thema van de app, met uitsnedes in dat thema (`docs/nieuw/<club>/` en `docs/nieuw/<club>/licht/`).
 - **Idee of probleem melden** (vraagteken-menu en *Menu*, ook via `?melden` en de links in *Wat is er nieuw* en de handleiding): een kort formulier (idee of probleem, tekst, optioneel e-mail) dat met versie, club en toestel naar de Azure Function `melding` gaat (privé-repo `MatchTracker-admin`), die mailt naar hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Op GitHub zelf zijn er formulieren voor *Idee* en *Probleem* (`.github/ISSUE_TEMPLATE/`, labels `idee` en `probleem`); lege issues zijn uitgeschakeld. De link *Open een issue* onderaan het formulier in de app (`GH_NEW`) gaat naar `github.com/BPITConsulting/MatchTracker/issues/new/choose`.
-- *Wat is er nieuw* (`nieuw.html`) toont per dag de nieuwe functies, verbeteringen en opgeloste fouten, met uitsnedes in de clubkleuren. Is er nieuws sinds het laatste bezoek, dan krijgt het vraagteken een bolletje in de clubkleur en staat er *Nieuw* bij de optie (`kwsc.newsSeen`).
+- *Wat is er nieuw* (`nieuw.html`) toont per dag de nieuwe functies, verbeteringen en opgeloste fouten, met uitsnedes in de clubkleuren. Is er nieuws sinds het laatste bezoek, dan krijgt het vraagteken een bolletje in de clubkleur en staat er *Nieuw* bij de optie (`mt.newsSeen`).
 
 **Live link voor ouders**
 - *Namen in de live link* (in het venster *Live link voor ouders*, voor en tijdens live delen): **Voornamen** (standaard) of **Enkel rugnummers** (`liveNumbersOnly`, onthouden per toestel en mee in *Exporteren*). Met enkel rugnummers haalt `liveEvents()` de namen uit alle spelerslabels (`"#7 Lucas"` → `"#7"`) voor ze naar Firebase gaan; notities gaan ongewijzigd mee. Lokaal blijven de namen staan. Geen nieuwe Firebase-regels nodig.
@@ -174,16 +175,17 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 ### Opslag op de telefoon
 Alles staat in `localStorage` van de browser; er is geen eigen server.
+Alle sleutels beginnen met `mt.`. Tot v106 was dat `kwsc.` (uit de tijd dat de app enkel voor KWSC Lauwe was): `opslag.js` kopieert bij het openen elke oude sleutel naar de nieuwe naam als die nog niet bestaat, zodat niemand iets kwijtraakt (ook niet de anonieme login, die eigenaar is van de live wedstrijden). De oude sleutels blijven voorlopig staan en kunnen in een latere versie weg.
 
 | Sleutel | Inhoud |
 |---|---|
-| `kwsc.match.v2` | De huidige wedstrijd: instellingen, status, klok en alle acties. |
-| `kwsc.prefs.v2` | Voorkeuren die bewaard blijven tussen wedstrijden (team, speelwijze, spelers). |
-| `kwsc.auth` | Anoniem Firebase-account van deze telefoon (tokens), alleen nodig voor live delen. |
-| `kwsc.published` | Live wedstrijden die deze telefoon aanmaakte. |
-| `kwsc.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
-| `kwsc.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties). |
-| `kwsc.opponents` | Eerdere tegenstanders met hun kleur (max. 80), voor de suggesties bij het typen. |
+| `mt.match.v2` | De huidige wedstrijd: instellingen, status, klok en alle acties. |
+| `mt.prefs.v2` | Voorkeuren die bewaard blijven tussen wedstrijden (team, speelwijze, spelers). |
+| `mt.auth` | Anoniem Firebase-account van deze telefoon (tokens), alleen nodig voor live delen. |
+| `mt.published` | Live wedstrijden die deze telefoon aanmaakte. |
+| `mt.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
+| `mt.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties). |
+| `mt.opponents` | Eerdere tegenstanders met hun kleur (max. 80), voor de suggesties bij het typen. |
 
 ### Gegevensmodel
 Een wedstrijd is een lijst **acties** (`events`). Score, statistieken, opstelling, keeper en uitsluitingen worden telkens **uit die lijst afgeleid** in plaats van apart bijgehouden. Daardoor blijft alles kloppen na ongedaan maken, bewerken of verwijderen.
@@ -204,7 +206,7 @@ Configuratie staat bovenaan het blok *LIVE DELEN* in `index.html` (`LIVE.apiKey`
 
 ### Licentie en proefperiode
 Per club staat in Firebase `/clubs/<id>`: ofwel `{tot: <tijdstip in ms>, proef: true|false}`, ofwel `{onbeperkt: true}` (uitzondering, bv. KWSC Lauwe). Alleen de beheerder past dit aan in de Firebase-console (*Realtime Database → Data*); de regels laten niemand anders schrijven.
-- De trainer-app haalt de status op bij het openen, bij terug online en bij terugkomen in de app, en bewaart ze (`kwsc.lic`), zodat het ook offline werkt. De klok terugzetten helpt niet: de app rekent met de laatst geziene tijd (`kwsc.timeSeen`).
+- De trainer-app haalt de status op bij het openen, bij terug online en bij terugkomen in de app, en bewaart ze (`mt.lic`), zodat het ook offline werkt. De klok terugzetten helpt niet: de app rekent met de laatst geziene tijd (`mt.timeSeen`).
 - Meldingen bovenaan het instellingenscherm: tijdens de proef met het aantal resterende dagen; de laatste 5 dagen oranje (ook op het wedstrijdscherm en één keer per dag als melding onderaan); bij een betaalde licentie pas 14 dagen voor het einde; na de vervaldatum rood.
 - Na de vervaldatum: geen nieuwe wedstrijd starten (de knop *Naar de wedstrijd* is uitgeschakeld; een lopende wedstrijd mag uit), geen live delen (ook de regels weigeren het) en geen verslag, PDF of tekst; oude verslagen in *Mijn wedstrijden* blijven leesbaar. De knop *Licentie verlengen* opent een mail naar hello@bpitconsulting.be.
 - Club niet gevonden in `/clubs`: verlopen. Toestel dat de status nog nooit kon ophalen: alles toegelaten.
@@ -220,7 +222,7 @@ Per club staat in Firebase `/clubs/<id>`: ofwel `{tot: <tijdstip in ms>, proef: 
 - `/viewers/<code>/<id>`: een kijker mag alleen een eigen tijdstip schrijven, en alleen bij een bestaande wedstrijd. De eigenaar van de wedstrijd mag de kijkers wissen.
 - `/reactions/<code>/<actie>/<id>`: een kijker mag alleen op die plek een emoji-code uit de vaste lijst schrijven of wissen (zie `RX` in `index.html`; nieuwe emoji = code toevoegen in `RX_EXTRA` én in de regels), en alleen bij een actie die in `/matches/<code>/react` staat (eigen doelpunt, redding, mooie actie). De eigenaar van de wedstrijd mag alle reacties wissen.
 
-Firebase-project: `kwsc-matchtracker`. In de Firebase-console moet **Authentication → Anoniem** aanstaan (zonder *auto clean-up*: een gewist account kan zijn lopende wedstrijd niet meer bijwerken).
+Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app enkel voor KWSC Lauwe was; een project-ID kan niet hernoemd worden). In de Firebase-console moet **Authentication → Anoniem** aanstaan (zonder *auto clean-up*: een gewist account kan zijn lopende wedstrijd niet meer bijwerken).
 
 ### PDF
 Het PDF-verslag wordt in de browser zelf gemaakt door een kleine ingebouwde PDF-generator (Helvetica, A4, logo als JPEG). Daardoor werkt het ook offline.
