@@ -390,6 +390,11 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .fchip.gk{background:rgba(46,158,79,.18);border-color:#2e9e4f}
   .pcard{position:relative}
   .gkmark{position:absolute;top:4px;right:6px;font-style:normal;font-size:16px}
+  /* Wie is er vandaag? (aanwezig ✓ / afwezig doorstreept) */
+  .pcard.here{border-color:#3d8a4f;background:rgba(91,211,138,.08)} .pcard.here b{color:#5bd38a}
+  .pcard.here::after{content:"✓";position:absolute;top:4px;right:8px;color:#5bd38a;font-size:14px;font-weight:900}
+  .pcard.away{opacity:.55;border-style:dashed} .pcard.away b{color:var(--muted);text-decoration:line-through} .pcard.away span{display:none}
+  .pcard.away::after{content:"afwezig";position:absolute;bottom:6px;font-size:11px;color:var(--muted);font-weight:600}
   /* kapitein: kleine C-badge in de clubkleur (ook samen met het keeper-icoon) */
   .cap{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border-radius:5px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;font-style:normal;line-height:1;margin:0 4px 0 0;vertical-align:1px}
   .capmark{position:absolute;top:5px;left:6px}
@@ -1503,7 +1508,7 @@ function playMinutes(){
     if (!rows.has(num)) rows.set(num, {num, label: label || '#' + num, tot:0, p:Array(n).fill(0), gk:0});
     return rows.get(num);
   };
-  squadList().forEach(q => row(q.num, plabel(q.num, q.name)));
+  presentList().forEach(q => row(q.num, plabel(q.num, q.name)));   // afwezigen niet (ook geen rij met 0')
   let cur = null, on = new Map(), gk = null, gkSince = 0, lastSec = 0;
   const add = (num, from, to) => { const r = rows.get(num) || row(num); const d = Math.max(0, to - from); r.p[cur - 1] += d; r.tot += d; };
   const sync = (m, keeper, sec) => {
@@ -1592,7 +1597,7 @@ function renderField(box, editable){
   const on = [...lu.entries()].sort((a, b) => a[0] - b[0]);
   const off = sentOffNow();
   const booked = yellowNow();
-  const bench = editable ? squadList().filter(p => !lu.has(p.num) && !off.has(p.num)) : [];
+  const bench = editable ? presentList().filter(p => !lu.has(p.num) && !off.has(p.num)) : [];
   const offHtml = off.size ? `<div class="small" style="margin-top:6px;color:#ff8a8d">${ico('red')}Uitgesloten: ${[...off.entries()].sort((a, b) => a[0] - b[0])
     .map(([, o]) => `${esc(o.label.replace(/^#/, ''))} (${o.why})`).join(' · ')}</div>` : '';
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${title} (${on.length})</h2>
@@ -1603,14 +1608,64 @@ function renderField(box, editable){
     ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num}${p.name ? ' ' + esc(p.name) : ''}`).join(' · ')}</div>` : ''}${offHtml}`;
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
-function openLineupSheet({title, period, start, primary, skip, onDone}){
-  const cur = lineupNow(), off = sentOffNow();
-  const sel = new Set(cur ? cur.keys() : []);
+/* ---------- Aanwezig vandaag? (roadmap #24, mockups/aanwezig.html) ----------
+   Enkel van belang voor de aftrap: wie afwezig is (st.absent, rugnummers bij deze wedstrijd) verdwijnt uit de opstelling,
+   de bank, de spelerkeuze en de speelminuten. Tijdens en na de wedstrijd staan afwezigen nergens, behalve bij
+   "Laatkomer toevoegen". Niet in de live link. Bij een nieuwe wedstrijd is iedereen weer aanwezig. */
+const absentSet = () => new Set(st.absent || []);
+const presentList = () => { const a = absentSet(); return squadList().filter(p => !a.has(p.num)); };
+function openPresenceSheet(onDone){
+  const away = absentSet(), all = squadList();
+  const draw = () => {
+    openSheet(`<h3>${sym('lineup')} Wie is er vandaag?</h3>
+      <div class="sub">Tik op wie er <b>niet</b> is · <b style="color:var(--accent-text)">${all.length - away.size} van ${all.length}</b> aanwezig</div>
+      <div class="pgrid">${all.map(p => `<button class="pcard ${away.has(p.num) ? 'away' : 'here'}" data-n="${p.num}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
+      <div class="row" style="margin-top:14px"><button class="btn grow" id="pr-all">Iedereen is er</button><button class="btn primary grow" id="pr-ok">Verder naar opstelling</button></div>`);
+    $('#sheetBody').onclick = e => {
+      const c = e.target.closest('[data-n]');
+      if (c){ const n = Number(c.dataset.n); away.has(n) ? away.delete(n) : away.add(n); const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
+      const everyone = e.target.closest('#pr-all');
+      if (everyone || e.target.closest('#pr-ok')){
+        st.absent = everyone ? [] : [...away].sort((x, y) => x - y); st.presenceAsked = true;
+        save(); closeSheet(); renderLive(); if (onDone) setTimeout(onDone, 280);
+      }
+    };
+  };
+  draw();
+}
+/* Laatkomer: enkel wie bij de aftrap afwezig was; gaat naar de bank (en kan erin bij een wissel) */
+function openLateSheet(){
+  const away = squadList().filter(p => absentSet().has(p.num)), pick = new Set();
+  const draw = () => {
+    openSheet(`<h3>${sym('lineup')} Laatkomer toevoegen</h3>
+      <div class="sub">Wie is er intussen toegekomen? Tik hem aan</div>
+      <div class="pgrid">${away.map(p => `<button class="pcard ${pick.has(p.num) ? 'on' : 'away'}" data-n="${p.num}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
+      <div class="hint" style="margin-top:10px">Enkel wie bij de aftrap afwezig was, staat hier. Een laatkomer gaat naar de bank en kan erin bij een wissel.</div>
+      <button class="btn primary block" id="lt-ok" style="margin-top:12px">Toevoegen</button>`);
+    $('#sheetBody').onclick = e => {
+      const c = e.target.closest('[data-n]');
+      if (c){ const n = Number(c.dataset.n); pick.has(n) ? pick.delete(n) : pick.add(n); draw(); return; }
+      if (e.target.closest('#lt-ok')){
+        if (!pick.size){ toast('Tik eerst wie er toegekomen is'); return; }
+        st.absent = (st.absent || []).filter(n => !pick.has(n)); save(); closeSheet(); renderLive();
+        const who = away.filter(p => pick.has(p.num)).map(p => p.num + (p.name ? ' ' + p.name : ''));
+        toast(`${who.join(', ')} ${who.length === 1 ? 'staat' : 'staan'} op de bank`);
+      }
+    };
+  };
+  draw();
+}
+function openLineupSheet(opts){
+  const {title, period, start, primary, skip, onDone} = opts;
+  // bij de eerste opstelling voor de aftrap: eerst "Wie is er vandaag?"
+  if (start && period === 1 && st.status === 'ready' && !st.presenceAsked) return openPresenceSheet(() => openLineupSheet(opts));
+  const cur = lineupNow(), off = sentOffNow(), absent = absentSet();
+  const sel = new Set(cur ? [...cur.keys()].filter(n => !absent.has(n)) : []);
   let gk = cur && cur.keeper ? pnum(cur.keeper) : null;
   let cap = cur && cur.cap ? pnum(cur.cap) : null;   // kapitein (mag ook de keeper zijn)
   const max = S().fieldSize || 8;
   const draw = () => {
-    const list = squadList();
+    const list = presentList();
     if (gk && !sel.has(gk)) gk = null;
     if (cap && !sel.has(cap)) cap = null;
     const chosen = list.filter(p => sel.has(p.num));
@@ -1625,8 +1680,10 @@ function openLineupSheet({title, period, start, primary, skip, onDone}){
       <div class="q" style="margin-top:16px"><i class="cap">C</i> Kapitein</div>
       ${chosen.length ? `<div class="chips">${chosen.map(p => `<button class="chip ${cap === p.num ? 'on' : ''}" data-cap="${p.num}">${p.num}${p.name ? ' ' + esc(p.name) : ''}</button>`).join('')}</div>`
         : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
+      ${st.status === 'ready' ? `<div class="small muted" style="margin-top:14px">${absent.size ? 'Afwezig: ' + squadList().filter(p => absent.has(p.num)).map(p => '#' + p.num + (p.name ? ' ' + esc(p.name) : '')).join(', ') : 'Iedereen is er'} · <a href="#" data-presence style="color:var(--accent-text);font-weight:700">wijzig</a></div>` : ''}
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
     $('#sheetBody').onclick = e => {
+      if (e.target.closest('[data-presence]')){ e.preventDefault(); openPresenceSheet(() => openLineupSheet(opts)); return; }
       if (e.target.closest('[data-off]')){ toast('Uitgesloten speler – mag niet meer spelen'); if (navigator.vibrate) navigator.vibrate(80); return; }
       const c = e.target.closest('[data-n]');
       if (c){
@@ -1784,7 +1841,7 @@ function openPicker(type, side, when, fields){
         <div class="row" style="margin-top:14px"><button class="btn grow" data-pick="">Zonder nummer</button><button class="btn primary grow" id="pk-ok">Opslaan</button></div>`);
     } else {
       const taken = Object.values(data).map(pnum);
-      let list = squadList().filter(p => !taken.includes(p.num));
+      let list = presentList().filter(p => !taken.includes(p.num));
       // met opstelling: wissel-erin = bank, wissel-eruit = veld; anders spelers op het veld eerst
       const lu = lineupNow();
       if (lu && lu.size){
@@ -1905,6 +1962,7 @@ function openMenu(){
     <button data-m="setup"><span class="e">${sym('settings')}</span>Teams, spelers & speelwijze</button>
     ${lastEv ? `<button data-m="undo"><span class="e">${sym('undo')}</span>Laatste actie ongedaan maken <span class="muted small">(${esc(TYPES[lastEv.type].label)})</span></button>` : ''}
     <button data-m="live"><span class="e">${sym('live')}</span>Live link voor ouders${st.live ? ' <span class="muted small">(actief)</span>' : ''}</button>
+    ${(st.absent || []).length && ['running', 'paused', 'break'].includes(st.status) ? `<button data-m="late"><span class="e">${sym('lineup')}</span>Laatkomer toevoegen <span class="muted small">(${st.absent.length} afwezig)</span></button>` : ''}
     <button data-m="summary"><span class="e">${sym('report')}</span>Verslag & PDF</button>
     ${st.status !== 'finished' ? `<button data-m="finish"><span class="e">${sym('finish')}</span>Wedstrijd nu beëindigen</button>` : ''}
     <button data-m="history"><span class="e">${sym('lineup')}</span>Mijn wedstrijden</button>
@@ -1919,6 +1977,7 @@ function openMenu(){
     if (m === 'undo'){ st.events = st.events.filter(x => x !== lastEv); save(); render(); toast('Laatste actie verwijderd'); }
     if (m === 'summary') show('summary');
     if (m === 'live') setTimeout(openLiveSheet, 280);
+    if (m === 'late') setTimeout(openLateSheet, 280);
     if (m === 'finish' && confirm('De wedstrijd nu beëindigen?')) finish();
     if (m === 'new') newMatchFlow();
     if (m === 'history') show('history');
@@ -1951,7 +2010,7 @@ function recordHistory(){
   if (st.status !== 'finished' && !st.events.some(e => !e.sys)) return;
   if (!st.histId) st.histId = uid() + uid();
   const entry = {id:st.histId, live:st.live || st.lastLive || null, savedAt:Date.now(),
-    match:{setup:JSON.parse(JSON.stringify(st.setup)), date:st.date, status:st.status, period:st.period, acc:st.runStart ? elapsed() : st.acc, events:st.events}};
+    match:{setup:JSON.parse(JSON.stringify(st.setup)), date:st.date, status:st.status, period:st.period, acc:st.runStart ? elapsed() : st.acc, events:st.events, absent:st.absent || []}};
   const h = loadHist().filter(x => x.id !== st.histId);
   h.push(entry); h.sort((a, b) => histTime(b) - histTime(a));
   saveHist(h);
