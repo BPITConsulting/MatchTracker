@@ -433,7 +433,7 @@
           <div><dt>kwsc.opponents</dt><dd>Eerdere tegenstanders met hun kleur (max. 80).</dd></div>
           <div><dt>kwsc.auth</dt><dd>Anonieme Firebase-login van de coach.</dd></div>
           <div><dt>kwsc.published</dt><dd>Live wedstrijden die dit toestel gepubliceerd heeft.</dd></div>
-          <div><dt>kwsc.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (ook gebruikt voor de emoji-reacties).</dd></div>
+          <div><dt>kwsc.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (20 tekens, crypto; ook gebruikt voor de emoji-reacties).</dd></div>
           <div><dt>kwsc.rx · kwsc.rxHint</dt><dd>De eigen emoji-reacties per live wedstrijd en of de hint al gezien is.</dd></div>
           <div><dt>kwsc.club · kwsc.theme</dt><dd>De onthouden club (trainer) en licht of donker thema.</dd></div>
           <div><dt>kwsc.lic · kwsc.timeSeen</dt><dd>Laatst opgehaalde licentie per club en de laatst geziene tijd (tegen de klok terugzetten).</dd></div>
@@ -484,7 +484,7 @@
         <dl>
           <div><dt>Schrijven</dt><dd>Enkel de telefoon die de wedstrijd aanmaakte (zelfde uid) mag ze wijzigen of verwijderen. Wedstrijden van voorbeeldclubs of van clubs zonder geldige licentie worden geweigerd.</dd></div>
           <div><dt>Licentie</dt><dd>/clubs/&lt;id&gt; met een einddatum (tot, proef) of onbeperkt; enkel de beheerder schrijft. De app bewaart de status voor offline gebruik en blokkeert na de vervaldatum het starten van een wedstrijd, live delen en verslagen.</dd></div>
-          <div><dt>Lezen</dt><dd>Wie de link heeft, kan meekijken. Zonder link vind je niets.</dd></div>
+          <div><dt>Lezen</dt><dd>Wie de link heeft, kan meekijken. Zonder link vind je niets: de code is 18 veilig willekeurige tekens (crypto) en niet te raden; de app gaat bij het starten na dat ze nog niet bestaat.</dd></div>
           <div><dt>Kijkers</dt><dd>Iedereen mag één tijdstip zetten, enkel bij een bestaande wedstrijd en niet in de toekomst.</dd></div>
           <div><dt>Reacties</dt><dd>Iedereen mag per actie één eigen emoji-code zetten of wissen, enkel uit de vaste lijst en enkel bij acties die de coach in react vrijgeeft (eigen doelpunt, redding, mooie actie).</dd></div>
           <div><dt>Opruimen</dt><dd>Live wedstrijden blijven staan tot de coach ze verwijdert via Mijn wedstrijden; kijkers en reacties gaan dan mee weg.</dd></div>
