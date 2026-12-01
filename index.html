@@ -394,7 +394,10 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .cap{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border-radius:5px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;font-style:normal;line-height:1;margin:0 4px 0 0;vertical-align:1px}
   .capmark{position:absolute;top:5px;left:6px}
   .pcard.on .cap,.chip.on .cap{background:var(--on-accent);color:var(--accent)}
-  .cap.kp{padding:0 2px} .cap.kp .ico,.tl li.sys.lineup .cap.kp .ico,.fchip .cap.kp .ico{width:12px;height:12px;margin:0;color:var(--on-accent);vertical-align:0}
+  .cap.kp{padding:0 2px;vertical-align:-1.5px}   /* enkel een icoon: basislijn onderaan, dus lager zetten om gelijk te staan met de C */
+  .cap.kp .ico,.tl li.sys.lineup .cap.kp .ico,.fchip .cap.kp .ico{width:12px;height:12px;margin:0;color:var(--on-accent);vertical-align:0}
+  /* ook op de kaart Op het veld (trainer en ouders): #l-field .ico maakt iconen er groter, met marge; de keeper-badge blijft vierkant zoals de C */
+  #l-field .cap.kp .ico,#w-field .cap.kp .ico{width:12px;height:12px;margin:0;vertical-align:0}
   .menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 6px;border-bottom:1px solid var(--line);font-weight:700;text-align:left}
   .menu button:last-child{border-bottom:0}
   .menu button .e{font-size:20px;width:28px;text-align:center}
