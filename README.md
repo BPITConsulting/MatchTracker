@@ -256,7 +256,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v98` → `v99`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v99` → `v100`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 
@@ -324,7 +324,7 @@ node tools/tutorial-video.mjs
 - De wedstrijd en de spelerslijst staan alleen op de telefoon van de coach.
 - Bij live delen gaan alleen de wedstrijdgegevens naar Firebase, inclusief de voornamen die bij acties of in de opstelling gekozen zijn; niet de volledige spelerslijst. Wie de link heeft, kan meekijken.
 - Kijkers zijn anoniem: alleen een willekeurige code (20 tekens, `crypto`) met een tijdstip.
-- Live wedstrijden en hun kijkers- en reactiegegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*.
+- Live wedstrijden en hun kijkers- en reactiegegevens blijven bewaard tot de coach ze verwijdert via *Mijn wedstrijden*. Dat gebeurt in één atomaire schrijfactie (`matches`, `viewers` en `reactions` samen), zodat er nooit kijkers of reacties achterblijven zonder wedstrijd.
 - Aanmeldingen van clubs (naam, e-mail, telefoon, club, website) gaan als mail via de eigen Microsoft 365-omgeving naar hello@bpitconsulting.be; de aanvrager krijgt een bevestiging. Niets daarvan komt in de app of in Firebase.
 - Volledige privacyverklaring: [`privacy.html`](privacy.html), gelinkt onderaan elke pagina.
 - Onderaan elke pagina (app, handleiding, *Wat is er nieuw*, homepagina, privacy, aanmelden, video-uitleg) staat de versie uit `versie.js`.

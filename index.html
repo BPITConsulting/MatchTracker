@@ -1887,11 +1887,17 @@ $('#h-add').addEventListener('click', openHistoryAdd);
 async function deleteLive(lid){
   try {
     const a = await getToken();
-    await fetch(`${LIVE.dbUrl}/viewers/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
-    await fetch(`${LIVE.dbUrl}/reactions/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'}).catch(() => {});
-    const r = await fetch(`${LIVE.dbUrl}/matches/${lid}.json?auth=${encodeURIComponent(a.id)}`, {method:'DELETE'});
-    if (r.status === 401 || r.status === 403) return 'notmine';
-    if (!r.ok) return 'err';
+    // In één atomaire schrijfactie: wedstrijd, kijkers én reacties samen weg. Vroeger waren het drie aparte verzoeken:
+    // mislukte er één (of reageerde een ouder net tussendoor), dan bleven kijkers of reacties achter zonder wedstrijd.
+    // De regels kijken naar de toestand vóór het schrijven, dus de eigenaar mag alle drie wissen.
+    const r = await fetch(`${LIVE.dbUrl}/.json?auth=${encodeURIComponent(a.id)}`, {method:'PATCH',
+      body:JSON.stringify({[`matches/${lid}`]: null, [`viewers/${lid}`]: null, [`reactions/${lid}`]: null})});
+    if (r.status === 401 || r.status === 403){
+      // geweigerd: niet van dit toestel, of de wedstrijd bestaat al niet meer (dan is er niets meer te doen)
+      const g = await fetch(`${LIVE.dbUrl}/matches/${lid}.json?shallow=true`).catch(() => null);
+      if (!(g && g.ok && (await g.json()) === null)) return 'notmine';
+    }
+    else if (!r.ok) return 'err';
     liveState[lid] = false;
     localStorage.setItem(PUB_KEY, JSON.stringify(loadPublished().filter(x => x.id !== lid)));
     return 'ok';
