@@ -1450,9 +1450,12 @@ function isSecondYellow(e){
   for (const x of sortedEvents()){ if (x.type === 'yellow' && x.team === e.team && pnum(x.player) === pnum(e.player)) c++; if (x === e) break; }
   return c === 2;
 }
+/* Selectie voor opstelling, bank en spelerkeuze: de spelers met een naam, aangevuld met rugnummers zonder naam
+   (vanaf 1, bezette nummers overgeslagen) tot het aantal spelers in de selectie. */
 function squadList(){
-  const r = roster();
-  return r.length ? r : Array.from({length:S().squadSize}, (_, i) => ({num:i + 1, name:''}));
+  const r = roster(), has = new Set(r.map(p => p.num));
+  for (let n = 1; r.length < S().squadSize; n++) if (!has.has(n)) r.push({num:n, name:''});
+  return r.sort((a, b) => a.num - b.num);
 }
 const hasStartLineup = p => st.events.some(e => e.type === 'lineup' && e.start && e.period === p);
 function renderField(box, editable){
@@ -1467,7 +1470,7 @@ function renderField(box, editable){
   const on = [...lu.entries()].sort((a, b) => a[0] - b[0]);
   const off = sentOffNow();
   const booked = yellowNow();
-  const bench = editable ? roster().filter(p => !lu.has(p.num) && !off.has(p.num)) : [];
+  const bench = editable ? squadList().filter(p => !lu.has(p.num) && !off.has(p.num)) : [];
   const offHtml = off.size ? `<div class="small" style="margin-top:6px;color:#ff8a8d">${ico('red')}Uitgesloten: ${[...off.entries()].sort((a, b) => a[0] - b[0])
     .map(([, o]) => `${esc(o.label.replace(/^#/, ''))} (${o.why})`).join(' · ')}</div>` : '';
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${title} (${on.length})</h2>
@@ -1475,7 +1478,7 @@ function renderField(box, editable){
     <div class="fchips">${on.map(([n, l]) => { const name = String(l).replace(/^#\d+\s*/, ''), gk = lu.keeper && pnum(lu.keeper) === n;
       const cp = lu.captain && pnum(lu.captain) === n;
       return `<span class="fchip">${gk ? `<i class="cap kp" title="Keeper">${sym('keeper')}</i>` : ''}${cp ? '<i class="cap" title="Kapitein">C</i>' : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
-    ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num} ${esc(p.name)}`).join(' · ')}</div>` : ''}${offHtml}`;
+    ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num}${p.name ? ' ' + esc(p.name) : ''}`).join(' · ')}</div>` : ''}${offHtml}`;
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
 function openLineupSheet({title, period, start, primary, skip, onDone}){
