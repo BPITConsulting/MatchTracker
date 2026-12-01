@@ -271,19 +271,19 @@
   r.setProperty('--accent', c.color); r.setProperty('--on-accent', c.on);
   document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = c.logo; i.alt = c.name; });
   document.querySelectorAll('.club-name').forEach(function(e){ e.textContent = c.name; });
-  var demoClub = id === 'neutraal' || id === 'matchtracker';   // geopend vanaf de homepagina (voorbeeldclub)
-  if (demoClub){   // stijl van de homepagina: nachtblauw, generiek logo, blauwe accenten
+  var homeStyle = id === 'matchtracker';   // geopend vanaf de homepagina (neutraal krijgt zijn eigen clubstijl)
+  if (homeStyle){   // stijl van de homepagina: nachtblauw, generiek logo, blauwe accenten
     var navy = {'--bg':'#10213a', '--card':'#16304f', '--line':'#2c4f7a', '--text':'#f6f8fb', '--muted':'#a9c1e0', '--accent':'#4fa3ff', '--on-accent':'#0b1a2e'};
     Object.keys(navy).forEach(function(k){ r.setProperty(k, navy[k]); });
     document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10213a');
     document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = 'brand/icon-192.png'; i.alt = 'Match Tracker'; i.style.borderRadius = '12px'; });
   }
-  document.title = demoClub ? 'Handleiding – Match Tracker' : 'Handleiding – ' + c.name + ' Match Tracker';
+  document.title = homeStyle ? 'Handleiding – Match Tracker' : 'Handleiding – ' + c.name + ' Match Tracker';
   // club uit de link onthouden (zoals de app), ook als het de standaardclub is
   // (behalve de voorbeeldclubs van de homepagina en de schermafbeeldingen)
   if (new URLSearchParams(location.search).get('club') && id !== 'neutraal' && id !== 'matchtracker'){ try { localStorage.setItem(CLUB_KEY, id); } catch (e) {} }
   // vanaf de homepagina: "Terug" gaat terug naar de homepagina, niet naar een app in de voorbeeldclub
-  if (demoClub) document.querySelectorAll('a.back').forEach(function(a){
+  if (homeStyle) document.querySelectorAll('a.back').forEach(function(a){
     a.href = 'home.html'; var t = a.lastChild; if (t && t.nodeType === 3) t.textContent = 'Terug naar de homepagina';
   });
   // club altijd meegeven in de links naar de app

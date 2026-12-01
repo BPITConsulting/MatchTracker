@@ -68,8 +68,9 @@ const VOLG = new URLSearchParams(location.search).get('volg'), OUDERS = !!VOLG;
 const LIGHT = document.documentElement.dataset.theme === 'light';
 r.setProperty('--accent', c.color); r.setProperty('--on-accent', c.on);
 document.querySelectorAll('img.club-logo').forEach(i => { i.src = c.logo; i.alt = c.name; });
-const demoClub = id === 'neutraal' || id === 'matchtracker';   // voorbeeldclub: stijl van de homepagina
-if (demoClub){
+const homeStyle = id === 'matchtracker';                  // geopend vanaf de homepagina: stijl van de homepagina
+const demoClub = homeStyle || id === 'neutraal';          // voorbeeldclubs: geen oproep om een idee te melden
+if (homeStyle){
   const navy = {'--bg':'#10213a', '--card':'#16304f', '--line':'#2c4f7a', '--text':'#f6f8fb', '--muted':'#a9c1e0', '--accent':'#4fa3ff', '--on-accent':'#0b1a2e'};
   Object.keys(navy).forEach(k => r.setProperty(k, navy[k]));
   document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10213a');
@@ -77,12 +78,12 @@ if (demoClub){
 }
 if (LIGHT){   // licht thema: lichte vlakken, tekst in de clubkleur in de donkere variant (zoals in de app)
   const light = {'--bg':'#f3f5f8', '--card':'#ffffff', '--line':'#d6dde6', '--text':'#141a22', '--muted':'#5d6b7c', '--icon':'#5d6b7c', '--fix':'#2e8a48', '--accent-text': c.pdfDark || c.pdf};
-  if (demoClub){ light['--accent'] = '#4fa3ff'; light['--on-accent'] = '#0b1a2e'; }
+  if (homeStyle){ light['--accent'] = '#4fa3ff'; light['--on-accent'] = '#0b1a2e'; }
   Object.keys(light).forEach(k => r.setProperty(k, light[k]));
   document.documentElement.style.colorScheme = 'light';
   document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f5f8');
 }
-document.title = demoClub ? 'Wat is er nieuw – Match Tracker' : 'Wat is er nieuw – ' + c.name + ' Match Tracker';
+document.title = homeStyle ? 'Wat is er nieuw – Match Tracker' : 'Wat is er nieuw – ' + c.name + ' Match Tracker';
 document.getElementById('ver').textContent = OUDERS ? NEWS_LATEST_OUDERS : NEWS_LATEST;
 if (OUDERS){
   document.querySelector('.intro').innerHTML = 'Nieuw voor wie de wedstrijd live volgt, de nieuwste bovenaan. Updates komen vanzelf binnen.';
