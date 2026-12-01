@@ -66,7 +66,7 @@
   <a class="back" href="home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
   <div class="eyebrow">Privacy</div>
   <h1>Zo gaan we om met je gegevens</h1>
-  <p class="upd">Laatst bijgewerkt: 30 november 2026</p>
+  <p class="upd">Laatst bijgewerkt: 1 december 2026</p>
 
   <p class="lead">De Match Tracker is een web-app om jeugdwedstrijden bij te houden vanaf de zijlijn en live te delen met de ouders. We bewaren zo weinig mogelijk. Kort samengevat:</p>
   <ul class="sum">
@@ -78,8 +78,9 @@
 
 <div class="card">
     <h2>Wie is verantwoordelijk?</h2>
-    <p>De Match Tracker wordt beheerd door BP IT Consulting (<a href="https://bpitconsulting.be">bpitconsulting.be</a>). Vragen over privacy: <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a>.</p>
-    <p>De trainer of de club bepaalt welke spelers en namen in de app komen. Gaat het over de gegevens van een speler, neem dan eerst contact op met de trainer of de club.</p>
+    <p>De Match Tracker wordt beheerd door <b>BP IT Consulting</b>, ondernemingsnummer BE 0731.635.861 (<a href="https://bpitconsulting.be">bpitconsulting.be</a>). Vragen over privacy: <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a>.</p>
+    <p>De trainer of de club bepaalt welke spelers en namen in de app komen. Voor de gegevens van een live wedstrijd (de namen van spelers die bij een actie of in de opstelling gekozen worden) is de <b>club</b> de verwerkingsverantwoordelijke en verwerkt BP IT Consulting ze in opdracht van de club, als <b>verwerker</b>. Op vraag van de club sluiten we een <b>verwerkersovereenkomst</b> af. Gaat het over de gegevens van een speler, neem dan eerst contact op met de trainer of de club.</p>
+    <p>Voor de aanmeldingen, de licenties en facturatie, en de technische monitoring is BP IT Consulting zelf verantwoordelijk.</p>
   </div>
 
   <div class="card">
@@ -104,7 +105,7 @@
       <li>een willekeurige, anonieme gebruikerscode van het toestel van de trainer (geen naam of e-mail), zodat enkel dat toestel de wedstrijd kan wijzigen of verwijderen.</li>
     </ul>
     <p><b>Wie kan meekijken?</b> Iedereen die de link heeft. De link bevat een willekeurige code en is niet te raden, maar wie hem doorstuurt, deelt hem verder. Tip: kies in de app enkel voornamen of rugnummers.</p>
-    <p><b>Hoe lang?</b> Tot de trainer de live wedstrijd verwijdert via <i>Mijn wedstrijden</i> (bij het verwijderen uit de lijst vraagt de app of dat ook live moet). Er wordt niets automatisch gewist.</p>
+    <p><b>Hoe lang?</b> Hoogstens <b>3 maanden</b>: live wedstrijden die ouder zijn dan 3 maanden wist de beheerder, samen met hun kijkers en reacties. De trainer kan een live wedstrijd ook eerder verwijderen via <i>Mijn wedstrijden</i> (bij het verwijderen uit de lijst vraagt de app of dat ook live moet). Het verslag op de telefoon van de trainer blijft.</p>
   </div>
 
   <div class="card">
@@ -120,13 +121,31 @@
   </div>
 
   <div class="card">
+    <h2>Licentie en facturatie</h2>
+    <p>Na de proefmaand werkt de club met een licentie per seizoen. Daarvoor bewaren we de naam van de club en de einddatum van de proef of licentie (zonder persoonsgegevens), en voor de factuur de gegevens van de vzw en de contactpersoon (naam, e-mailadres, adres en ondernemingsnummer van de vzw).</p>
+    <p>Factuurgegevens bewaren we zo lang als de boekhoudwetgeving dat vraagt. Vraagt een club de licentie te verlengen via de knop in de app, dan komt die mail binnen in de mailbox van hello@bpitconsulting.be.</p>
+  </div>
+
+  <div class="card">
     <h2>Hosting en andere partijen</h2>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
       <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen.</li>
       <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, in de eigen omgeving van BP IT Consulting.</li>
+      <li><b>Firebase Authentication</b> (Google) maakt de anonieme code van het toestel van de trainer. Die dienst draait niet enkel in de EU.</li>
+      <li><b>Onze eigen monitoringserver</b> controleert of de app werkt en telt het aantal live wedstrijden en kijkers. Hij leest daarvoor de recente live wedstrijden, maar bewaart enkel aantallen per club, geen namen of wedstrijdinhoud.</li>
     </ul>
+    <p>Google, Microsoft en GitHub zijn Amerikaanse bedrijven. Gegevens die (ook) buiten de EU verwerkt worden, zoals bij Firebase Authentication en GitHub Pages, zijn beschermd via het EU-VS-gegevensbeschermingskader (Data Privacy Framework) en de standaardcontractbepalingen van de Europese Commissie.</p>
     <p>We gebruiken geen analysediensten, geen advertentienetwerken en geen sociale-mediaknoppen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Waarom mogen we dit? (rechtsgronden)</h2>
+    <ul>
+      <li><b>Live delen</b> (wedstrijden, namen, kijkers, reacties): in opdracht van de club, die de app gebruikt voor haar ploegen.</li>
+      <li><b>Club aanmelden, licentie en facturatie</b>: de (voorbereiding van de) overeenkomst met de club, en de wettelijke plicht om facturen te bewaren.</li>
+      <li><b>Technische monitoring</b>: ons gerechtvaardigd belang om de app goed en veilig te laten werken.</li>
+    </ul>
   </div>
 
   <div class="card">
@@ -136,7 +155,7 @@
 
   <div class="card">
     <h2>Je rechten</h2>
-    <p>Je hebt het recht om je gegevens in te kijken, te laten verbeteren of te laten wissen, en om bezwaar te maken. De meeste gegevens staan op je eigen toestel en kan je zelf wissen. Voor een live wedstrijd: vraag het aan de trainer, of mail <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a> met de link van de wedstrijd.</p>
+    <p>Je hebt het recht om je gegevens in te kijken, te laten verbeteren of te laten wissen, om de verwerking te laten beperken, om bezwaar te maken en om je gegevens over te dragen. We antwoorden binnen een maand. De meeste gegevens staan op je eigen toestel en kan je zelf wissen. Voor een live wedstrijd: vraag het aan de trainer, of mail <a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a> met de link van de wedstrijd.</p>
     <p>Ben je het niet eens met hoe we met gegevens omgaan, dan kan je een klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be">Gegevensbeschermingsautoriteit</a>.</p>
   </div>
 
