@@ -110,6 +110,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 ## Functies
 
 **Instellen**
+- **Meerdere ploegen** (roadmap #27, `mockups/meerdere-ploegen.html`): bovenaan een ploegkaart met *Wissel*. Elke ploeg (`mt.teams`, gekozen ploeg `mt.team`, max. 8) heeft een korte naam, ploegnaam, spelers, speelwijze en *Enkel rugnummers*; `mt.prefs.v2` blijft de voorkeuren van de gekozen ploeg bevatten. Een wedstrijd onthoudt haar ploeg (`st.teamId`, ook in *Mijn wedstrijden*, met filter per ploeg). Wisselen kan niet terwijl een wedstrijd bezig is. *Exporteren* kan ook alle ploegen samen. Club, tegenstanders, thema en login blijven gedeeld.
 - Datum en aanvangsuur (standaard vandaag en het volgende volle of halve uur, zolang je ze niet zelf aanpast).
 - Ons team (standaard de naam van de club), tegenstander, kleur tegenstander (10 vaste kleuren of een eigen kleur), thuis of uit.
 - Eerdere tegenstanders: de app onthoudt elke tegenstander met zijn kleur (bij *Naar de wedstrijd* en bij het einde van een wedstrijd) en toont suggesties tijdens het typen; aantikken vult naam en kleur in. De lijst wordt de eerste keer aangevuld uit *Mijn wedstrijden*.
