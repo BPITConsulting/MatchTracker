@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v112', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v113', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v109', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'1 december 2026', ver:'v95 – v112', items:[
+ {day:'1 december 2026', ver:'v95 – v113', items:[
+  {t:'imp', h:'Handleiding en video-uitleg bijgewerkt', p:'Met de nieuwe functies: wie is er vandaag, meerdere ploegen, speelminuten en de uitslag als afbeelding, met nieuwe schermafbeeldingen.'},
   {t:'new', h:'Meerdere ploegen', p:'Volg je meer dan één ploeg (bv. U9 en U11)? Bovenaan het instellingenscherm kies je de ploeg, elk met eigen spelers en speelwijze. Mijn wedstrijden filtert per ploeg.'},
   {t:'new', h:'Wie is er vandaag?', p:'Bij de eerste opstelling duid je aan wie er niet is. Afwezigen verdwijnen uit de opstelling, de bank en de spelerkeuze, en staan niet in het verslag. Komt iemand te laat? Menu → Laatkomer toevoegen.'},
   {t:'new', o:1, h:'Uitslag delen als afbeelding', p:'Na de match maak je in het verslag een afbeelding in de clubkleuren met de eindstand, de score per kwart en de doelpunten, en deel je ze via WhatsApp, Signal, mail of gelijk welke app. Ook de ouders hebben de knop op de live pagina.', op:'Na de match staat onder het scorebord de knop Uitslag delen als afbeelding: een afbeelding in de clubkleuren met de eindstand en de doelpunten, om te delen via WhatsApp of gelijk welke app.'},

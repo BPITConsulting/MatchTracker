@@ -78,6 +78,7 @@ const DEMO = `
   const S2 = st.setup;
   Object.assign(S2, {team:'Onze club U10', opponent:${JSON.stringify(OPP)}, oppColor:${JSON.stringify(OPPCOLOR)}, weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
     kickoff:'10:30', whenTouched:true, players:{1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
+  const T2 = loadTeams(); T2[0].short = 'U10'; saveTeams(T2);   // korte naam op de ploegkaart
   save(); render();
 `;
 const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
@@ -132,13 +133,26 @@ try {
   await crop('H01-tegenstanders.png', ['label.f:has(+ .opp-wrap)', '#s-opponent', '#s-oppSug']);
   await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);`);
 
+  // handleiding: meerdere ploegen (tijdelijk een tweede ploeg, daarna weer weg)
+  await evaluate(`const t = loadTeams(); t.push({id:'tdemo', short:'U8', prefs:{team:'Onze club U8', weAreHome:true, periods:4, periodMin:12, squadSize:10, fieldSize:6, players:{}}}); saveTeams(t);
+    window.scrollTo(0, 0); renderSetup(); openTeamSheet(); await new Promise(r => setTimeout(r, 500));`);
+  await crop('H12-ploegen.png', ['#sheetBody'], { maxH: 520, scroll: false });
+  await evaluate(`closeSheet(); saveTeams(loadTeams().filter(t => t.id !== 'tdemo')); renderSetup(); await new Promise(r => setTimeout(r, 300));`);
+
   // tutorial: spelers invullen
   await evaluate(`window.scrollTo(0, document.querySelector('#s-nums').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
   await tap('T02-spelers.png', '[data-num="7"]');
   await tshot('T02-spelers.png');
 
+  // tutorial en handleiding: wie is er vandaag? (#2 Lars afwezig)
+  await evaluate(`window.scrollTo(0, 0); document.querySelector('#s-go').click(); document.querySelector('#l-main').click(); await new Promise(r => setTimeout(r, 400));
+    document.querySelector('#sheetBody [data-n="2"]').click(); await new Promise(r => setTimeout(r, 300));`);
+  await tap('T03a-aanwezig.png', '#sheetBody [data-n="2"]'); await tap('T03a-aanwezig.png', '#pr-ok');
+  await tshot('T03a-aanwezig.png');
+  await crop('H10-aanwezig.png', ['#sheetBody'], { maxH: 560, scroll: false });
+
   // tutorial: opstelling bij de aftrap
-  await evaluate(`window.scrollTo(0, 0); document.querySelector('#s-go').click(); document.querySelector('#l-main').click();
+  await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
     [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
     document.querySelector('[data-gk="1"]').click(); document.querySelector('[data-cap="10"]').click(); await new Promise(r => setTimeout(r, 400));
     const sh = document.querySelector('#sheet'); sh.scrollTop = sh.scrollHeight;`);
@@ -210,6 +224,18 @@ try {
   await tshot('T12-verslag.png');
   await evaluate(`window.scrollTo(0, document.querySelector('#r-scorers').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
   await shot('07-verslag-doelpunten.png');
+  // tutorial: speelminuten in het verslag
+  await evaluate(`window.scrollTo(0, document.querySelector('#r-minutes').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
+  await tshot('T12a-speelminuten.png');
+  // tutorial en handleiding: uitslag als afbeelding (de echte afbeelding, getoond over het verslag)
+  await evaluate(`window.scrollTo(0, 0); const blob = await buildResultImage(), url = URL.createObjectURL(blob);
+    const o = document.createElement('div'); o.id = 'demo-img';
+    o.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px';
+    o.innerHTML = '<img src="' + url + '" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6)"><div style="color:#ddd;font:600 15px system-ui">Klaar om te delen via WhatsApp, Signal, mail …</div>';
+    document.body.appendChild(o); await new Promise(r => setTimeout(r, 600));`);
+  await tshot('T12b-uitslag.png');
+  await crop('H11-uitslag.png', ['#demo-img img'], { pad: 0, scroll: false });
+  await evaluate(`document.getElementById('demo-img').remove();`);
 
   // tutorial: Mijn wedstrijden (met twee extra fictieve wedstrijden in de lijst)
   await evaluate(`

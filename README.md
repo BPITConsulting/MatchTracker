@@ -54,7 +54,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `versie.js` | Het versienummer van de app (`APP_VERSION`), op één plek; elke pagina toont het onderaan (`class="app-version"`). |
 | `nieuw.js` | De inhoud van *Wat is er nieuw* (`NEWS`) en de laatste nieuwsversie (`NEWS_LATEST`), gedeeld met de app voor het bolletje op het vraagteken. |
 | `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
-| `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±9 MB), om te downloaden of door te sturen via WhatsApp: **https://matchtracker.bpitconsulting.be/tutorial.mp4**. |
+| `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±5 MB), om te downloaden of door te sturen via WhatsApp: **https://matchtracker.bpitconsulting.be/tutorial.mp4**. |
 | `mockups/iconen.html` | Ontwerp-mockup van de actie-iconen (variant A/B voor de kaarten). Niet gebruikt door de app. |
 | `mockups/symbolen.html` | Ontwerp-mockup van de overige symbolen (knoppen, menu, live delen). Niet gebruikt door de app. |
 | `mockups/ouderview.html` | Ontwerp-mockup van het doelpuntenoverzicht in de ouderview (variant B is ingebouwd). Niet gebruikt door de app. |
