@@ -574,7 +574,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
       <label class="f">Aantal spelers in de selectie</label>
       <div class="stepper" style="margin-bottom:14px"><button data-step="squadSize:-1">−</button><div class="val" id="s-squadSize">12</div><button data-step="squadSize:1">+</button></div>
       <div class="nums" id="s-nums"></div>
-      <div class="hint">Tik op een rugnummer om een naam toe te voegen. Heeft een speler een hoger nummer? Gebruik + nummer. De spelers worden onthouden voor de volgende wedstrijd.</div>
+      <div class="hint">Tik op een speler om zijn naam of rugnummer aan te passen, of om hem te verwijderen. Met + nummer voeg je een speler toe. De spelers worden onthouden voor de volgende wedstrijd.</div>
       <button class="btn danger block" id="s-resetPlayers" style="margin-top:12px"><svg class="ico" aria-hidden="true"><use href="#s-trash"/></svg>Alle namen wissen</button>
     </div>
 
@@ -1030,11 +1030,7 @@ function matchMinute(ev){
   const L = S().periodMin, base = (ev.period - 1) * L, m = Math.floor(ev.sec / 60) + 1;
   return m > L ? `${base + L}+${m - L}'` : `${base + m}'`;
 }
-/* spelers: {"7":"Lucas"} */
-function roster(){
-  return Object.entries(S().players || {}).filter(([, n]) => n && n.trim())
-    .map(([num, name]) => ({num:Number(num), name:name.trim()})).sort((a, b) => a.num - b.num);
-}
+/* spelers: {"7":"Lucas", "11":""}: elk rugnummer in de selectie, met of zonder naam (zie squadList) */
 const plabel = (num, name) => name ? `#${num} ${name}` : `#${num}`;
 function sortedEvents(){
   // start periode → (opstelling / acties op volgorde van ingeven) → einde periode
@@ -1102,14 +1098,11 @@ function renderSetup(){
   $('#s-periodMin').textContent = s.periodMin;
   $('#s-total').textContent = `${s.periods} × ${s.periodMin} min = ${s.periods * s.periodMin} min speeltijd`;
   $$('#s-count button').forEach(b => b.classList.toggle('on', (b.dataset.count === 'down') === s.countDown));
-  $('#s-squadSize').textContent = s.squadSize;
+  const squad = squadList();
+  $('#s-squadSize').textContent = squad.length;
   $('#s-fieldSize').textContent = s.fieldSize;
-  const nums = new Set(Array.from({length:s.squadSize}, (_, i) => i + 1));
-  Object.keys(s.players || {}).forEach(n => nums.add(Number(n)));
-  $('#s-nums').innerHTML = [...nums].sort((a, b) => a - b).map(n => {
-    const name = (s.players[n] || '').trim();
-    return `<button class="num ${name ? 'has' : ''}" data-num="${n}"><b>${n}</b>${name ? `<span>${esc(name)}</span>` : ''}</button>`;
-  }).join('') + `<button class="num add" data-num="new"><b>${sym('plus')}</b><span>nummer</span></button>`;
+  $('#s-nums').innerHTML = squad.map(({num, name}) =>
+    `<button class="num ${name ? 'has' : ''}" data-num="${num}"><b>${num}</b>${name ? `<span>${esc(name)}</span>` : ''}</button>`).join('') + `<button class="num add" data-num="new"><b>${sym('plus')}</b><span>nummer</span></button>`;
   $('#s-go').innerHTML = (st.status === 'setup' ? 'Naar de wedstrijd' : 'Opslaan & terug naar wedstrijd') + sym('play');
   renderSetupHistory();
 }
@@ -1183,10 +1176,27 @@ $('#s-oppSug').addEventListener('click', e => {
 });
 $$('#s-home button').forEach(b => b.addEventListener('click', () => { S().weAreHome = b.dataset.home === '1'; save(); renderSetup(); }));
 $$('[data-step]').forEach(b => b.addEventListener('click', () => {
-  const [k, d] = b.dataset.step.split(':'); const lim = {periods:[1, 8], periodMin:[1, 90], squadSize:[5, 30], fieldSize:[3, 11]}[k];
+  const [k, d] = b.dataset.step.split(':');
+  if (k === 'squadSize') return stepSquad(Number(d)); const lim = {periods:[1, 8], periodMin:[1, 90], squadSize:[5, 30], fieldSize:[3, 11]}[k];
   S()[k] = Math.min(lim[1], Math.max(lim[0], S()[k] + Number(d))); save(); renderSetup();
 }));
 $$('#s-count button').forEach(b => b.addEventListener('click', () => { S().countDown = b.dataset.count === 'down'; save(); renderSetup(); }));
+/* + : laagste vrije rugnummer erbij. - : het hoogste rugnummer zonder naam eruit (een speler met naam haal je weg via zijn rugnummer). */
+function stepSquad(d){
+  const list = squadList();
+  if (d > 0){
+    if (list.length >= 30) return;
+    let n = 1; while (list.some(p => p.num === n)) n++;
+    if (n > 99) return;
+    list.push({num:n, name:''});
+  } else {
+    if (list.length <= 5) return;
+    const free = list.filter(p => !p.name).pop();
+    if (!free){ toast('Alle spelers hebben een naam. Tik op een speler om hem te verwijderen.'); return; }
+    list.splice(list.indexOf(free), 1);
+  }
+  setSquad(list);
+}
 $('#s-nums').addEventListener('click', e => { const b = e.target.closest('[data-num]'); if (b) openPlayerSheet(b.dataset.num); });
 /* ---------- export / import van spelers en instellingen ----------
    Een code "<CLUB>1:<base64 van JSON>" (bv. KWSCLAUWE1:…, KFCHEIST1:…) die je kopieert en op een ander toestel
@@ -1216,7 +1226,7 @@ function parseImport(code){
   throw new Error('Geen geldige code');
 }
 $('#s-export').addEventListener('click', () => {
-  const code = exportCode(), n = Object.keys(S().players || {}).length;
+  const code = exportCode(), n = squadList().length;
   openSheet(`<h3>${sym('share')} Exporteren</h3>
     <div class="sub">${n} speler${n === 1 ? '' : 's'}, ploegnaam, speelwijze en eerdere tegenstanders. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.</div>
     <textarea id="ex-code" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:110px;word-break:break-all">${esc(code)}</textarea>
@@ -1265,8 +1275,8 @@ $('#s-import').addEventListener('click', () => {
 
 $('#s-resetPlayers').addEventListener('click', () => {
   if (!Object.keys(S().players).length){ toast('Er zijn nog geen namen ingevuld'); return; }
-  if (!confirm('Alle spelersnamen wissen?')) return;
-  S().players = {}; save(); renderSetup(); toast('Alle namen gewist');
+  if (!confirm(`Alle spelersnamen wissen? De rugnummers worden terug 1 tot ${squadList().length}.`)) return;
+  S().squadSize = squadList().length; S().players = {}; save(); renderSetup(); toast('Alle namen gewist');
 });
 $('#s-go').addEventListener('click', () => {
   if (!licOk()){ openLicSheet('match'); return; }   // licentie afgelopen: geen wedstrijd starten
@@ -1277,29 +1287,41 @@ $('#s-go').addEventListener('click', () => {
 });
 
 function openPlayerSheet(num){
-  const isNew = num === 'new';
-  const name = isNew ? '' : (S().players[num] || '');
+  const isNew = num === 'new', list = squadList();
+  const cur = isNew ? null : list.find(p => p.num === Number(num));
+  const name = cur ? cur.name : '';
   openSheet(`
-    <h3>${sym('shirt')} ${isNew ? 'Nieuw rugnummer' : 'Rugnummer ' + num}</h3>
-    ${isNew ? `<label class="f">Rugnummer</label><input type="number" inputmode="numeric" id="pl-num" min="1" max="99" placeholder="bv. 33">` : ''}
-    <label class="f">Naam</label>
-    <input type="text" id="pl-name" value="${esc(name)}" placeholder="Voornaam" autocomplete="off" autocapitalize="words">
+    <h3>${sym('shirt')} ${isNew ? 'Speler toevoegen' : 'Rugnummer ' + num}</h3>
+    <div class="row" style="gap:10px;align-items:flex-end">
+      <div style="flex:0 0 96px"><label class="f" for="pl-num">Rugnummer</label>
+        <input type="number" inputmode="numeric" id="pl-num" min="1" max="99" value="${isNew ? '' : esc(num)}" placeholder="bv. 11"></div>
+      <div style="flex:1;min-width:0"><label class="f" for="pl-name">Naam <span class="muted">(optioneel)</span></label>
+        <input type="text" id="pl-name" value="${esc(name)}" placeholder="Voornaam" autocomplete="off" autocapitalize="words"></div>
+    </div>
+    <div class="msg" id="pl-msg" style="display:none;color:#ff8a8d;margin:10px 0 0"></div>
     <div class="row" style="margin-top:16px">
-      ${name ? `<button class="btn danger" id="pl-del">Wissen</button>` : `<button class="btn" id="pl-cancel">Annuleer</button>`}
+      ${isNew ? `<button class="btn" id="pl-cancel">Annuleer</button>` : `<button class="btn danger" id="pl-del">Verwijderen</button>`}
       <button class="btn primary grow" id="pl-ok">Opslaan</button>
     </div>`);
   setTimeout(() => $(isNew ? '#pl-num' : '#pl-name').focus(), 280);
+  const err = m => { const x = $('#pl-msg'); x.style.display = ''; x.textContent = m; };
   const submit = () => {
-    const n = isNew ? parseInt($('#pl-num').value) : Number(num);
-    if (!n || n < 1 || n > 99){ $('#pl-num').focus(); return; }
-    const v = $('#pl-name').value.trim();
-    if (v) S().players[n] = v; else delete S().players[n];
-    save(); closeSheet(); renderSetup();
+    const n = parseInt($('#pl-num').value), v = $('#pl-name').value.trim();
+    if (!n || n < 1 || n > 99){ err('Vul een rugnummer van 1 tot 99 in.'); $('#pl-num').focus(); return; }
+    const other = list.find(p => p.num === n && p !== cur);
+    if (other){ err(`Rugnummer ${n} staat al in de selectie${other.name ? ' (' + other.name + ')' : ''}.`); $('#pl-num').focus(); return; }
+    if (isNew && list.length >= 30){ err('Maximaal 30 spelers in de selectie.'); return; }
+    if (cur){ cur.num = n; cur.name = v; } else list.push({num:n, name:v});
+    setSquad(list); closeSheet();
   };
   $('#sheetBody').onclick = e => {
     if (e.target.closest('#pl-ok')) submit();
     if (e.target.closest('#pl-cancel')) closeSheet();
-    if (e.target.closest('#pl-del')){ delete S().players[num]; save(); closeSheet(); renderSetup(); }
+    if (e.target.closest('#pl-del')){
+      if (list.length <= 5){ err('Minstens 5 spelers in de selectie.'); return; }
+      if (cur.name && !confirm(`#${cur.num} ${cur.name} uit de selectie halen?`)) return;
+      list.splice(list.indexOf(cur), 1); setSquad(list); closeSheet();
+    }
   };
   $('#sheetBody').onkeydown = e => { if (e.key === 'Enter') submit(); };
 }
@@ -1450,12 +1472,20 @@ function isSecondYellow(e){
   for (const x of sortedEvents()){ if (x.type === 'yellow' && x.team === e.team && pnum(x.player) === pnum(e.player)) c++; if (x === e) break; }
   return c === 2;
 }
-/* Selectie voor opstelling, bank en spelerkeuze: de spelers met een naam, aangevuld met rugnummers zonder naam
-   (vanaf 1, bezette nummers overgeslagen) tot het aantal spelers in de selectie. */
+/* De selectie (instellingen, opstelling, bank en spelerkeuze): de rugnummers in players (met of zonder naam),
+   aangevuld met rugnummers zonder naam (vanaf 1, bezette nummers overgeslagen) tot squadSize.
+   Oudere gegevens hebben enkel spelers met een naam in players; zodra je de selectie aanpast, legt setSquad()
+   elk rugnummer vast, zodat een aangepast nummer (bv. 8 -> 11) niet opnieuw aangevuld wordt. */
 function squadList(){
-  const r = roster(), has = new Set(r.map(p => p.num));
-  for (let n = 1; r.length < S().squadSize; n++) if (!has.has(n)) r.push({num:n, name:''});
+  const s = S(), r = Object.entries(s.players || {}).map(([n, name]) => ({num:Number(n), name:String(name || '').trim()}))
+    .filter(p => p.num >= 1 && p.num <= 99), has = new Set(r.map(p => p.num));
+  for (let n = 1; r.length < s.squadSize && n <= 99; n++) if (!has.has(n)) r.push({num:n, name:''});
   return r.sort((a, b) => a.num - b.num);
+}
+function setSquad(list){
+  const s = S(); s.players = {};
+  list.forEach(p => s.players[p.num] = p.name || '');
+  s.squadSize = list.length; save(); renderSetup();
 }
 const hasStartLineup = p => st.events.some(e => e.type === 'lineup' && e.start && e.period === p);
 function renderField(box, editable){

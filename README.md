@@ -123,7 +123,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Elk keuzevenster sluit met de ✕ rechtsboven, door het naar beneden te vegen of door ernaast te tikken.
 
 **Opstelling**
-- In de opstelling, de bank en bij het kiezen van een speler staan de spelers met een naam, aangevuld met rugnummers zonder naam (vanaf 1) tot het aantal spelers in de selectie (`squadList()`).
+- De selectie (`squadList()`) is dezelfde op het instellingenscherm, in de opstelling, op de bank en bij het kiezen van een speler: de rugnummers in `players` (met of zonder naam, bv. `{"7":"Lucas","11":""}`), aangevuld met rugnummers zonder naam (vanaf 1) tot `squadSize`. Bij *Onze spelers* pas je per speler naam en rugnummer aan of verwijder je hem; elke aanpassing legt alle rugnummers vast in `players` (`setSquad()`), zodat een gewijzigd nummer niet opnieuw aangevuld wordt.
 - Bij de aftrap en op het einde van elke periode kies je wie (start) op het veld staat, en duid je een keeper en een kapitein aan (de keeper mag ook kapitein zijn). Nooit meer spelers dan ingesteld.
 - Wissels werken de opstelling automatisch bij (erin = bank, eruit = veld). Een redding wordt meteen aan de keeper gekoppeld; wie de keeper vervangt wordt keeper.
 - Rood of twee keer geel haalt een speler van het veld; uitgesloten spelers kunnen niet meer terugkomen.
