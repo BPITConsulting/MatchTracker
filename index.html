@@ -999,7 +999,7 @@ function save(){
   if (st.status === 'finished') recordHistory();
   localStorage.setItem(KEY, JSON.stringify(st));
   const s = S();
-  localStorage.setItem(PREF, JSON.stringify({team:s.team, weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, squadSize:s.squadSize, fieldSize:s.fieldSize, players:s.players}));
+  localStorage.setItem(PREF, JSON.stringify({team:s.team, weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, squadSize:s.squadSize, fieldSize:s.fieldSize, players:s.players, liveNumbersOnly:!!s.liveNumbersOnly}));
   schedulePublish();
 }
 
@@ -1209,7 +1209,7 @@ $('#s-nums').addEventListener('click', e => { const b = e.target.closest('[data-
 /* ---------- export / import van spelers en instellingen ----------
    Een code "<CLUB>1:<base64 van JSON>" (bv. KWSCLAUWE1:…, KFCHEIST1:…) die je kopieert en op een ander toestel
    (of nieuw adres) plakt. Oude codes "KWSC1:…" en codes van een andere club worden ook gelezen. */
-const EXPORT_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players'];
+const EXPORT_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly'];
 function exportCode(){
   const s = S(), data = {v:1};
   EXPORT_KEYS.forEach(k => data[k] = s[k]);
@@ -2581,12 +2581,24 @@ function setPub(x){
   const b = $('#l-live'); b.classList.toggle('on', !!st.live && !bad); b.classList.toggle('err', !!st.live && bad);
   const s = $('#lv-state'); if (s) s.innerHTML = liveStateHtml();
 }
+/* Enkel rugnummers in de live link (instelling liveNumbersOnly): "#7 Lucas" wordt "#7" in alles wat naar Firebase gaat.
+   De namen blijven op dit toestel (tijdlijn, verslag, PDF). Notities zijn vrije tekst en gaan ongewijzigd mee. */
+const numOnly = l => typeof l === 'string' ? l.replace(/^(#\d+)\s.*$/, '$1') : l;
+function liveEvents(){
+  if (!S().liveNumbersOnly) return st.events;
+  return st.events.map(e => {
+    const c = {...e};
+    ['player', 'assist', 'in', 'out', 'keeper', 'captain'].forEach(k => { if (c[k]) c[k] = numOnly(c[k]); });
+    if (Array.isArray(c.players)) c.players = c.players.map(numOnly);
+    return c;
+  });
+}
 function liveBody(uidv, ended){
   const s = S();
   return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, date:st.date, status:st.status, period:st.period,
     acc: ended ? elapsed() : st.acc, runStart: ended ? null : st.runStart, liveEnded: !!ended,
     setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown},
-    events:st.events,
+    events:liveEvents(),
     // reacties: welke acties ouders mogen beantwoorden (de regels kijken hiernaar) + de reacties zelf
     react:Object.fromEntries(st.events.filter(canReact).map(e => [e.id, 1])),
     rx:Object.fromEntries(Object.entries(st.rx || {}).filter(([id]) => st.events.some(e => e.id === id && canReact(e))))};
@@ -2783,6 +2795,19 @@ const liveStateHtml = () => pubState === 'ok' ? sym('ok') + 'Verbonden – ouder
   : pubState === 'err' ? sym('warn') + 'Geen verbinding – nieuwe acties worden doorgestuurd zodra er weer internet is'
   : pubState === 'denied' ? sym('denied') + 'Deze link kan niet meer bijgewerkt worden. Tik op "Nieuwe link" en deel die opnieuw.'
   : sym('busy', 'spin') + 'Verbinden…';
+/* Keuze "Namen in de live link" (standaard voornamen). Wisselen publiceert meteen opnieuw. */
+function liveNamesHtml(){
+  const nr = !!S().liveNumbersOnly;
+  return `<label class="f" style="margin-top:4px">Namen in de live link</label>
+    <div class="mld-seg" id="lv-names"><button type="button" data-names="0" class="${nr ? '' : 'on'}">Voornamen</button><button type="button" data-names="1" class="${nr ? 'on' : ''}">Enkel rugnummers</button></div>
+    <div class="hint" style="margin:-4px 0 12px">${nr ? 'Ouders zien enkel rugnummers; de namen gaan niet mee naar de server. Zet ook geen namen in notities: die gaan wel mee.' : 'Ouders met de link zien de namen die je bij Onze spelers invulde.'}</div>`;
+}
+function liveNamesClick(e){
+  const b = e.target.closest('[data-names]'); if (!b) return false;
+  S().liveNumbersOnly = b.dataset.names === '1'; save(); schedulePublish(); openLiveSheet();
+  toast(S().liveNumbersOnly ? 'Live link: enkel rugnummers' : 'Live link: voornamen');
+  return true;
+}
 function openLiveSheet(){
   if (!liveReady()){
     openSheet(`<h3>${sym('live')} Live link voor ouders</h3><div class="sub">Live delen is nog niet ingesteld (Firebase-gegevens ontbreken).</div>
@@ -2801,10 +2826,11 @@ function openLiveSheet(){
   }
   if (!st.live){
     openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
-      <div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.
-      Wie de link heeft, ziet de namen van de spelers die je bij acties kiest.</div>
+      <div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.</div>
+      ${liveNamesHtml()}
       <button class="btn primary big block" id="lv-start">${sym('live')}Start live delen</button>`);
     $('#sheetBody').onclick = e => {
+      if (liveNamesClick(e)) return;
       if (e.target.closest('#lv-start')){ const b = e.target.closest('#lv-start'); b.disabled = true; newLiveId().then(id => { st.live = st.lastLive = id; setPub('busy'); save(); openLiveSheet(); renderLive(); }); }
     };
     return;
@@ -2818,8 +2844,10 @@ function openLiveSheet(){
       <button class="btn grow" id="lv-copy">${sym('copy')}Kopieer</button>
       <button class="btn grow" id="lv-new">${sym('refresh')}Nieuwe link</button>
     </div>
-    <button class="btn danger block" id="lv-stop" style="margin-top:10px">Stop live delen</button>`);
+    <button class="btn danger block" id="lv-stop" style="margin-top:10px">Stop live delen</button>
+    <div style="margin-top:16px">${liveNamesHtml()}</div>`);
   $('#sheetBody').onclick = async e => {
+    if (liveNamesClick(e)) return;
     const [h, a] = order();
     if (e.target.closest('#lv-share')){
       const text = `Volg ${sideName(h)} – ${sideName(a)} live:`;
