@@ -283,6 +283,13 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .ptable th,.ptable td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
   .ptable td:first-child,.ptable th:first-child{text-align:left;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ptable td:last-child{font-weight:900}
+  .mwrap{overflow-x:auto;margin:0 -4px}
+  .mtable td:first-child,.mtable th:first-child{max-width:none;white-space:normal;min-width:110px}
+  .mtable td{vertical-align:top}
+  .mtable .mnum{display:inline-block;min-width:22px;color:var(--accent-text)}
+  .mtable .cap.kp{vertical-align:-2px}
+  .mbar{height:4px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
+  .mbar b{display:block;height:100%;background:var(--accent);border-radius:2px}
   .stat{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:8px;margin:8px 0}
   .stat .v{font-weight:900;font-size:17px;text-align:center;font-variant-numeric:tabular-nums}
   .stat .m{text-align:center;font-size:13px;color:var(--muted)}
@@ -712,6 +719,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
     <div class="card"><h2>Score per periode</h2><table class="ptable" id="r-ptable"></table></div>
     <div class="card"><h2>Statistieken</h2><div id="r-stats"></div></div>
     <div class="card"><h2>Doelpunten</h2><div id="r-scorers"></div></div>
+    <div class="card"><h2>Speelminuten</h2><div id="r-minutes"></div></div>
     <div class="card"><h2>Alle acties</h2><ul class="tl" id="r-tl"></ul></div>
     <button class="btn block" id="r-new"><svg class="ico" aria-hidden="true"><use href="#s-plus"/></svg>Nieuwe wedstrijd</button>
     <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@bpitconsulting.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
@@ -1441,7 +1449,10 @@ function sentOffNow(){
   }
   return off;
 }
-function lineupNow(){
+/* Loopt in volgorde door de acties en houdt bij wie op het veld staat (laatste 'lineup' + onze wissels,
+   min uitgesloten spelers). cb(e, m, keeper) na elke actie, met m = Map rugnummer → label (of null zonder opstelling).
+   Gedeeld door lineupNow() en playMinutes(), zodat beide dezelfde regels volgen. */
+function walkLineup(cb){
   let m = null, keeper = null, captain = null;
   const yellows = {}, off = new Set();
   const sendOff = n => { off.add(n); if (m) m.delete(n); if (keeper && pnum(keeper) === n) keeper = null; };
@@ -1457,13 +1468,85 @@ function lineupNow(){
       if (e.type === 'yellow') yellows[n] = (yellows[n] || 0) + 1;
       if (e.type === 'red' || yellows[n] >= 2) sendOff(n);
     }
+    if (cb) cb(e, m, keeper);
   }
+  return {m, keeper, captain, off};
+}
+function lineupNow(){
+  const {m, keeper, captain, off} = walkLineup();
   if (m){
     m.keeper = keeper && m.has(pnum(keeper)) ? m.get(pnum(keeper)) : null;
     m.cap = captain && !off.has(pnum(captain)) ? captain : null;              // kapitein van de laatste opstelling (ook even op de bank)
     m.captain = m.cap && m.has(pnum(m.cap)) ? m.get(pnum(m.cap)) : null;      // ... en op het veld
   }
   return m;
+}
+/* ---------- speelminuten per speler ----------
+   Afgeleid uit dezelfde acties als lineupNow(): per periode van de start (sec 0) tot het einde (sec van period_end),
+   of tot de klok nu in de lopende periode. Wissels, rood/2x geel en een aangepaste opstelling tellen op hun tijdstip.
+   Een opstelling die in de eerste LINEUP_GRACE s van een periode aangepast wordt, geldt als startopstelling (vanaf 0).
+   Resultaat: {rows:[{num, label, name, tot, p:[sec per periode], gk}], len:[sec per periode], none:[periodes zonder
+   opstelling], late:[periodes waar de opstelling pas later ingevuld werd], any}. Tijden in seconden. */
+const LINEUP_GRACE = 30;
+function playMinutes(){
+  const n = S().periods, rows = new Map(), len = Array(n).fill(0), started = new Set(), none = new Set(), late = new Set();
+  const row = (num, label) => {
+    if (!rows.has(num)) rows.set(num, {num, label: label || '#' + num, tot:0, p:Array(n).fill(0), gk:0});
+    return rows.get(num);
+  };
+  squadList().forEach(q => row(q.num, plabel(q.num, q.name)));
+  let cur = null, on = new Map(), gk = null, gkSince = 0, lastSec = 0;
+  const add = (num, from, to) => { const r = rows.get(num) || row(num); const d = Math.max(0, to - from); r.p[cur - 1] += d; r.tot += d; };
+  const sync = (m, keeper, sec) => {
+    const want = m || new Map();
+    for (const [num, since] of [...on]) if (!want.has(num)){ add(num, since, sec); on.delete(num); }
+    for (const [num, label] of want) if (!on.has(num)){ row(num, label); on.set(num, sec); }
+    const k = keeper && want.has(pnum(keeper)) ? pnum(keeper) : null;
+    if (k !== gk){ if (gk !== null) row(gk).gk += Math.max(0, sec - gkSince); gk = k; gkSince = sec; }
+  };
+  const close = sec => { sync(null, null, sec); len[cur - 1] = sec; cur = null; };
+  walkLineup((e, m, keeper) => {
+    if (e.period < 1 || e.period > n) return;
+    if (e.type === 'period_start'){
+      if (cur !== null) close(lastSec);
+      cur = e.period; on = new Map(); gk = null; lastSec = 0; started.add(cur);
+      if (m) sync(m, keeper, 0); else none.add(cur);
+      return;
+    }
+    if (cur === null || e.period !== cur) return;
+    if (e.type === 'period_end'){ close(Math.max(0, e.sec)); return; }
+    let sec = Math.max(0, e.sec || 0);
+    if (e.type === 'lineup' && sec <= LINEUP_GRACE) sec = 0;   // correctie van de startopstelling
+    if (m && none.has(cur)){ none.delete(cur); if (sec > 0) late.add(cur); }
+    lastSec = Math.max(lastSec, sec);
+    sync(m, keeper, sec);
+  });
+  if (cur !== null){   // lopende periode: tot de klok nu
+    const live = st.period === cur && (st.status === 'running' || st.status === 'paused') ? Math.floor(elapsed() / 1000) : lastSec;
+    close(Math.max(live, lastSec));
+  }
+  const list = [...rows.values()].map(r => ({...r, name: String(r.label).replace(/^#\d+\s*/, '')})).sort((a, b) => a.num - b.num);
+  return {rows:list, len, started:[...started], none:[...none].sort(), late:[...late].sort(), any: list.some(r => r.tot > 0)};
+}
+const minTxt = sec => `${Math.round(sec / 60)}'`;
+/* Uitleg onder de speelminuten: periodes zonder (of met een late) opstelling */
+function minutesNote(pm){
+  const t = [];
+  if (pm.none.length) t.push(`Geen opstelling in ${pm.none.map(pShort).join(', ')}: die minuten ontbreken.`);
+  if (pm.late.length) t.push(`In ${pm.late.map(pShort).join(', ')} is de opstelling pas na de aftrap ingevuld: minuten vanaf dan.`);
+  return t;
+}
+function minutesHtml(){
+  const pm = playMinutes();
+  if (!pm.any) return `<div class="small muted">Nog geen speelminuten. Kies bij de aftrap wie op het veld staat (Opstelling kiezen), dan houdt de app de minuten per speler bij.</div>`;
+  const ps = pm.started.length ? Math.max(...pm.started) : 0, cols = Array.from({length:ps}, (_, i) => i + 1);
+  const total = pm.len.reduce((a, b) => a + b, 0) || 1;
+  const head = `<tr><th>Speler</th>${cols.map(p => `<th>${pShort(p)}</th>`).join('')}<th>Totaal</th></tr>`;
+  const body = pm.rows.map(r => `<tr><td><b class="mnum">${r.num}</b>${esc(r.name)}${r.gk ? ` <i class="cap kp" title="Keeper">${sym('keeper')}</i>` : ''}
+      <div class="mbar"><b style="width:${Math.min(100, Math.round(r.tot / total * 100))}%"></b></div></td>
+    ${cols.map(p => `<td class="${r.p[p - 1] ? '' : 'muted'}">${pm.none.includes(p) ? '?' : r.p[p - 1] ? minTxt(r.p[p - 1]) : '–'}</td>`).join('')}<td>${minTxt(r.tot)}</td></tr>`).join('');
+  const note = minutesNote(pm).map(x => `<div class="small muted" style="margin-top:6px">${esc(x)}</div>`).join('');
+  return `<div class="mwrap"><table class="ptable mtable">${head}${body}</table></div>${note}`;
 }
 /* Is dit de tweede gele kaart voor dezelfde speler van dezelfde ploeg? */
 function isSecondYellow(e){
@@ -2207,6 +2290,7 @@ function renderSummary(){
     <div><div class="m">${r.label}</div><div class="bars"><b style="flex:${r[h] / tot || .0001};background:${sideColor(h)}"></b><b style="flex:${r[a] / tot || .0001};background:${sideColor(a)}"></b></div></div>
     <div class="v">${r[a]}</div></div>`; }).join('');
   $('#r-scorers').innerHTML = goalsCompactHtml(true, true);   // zelfde overzicht en volgorde als in de ouderview
+  $('#r-minutes').innerHTML = minutesHtml();                    // enkel voor de trainer, niet in de ouderview
   renderTimeline($('#r-tl'), false);
   // licentie afgelopen: geen verslag (een oud verslag uit Mijn wedstrijden blijft leesbaar, maar zonder PDF of tekst)
   const L = lic(), off = L.state === 'expired';
@@ -2227,6 +2311,12 @@ function shareText(){
   const sc = score(), run = runningScores(), [h, a] = order();
   const lines = [`⚽ ${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}`, metaLine().join(' · '), ''];
   sortedEvents().forEach(e => { if (e.sys) return; lines.push(`${matchMinute(e)} ${TYPES[e.type].icon} ${sideName(e.team)}: ${describe(e)}${run[e.id] ? ' (' + run[e.id] + ')' : ''}`); });
+  const pm = playMinutes();
+  if (pm.any){
+    lines.push('', '⏱️ Speelminuten');
+    pm.rows.forEach(r => lines.push(`${r.label}: ${minTxt(r.tot)}`));
+    minutesNote(pm).forEach(x => lines.push(x));
+  }
   const text = lines.join('\n');
   if (navigator.share) navigator.share({text}).catch(() => {});
   else navigator.clipboard.writeText(text).then(() => toast('Gekopieerd naar klembord'), () => toast('Kopiëren mislukt'));
@@ -2333,6 +2423,32 @@ async function buildPdf(){
       });
       y += 15;
     }
+  }
+
+  // speelminuten per speler (per periode en totaal)
+  const pm = playMinutes();
+  if (pm.any){
+    section('Speelminuten');
+    const ps = Math.max(...pm.started), cw = Math.min(46, (CW - 220) / (ps + 1)), cx0 = W - M - cw * (ps + 1), total = pm.len.reduce((a, b) => a + b, 0) || 1;
+    need(16);
+    for (let i = 0; i < ps; i++) TC(cx0 + cw * i + cw / 2, y, pShort(i + 1), 8.5, true, '#666666');
+    TC(cx0 + cw * ps + cw / 2, y, 'Totaal', 8.5, true, '#666666');
+    y += 6; R(M, y, CW, .6, '#dddddd'); y += 13;
+    pm.rows.forEach((r, j) => {
+      need(15);
+      if (j % 2 === 0) R(M - 4, y - 10, CW + 8, 14, '#fafafa');
+      T(M, y, String(r.num), 9.5, true, CLUB.pdfDark);
+      T(M + 24, y, fit(r.name + (r.gk ? ' (keeper)' : ''), 9.5, false, cx0 - M - 110), 9.5, false);
+      const bw = 60, bx = cx0 - bw - 14;
+      R(bx, y - 5, bw, 3, '#eeeeee'); if (r.tot) R(bx, y - 5, bw * Math.min(1, r.tot / total), 3, CLUB.pdf || CLUB.color);
+      for (let i = 0; i < ps; i++){
+        const v = pm.none.includes(i + 1) ? '?' : r.p[i] ? minTxt(r.p[i]) : '-';
+        TC(cx0 + cw * i + cw / 2, y, v, 9.5, false, r.p[i] ? '#1b1b1b' : '#aaaaaa');
+      }
+      TC(cx0 + cw * ps + cw / 2, y, minTxt(r.tot), 10, true);
+      y += 15;
+    });
+    minutesNote(pm).forEach(x => { need(13); T(M, y + 2, fit(x, 8.5, false, CW), 8.5, false, '#777777'); y += 13; });
   }
 
   section('Statistieken');
