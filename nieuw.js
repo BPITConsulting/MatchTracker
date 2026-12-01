@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v105', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST = 'v106', NEWS_KEY = 'kwsc.newsSeen';
 var NEWS_LATEST_OUDERS = 'v86', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
 var NEWS = [
- {day:'1 december 2026', ver:'v95 – v105', items:[
+ {day:'1 december 2026', ver:'v95 – v106', items:[
+  {t:'new', h:'Enkel rugnummers in de live link', p:'Bij Live link voor ouders kies je of ouders de voornamen zien (zoals voorheen) of enkel rugnummers. Met enkel rugnummers gaan de namen niet mee naar de server; op je eigen telefoon, in het verslag en de PDF blijven ze staan.'},
   {t:'new', h:'Speelminuten per speler', p:'In het verslag, de PDF en de tekst zie je hoeveel minuten elke speler speelde, per kwart en in totaal. De app rekent het zelf uit met de opstelling, de wissels en de rode kaarten; je hoeft niets extra in te vullen. Ook tijdens de match, via het menu → Verslag & PDF. Ouders zien de minuten niet.'},
   {t:'imp', h:'Rugnummer aanpassen', p:'Tik bij Onze spelers op een speler om naast de naam ook het rugnummer aan te passen (bv. 8 wordt 11), ook zonder naam. Met Verwijderen haal je een speler uit de selectie.'},
   {t:'fix', h:'Spelers zonder naam in de opstelling', p:'Vul je maar een paar namen in, dan kan je de andere rugnummers nu ook kiezen bij de opstelling, een wissel of een doelpunt. De lijst wordt aangevuld tot het aantal spelers in je selectie. Ook de bank onder "Op het veld" toont nu alle spelers.'},
