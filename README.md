@@ -124,7 +124,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Bij de aftrap en op het einde van elke periode kies je wie (start) op het veld staat, en duid je een keeper en een kapitein aan (de keeper mag ook kapitein zijn). Nooit meer spelers dan ingesteld.
 - Wissels werken de opstelling automatisch bij (erin = bank, eruit = veld). Een redding wordt meteen aan de keeper gekoppeld; wie de keeper vervangt wordt keeper.
 - Rood of twee keer geel haalt een speler van het veld; uitgesloten spelers kunnen niet meer terugkomen.
-- In de tijdlijn staat elke opstelling met nummer en naam; de keeper en de kapitein (C-badge in de clubkleur) zijn gemarkeerd, ook bij *Op het veld* en bij de ouders. De kapitein blijft dat tot de volgende opstelling; op de bank of uitgesloten verdwijnt de C.
+- In de tijdlijn staat elke opstelling met nummer en naam; de keeper (handschoen-badge) en de kapitein (C-badge), beide in de clubkleur, zijn gemarkeerd, ook bij *Op het veld* en bij de ouders. De kapitein blijft dat tot de volgende opstelling; op de bank of uitgesloten verdwijnt de C.
 
 **Na de wedstrijd**
 - Verslag met eindstand, score per periode, statistieken, doelpunten (eerst het verloop met tussenstand, dan de rangschikking van doelpuntenmakers en assistgevers) en alle acties. Tijdens de match te openen via *Menu → Verslag & PDF*.
