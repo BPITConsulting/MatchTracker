@@ -70,7 +70,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
   label.f:first-of-type{margin-top:0}
   input[type=date],input[type=time]{color-scheme:dark;-webkit-appearance:none;appearance:none;text-align:left}
-  input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{
+  input[type=text],input[type=email],input[type=number],input[type=date],input[type=time],textarea,select{
     width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;min-height:48px}
   input:focus,textarea:focus,select:focus{border-color:var(--accent)}
   textarea{min-height:84px;resize:vertical}
@@ -198,6 +198,14 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
   .helpmenu a+a{border-top:1px solid var(--line)}
   .helpmenu a:active{background:var(--card2)}
   .helpwrap .newsdot[hidden],.helpmenu .badge[hidden]{display:none}
+  .mld-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+  .mld-seg button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted)}
+  .mld-seg button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .mld-seg button.on .ico{color:var(--on-accent)}
+  .mld-warn{background:#3a2607;border:1px solid #8a5a12;color:#ffd9a0;border-radius:12px;padding:8px 10px;font-size:13px;margin:10px 0}
+  html[data-theme=light] .mld-warn{background:#fff3e0;border-color:#f0c27a;color:#6b3d00}
+  .mld-meta{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+  .mld-done{text-align:center;padding:10px 4px 4px} .mld-done .ok{width:56px;height:56px;border-radius:50%;background:rgba(91,211,138,.15);color:#5bd38a;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px}
   .badge,.helpmenu .badge{display:inline-block;margin-left:auto;font-size:10.5px;line-height:1.5;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
   #v-watch.gone > .board,#v-watch.gone > .card,#v-watch.gone > #w-pdf{display:none !important}
   .clock .t.msg{font-size:34px;letter-spacing:0;padding:10px 0 6px}   /* ouderview tijdens de rust: tekst i.p.v. tijd */
@@ -492,6 +500,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
     <symbol id="s-busy" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="s-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="s-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></g></symbol>
+    <symbol id="s-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></g></symbol>
     <symbol id="s-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></g></symbol>
     <symbol id="s-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
     <symbol id="s-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
@@ -511,6 +520,7 @@ try { if (localStorage.getItem('kwsc.theme') === 'light' && !/[?&]embed(=|&|$)/.
             <a href="handleiding.html"><svg class="ico" aria-hidden="true"><use href="#s-book"/></svg>Handleiding</a>
             <a href="tutorial.html"><svg class="ico" aria-hidden="true"><use href="#s-play"/></svg>Video-uitleg</a>
             <a href="nieuw.html"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg>Wat is er nieuw<span class="badge" id="s-newsbadge" hidden>Nieuw</span></a>
+            <a href="#" id="s-melden"><svg class="ico" aria-hidden="true"><use href="#s-idea"/></svg>Idee of probleem melden</a>
           </div></div>
       </div></div>
     <div class="lic" id="s-lic"></div>
@@ -1776,6 +1786,7 @@ function openMenu(){
     <button data-m="new"><span class="e">${sym('plus')}</span>Nieuwe wedstrijd</button>
     <button data-m="help"><span class="e">${sym('help')}</span>Handleiding</button>
     <button data-m="news"><span class="e">${sym('spark')}</span>Wat is er nieuw${newsUnseen() ? ' <span class="badge">Nieuw</span>' : ''}</button>
+    <button data-m="melden"><span class="e">${sym('idea')}</span>Idee of probleem melden</button>
   </div>`);
   $('#sheetBody').onclick = e => {
     const b = e.target.closest('[data-m]'); if (!b) return; const m = b.dataset.m; closeSheet();
@@ -1788,6 +1799,7 @@ function openMenu(){
     if (m === 'history') show('history');
     if (m === 'help') location.href = withClub('handleiding.html');   // wedstrijd staat bewaard, klok loopt correct door
     if (m === 'news') location.href = withClub('nieuw.html');
+    if (m === 'melden') setTimeout(openMelden, 280);
   };
 }
 async function newMatchFlow(){
@@ -2007,6 +2019,69 @@ function showNews(){ const u = newsUnseen(); $('#s-helpbtn .newsdot').hidden = !
 $('#w-news').addEventListener('click', () => { location.href = `nieuw.html?club=${CLUB.id}&volg=${encodeURIComponent(VOLG)}`; });
 function helpMenu(open){ $('#s-helpmenu').hidden = !open; $('#s-helpbtn').classList.toggle('open', open); $('#s-helpbtn').setAttribute('aria-expanded', open); }
 $('#s-helpbtn').addEventListener('click', e => { e.stopPropagation(); helpMenu($('#s-helpmenu').hidden); });
+/* ---------- idee of probleem melden ----------
+   Formulier in de app; versturen via de Azure Function (privé-repo MatchTracker-admin, functie "melding"), die mailt naar
+   hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Niets wordt openbaar. */
+const MELD_URL = 'https://func-bpitmatchtracker.azurewebsites.net/api/melding', MELD_MAIL = 'hello@bpitconsulting.be';
+const GH_NEW = 'https://github.com/bertpinoy/MatchTracker/issues/new/choose';
+function toestelInfo(){
+  const u = navigator.userAgent;
+  const os = /iPhone|iPod/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'ander toestel';
+  const br = /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'browser';
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone ? ' · beginscherm' : '';
+  return `${os} · ${br}${app}`;
+}
+function openMelden(){
+  helpMenu(false);
+  let type = 'idee';
+  const opened = Date.now(), meta = `Match Tracker ${APP_VERSION} · ${CLUB.name} · ${toestelInfo()}`;
+  const draw = () => {
+    openSheet(`<h3>${sym('idea')} Idee of probleem melden</h3>
+      <div class="sub">Een idee voor de app, of loopt er iets mis? Laat het ons weten.</div>
+      <div class="mld-seg"><button type="button" data-t="idee" class="${type === 'idee' ? 'on' : ''}">${sym('idea')}Idee</button><button type="button" data-t="probleem" class="${type === 'probleem' ? 'on' : ''}">Probleem</button></div>
+      <label class="f" for="mld-tekst">${type === 'idee' ? 'Wat wil je kunnen doen?' : 'Wat ging er mis? Wat deed je en wat gebeurde er?'}</label>
+      <textarea id="mld-tekst" maxlength="2000" placeholder="${type === 'idee' ? 'bv. Graag de speelminuten per speler in het verslag.' : 'bv. Na de rust bleef de klok bij de ouders staan.'}"></textarea>
+      <label class="f" for="mld-email">E-mail <span class="muted">(optioneel, als je een antwoord wil)</span></label>
+      <input type="email" id="mld-email" autocomplete="email" maxlength="200" placeholder="jij@voorbeeld.be">
+      <input type="text" id="mld-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
+      <div class="mld-warn">Vermeld geen namen van spelers.</div>
+      <div class="mld-meta">Wordt meegestuurd: ${esc(meta)}</div>
+      <div class="msg" id="mld-msg" style="display:none;color:#ff8a8d;margin:0 0 10px"></div>
+      <button class="btn primary block" id="mld-send">Versturen</button>
+      <div class="hint" style="text-align:center;margin-top:10px">Liever openbaar op GitHub? <a href="${GH_NEW}" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:700">Open een issue</a></div>`);
+    $('#sheetBody').onclick = onClick;   // openSheet wist de klikafhandeling: telkens opnieuw koppelen
+  };
+  const keep = () => ({ tekst: $('#mld-tekst').value, email: $('#mld-email').value });
+  const onClick = async e => {
+    const t = e.target.closest('[data-t]');
+    if (t){ const k = keep(); type = t.dataset.t; draw(); $('#mld-tekst').value = k.tekst; $('#mld-email').value = k.email; return; }
+    if (!e.target.closest('#mld-send')) return;
+    const d = { type, tekst: $('#mld-tekst').value.trim(), email: $('#mld-email').value.trim(), versie: APP_VERSION, club: CLUB.id, toestel: toestelInfo(), opened, website2: $('#mld-hp').value };
+    const err = m => { const x = $('#mld-msg'); x.style.display = ''; x.innerHTML = m; };
+    if (d.tekst.length < 5) return err('Schrijf iets meer.');
+    if (d.email && !/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return err('Vul een geldig e-mailadres in, of laat het leeg.');
+    const btn = $('#mld-send'); btn.disabled = true; btn.textContent = 'Bezig met versturen…';
+    const mailto = `mailto:${MELD_MAIL}?subject=${encodeURIComponent(`[${type === 'idee' ? 'Idee' : 'Probleem'}] Match Tracker – ${CLUB.id} – ${APP_VERSION}`)}&body=${encodeURIComponent(d.tekst + '\n\n---\n' + meta)}`;
+    try {
+      const r = await fetch(MELD_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)});
+      if (r.ok){
+        openSheet(`<div class="mld-done"><div class="ok">✓</div><h3 style="justify-content:center">Bedankt!</h3>
+          <div class="sub">Je ${type === 'idee' ? 'idee' : 'melding'} is verstuurd.${d.email ? ' Je krijgt een antwoord op ' + esc(d.email) + '.' : ''}</div>
+          <button class="btn block" id="mld-close" style="margin-top:12px">Sluiten</button></div>`);
+        $('#sheetBody').onclick = ev => { if (ev.target.closest('#mld-close')) closeSheet(); };
+        return;
+      }
+      let m = ''; try { m = (await r.json()).error || ''; } catch {}
+      if (r.status === 400 && m){ btn.disabled = false; btn.textContent = 'Versturen'; return err(esc(m) + '.'); }
+      throw new Error('status ' + r.status);
+    } catch {
+      btn.disabled = false; btn.textContent = 'Versturen';
+      err(`Versturen lukte niet. <a href="${mailto}" style="color:inherit;font-weight:800">Verstuur via je mail-app</a> of mail naar <b>${MELD_MAIL}</b>.`);
+    }
+  };
+  draw();
+}
+$('#s-melden').addEventListener('click', e => { e.preventDefault(); openMelden(); });
 document.addEventListener('click', e => { if (!e.target.closest('.helpwrap')) helpMenu(false); });
 showNews(); window.addEventListener('pageshow', () => { showNews(); helpMenu(false); });
 $('#s-history').addEventListener('click', e => {
@@ -2894,6 +2969,7 @@ else if (VIEWER){
 else {
   if (st.runStart) keepAwake(true);
   render();
+  if (new URLSearchParams(location.search).has('melden')){ const u = new URL(location.href); u.searchParams.delete('melden'); history.replaceState(null, '', u); setTimeout(openMelden, 300); }
   // licentie van de club ophalen (bij het openen, bij terug online en bij terugkomen in de app)
   fetchLic(); window.addEventListener('online', fetchLic); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchLic(); });
   if (st.live){ rememberLive(st.live); setPub('busy'); publish(); }

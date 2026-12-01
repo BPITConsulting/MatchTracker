@@ -95,6 +95,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub; `clubs/kfcheist/` is KFC Heist (logo en kleuren van kfcheist.be, met hun akkoord); `clubs/kskvlierzele/` is KSK Vlierzele (logo van kskvlierzele.be, kleur gemeten uit het logo); `clubs/neutraal/` is de grijze fictieve club 'Onze club' voor de schermafbeeldingen. |
 | `brand/` | Generiek logo van de Match Tracker: `logo.svg` (bron) en de afbeeldingen die daaruit gemaakt worden: iconen (512, 192, 180, 32 px, maskable) en `og.png` (1200 × 630, voorbeeld bij delen via WhatsApp). |
 | `google52d7d830d9411f84.html` | Verificatiebestand van Google Search Console. Niet verwijderen. |
+| `.github/ISSUE_TEMPLATE/` | Formulieren voor issues op GitHub: *Idee* (`idee.yml`, label `idee`) en *Probleem* (`probleem.yml`, label `probleem`), met een waarschuwing dat het openbaar is; `config.yml` schakelt lege issues uit en verwijst naar e-mail. |
 | `robots.txt` · `sitemap.xml` | Voor zoekmachines: wat gecrawld mag worden en welke pagina's in Google horen (zie [Zoekmachines](#zoekmachines-en-google-search-console)). |
 | `CNAME` | Eigen domein voor GitHub Pages: `matchtracker.bpitconsulting.be` (niet verwijderen). |
 | `.gitignore` | Sluit lokale instellingen (`.claude/`) uit. |
@@ -146,6 +147,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Het **?**-icoon op het instellingenscherm opent een klein menu: *Handleiding*, *Video-uitleg* en *Wat is er nieuw*. Ook in *Menu* (⋯) op het wedstrijdscherm staat *Wat is er nieuw*.
 - Op de live pagina van de ouders staat tussen het zon/maan-icoon en de sluitknop een ✦-icoon: `nieuw.html?club=<club>&volg=<code>` toont enkel de punten met `o:1` (eventueel met eigen titel/tekst `oh`/`op`) en *Terug naar de wedstrijd*. Bolletje zolang `NEWS_LATEST_OUDERS` niet gezien is (`kwsc.newsSeenOuders`).
 - *Wat is er nieuw* volgt het licht/donker thema van de app, met uitsnedes in dat thema (`docs/nieuw/<club>/` en `docs/nieuw/<club>/licht/`).
+- **Idee of probleem melden** (vraagteken-menu en *Menu*, ook via `?melden` en de links in *Wat is er nieuw* en de handleiding): een kort formulier (idee of probleem, tekst, optioneel e-mail) dat met versie, club en toestel naar de Azure Function `melding` gaat (privé-repo `MatchTracker-admin`), die mailt naar hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Op GitHub zelf zijn er formulieren voor *Idee* en *Probleem* (`.github/ISSUE_TEMPLATE/`, labels `idee` en `probleem`); lege issues zijn uitgeschakeld.
 - *Wat is er nieuw* (`nieuw.html`) toont per dag de nieuwe functies, verbeteringen en opgeloste fouten, met uitsnedes in de clubkleuren. Is er nieuws sinds het laatste bezoek, dan krijgt het vraagteken een bolletje in de clubkleur en staat er *Nieuw* bij de optie (`kwsc.newsSeen`).
 
 **Live link voor ouders**
@@ -258,7 +260,7 @@ en open <http://localhost:5173>.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
-**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v99` → `v100`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
+**Bij elke wijziging aan de app:** verhoog het versienummer van `CACHE` in `sw.js` én `APP_VERSION` in `versie.js` (bv. `v100` → `v101`; de versie staat onderaan elke pagina en op het instellingenscherm). Dan installeert de nieuwe versie zich op de telefoons en herlaadt de app zichzelf de volgende keer dat hij geopend wordt.
 
 **Merkt een trainer of ouder de wijziging?** Zet dan een punt bovenaan `NEWS` in `nieuw.js` (label `new`, `imp` of `fix`, eventueel een uitsnede) en zet `NEWS_LATEST` op de nieuwe versie; dan krijgt het vraagteken weer een bolletje. Geldt het ook voor ouders, voeg dan `o:1` toe (en eventueel `oh`/`op` met tekst voor ouders) en zet ook `NEWS_LATEST_OUDERS` op de nieuwe versie. Nieuwe uitsnedes: voeg ze toe in `tools/nieuw-shots.mjs` en draai `node tools/nieuw-shots.mjs` (alle clubs) met de lokale webserver aan.
 

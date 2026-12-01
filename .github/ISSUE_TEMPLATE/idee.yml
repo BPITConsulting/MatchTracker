@@ -1,0 +1,37 @@
+name: "💡 Idee"
+description: Een nieuwe functie of verbetering voor de Match Tracker.
+title: "[Idee]: "
+labels: ["idee"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ Dit is **openbaar**. Vermeld **geen namen van spelers** of andere persoonsgegevens.
+        Liever privé? Gebruik *Idee of probleem melden* in de app of mail naar hello@bpitconsulting.be.
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat wil je kunnen doen?
+      description: Beschrijf het idee vanuit de trainer of de ouder.
+      placeholder: Als trainer wil ik de speelminuten per speler zien, zodat iedereen evenveel speelt.
+    validations:
+      required: true
+  - type: dropdown
+    id: voor
+    attributes:
+      label: Voor wie?
+      options:
+        - Trainer
+        - Ouders (live pagina)
+        - Club
+        - Iedereen
+  - type: input
+    id: club
+    attributes:
+      label: Club
+      placeholder: bv. kfcheist
+  - type: input
+    id: versie
+    attributes:
+      label: Versie
+      description: Staat onderaan elke pagina, bv. v99.

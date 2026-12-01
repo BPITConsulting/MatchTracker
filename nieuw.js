@@ -4,9 +4,14 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v94', NEWS_KEY = 'kwsc.newsSeen';
+var NEWS_LATEST = 'v100', NEWS_KEY = 'kwsc.newsSeen';
 var NEWS_LATEST_OUDERS = 'v86', NEWS_KEY_OUDERS = 'kwsc.newsSeenOuders';
 var NEWS = [
+ {day:'1 december 2026', ver:'v95 – v100', items:[
+  {t:'new', h:'Idee of probleem melden', p:'Via het vraagteken rechtsboven (of het menu) stuur je ons rechtstreeks een idee of een probleem. Geen account nodig, en niets wordt openbaar.'},
+  {t:'imp', h:'Keeper en kapitein in de clubkleur', p:'De keeper heeft nu een badge in de clubkleur, net als de C van de kapitein.'},
+  {t:'imp', h:'Veiligere live links', p:'Nieuwe live links krijgen een langere, veilig willekeurige code; een verwijderde wedstrijd neemt nu ook alle reacties mee.'}
+ ]},
  {day:'30 november 2026', ver:'v53 – v94', items:[
   {t:'new', h:'Licentie en proefperiode', p:'Bovenaan het eerste scherm zie je hoe lang de proefperiode of licentie van je club nog loopt; de laatste dagen in oranje. Na de vervaldatum stoppen het bijhouden van wedstrijden, live delen en verslagen, tot de licentie verlengd is (knop Licentie verlengen).'},
   {t:'imp', h:'Exportcode met je club', p:'De code bij Exporteren begint nu met je eigen club (bv. KFCHEIST1:…) in plaats van altijd KWSC1. Oudere codes blijven gewoon werken bij Importeren.'},
