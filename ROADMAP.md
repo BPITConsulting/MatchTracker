@@ -1,8 +1,8 @@
 # Roadmap
 
-Mogelijke uitbreidingen van de Match Tracker, zodat interessante ideeën niet verloren gaan. Niets hiervan is al gebouwd of gepland: elk punt is een [issue op GitHub](https://github.com/bertpinoy/MatchTracker/issues?q=is%3Aissue+label%3Aroadmap) met het label `roadmap`, waar de uitleg, open vragen en discussie staan.
+Mogelijke uitbreidingen van de Match Tracker, zodat interessante ideeën niet verloren gaan. Niets hiervan is al gebouwd of gepland: elk punt is een [issue op GitHub](https://github.com/BPITConsulting/MatchTracker/issues?q=is%3Aissue+label%3Aroadmap) met het label `roadmap`, waar de uitleg, open vragen en discussie staan.
 
-De horizon is een [mijlpaal](https://github.com/bertpinoy/MatchTracker/milestones):
+De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/milestones):
 
 - **Volgende**: eerstvolgende kandidaten om te bouwen.
 - **Later**: interessant, maar eerst de volgende stappen.
@@ -12,35 +12,35 @@ De horizon is een [mijlpaal](https://github.com/bertpinoy/MatchTracker/milestone
 
 | # | Wat | Thema |
 |---|---|---|
-| [#1](https://github.com/bertpinoy/MatchTracker/issues/1) | **Speelminuten per speler**: berekend uit opstelling, wissels en klok; in verslag en PDF | coach |
-| [#2](https://github.com/bertpinoy/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
-| [#4](https://github.com/bertpinoy/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze voornamen of enkel rugnummers in de live link, bewaartermijn | privacy |
+| [#1](https://github.com/BPITConsulting/MatchTracker/issues/1) | **Speelminuten per speler**: berekend uit opstelling, wissels en klok; in verslag en PDF | coach |
+| [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
+| [#4](https://github.com/BPITConsulting/MatchTracker/issues/4) | **Privacy**: privacyverklaring, keuze voornamen of enkel rugnummers in de live link, bewaartermijn | privacy |
 
 ## Later
 
 | # | Wat | Thema |
 |---|---|---|
-| [#3](https://github.com/bertpinoy/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
-| [#5](https://github.com/bertpinoy/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van KWSC Lauwe | ouders |
-| [#6](https://github.com/bertpinoy/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
-| [#7](https://github.com/bertpinoy/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
-| [#12](https://github.com/bertpinoy/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |
-| [#14](https://github.com/bertpinoy/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na 3 maanden, samen met kijkers en reacties: gebouwd (Azure Function, nu in droogloop); nog: echt wissen aanzetten, Zabbix zuiniger laten opvragen | techniek |
+| [#3](https://github.com/BPITConsulting/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
+| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van KWSC Lauwe | ouders |
+| [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
+| [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
+| [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm | techniek |
+| [#14](https://github.com/BPITConsulting/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na 3 maanden, samen met kijkers en reacties: gebouwd (Azure Function, nu in droogloop); nog: echt wissen aanzetten, Zabbix zuiniger laten opvragen | techniek |
 
 ## Ideeën
 
 | # | Wat | Thema |
 |---|---|---|
-| [#8](https://github.com/bertpinoy/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
-| [#10](https://github.com/bertpinoy/MatchTracker/issues/10) | **Eigen naam** bij een bredere uitrol (matchtracker.be bestaat al) | club |
-| [#11](https://github.com/bertpinoy/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
-| [#13](https://github.com/bertpinoy/MatchTracker/issues/13) | **Proefperiode per club** (bv. 1 maand gratis): melding in de app en live delen afdwingen via de Firebase-regels; pas als er meer clubs bijkomen | club |
+| [#8](https://github.com/BPITConsulting/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
+| [#10](https://github.com/BPITConsulting/MatchTracker/issues/10) | **Eigen naam** bij een bredere uitrol (matchtracker.be bestaat al) | club |
+| [#11](https://github.com/BPITConsulting/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
+| [#13](https://github.com/BPITConsulting/MatchTracker/issues/13) | **Proefperiode per club** (bv. 1 maand gratis): melding in de app en live delen afdwingen via de Firebase-regels; pas als er meer clubs bijkomen | club |
 
 ## Gebouwd
 
 | # | Wat | Versie |
 |---|---|---|
-| [#9](https://github.com/bertpinoy/MatchTracker/issues/9) | **Huisstijl per club** via `?club=<id>` (zie README, *Andere clubs*) | v53 |
+| [#9](https://github.com/BPITConsulting/MatchTracker/issues/9) | **Huisstijl per club** via `?club=<id>` (zie README, *Andere clubs*) | v53 |
 
 ## Een idee toevoegen
 

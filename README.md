@@ -256,7 +256,7 @@ python -m http.server 5173
 
 en open <http://localhost:5173>.
 
-**Publiceren:** de site draait op GitHub Pages vanaf de `main`-branch (root), op het eigen domein `matchtracker.bpitconsulting.be` (CNAME-record bij de domeinbeheerder naar `bertpinoy.github.io`, HTTPS verplicht). Het oude adres `bertpinoy.github.io/MatchTracker` stuurt automatisch door. Elke push naar `main` staat binnen ongeveer een minuut online.
+**Publiceren:** de site draait op GitHub Pages vanaf de `main`-branch (root), op het eigen domein `matchtracker.bpitconsulting.be` (CNAME-record bij de domeinbeheerder naar `bpitconsulting.github.io`, HTTPS verplicht). De repo staat in de organisatie BPITConsulting; de oude adressen `github.com/bertpinoy/MatchTracker` en `bertpinoy.github.io/MatchTracker` sturen automatisch door. Elke push naar `main` staat binnen ongeveer een minuut online.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
