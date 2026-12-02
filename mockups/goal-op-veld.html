@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – goal met assist op het 3D-veld</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f2f2f2;--muted:#9a9a9a;--accent:#ffd400;--on:#111;--page:#10213a;--soft:#a9c1e0;--red:#ff3b30}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 50px;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .intro{flex:1 1 320px;min-width:0}
+  .intro h1{font-size:26px;margin:0 0 8px} .intro p{color:var(--soft);margin:0 0 12px;font-size:15px}
+  .ctl{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .grp>b{width:100%;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  .ctl button{font:inherit;font-size:14px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;cursor:pointer}
+  .ctl button.on{background:var(--accent);color:var(--on);border-color:transparent}
+  .ctl .play{background:#4da3ff;color:#06203d;border:0;font-size:16px;padding:11px 18px}
+  .opt{display:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--soft)}
+  .opt.on{display:block} .opt h3{margin:0 0 4px;color:var(--text);font-size:16px}
+  .opt ul{margin:6px 0 0;padding-left:18px} .opt li{margin:2px 0}
+  .note{font-size:13.5px;color:var(--soft)} .note b{color:var(--text)}
+
+  /* telefoon met het blad 'Op het veld' */
+  .phone{width:390px;max-width:100%;height:780px;border-radius:40px;border:10px solid #000;background:#000;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);flex:none}
+  .dim{position:absolute;inset:0;background:linear-gradient(#1a1a1a,#0d0d0d)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;top:70px;background:var(--card);border-radius:22px 22px 0 0;padding:10px 14px 18px;border-top:1px solid var(--line)}
+  .grab{width:40px;height:5px;border-radius:5px;background:#444;margin:0 auto 10px}
+  .sheet h3{margin:0;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+  .sheet h3 .x{width:32px;height:32px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--muted)}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px;display:flex;justify-content:space-between}
+  .sub .sc{color:var(--text);font-weight:900;transition:color .3s} .sub .sc.bump{color:var(--accent);animation:bump .6s}
+  @keyframes bump{40%{transform:scale(1.35)}}
+  .cam{position:relative;overflow:hidden;border-radius:12px;margin-top:6px}
+  .cam-in{transform-origin:50% 30%;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+  .f3-stage{perspective:760px;perspective-origin:50% 10%;height:480px;display:flex;align-items:flex-end;overflow:visible;padding:0 2px}
+  .f3-pitch{--tilt:46deg;position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:.66;max-height:100%;transform-origin:50% 100%;transform-style:preserve-3d;
+    transform:rotateX(var(--tilt));border-radius:10px;box-shadow:0 30px 40px rgba(0,0,0,.45)}
+  .f3-pitch>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+  .f3-pl{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateX(calc(-1 * var(--tilt)));transform-origin:50% 100%}
+  .f3-sh{position:absolute;width:42px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);transform:translate(-50%,-50%);transition:box-shadow .3s,background .3s}
+  .f3-sh.hl{background:rgba(255,212,0,.45);box-shadow:0 0 0 3px rgba(255,212,0,.6),0 0 18px rgba(255,212,0,.8)}
+  .f3-sh.hlw{background:rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(255,255,255,.6),0 0 16px rgba(255,255,255,.7)}
+  .f3-fig{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;position:relative}
+  .f3-fig.kick{animation:kick .45s}
+  @keyframes kick{30%{transform:translateY(-6px) rotate(-6deg)}60%{transform:translateY(0) rotate(3deg)}}
+  .f3-fig.cheer{animation:cheer .5s 3}
+  @keyframes cheer{50%{transform:translateY(-14px) scale(1.08)}}
+  .f3-fig.dive{animation:dive .7s forwards}
+  @keyframes dive{to{transform:translateX(-18px) rotate(-70deg)}}
+  .f3-shirt{position:relative;width:46px;height:44px}
+  .f3-shirt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+  .f3-shirt b{position:absolute;inset:9px 0 0;text-align:center;font-weight:900;font-size:17px}
+  .f3-name{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+  .f3-name.hl{background:var(--accent);color:var(--on)} .f3-name.hlw{background:#fff;color:#111}
+  .tagp{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(.4);opacity:0;margin-bottom:4px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+  .tagp.on{transform:translateX(-50%) scale(1);opacity:1}
+  .tagp.a{background:#fff;color:#111} .tagp.g{background:var(--accent);color:var(--on)}
+
+  /* bal, schaduw en doel */
+  .bsh{position:absolute;width:16px;height:7px;border-radius:50%;background:rgba(0,0,0,.45);transform:translate(-50%,-50%);opacity:0}
+  .ball{opacity:0;z-index:5} .ball .bz{will-change:transform} .ball svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  .goal svg{display:block;width:62px;height:24px} .goal .net{transform-origin:50% 0}
+  .goal.hit .net{animation:net .7s}
+  @keyframes net{25%{transform:scale(1.1,1.35)}55%{transform:scale(.97,.9)}80%{transform:scale(1.03,1.08)}}
+  .trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .8s}
+  .flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 18%,rgba(255,212,0,.55),transparent 60%);opacity:0}
+  .flash.on{animation:fl .9s}
+  @keyframes fl{20%{opacity:1}100%{opacity:0}}
+
+  /* banner bovenaan het veld */
+  .ban{position:absolute;left:10px;right:10px;top:10px;z-index:9;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;
+    background:rgba(10,10,10,.88);border:1px solid var(--accent);transform:translateY(-130%);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+  .ban.on{transform:none}
+  .ban .i{font-size:26px} .ban b{display:block;color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .ban span{font-weight:800;font-size:15px}
+  .ban.them{border-color:var(--red)} .ban.them b{color:var(--red)}
+  .illu{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
+  .replay{display:block;margin:10px auto 0;font:inherit;font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:9px 14px;opacity:0;transition:opacity .4s}
+  .replay.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>Goal met assist op het veld</h1>
+    <p>Staat het blad <b>Op het veld</b> open en meldt de trainer een doelpunt, dan speelt het veld de goal na. De bal gaat van de assistgever naar de scoorder en vliegt dan in het doel. Daarna verschijnt een banner en verspringt de score.</p>
+    <div class="ctl">
+      <div class="grp" id="gOpt"><b>Optie</b>
+        <button data-o="A" class="on">A · Pass langs de grond</button>
+        <button data-o="B">B · Boogbal</button>
+        <button data-o="C">C · Spoor (tactiekbord)</button>
+        <button data-o="D">D · Camera zoomt mee</button>
+      </div>
+      <div class="grp" id="gSit"><b>Situatie</b>
+        <button data-s="assist" class="on">Goal met assist</button>
+        <button data-s="solo">Goal zonder assist</button>
+        <button data-s="them">Tegendoelpunt</button>
+      </div>
+      <div class="grp"><button class="play" id="play">▶ Speel af</button></div>
+
+      <div class="opt on" data-o="A"><h3>A · Pass langs de grond</h3>
+        Sober en snel (ongeveer 2,5 s). De bal rolt over het gras naar de scoorder, die trapt hem in de hoek. Het net bolt op.
+        <ul><li>Past bij de rustige stijl van het veld.</li><li>Werkt goed op oudere telefoons.</li></ul></div>
+      <div class="opt" data-o="B"><h3>B · Boogbal</h3>
+        De assist is een hoge bal. Je ziet hem echt boven het veld hangen, want de schaduw blijft op het gras. De scoorder neemt hem in één keer.
+        <ul><li>Laat het 3D-effect het best zien.</li><li>Iets langer (ongeveer 3 s).</li></ul></div>
+      <div class="opt" data-o="C"><h3>C · Spoor zoals op een tactiekbord</h3>
+        De bal tekent een lijn: wit voor de assist, geel voor het schot. De lijnen en de labels <i>assist</i> en <i>goal</i> blijven nog enkele seconden staan.
+        <ul><li>Na afloop zie je het duidelijkst wie wat deed.</li><li>Ook leuk als "herbekijk" vanuit de tijdlijn.</li></ul></div>
+      <div class="opt" data-o="D"><h3>D · Camera zoomt mee</h3>
+        Zoals A, maar het beeld zoomt in op de actie voor het doel en daarna weer uit.
+        <ul><li>Het meest spectaculair, een beetje zoals op tv.</li><li>De spelers achteraan vallen even buiten beeld.</li></ul></div>
+
+      <p class="note"><b>In alle opties:</b>
+        <br>• De assistgever krijgt een wit label, de scoorder een geel label, en de scoorder springt even.
+        <br>• Zonder assist dribbelt de scoorder zelf en trapt.
+        <br>• Bij een tegendoelpunt komt de bal van de overkant in ons doel en duikt onze keeper.
+        <br>• Wie "minder beweging" heeft ingesteld op de telefoon, krijgt enkel de banner.</p>
+      <p class="note"><b>Te kiezen:</b>
+        <br>• Moet het ook vanuit de tijdlijn kunnen? Tik op een goal en kies "Bekijk op het veld" om hem na te spelen.
+        <br>• De posities zijn die van de opstelling (of ter illustratie). De animatie toont dus wie de goal maakte, niet waar het echt gebeurde.</p>
+    </div>
+  </div>
+
+  <div class="phone"><div class="dim"></div>
+    <div class="sheet"><div class="grab"></div>
+      <h3>👕 Op het veld <span class="x">✕</span></h3>
+      <div class="sub"><span>Kwart 3</span><span>Onze club U10 <span class="sc" id="sc">1–1</span> FC De Kampioenen</span></div>
+      <div class="cam"><div class="ban" id="ban"><span class="i">⚽</span><div><b>Goal!</b><span id="banT"></span></div></div>
+        <div class="cam-in" id="cam"><div class="f3-stage"><div class="f3-pitch" id="f3p"></div></div></div></div>
+      <div class="illu">Opstelling zoals de trainer ze koos.</div>
+      <button class="replay" id="replay">↻ Nog eens bekijken</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const TEAM = {1: 'Noah', 4: 'Jules', 5: 'Mila', 6: 'Finn', 7: 'Lucas', 8: 'Mats', 9: 'Bram', 10: 'Emma'}, GK = 1;
+const POS = {1: [50, 95], 4: [16, 76], 5: [50, 76], 6: [84, 76], 7: [16, 54], 8: [50, 54], 9: [84, 54], 10: [50, 28]};
+const SCORER = 10, ASSIST = 7;
+let opt = 'A', sit = 'assist', busy = false, score = [1, 1];
+
+function grass(){
+  const st = Array.from({length: 8}, (_, i) => `<rect x="0" y="${i * 12.5}" width="100" height="12.5" fill="${i % 2 ? '#2f8f3a' : '#2a8234'}"/>`).join('');
+  const l = 'fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".7"';
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${st}<rect x="3" y="2" width="94" height="96" ${l}/><line x1="3" y1="50" x2="97" y2="50" ${l}/>
+    <ellipse cx="50" cy="50" rx="12" ry="8" ${l}/><rect x="28" y="2" width="44" height="13" ${l}/><rect x="40" y="2" width="20" height="5" ${l}/>
+    <rect x="28" y="85" width="44" height="13" ${l}/><rect x="40" y="93" width="20" height="5" ${l}/></svg>`;
+}
+const shirt = n => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${n === GK ? '#ff7a1a' : 'var(--accent)'}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg><b style="color:#111">${n}</b></div>`;
+const goalSvg = `<svg viewBox="0 0 62 24"><g class="net"><path d="M4 2 L58 2 L54 14 L8 14 Z" fill="rgba(255,255,255,.18)"/>${
+  Array.from({length: 9}, (_, i) => `<line x1="${4 + i * 6.75}" y1="2" x2="${8 + i * 5.75}" y2="14" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>`).join('')}
+  <line x1="6" y1="8" x2="56" y2="8" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></g>
+  <path d="M3 23 L3 2 L59 2 L59 23" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+const ballSvg = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.2" fill="#fff" stroke="#222" stroke-width="1"/><path d="M10 6.2 L13.4 8.7 L12.1 12.6 L7.9 12.6 L6.6 8.7 Z" fill="#222"/>
+  <path d="M10 6.2 L10 1.2 M13.4 8.7 L18 7 M12.1 12.6 L15 16.6 M7.9 12.6 L5 16.6 M6.6 8.7 L2 7" stroke="#222" stroke-width="1"/></svg>`;
+
+function draw(){
+  const p = $('#f3p');
+  p.innerHTML = grass()
+    + `<svg class="trail" id="trail" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="flash" id="flash"></div>`
+    + `<div class="f3-pl goal" id="goalT" style="left:50%;top:2%;transform:translate(-50%,-100%) rotateX(calc(-1 * var(--tilt)))">${goalSvg}</div>`
+    + Object.keys(POS).map(Number).map(n => { const [x, y] = POS[n];
+      return `<div class="f3-sh" id="sh${n}" style="left:${x}%;top:${y}%"></div><div class="f3-pl" style="left:${x}%;top:${y}%;z-index:${Math.round(y)}">
+        <div class="f3-fig" id="fig${n}"><span class="tagp" id="tag${n}"></span>${shirt(n)}<div class="f3-name" id="nm${n}">${TEAM[n]}</div></div></div>`; }).join('')
+    + `<div class="f3-pl goal" id="goalB" style="left:50%;top:99.6%;z-index:100">${goalSvg}</div>`
+    + `<div class="bsh" id="bsh"></div><div class="f3-pl ball" id="ball"><div class="bz" id="bz">${ballSvg}</div></div>`;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+let spin = 0;
+function setBall(x, y, z){
+  const b = $('#ball'), s = $('#bsh');
+  b.style.left = s.style.left = x + '%'; b.style.top = s.style.top = y + '%'; b.style.zIndex = Math.round(y) + 1;
+  $('#bz').style.transform = `translateY(${-z}px) rotate(${spin}deg)`;
+  s.style.transform = `translate(-50%,-50%) scale(${1 / (1 + z / 60)})`; s.style.opacity = Math.max(.25, 1 - z / 120);
+}
+// bal van a naar b; h = hoogte van de boog (px), z0/z1 = hoogte bij start en einde
+function move(a, b, ms, {h = 0, z1 = 0, easing = ease, trail = null} = {}){
+  return new Promise(res => {
+    const t0 = performance.now(), dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let line = null;
+    if (trail){ line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      Object.entries({x1: a[0], y1: a[1], x2: a[0], y2: a[1], stroke: trail, 'stroke-width': 3, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}).forEach(([k, v]) => line.setAttribute(k, v));
+      if (trail === '#fff') line.setAttribute('stroke-dasharray', '2 7');
+      $('#trail').appendChild(line); }
+    const step = now => {
+      const r = Math.min(1, (now - t0) / ms), e = easing(r);
+      const x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e, z = 4 * h * e * (1 - e) + z1 * e;
+      spin += dist * .9; setBall(x, y, z);
+      if (line){ line.setAttribute('x2', x); line.setAttribute('y2', y); }
+      r < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+}
+const feet = n => [POS[n][0] + 3, POS[n][1] + 1.2];
+const kick = n => { const f = $('#fig' + n); f.classList.remove('kick'); void f.offsetWidth; f.classList.add('kick'); };
+function tag(n, cls, txt){ const t = $('#tag' + n); t.className = 'tagp ' + cls; t.textContent = txt; requestAnimationFrame(() => t.classList.add('on'));
+  $('#sh' + n).classList.add(cls === 'a' ? 'hlw' : 'hl'); $('#nm' + n).classList.add(cls === 'a' ? 'hlw' : 'hl'); }
+function banner(them, text){ const b = $('#ban'); b.classList.toggle('them', them); b.querySelector('.i').textContent = them ? '😬' : '⚽';
+  b.querySelector('b').textContent = them ? 'Tegendoelpunt' : 'Goal!'; $('#banT').textContent = text; b.classList.add('on'); }
+function bumpScore(i){ score[i]++; const s = $('#sc'); s.textContent = score.join('–'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
+const cam = on => { $('#cam').style.transform = on ? 'scale(1.7) translateY(-4%)' : ''; };
+
+async function play(){
+  if (busy) return; busy = true;
+  draw(); $('#ban').classList.remove('on'); $('#replay').classList.remove('on'); cam(false);
+  const ball = $('#ball'), bsh = $('#bsh');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await sleep(350);
+  if (sit === 'them'){
+    if (!reduce){
+      ball.style.opacity = bsh.style.opacity = 1;
+      const from = [58, 16], to = [44, 99.2];
+      setBall(...from, 30);
+      if (opt === 'D') cam(true), $('#cam').style.transformOrigin = '50% 88%';
+      await move(from, [52, 62], 900, {h: 40, trail: opt === 'C' ? 'rgba(255,59,48,.9)' : null});
+      $('#fig1').classList.add('dive');
+      await move([52, 62], to, 600, {z1: 10, easing: t => t, trail: opt === 'C' ? 'rgba(255,59,48,.9)' : null});
+      const g = $('#goalB'); g.classList.add('hit');
+      await sleep(500); cam(false);
+    }
+    bumpScore(1); banner(true, 'FC De Kampioenen · 23′');
+    await sleep(900); $('#cam').style.transformOrigin = ''; $('#replay').classList.add('on'); busy = false; return;
+  }
+  const solo = sit === 'solo';
+  if (!reduce){
+    ball.style.opacity = bsh.style.opacity = 1;
+    const trailA = opt === 'C' ? '#fff' : null, trailG = opt === 'C' ? '#ffd400' : null;
+    if (opt === 'D') cam(true);
+    if (!solo){
+      setBall(...feet(ASSIST), 0); tag(ASSIST, 'a', 'assist'); await sleep(250);
+      kick(ASSIST);
+      if (opt === 'B') await move(feet(ASSIST), [POS[SCORER][0] - 3, POS[SCORER][1] + 1], 1300, {h: 70, trail: trailA});
+      else await move(feet(ASSIST), [POS[SCORER][0] - 3, POS[SCORER][1] + 1], 1000, {trail: trailA, easing: t => 1 - Math.pow(1 - t, 2)});
+    } else {
+      const start = [POS[SCORER][0] - 6, POS[SCORER][1] + 14];
+      setBall(...start, 0);
+      await move(start, [POS[SCORER][0] - 3, POS[SCORER][1] + 1], 900, {trail: trailA});
+    }
+    tag(SCORER, 'g', 'goal'); kick(SCORER); await sleep(opt === 'B' ? 60 : 160);
+    await move([POS[SCORER][0] - 3, POS[SCORER][1] + 1], [43.5, 1.6], 520, {z1: 7, easing: t => t, trail: trailG});
+    $('#goalT').classList.add('hit'); $('#flash').classList.add('on');
+    await sleep(250); ball.style.transition = 'opacity .5s'; ball.style.opacity = 0; bsh.style.opacity = 0;
+    $('#fig' + SCORER).classList.add('cheer');
+    await sleep(opt === 'D' ? 700 : 200); cam(false);
+  } else { if (!solo) tag(ASSIST, 'a', 'assist'); tag(SCORER, 'g', 'goal'); }
+  bumpScore(0); banner(false, solo ? 'Emma (10) · 23′' : 'Emma (10) · assist Lucas (7) · 23′');
+  if (opt === 'C') { await sleep(3500); $('#trail').style.opacity = 0; }
+  else await sleep(1200);
+  $('#replay').classList.add('on'); busy = false;
+}
+
+document.querySelectorAll('#gOpt button').forEach(b => b.onclick = () => { opt = b.dataset.o;
+  document.querySelectorAll('#gOpt button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x.dataset.o === opt)); score = [1, 1]; $('#sc').textContent = '1–1'; play(); });
+document.querySelectorAll('#gSit button').forEach(b => b.onclick = () => { sit = b.dataset.s;
+  document.querySelectorAll('#gSit button').forEach(x => x.classList.toggle('on', x === b)); score = [1, 1]; $('#sc').textContent = '1–1'; play(); });
+$('#play').onclick = () => { score = [1, 1]; $('#sc').textContent = '1–1'; play(); };
+$('#replay').onclick = () => { score = [1, 1]; $('#sc').textContent = '1–1'; play(); };
+draw(); setTimeout(play, 600);
+</script>
+</body>
+</html>
