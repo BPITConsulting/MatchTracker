@@ -118,8 +118,8 @@ async function club(id, light){
   await crop('N-aanwezig.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
     [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click());
-    document.querySelector('[data-gk="1"]').click(); await new Promise(r => setTimeout(r, 300));
-    const cap = document.querySelector('[data-cap="7"]'); if (cap) cap.click(); await new Promise(r => setTimeout(r, 200));
+    const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); await new Promise(r => setTimeout(r, 300));
+    pick('#lu-cap', 7); await new Promise(r => setTimeout(r, 200));
     document.querySelector('#lu-ok').click();
     const log = (sec, ev) => { ${at('sec')} logEvent({...ev, ...capture()}); };
     log(250, {type:'goal', team:'us', player:'#7 Lucas', assist:'#10 Emma'});

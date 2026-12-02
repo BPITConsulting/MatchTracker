@@ -421,6 +421,9 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .f3-shirt .f3-c{position:absolute;right:-6px;top:-4px;width:16px;height:16px;border-radius:4px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #111}
   .f3-shirt .f3-y{position:absolute;left:-6px;top:-4px;width:12px;height:17px;border-radius:2px;background:#ffd400;border:1.5px solid #111;transform:rotate(-12deg)}
   .f3-name{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .lu-pick{display:flex;gap:10px;margin-top:16px}
+  .lu-pick label{flex:1;min-width:0} .lu-pick .q{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+  .lu-pick select{width:100%;min-height:46px;font-weight:700}
   .f2-board{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:.72;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
   .f2-board>svg{position:absolute;inset:0;width:100%;height:100%}
   .f2-tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none}
@@ -1972,17 +1975,19 @@ function openLineupSheet(opts){
       <div class="pgrid">${list.map(p => off.has(p.num)
         ? `<button class="pcard off" data-off="${p.num}"><i class="gkmark">${ico('red')}</i><b>${p.num}</b><span>${p.name ? esc(p.name) : 'uitgesloten'}</span></button>`
         : `<button class="pcard ${sel.has(p.num) ? 'on' : ''}" data-n="${p.num}">${gk === p.num ? '<i class="gkmark">' + sym('keeper') + '</i>' : ''}${cap === p.num ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
-      <div class="q" style="margin-top:16px">${sym('keeper')} Keeper</div>
-      ${chosen.length ? `<div class="chips">${chosen.map(p => `<button class="chip ${gk === p.num ? 'on' : ''}" data-gk="${p.num}">${p.num}${p.name ? ' ' + esc(p.name) : ''}</button>`).join('')}</div>`
-        : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
-      <div class="q" style="margin-top:16px"><i class="cap">C</i> Kapitein</div>
-      ${chosen.length ? `<div class="chips">${chosen.map(p => `<button class="chip ${cap === p.num ? 'on' : ''}" data-cap="${p.num}">${p.num}${p.name ? ' ' + esc(p.name) : ''}</button>`).join('')}</div>`
-        : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
+      ${chosen.length ? (() => { const opts = sel => '<option value="">–</option>' + chosen.map(p => `<option value="${p.num}" ${sel === p.num ? 'selected' : ''}>${p.num}${p.name ? ' ' + esc(p.name) : ''}</option>`).join('');
+        return `<div class="lu-pick"><label><span class="q">${sym('keeper')} Keeper</span><select id="lu-gk">${opts(gk)}</select></label>
+          <label><span class="q"><i class="cap">C</i> Kapitein</span><select id="lu-cap">${opts(cap)}</select></label></div>`; })()
+        : `<div class="q" style="margin-top:16px">${sym('keeper')} Keeper en <i class="cap">C</i> kapitein</div><div class="muted small">Kies eerst de spelers hierboven.</div>`}
       <div class="q" style="margin-top:16px">${sym('lineup')} Posities op het veld <span class="muted small" style="font-weight:600">(optioneel)</span></div>
       ${chosen.length ? posHtml(chosen) : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
       ${st.status === 'ready' ? `<div class="small muted" style="margin-top:14px">${absent.size ? 'Afwezig: ' + squadList().filter(p => absent.has(p.num)).map(p => '#' + p.num + (p.name ? ' ' + esc(p.name) : '')).join(', ') : 'Iedereen is er'} · <a href="#" data-presence style="color:var(--accent-text);font-weight:700">wijzig</a></div>` : ''}
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
     bindDrag();
+    $('#sheetBody').onchange = e => {   // keuzelijsten keeper en kapitein
+      if (e.target.id === 'lu-gk'){ gk = e.target.value ? Number(e.target.value) : null; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
+      if (e.target.id === 'lu-cap'){ cap = e.target.value ? Number(e.target.value) : null; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
+    };
     $('#sheetBody').onclick = e => {
       const redraw = () => { const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; };
       if (e.target.closest('[data-posopen]')){ usePos = true; if (!Object.keys(pos).length) applyForm((F3_CHOICES[outfield().length] || [])[0] || null); redraw(); return; }
@@ -1995,10 +2000,6 @@ function openLineupSheet(opts){
         const n = Number(c.dataset.n);
         if (!sel.has(n) && sel.size >= max){ toast(`Maximum ${max} spelers – tik eerst iemand weg`); if (navigator.vibrate) navigator.vibrate(80); return; }
         sel.has(n) ? sel.delete(n) : sel.add(n); const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
-      const g = e.target.closest('[data-gk]');
-      if (g){ const n = Number(g.dataset.gk); gk = gk === n ? null : n; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
-      const k = e.target.closest('[data-cap]');
-      if (k){ const n = Number(k.dataset.cap); cap = cap === n ? null : n; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
       if (e.target.closest('#lu-skip')){ closeSheet(); onDone && onDone(false); }
       if (e.target.closest('#lu-ok')){
         if (sel.size > max){ toast(`Te veel spelers: maximum ${max}`); return; }   // bv. na verlagen van het aantal
@@ -2111,7 +2112,7 @@ function evMsg(e){
 function editEvent(id){ if (st._history) return; const e = st.events.find(x => x.id === id); if (e && !e.sys) openEditSheet(e); }
 
 /* ---------- sheets ---------- */
-function openSheet(html){ $('#sheetBody').onclick = null; $('#sheetBody').onkeydown = null; $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
+function openSheet(html){ $('#sheetBody').onclick = null; $('#sheetBody').onkeydown = null; $('#sheetBody').onchange = null; $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
 /* Android: het toetsenbord mag het onderblad (bv. speler bewerken) niet bedekken. Met interactive-widget=resizes-content
    (viewport-tag) krimpt de pagina zelf en is --kb 0. Browsers die dat niet kennen, krijgen hier de hoogte van het toetsenbord
    als --kb, zodat het blad erboven blijft. iOS schuift het formulier zelf op; daar doen we niets. */

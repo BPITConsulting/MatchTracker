@@ -154,9 +154,9 @@ try {
   // tutorial: opstelling bij de aftrap
   await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
     [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
-    document.querySelector('[data-gk="1"]').click(); document.querySelector('[data-cap="10"]').click(); await new Promise(r => setTimeout(r, 400));
+    const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); pick('#lu-cap', 10); await new Promise(r => setTimeout(r, 400));
     const sh = document.querySelector('#sheet'); sh.scrollTop = sh.scrollHeight;`);
-  await tap('T03-opstelling.png', '[data-gk="1"]'); await tap('T03-opstelling.png', '#lu-ok');
+  await tap('T03-opstelling.png', '#lu-gk'); await tap('T03-opstelling.png', '#lu-ok');
   await tshot('T03-opstelling.png');
 
   // wedstrijd opbouwen: opstelling + 1e kwart + 2e kwart
