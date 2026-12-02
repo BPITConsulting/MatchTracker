@@ -2810,7 +2810,12 @@ async function keepAwake(on){
     else if (!on && wakeLock){ await wakeLock.release(); wakeLock = null; }
   } catch {}
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ if (st.runStart) keepAwake(true); tick(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ if (VIEWER) watchAwake(); else if (st.runStart) keepAwake(true); tick(); } });
+/* Ouders: het scherm blijft aan zolang de wedstrijd live bezig is (ook tijdens de rust), niet ervoor of erna.
+   Niet in het live voorbeeld. iOS staat het soms pas toe na een tik: dan proberen we het opnieuw bij de eerste tik. */
+const watchWantsAwake = () => VIEWER && !DEMO && !!st && ['running', 'paused', 'break'].includes(st.status) && !st.liveEnded && !$('#v-watch').classList.contains('gone');
+function watchAwake(){ if (VIEWER && document.visibilityState === 'visible') keepAwake(watchWantsAwake()); }
+document.addEventListener('pointerdown', () => { if (watchWantsAwake() && !wakeLock) watchAwake(); });
 
 /* ---------- VERSLAG ---------- */
 const STAT_ROWS = [['goals','Doelpunten'],['shot','Schoten op doel'],['chance','Grote kansen'],['save','Reddingen'],['corner','Hoekschoppen'],['freekick','Vrije trappen'],
@@ -3610,7 +3615,7 @@ function applyRemote(d, fresh){
   }
   // verwijderd of verkeerde link: enkel kop (logo, titel) en de melding, geen leeg scorebord of kaarten
   $('#v-watch').classList.toggle('gone', !d);
-  if (!d){ $('#w-status').textContent = 'Wedstrijd niet gevonden'; $('#w-upd').textContent = ''; document.title = 'Wedstrijd niet gevonden'; return; }
+  if (!d){ $('#w-status').textContent = 'Wedstrijd niet gevonden'; $('#w-upd').textContent = ''; document.title = 'Wedstrijd niet gevonden'; watchAwake(); return; }
   // huisstijl van de club van deze wedstrijd (oudere wedstrijden zonder club: die van de link)
   const dc = d.setup && d.setup.club;
   const dk = clubKey(dc);
@@ -3619,7 +3624,7 @@ function applyRemote(d, fresh){
   st.status = d.status || 'ready'; st.period = d.period || 1; st.acc = d.acc || 0; st.runStart = d.runStart || null;
   st.events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
   st.date = d.date || today(); st.liveEnded = !!d.liveEnded; lastUpdate = d.updated || Date.now(); st.rx = d.rx || {};
-  renderWatch();
+  renderWatch(); watchAwake();
   // doelpunt van onze ploeg sinds de vorige update? → animatie (niet bij het eerste laden)
   const us = score().us;
   if (prevUsGoals !== null && us > prevUsGoals){
