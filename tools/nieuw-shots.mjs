@@ -190,7 +190,13 @@ async function club(id, light){
       assist: lu.get(of[Math.floor(of.length / 2)]), period: last.period || 1, sec: (last.sec || 0) + 5, ts: Date.now()}]};
     prevUsGoals = score().us; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 750));`);
   await crop('N-goal-veld.png', ['#sheet'], { scroll: false, pad: 0 });
-  await evaluate(`await new Promise(r => setTimeout(r, 5500)); window.__b = window.__b0; prevUsGoals = null; applyRemote(demoState(), false);
+  await evaluate(`await new Promise(r => setTimeout(r, 8000)); window.__b = window.__b0; prevUsGoals = null; applyRemote(demoState(), false);`);
+  // redding terwijl het veld open staat: de keeper duikt naar de bal
+  await evaluate(`const lu = lineupNow(), last = sortedEvents().pop() || {period: 1, sec: 0};
+    window.__b = {...window.__b, events: [...window.__b.events, {id: 'ns', type: 'save', team: 'us', player: lu.keeper, period: last.period || 1, sec: (last.sec || 0) + 5, ts: Date.now()}]};
+    applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 900));`);
+  await crop('N-redding-veld.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`await new Promise(r => setTimeout(r, 5500)); window.__b = window.__b0; applyRemote(demoState(), false);
     closeSheet(); await new Promise(r => setTimeout(r, 300));`);
   // reacties: emojibalk boven het eerste doelpunt (met fictieve reacties van andere ouders)
   await evaluate(`localStorage.setItem('mt.rxHint', '1');
