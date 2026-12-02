@@ -60,7 +60,7 @@
 </style>
 </head>
 <body>
-<div class="top"><img src="brand/icon-192.png" alt=""><b>Match<span>puls</span></b><span class="sp"></span><a href="home.html">matchpuls.be</a></div>
+<div class="top"><img src="brand/icon-192.png" alt="" onerror="this.onerror = null; this.src = 'https://matchpuls.be/brand/icon-192.png'"><b>Match<span>puls</span></b><span class="sp"></span><a href="home.html">matchpuls.be</a></div>
 <div class="cap" id="cap"><div class="step" id="step"><i></i>Rondleiding</div><h1 id="h">De hartslag van de match</h1><p id="p">Eén web-app voor de trainer langs de lijn, live gedeeld met de ouders.</p></div>
 <div class="stage"><div class="floor"></div>
   <div class="rig" id="rig">
@@ -74,7 +74,8 @@
   <small>€ 99 per seizoen voor alle ploegen (excl. btw) · geen app-store, geen account</small></div>
 <div class="bar"><button id="pp" aria-label="Pauze">❚❚</button><div class="dots" id="dots"></div><button id="again" aria-label="Opnieuw">↻</button></div>
 <script>
-const IMG = n => `docs/tutorial/${n}.png`;
+// relatief (in de repo of op de site); lukt dat niet (bv. het bestand los geopend), dan van matchpuls.be
+const IMG = n => `docs/tutorial/${n}.png`, LIVE_IMG = n => `https://matchpuls.be/docs/tutorial/${n}.png`;
 const SCREENS = {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd', 'T05-goal', 'T06-wie-scoorde', 'T08-veld'],
   ouder: ['T10-ouderview', 'T11-goal', 'T10b-veld3d'], club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']};
 // plaatsing van de drie telefoons per "camerastand" (x in px, z in px, rotateY in graden) en de draaiing van het hele podium
@@ -98,7 +99,7 @@ const SCENES = [
 ];
 const $ = s => document.querySelector(s);
 // alle schermen vooraf in elke telefoon, enkel opacity wisselt (vloeiende overgang)
-for (const [id, list] of Object.entries(SCREENS)) $('#' + id + ' .scr').innerHTML = list.map(n => `<img data-n="${n}" src="${IMG(n)}" alt="">`).join('');
+for (const [id, list] of Object.entries(SCREENS)) $('#' + id + ' .scr').innerHTML = list.map(n => `<img data-n="${n}" src="${IMG(n)}" alt="" onerror="if (!this.dataset.live){ this.dataset.live = 1; this.src = '${LIVE_IMG(n)}'; }">`).join('');
 const showScr = (id, n) => document.querySelectorAll(`#${id} .scr img`).forEach(i => i.classList.toggle('on', i.dataset.n === n));
 function pose(name){
   const P = POSE[name]; $('#rig').style.transform = P.rig;
