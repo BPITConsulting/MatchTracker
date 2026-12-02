@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – trainer zet de opstelling op het veld</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f2f2f2;--muted:#9a9a9a;--accent:#ffd400;--on:#111;--gk:#ff7a1a;--page:#10213a;--soft:#a9c1e0}
+  html[data-theme=light]{--bg:#f3f5f8;--card:#fff;--card2:#eef1f5;--line:#d9dee6;--text:#16202c;--muted:#5d6b7c;--page:#e9eef5;--soft:#4b5d74}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 50px}
+  h1{font-size:26px;margin:0 0 6px} .lead{color:var(--soft);margin:0 0 16px;max-width:900px}
+  .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  .col{flex:none;width:390px;max-width:100%} .cap{color:var(--soft);font-size:14px;margin:8px 4px 0;text-align:center}
+  .phone{width:390px;max-width:100%;height:800px;border-radius:40px;border:10px solid #000;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;top:54px;background:var(--card);border-radius:22px 22px 0 0;border:1px solid var(--line);padding:8px 14px 16px;overflow:auto}
+  .grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:2px auto 10px}
+  .sheet h3{margin:0 0 2px;font-size:19px} .sub{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+  .steps{display:flex;gap:6px;margin-bottom:10px;font-size:12.5px;font-weight:700}
+  .steps span{flex:1;text-align:center;padding:5px;border-radius:8px;background:var(--card2);color:var(--muted)} .steps span.on{background:var(--accent);color:var(--on)}
+  .forms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .forms button{font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:6px 11px;cursor:pointer}
+  .forms button.on{background:var(--accent);color:var(--on);border-color:transparent}
+  .board2d{position:relative;width:100%;aspect-ratio:.72;border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+  .board2d svg{position:absolute;inset:0;width:100%;height:100%}
+  .tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:grab;transition:left .35s ease,top .35s ease;touch-action:none}
+  .tok.drag{transition:none;cursor:grabbing;z-index:5} .tok.drag .dot{transform:scale(1.18);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .tok.target .dot{outline:3px dashed #fff;outline-offset:2px}
+  .dot{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on);font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,.35);box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .15s}
+  .tok.gk{cursor:default} .tok.gk .dot{background:var(--gk);color:#111}
+  .tok .nm{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:999px;white-space:nowrap}
+  .tok .lock{position:absolute;right:-4px;top:-4px;font-size:11px}
+  .hint{font-size:13px;color:var(--muted);margin:8px 2px}
+  .btns{display:flex;gap:8px;margin-top:6px} .btns button{flex:1;font:inherit;font-weight:800;border-radius:12px;padding:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer}
+  .btns .pri{background:var(--accent);color:var(--on);border-color:transparent}
+  .chk{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);margin-top:8px}
+
+  /* ouder: gekanteld veld (zoals mockups/opstelling-3d.html) */
+  .scr{position:absolute;inset:0;padding:18px 12px;overflow:hidden}
+  .scr h3{margin:0 0 2px;font-size:19px}
+  .stage{perspective:760px;perspective-origin:50% 10%;height:560px;display:flex;align-items:flex-end;overflow:hidden}
+  .pitch{--tilt:46deg;position:relative;width:100%;aspect-ratio:.66;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(var(--tilt));border-radius:10px;box-shadow:0 30px 40px rgba(0,0,0,.45)}
+  .pitch svg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+  .pl{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateX(calc(-1 * var(--tilt)));transform-origin:50% 100%;transition:left .45s ease,top .45s ease}
+  .shadow{position:absolute;width:42px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);transform:translate(-50%,-50%);transition:left .45s ease,top .45s ease}
+  .fig{display:flex;flex-direction:column;align-items:center}
+  .shirt{position:relative;width:46px;height:44px} .shirt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+  .shirt .nr{position:absolute;inset:9px 0 0;text-align:center;font-weight:900;font-size:17px}
+  .name{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .ok{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
+  .side{flex:1 1 240px;min-width:240px;color:var(--soft);font-size:14.5px}
+  .side h2{font-size:17px;color:var(--text);margin:0 0 6px} .side ul{padding-left:18px;margin:0 0 14px} .side li{margin:5px 0}
+  .side .tg button{font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 11px;cursor:pointer;margin:0 4px 6px 0}
+  .side .tg button.on{background:var(--accent);color:var(--on);border-color:transparent}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>De trainer zet de spelers op het veld</h1>
+  <p class="lead">Mockup bij de opstelling in 3D. Na het kiezen van de spelers, de keeper en de kapitein volgt een <b>optionele</b> stap: <i>Waar staat iedereen?</i> De trainer kiest met één tik een opstelling, of sleept spelers naar hun plaats. Rechts zie je meteen wat de ouders zien. Probeer het: sleep een speler, of sleep hem op een andere speler om van plaats te wisselen.</p>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="sheet">
+        <div class="grab"></div>
+        <div class="steps"><span>1 · Spelers</span><span>2 · Keeper en C</span><span class="on">3 · Posities</span></div>
+        <h3>Waar staat iedereen?</h3>
+        <div class="sub">Optioneel. Kies een opstelling of sleep een speler naar zijn plaats. De keeper blijft in doel.</div>
+        <div class="forms" id="forms"></div>
+        <div class="board2d" id="board"></div>
+        <div class="hint">Sleep een speler op een andere speler om van plaats te wisselen.</div>
+        <label class="chk"><input type="checkbox" checked> Onthoud deze opstelling voor de volgende wedstrijd</label>
+        <div class="btns"><button id="skip">Overslaan</button><button class="pri">Klaar</button></div>
+      </div></div>
+      <div class="cap">Trainer · <i>Opstelling kiezen</i>, stap 3</div>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <h3>Op het veld</h3><div class="sub" style="margin:0">2e kwart · onze ploeg speelt naar boven</div>
+        <div class="stage"><div class="pitch" id="pitch"></div></div>
+        <div class="ok" id="okline">Opstelling zoals de trainer ze koos.</div>
+      </div></div>
+      <div class="cap">Ouder · <i>Bekijk op het veld</i></div>
+    </div>
+    <div class="side">
+      <h2>Hoe het zou werken</h2>
+      <ul>
+        <li><b>Optioneel:</b> wie de stap overslaat, krijgt de automatische opstelling (keeper in doel, de rest volgens rugnummer). Bij de ouders staat dan "ter illustratie".</li>
+        <li><b>Een tik:</b> de knoppen boven het veld zetten iedereen in een gekende opstelling. De spelers blijven zoveel mogelijk in hun linie.</li>
+        <li><b>Slepen:</b> een speler naar een plaats, of op een andere speler om te ruilen.</li>
+        <li><b>Onthouden per ploeg:</b> de volgende wedstrijd staan de spelers al goed. Wie ontbreekt, laat een plaats open die een andere speler inneemt.</li>
+        <li><b>Wissels:</b> de invaller neemt automatisch de plaats over van wie eruit gaat. Ook bij een nieuwe periode blijven de plaatsen staan.</li>
+        <li><b>Live:</b> de posities gaan mee met de opstelling naar de ouders (enkel x en y per rugnummer, geen namen extra).</li>
+      </ul>
+      <h2>Probeer</h2>
+      <div class="tg" id="tg"><button data-n="5">5 spelers</button><button data-n="8" class="on">8 spelers</button><button data-n="11">11 spelers</button><br>
+        <button data-theme="dark" class="on">Donker</button><button data-theme="light">Licht</button></div>
+    </div>
+  </div>
+</div>
+<script>
+const SQUAD = {1: 'Noah', 2: 'Lars', 3: 'Ruben', 4: 'Jules', 5: 'Mila', 6: 'Finn', 7: 'Lucas', 8: 'Mats', 9: 'Bram', 10: 'Emma', 11: 'Lotte'};
+const ON = {5: [1, 4, 5, 7, 10], 8: [1, 4, 5, 6, 7, 8, 10, 11], 11: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]};
+// opstellingen per aantal spelers (zonder keeper), van achter naar voor
+const FORMS = {5: ['2-1-1', '1-2-1', '2-2'], 8: ['3-3-1', '2-3-2', '3-2-2', '2-4-1'], 11: ['4-3-3', '4-4-2', '3-5-2', '4-2-3-1']};
+const GK = {x: 50, y: 93};
+let n = 8, field = [...ON[8]], pos = {}, form = '3-3-1', auto = true;
+const $ = s => document.querySelector(s);
+
+function slots(f){   // plaatsen voor een opstelling, van achter naar voor en van links naar rechts
+  const lines = f.split('-').map(Number), ys = {2: [72, 36], 3: [74, 52, 28], 4: [76, 58, 40, 24]}[lines.length], out = [];
+  lines.forEach((cnt, li) => { for (let i = 0; i < cnt; i++) out.push({x: cnt === 1 ? 50 : 15 + 70 * i / (cnt - 1), y: ys[li]}); });
+  return out;
+}
+function applyForm(f, keepOrder){
+  form = f; const outf = field.slice(1);
+  // spelers zoveel mogelijk in hun linie houden: sorteer op huidige plaats (achteraan eerst, dan van links naar rechts)
+  const order = keepOrder && Object.keys(pos).length ? [...outf].sort((a, b) => (pos[b].y - pos[a].y) || (pos[a].x - pos[b].x)) : [...outf].sort((a, b) => a - b);
+  const sl = slots(f); order.forEach((nr, i) => { pos[nr] = sl[i]; });
+  pos[field[0]] = {...GK}; draw();
+}
+const grass = () => {
+  const st = Array.from({length: 8}, (_, i) => `<rect x="0" y="${i * 12.5}" width="100" height="12.5" fill="${i % 2 ? '#2f8f3a' : '#2a8234'}"/>`).join(''), l = 'fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".7"';
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${st}<rect x="3" y="2" width="94" height="96" ${l}/><line x1="3" y1="50" x2="97" y2="50" ${l}/><ellipse cx="50" cy="50" rx="12" ry="8" ${l}/>
+    <rect x="28" y="2" width="44" height="13" ${l}/><rect x="40" y="2" width="20" height="5" ${l}/><rect x="28" y="85" width="44" height="13" ${l}/><rect x="40" y="93" width="20" height="5" ${l}/></svg>`;
+};
+const shirt = (c, on, nr) => `<div class="shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg><div class="nr" style="color:${on}">${nr}</div></div>`;
+function draw(){
+  $('#forms').innerHTML = FORMS[n].map(f => `<button data-f="${f}" class="${f === form && !auto ? 'on' : ''}">${f}</button>`).join('');
+  // trainer: plat veld
+  $('#board').innerHTML = grass() + field.map((nr, i) => `<div class="tok${i === 0 ? ' gk' : ''}" data-nr="${nr}" style="left:${pos[nr].x}%;top:${pos[nr].y}%"><div class="dot">${nr}</div><div class="nm">${SQUAD[nr]}</div>${i === 0 ? '<span class="lock">🧤</span>' : ''}</div>`).join('');
+  // ouder: gekanteld veld met dezelfde posities
+  $('#pitch').innerHTML = grass() + field.map((nr, i) => `<div class="shadow" data-s="${nr}" style="left:${pos[nr].x}%;top:${pos[nr].y}%"></div>
+    <div class="pl" data-p="${nr}" style="left:${pos[nr].x}%;top:${pos[nr].y}%"><div class="fig">${shirt(i === 0 ? 'var(--gk)' : 'var(--accent)', i === 0 ? '#111' : 'var(--on)', nr)}<div class="name">${SQUAD[nr]}</div></div></div>`).join('');
+  $('#okline').textContent = auto ? 'Opstelling ter illustratie, niet de echte posities.' : 'Opstelling zoals de trainer ze koos.';
+}
+function move(nr){   // enkel de posities bijwerken (vlotte overgang aan beide kanten)
+  [`.tok[data-nr="${nr}"]`, `.pl[data-p="${nr}"]`, `.shadow[data-s="${nr}"]`].forEach(s => { const e = document.querySelector(s); if (e){ e.style.left = pos[nr].x + '%'; e.style.top = pos[nr].y + '%'; } });
+}
+// slepen op het platte veld; loslaten op een andere speler = van plaats ruilen
+let drag = null;
+$('#board').addEventListener('pointerdown', e => {
+  const t = e.target.closest('.tok'); if (!t || t.classList.contains('gk')) return;
+  const nr = Number(t.dataset.nr); drag = {nr, el: t, start: {...pos[nr]}}; t.classList.add('drag'); t.setPointerCapture(e.pointerId);
+});
+$('#board').addEventListener('pointermove', e => {
+  if (!drag) return; const r = $('#board').getBoundingClientRect();
+  const x = Math.min(94, Math.max(6, (e.clientX - r.left) / r.width * 100)), y = Math.min(86, Math.max(8, (e.clientY - r.top) / r.height * 100));
+  pos[drag.nr] = {x, y}; move(drag.nr);
+  document.querySelectorAll('.tok').forEach(o => o.classList.toggle('target', o !== drag.el && !o.classList.contains('gk') && Math.hypot(pos[o.dataset.nr].x - x, pos[o.dataset.nr].y - y) < 7));
+});
+function endDrag(){
+  if (!drag) return;
+  const tgt = document.querySelector('.tok.target');
+  if (tgt){ const o = Number(tgt.dataset.nr); pos[drag.nr] = {...pos[o]}; pos[o] = drag.start; move(o); move(drag.nr); }
+  document.querySelectorAll('.tok').forEach(o => o.classList.remove('target', 'drag'));
+  drag = null; auto = false; $('#forms').querySelectorAll('button').forEach(b => b.classList.remove('on')); $('#okline').textContent = 'Opstelling zoals de trainer ze koos.';
+}
+$('#board').addEventListener('pointerup', endDrag);
+$('#board').addEventListener('pointercancel', endDrag);
+$('#forms').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; auto = false; applyForm(b.dataset.f, true); };
+$('#skip').onclick = () => { auto = true; applyForm(FORMS[n][0], false); };
+$('#tg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...b.parentElement.querySelectorAll(b.dataset.n ? '[data-n]' : '[data-theme]')].forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.theme) document.documentElement.dataset.theme = b.dataset.theme;
+  if (b.dataset.n){ n = Number(b.dataset.n); field = [...ON[n]]; pos = {}; auto = true; applyForm(FORMS[n][0], false); }
+};
+applyForm('3-3-1', false);
+</script>
+</body>
+</html>
