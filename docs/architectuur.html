@@ -76,7 +76,7 @@
   <header>
     <img src="../brand/icon-192.png" style="border-radius:50%" alt="Logo Matchpuls">
     <div>
-      <div class="eyebrow">Matchpuls v101</div>
+      <div class="eyebrow">Matchpuls v138</div>
       <h1>Onder de motorkap</h1>
     </div>
     <p class="lead">De app is <b>één webpagina zonder server</b>. Alles over de wedstrijd staat op de telefoon van de coach. Firebase is enkel een doorgeefluik als je live deelt, en GitHub Pages levert alleen de bestanden. Hieronder zie je hoe die stukken samenwerken, wat er tijdens een wedstrijd gebeurt en welk bestand wat doet.</p>
@@ -84,7 +84,7 @@
       <span><b>1</b> HTML-bestand voor de hele app</span>
       <span><b>0</b> externe bibliotheken</span>
       <span><b>3</b> online diensten</span>
-      <span><b>15</b> opslagsleutels op het toestel</span>
+      <span><b>19</b> opslagsleutels op het toestel</span>
     </div>
   </header>
 
@@ -280,7 +280,7 @@
           <text x="502" y="42" text-anchor="end" font-size="11" fill="#a9c1e0">enkel toevoegen</text>
           <g class="mono" font-size="11.5" fill="currentColor">
             <rect x="244" y="56" width="262" height="26" rx="6" fill="#16304f"/><text x="254" y="73"><tspan fill="#a9c1e0">00:00</tspan>  period_start  K1</text>
-            <rect x="244" y="86" width="262" height="26" rx="6" fill="#16304f"/><text x="254" y="103"><tspan fill="#a9c1e0">00:00</tspan>  lineup  8 spelers, keeper #1</text>
+            <rect x="244" y="86" width="262" height="26" rx="6" fill="#16304f"/><text x="254" y="103"><tspan fill="#a9c1e0">00:00</tspan>  lineup  8 spelers, keeper #1, posities</text>
             <rect x="244" y="116" width="262" height="26" rx="6" fill="#16304f"/><text x="254" y="133"><tspan fill="#a9c1e0">04:12</tspan>  goal  us  #9  assist #7</text>
             <rect x="244" y="146" width="262" height="26" rx="6" fill="#16304f"/><text x="254" y="163"><tspan fill="#a9c1e0">07:40</tspan>  goal  them</text>
             <rect x="244" y="176" width="262" height="26" rx="6" fill="#16304f"/><text x="254" y="193"><tspan fill="#a9c1e0">09:03</tspan>  sub  uit #4  in #11</text>
@@ -299,6 +299,7 @@
             <rect x="580" y="148" width="170" height="44" rx="10" fill="#16304f" stroke="#2c4f7a"/><text x="594" y="168" font-weight="600">Keeper</text><text x="594" y="184" font-size="11" fill="#a9c1e0">redding gaat naar hem</text>
             <rect x="580" y="200" width="170" height="44" rx="10" fill="#16304f" stroke="#2c4f7a"/><text x="594" y="220" font-weight="600">Uitgesloten</text><text x="594" y="236" font-size="11" fill="#a9c1e0">rood of 2× geel: van het veld</text>
             <rect x="580" y="252" width="170" height="44" rx="10" fill="#16304f" stroke="#2c4f7a"/><text x="594" y="272" font-weight="600">Verloop &amp; topscorers</text><text x="594" y="288" font-size="11" fill="#a9c1e0">tussenstand per doelpunt</text>
+            <rect x="580" y="304" width="170" height="44" rx="10" fill="#16304f" stroke="#2c4f7a"/><text x="594" y="324" font-weight="600">Speelminuten</text><text x="594" y="340" font-size="11" fill="#a9c1e0">per speler, uit de wissels</text>
           </g>
           <line x1="520" y1="170" x2="574" y2="170" stroke="#4fa3ff" stroke-width="2.5" marker-end="url(#a2b)"/>
           <text x="547" y="160" text-anchor="middle" font-size="11" fill="#4fa3ff">herrekent</text>
@@ -388,7 +389,7 @@
             <text x="446" y="76" font-size="11" fill="#a9c1e0">sw.js vraagt eerst online,</text><text x="446" y="91" font-size="11" fill="#a9c1e0">zonder browsercache</text>
             <rect x="635" y="30" width="170" height="70" rx="12" fill="#16304f" stroke="#2c4f7a"/>
             <text x="651" y="56" font-weight="600">Nieuwe cache</text>
-            <text x="651" y="76" class="mono" font-size="11" fill="#a9c1e0">matchtracker-v107</text><text x="651" y="91" font-size="11" fill="#a9c1e0">oude cache weg</text>
+            <text x="651" y="76" class="mono" font-size="11" fill="#a9c1e0">matchtracker-v138</text><text x="651" y="91" font-size="11" fill="#a9c1e0">oude cache weg</text>
             <rect x="840" y="30" width="140" height="70" rx="12" fill="#4fa3ff"/>
             <text x="856" y="56" font-weight="700" fill="#0b1a2e">App herlaadt</text>
             <text x="856" y="76" font-size="11" fill="#0b1a2e">wedstrijd blijft</text><text x="856" y="91" font-size="11" fill="#0b1a2e">gewoon staan</text>
@@ -414,11 +415,12 @@
         <h3>Schermen in de app</h3>
         <dl>
           <div><dt>Homepagina (home.html)</dt><dd>Voor bezoekers zonder clublink: uitleg, live voorbeeld en Club aanmelden. Trainers en ouders gaan meteen naar de app.</dd></div>
-          <div><dt>Instellen</dt><dd>Ploegen, kleur tegenstander met suggesties, datum en aanvangsuur, speelwijze, spelers, export/import (code per club). Rechtsboven licht/donker, Mijn wedstrijden en het vraagteken-menu (handleiding, video, Wat is er nieuw).</dd></div>
-          <div><dt>Wedstrijd</dt><dd>Klok (met "Rust na K1" tijdens de rust), score, actieknoppen per ploeg, melding onderaan met Ongedaan, opstelling met keeper en kapitein, wissels, live delen, emoji-tellers in de tijdlijn.</dd></div>
-          <div><dt>Verslag</dt><dd>Doelpunten en verloop, topscorers en assists, alle acties per periode, PDF.</dd></div>
+          <div><dt>Instellen</dt><dd>Ploegen (tot 8 per toestel, elk met eigen spelers en instellingen), kleur tegenstander met suggesties, datum en aanvangsuur, speelwijze, spelers, export/import (code per club). Rechtsboven licht/donker, Mijn wedstrijden en het vraagteken-menu (handleiding, video, Wat is er nieuw, idee of probleem melden).</dd></div>
+          <div><dt>Wedstrijd</dt><dd>Wie is er vandaag? (afwezigen vallen weg), klok (met "Rust na K1" tijdens de rust), score, actieknoppen per ploeg, melding onderaan met Ongedaan, opstelling met keeper en kapitein in keuzelijsten en optioneel de posities op het veld (opstelling kiezen of slepen; onthouden per ploeg), wissels, live delen (voornamen of enkel rugnummers), emoji-tellers in de tijdlijn.</dd></div>
+          <div><dt>Verslag</dt><dd>Doelpunten en verloop, topscorers en assists, speelminuten per speler, alle acties per periode, PDF en uitslag delen als afbeelding.</dd></div>
           <div><dt>Mijn wedstrijden</dt><dd>De laatste 30 wedstrijden op dit toestel: verslag, PDF, live link, live wedstrijd verwijderen.</dd></div>
-          <div><dt>Ouderview (?volg=)</dt><dd>Live score en klok, goal-animatie, verloop (nieuwste bovenaan), wie er op het veld staat (met keeper en kapitein), aantal kijkers, meldingen bij acties en emoji-reacties (lang drukken).</dd></div>
+          <div><dt>Ouderview (?volg=)</dt><dd>Live score en klok, goal-animatie, verloop (nieuwste bovenaan), wie er op het veld staat (met keeper en kapitein), <b>Bekijk op het veld</b> in 3D (stand met beide logo's; goals en reddingen worden nagespeeld), aantal kijkers, meldingen bij acties, emoji-reacties (lang drukken of rechtsklik) en na afloop het verslag en de uitslag als afbeelding.</dd></div>
+          <div><dt>Rondleiding (rondleiding.html)</dt><dd>De app in 3D in 40 seconden, voor clubs die Matchpuls nog niet kennen; ook als los bestand om mee te sturen.</dd></div>
           <div><dt>Live voorbeeld (?volg=demo)</dt><dd>Fictieve wedstrijd in de echte ouderview, berekend uit de klok: elke 30 minuten een nieuwe ronde, zonder Firebase.</dd></div>
         </dl>
       </div>
@@ -426,7 +428,8 @@
         <h3>Opslag op het toestel</h3>
         <dl>
           <div><dt>mt.match.v2</dt><dd>De lopende wedstrijd: instellingen, status, klok en de lijst acties.</dd></div>
-          <div><dt>mt.prefs.v2</dt><dd>Ploegnaam, speelwijze en spelers, voor de volgende wedstrijd.</dd></div>
+          <div><dt>mt.prefs.v2</dt><dd>Ploegnaam, speelwijze, spelers en veldposities van de actieve ploeg, voor de volgende wedstrijd.</dd></div>
+          <div><dt>mt.teams · mt.team</dt><dd>Alle ploegen op dit toestel (max. 8) met hun instellingen, en welke ploeg actief is.</dd></div>
           <div><dt>mt.history</dt><dd>Mijn wedstrijden (max. 30).</dd></div>
           <div><dt>mt.opponents</dt><dd>Eerdere tegenstanders met hun kleur (max. 80).</dd></div>
           <div><dt>mt.auth</dt><dd>Anonieme Firebase-login van de coach.</dd></div>
@@ -434,7 +437,8 @@
           <div><dt>mt.viewerId</dt><dd>Willekeurige kijkerscode van een ouder (20 tekens, crypto; ook gebruikt voor de emoji-reacties).</dd></div>
           <div><dt>mt.rx · mt.rxHint</dt><dd>De eigen emoji-reacties per live wedstrijd en of de hint al gezien is.</dd></div>
           <div><dt>mt.club · mt.theme</dt><dd>De onthouden club (trainer) en licht of donker thema.</dd></div>
-          <div><dt>mt.lic · mt.timeSeen</dt><dd>Laatst opgehaalde licentie per club en de laatst geziene tijd (tegen de klok terugzetten).</dd></div>
+          <div><dt>mt.lic · mt.timeSeen · mt.licToast</dt><dd>Laatst opgehaalde licentie per club, de laatst geziene tijd (tegen de klok terugzetten) en de dag van de laatste melding dat de licentie afloopt.</dd></div>
+          <div><dt>mt.clubCheck</dt><dd>Eenmalige omzetting in opslag.js: een toestel van vóór de clublinks onthoudt zijn club.</dd></div>
           <div><dt>mt.newsSeen · mt.newsSeenOuders</dt><dd>Laatst bekeken versie van Wat is er nieuw (trainer en ouders), voor het bolletje.</dd></div>
         </dl>
       </div>
@@ -442,9 +446,10 @@
         <h3>Online diensten</h3>
         <dl>
           <div><dt>GitHub Pages</dt><dd>Host de bestanden van de repo BPITConsulting/MatchTracker. Gratis, HTTPS.</dd></div>
-          <div><dt>Azure Function (aanmelden)</dt><dd>Mailt aanmeldingen van clubs via Microsoft Graph vanuit en naar de gedeelde mailbox hello@matchpuls.be. Enkel mailen vanuit die ene mailbox (Exchange RBAC).</dd></div>
+          <div><dt>Azure Functions</dt><dd><b>aanmelden</b> en <b>melding</b> mailen een aanmelding of een idee/probleem via Microsoft Graph vanuit en naar de gedeelde mailbox hello@matchpuls.be (Exchange RBAC: enkel die ene mailbox). <b>opkuis</b> wist elke nacht (3:00 UTC) live wedstrijden die langer dan 90 dagen niet bijgewerkt zijn, met hun kijkers en reacties. De code staat in een aparte, privé repo.</dd></div>
           <div><dt>DNS matchpuls.be</dt><dd>A-records naar GitHub Pages en www als CNAME naar bpitconsulting.github.io, plus een TXT-record dat het domein verifieert (tot v113: matchtracker.bpitconsulting.be).</dd></div>
           <div><dt>Firebase Authentication</dt><dd>Anonieme login via REST (signUp en token vernieuwen), geen SDK.</dd></div>
+          <div><dt>Monitoring (Zabbix)</dt><dd>Telt met een alleen-lezen account het aantal live wedstrijden en kijkers (elke 2 minuten enkel de recente wedstrijden, elke 15 minuten het dagoverzicht) en waarschuwt bij problemen. Geen namen.</dd></div>
           <div><dt>Firebase Realtime Database</dt><dd>/clubs (licentie per club), /matches, /viewers en /reactions in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
         </dl>
       </div>
@@ -461,6 +466,7 @@
           <div><dt>nieuw.html · nieuw.js</dt><dd>Wat is er nieuw, voor trainers en (gefilterd) voor ouders, in licht of donker thema.</dd></div>
           <div><dt>home.html · aanmelden.html · privacy.html</dt><dd>Homepagina met live voorbeeld, Club aanmelden (via de Azure Function) en de privacyverklaring.</dd></div>
           <div><dt>tutorial.html · tutorial.mp4</dt><dd>Video-uitleg van één minuut om te delen.</dd></div>
+          <div><dt>rondleiding.html</dt><dd>De 3D-rondleiding; de schermen staan in docs/rondleiding/, samen met de losse versie om mee te sturen.</dd></div>
           <div><dt>brand/</dt><dd>Het generieke Matchpuls-logo (logo.svg) met iconen en de deelafbeelding (og.png).</dd></div>
           <div><dt>database.rules.json</dt><dd>Firebase-regels; met de hand in de console geplakt.</dd></div>
           <div><dt>CNAME</dt><dd>Koppelt de repo aan het eigen domein.</dd></div>
@@ -472,10 +478,12 @@
           <div><dt>tools/screenshots.mjs</dt><dd>Maakt met Chrome op de achtergrond de screenshots en tutorialschermen, met fictieve data.</dd></div>
           <div><dt>tools/tutorial-video.mjs</dt><dd>Neemt de video-uitleg op als MP4.</dd></div>
           <div><dt>tools/mp4-faststart.mjs</dt><dd>Maakt van Chrome's opname een gewone MP4 waarin je kan spoelen.</dd></div>
-          <div><dt>tools/nieuw-shots.mjs</dt><dd>Maakt per club de uitsnedes voor Wat is er nieuw, in donker en licht thema.</dd></div>
+          <div><dt>tools/nieuw-shots.mjs</dt><dd>Maakt per club de uitsnedes voor Wat is er nieuw, in donker en licht thema; meerdere rondes tegelijk, met --nieuw enkel wat nog ontbreekt.</dd></div>
+          <div><dt>tools/rondleiding.mjs</dt><dd>Zet de tutorialschermen om voor de rondleiding en maakt de losse versie (alles in één bestand).</dd></div>
+          <div><dt>tools/firebase-clubs.json</dt><dd>Kopie van /clubs in Firebase (licenties), ter referentie; Firebase is de bron.</dd></div>
           <div><dt>tools/brand.mjs</dt><dd>Maakt de iconen en de deelafbeelding uit brand/logo.svg.</dd></div>
-          <div><dt>docs/</dt><dd>Screenshots voor de README, uitsnedes voor de handleiding, schermen voor de tutorial, homepagina-beelden en de nieuws-uitsnedes per club.</dd></div>
-          <div><dt>mockups/</dt><dd>Ontwerpvoorstellen (18 pagina's): iconen, symbolen, ouderview, goal-animaties, verloop, Mijn wedstrijden, logo, homepagina, aanmelden, licht/donker thema, Wat is er nieuw en emoji-reacties.</dd></div>
+          <div><dt>docs/</dt><dd>Screenshots voor de README, uitsnedes voor de handleiding, schermen voor de tutorial en de rondleiding, homepagina-beelden, de nieuws-uitsnedes per club en dit document.</dd></div>
+          <div><dt>mockups/</dt><dd>Ontwerpvoorstellen (32 pagina's): onder meer iconen, logo en naam, homepagina, ouderview, goal-animaties, verloop, Mijn wedstrijden, licht/donker thema, Wat is er nieuw, emoji-reacties, meerdere ploegen, aanwezigheid, opstelling en goal op het veld in 3D en de rondleiding.</dd></div>
         </dl>
       </div>
       <div class="group">
@@ -483,17 +491,17 @@
         <dl>
           <div><dt>Schrijven</dt><dd>Enkel de telefoon die de wedstrijd aanmaakte (zelfde uid) mag ze wijzigen of verwijderen. Wedstrijden van voorbeeldclubs of van clubs zonder geldige licentie worden geweigerd.</dd></div>
           <div><dt>Licentie</dt><dd>/clubs/&lt;id&gt; met een einddatum (tot, proef) of onbeperkt; enkel de beheerder schrijft. De app bewaart de status voor offline gebruik en blokkeert na de vervaldatum het starten van een wedstrijd, live delen en verslagen.</dd></div>
-          <div><dt>Lezen</dt><dd>Wie de link heeft, kan meekijken. Zonder link vind je niets: de code is 18 veilig willekeurige tekens (crypto) en niet te raden; de app gaat bij het starten na dat ze nog niet bestaat.</dd></div>
+          <div><dt>Lezen</dt><dd>Wie de link heeft, kan meekijken. Zonder link vind je niets: de code is 18 veilig willekeurige tekens (crypto) en niet te raden; de app gaat bij het starten na dat ze nog niet bestaat. Enkel het monitoring- en het opkuis-account mogen de lijst van wedstrijden opvragen.</dd></div>
           <div><dt>Kijkers</dt><dd>Iedereen mag één tijdstip zetten, enkel bij een bestaande wedstrijd en niet in de toekomst.</dd></div>
           <div><dt>Reacties</dt><dd>Iedereen mag per actie één eigen emoji-code zetten of wissen, enkel uit de vaste lijst en enkel bij acties die de coach in react vrijgeeft (eigen doelpunt, redding, mooie actie).</dd></div>
-          <div><dt>Opruimen</dt><dd>Live wedstrijden blijven staan tot de coach ze verwijdert via Mijn wedstrijden; kijkers en reacties gaan dan mee weg.</dd></div>
+          <div><dt>Opruimen</dt><dd>Live wedstrijden blijven staan tot de coach ze verwijdert via Mijn wedstrijden, en hoogstens 3 maanden: de nachtelijke opkuis wist ze dan, met hun kijkers en reacties, in één schrijfactie.</dd></div>
         </dl>
       </div>
     </div>
-    <div class="note"><span><b>Privacy.</b> De volledige spelerslijst verlaat de coach-telefoon nooit. Bij live delen gaan alleen de voornamen mee die bij een actie of in de opstelling gekozen zijn. Kijkers zijn een willekeurige code met een tijdstip, en eventueel een emoji-reactie bij diezelfde code, zonder naam.</span></div>
+    <div class="note"><span><b>Privacy.</b> De volledige spelerslijst verlaat de coach-telefoon nooit. Bij live delen gaan alleen de voornamen mee die bij een actie of in de opstelling gekozen zijn, of met <i>Enkel rugnummers</i> zelfs die niet. Kijkers zijn een willekeurige code met een tijdstip, en eventueel een emoji-reactie bij diezelfde code, zonder naam.</span></div>
   </section>
 
-  <footer>Gebaseerd op <code>index.html</code> v101 van de repo BPITConsulting/MatchTracker. Live op matchpuls.be. · <a href="../privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@matchpuls.be" style="color:inherit">Contact</a> · <a href="../aanmelden.html" style="color:inherit">Club aanmelden</a></footer>
+  <footer>Gebaseerd op <code>index.html</code> v138 van de repo BPITConsulting/MatchTracker. Live op matchpuls.be. · <a href="../privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@matchpuls.be" style="color:inherit">Contact</a> · <a href="../aanmelden.html" style="color:inherit">Club aanmelden</a></footer>
 </div>
 
 </body>
