@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         ⚠️ Dit is **openbaar**. Vermeld **geen namen van spelers** of andere persoonsgegevens.
-        Liever privé? Gebruik *Idee of probleem melden* in de app of mail naar hello@bpitconsulting.be.
+        Liever privé? Gebruik *Idee of probleem melden* in de app of mail naar hello@matchpuls.be.
   - type: textarea
     id: wat
     attributes:

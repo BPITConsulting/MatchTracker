@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: "✉️ Liever privé melden?"
     url: https://matchpuls.be/?club=matchtracker&melden
-    about: "Zonder GitHub-account: het formulier in de app (vraagteken rechtsboven, Idee of probleem melden), of mail naar hello@bpitconsulting.be."
+    about: "Zonder GitHub-account: het formulier in de app (vraagteken rechtsboven, Idee of probleem melden), of mail naar hello@matchpuls.be."
