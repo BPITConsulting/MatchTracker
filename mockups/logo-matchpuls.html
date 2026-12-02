@@ -60,11 +60,14 @@ const arc = (r, a0, a1) => `M${P(r, a0)} A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 
 const base = `<rect width="512" height="512" fill="${NAVY}"/><circle cx="256" cy="256" r="214" fill="${NAVY2}"/>`;
 const dot = (x = 405, y = 107, r = 34) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${LIVE}" stroke="${NAVY}" stroke-width="10"/>`;
 
-// C: de voetbal van het huidige logo op een hartslaglijn die achter de bal doorloopt, met een piek links en rechts
-function cLogo(){
-  const line = 'M64 262 L92 262 L106 230 L122 304 L140 196 L156 262 L356 262 L372 296 L390 206 L408 286 L422 262 L448 262';
+// C: de voetbal van het huidige logo op een hartslaglijn die achter de bal doorloopt
+//   hoog: de lijn ligt hoger en loopt door het bovenste deel van de bal; piek: de lijn ligt in het midden, met een piek boven de bal uit
+function cLogo(v){
+  const line = v === 'hoog'
+    ? 'M64 214 L92 214 L106 182 L122 256 L140 148 L156 214 L356 214 L372 248 L390 158 L408 238 L422 214 L448 214'
+    : 'M64 270 L92 270 L106 238 L122 312 L140 204 L156 270 L228 270 L242 248 L262 86 L284 300 L300 270 L356 270 L372 304 L390 214 L408 294 L422 270 L448 270';
   return base + `<path d="${line}" fill="none" stroke="${BLUE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<circle cx="256" cy="262" r="114" fill="${NAVY2}"/>` + ball(256, 262, 104) + dot(400, 112, 32);
+    + `<circle cx="256" cy="270" r="114" fill="${NAVY2}"/>` + ball(256, 270, 104) + dot(400, 112, 32);
 }
 
 const LOGOS = [
@@ -86,10 +89,15 @@ const LOGOS = [
     pro: ['eenvoudig en modern, sterk op elk formaat', 'M voor Matchpuls'], con: ['minder duidelijk dat het over voetbal gaat', 'het meest afwijkend van het huidige logo'],
     svg: () => base + `<polyline points="82,300 146,300 186,158 236,338 256,272 276,338 326,158 366,300 396,300" fill="none" stroke="${W}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>` + dot(428, 300, 30) },
 
-  { key: 'c', tag: 'C · nieuw', name: 'Bal op hartslaglijn', upd: true,
-    text: 'De voetbal van het huidige logo, helemaal zichtbaar, op een blauwe hartslaglijn die achter de bal doorloopt, met een piek links en een piek rechts. Het rode bolletje blijft rechtsboven.',
-    pro: ['de bal blijft een echte voetbal, net als nu', 'de hartslag is meteen zichtbaar, ook op het beginscherm'], con: ['op 16 px worden de pieken kleine streepjes naast de bal', 'de ring met de vier kwarten verdwijnt'],
-    svg: () => cLogo() },
+  { key: 'c', tag: 'C · nieuw', name: 'Bal op hartslaglijn (hoger)', upd: true,
+    text: 'De voetbal van het huidige logo op een blauwe hartslaglijn. De lijn ligt nu hoger: ze loopt achter het bovenste deel van de bal door, met een piek links en rechts.',
+    pro: ['de bal blijft een echte voetbal', 'de pieken staan hoger en vallen meer op'], con: ['de pieken komen dichter bij het rode bolletje'],
+    svg: () => cLogo('hoog') },
+
+  { key: 'c2', tag: 'C2 · variant', name: 'Bal op hartslaglijn (piek boven)', upd: true,
+    text: 'De lijn blijft in het midden, maar de grootste piek loopt achter de bal en steekt er bovenaan boven uit, zoals een hartslag die door de match heen gaat.',
+    pro: ['de hartslag zie je links, rechts én boven de bal', 'speels en meteen duidelijk'], con: ['drie pieken maken het drukker, vooral op 24 en 16 px'],
+    svg: () => cLogo('piek') },
 
   { key: 'd', tag: 'D · nieuw', name: 'Bal met pulsgolven',
     text: 'De bal in het midden met golven links en rechts, zoals een signaal dat uitzendt: de match gaat live naar de ouders.',
