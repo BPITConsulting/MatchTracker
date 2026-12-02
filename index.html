@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Match Tracker</title>
+<title>Matchpuls</title>
 <meta name="description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
 <meta name="robots" content="noindex">   <!-- de app en live links niet in Google; de homepagina (home.html) wel -->
-<meta property="og:title" content="Match Tracker – volg de wedstrijd live">
+<meta property="og:title" content="Matchpuls – volg de wedstrijd live">
 <meta property="og:description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
 <meta property="og:image" content="https://matchpuls.be/brand/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
+<meta property="og:image:alt" content="Logo Matchpuls: een voetbal in een ring van vier kwarten met een rood live-bolletje">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <script src="opslag.js"></script>
@@ -540,7 +540,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 
   <!-- ================= INSTELLEN ================= -->
   <section id="v-setup" class="view">
-    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Match Tracker"><div style="flex:1"><span id="s-clubname">Onze club</span><b>Match Tracker</b></div>
+    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div style="flex:1"><span id="s-clubname">Onze club</span><b>Matchpuls</b></div>
       <div class="row" style="gap:8px;flex:none">
         <button class="iconbtn themebtn" id="s-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button>
         <button class="iconbtn" id="s-histbtn" aria-label="Mijn wedstrijden" title="Mijn wedstrijden"><svg class="ico" aria-hidden="true"><use href="#s-lineup"/></svg></button>
@@ -673,7 +673,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-watch" class="view">
-    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Match Tracker"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Match Tracker</b></div>
+    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Matchpuls</b></div>
       <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
@@ -762,7 +762,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 <script>
 'use strict';
 /* =====================================================================
-   Match Tracker – mobiele web-app in één bestand.
+   Matchpuls – mobiele web-app in één bestand.
    Alles wordt in localStorage bewaard: herladen of telefoon vergrendelen
    verliest niets.
    ===================================================================== */
@@ -828,7 +828,7 @@ function brandPage(){
   $('#h-apptitle').content = CLUB.short;
   $('#h-manifest').href = `clubs/${CLUB.id}/manifest.webmanifest`;
   if (!VIEWER){
-    document.title = `${CLUB.name} – Match Tracker`;
+    document.title = `${CLUB.name} – Matchpuls`;
     // de club in het adres houden: zo neemt "Zet op beginscherm" (iPhone) de juiste club mee
     if (new URLSearchParams(location.search).get('club') !== CLUB.id){ const u = new URL(location.href); u.searchParams.set('club', CLUB.id); history.replaceState(null, '', u); }
   }
@@ -1405,7 +1405,7 @@ function openExport(allTeams){
   $('#sheetBody').onclick = e => {
     if (e.target.closest('#ex-copy')){ const t = $('#ex-code'); t.select(); navigator.clipboard.writeText(code).then(() => toast('Code gekopieerd'), () => { document.execCommand('copy'); toast('Code gekopieerd'); }); }
     if (e.target.closest('#ex-share')){
-      if (navigator.share) navigator.share({title:'Match Tracker – spelers', text:code}).catch(() => {});
+      if (navigator.share) navigator.share({title:'Matchpuls – spelers', text:code}).catch(() => {});
       else navigator.clipboard.writeText(code).then(() => toast('Code gekopieerd'));
     }
   };
@@ -2383,7 +2383,7 @@ function toestelInfo(){
 function openMelden(){
   helpMenu(false);
   let type = 'idee';
-  const opened = Date.now(), meta = `Match Tracker ${APP_VERSION} · ${CLUB.name} · ${toestelInfo()}`;
+  const opened = Date.now(), meta = `Matchpuls ${APP_VERSION} · ${CLUB.name} · ${toestelInfo()}`;
   const draw = () => {
     openSheet(`<h3>${sym('idea')} Idee of probleem melden</h3>
       <div class="sub">Een idee voor de app, of loopt er iets mis? Laat het ons weten.</div>
@@ -2410,7 +2410,7 @@ function openMelden(){
     if (d.tekst.length < 5) return err('Schrijf iets meer.');
     if (d.email && !/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return err('Vul een geldig e-mailadres in, of laat het leeg.');
     const btn = $('#mld-send'); btn.disabled = true; btn.textContent = 'Bezig met versturen…';
-    const mailto = `mailto:${MELD_MAIL}?subject=${encodeURIComponent(`[${type === 'idee' ? 'Idee' : 'Probleem'}] Match Tracker – ${CLUB.id} – ${APP_VERSION}`)}&body=${encodeURIComponent(d.tekst + '\n\n---\n' + meta)}`;
+    const mailto = `mailto:${MELD_MAIL}?subject=${encodeURIComponent(`[${type === 'idee' ? 'Idee' : 'Probleem'}] Matchpuls – ${CLUB.id} – ${APP_VERSION}`)}&body=${encodeURIComponent(d.tekst + '\n\n---\n' + meta)}`;
     try {
       const r = await fetch(MELD_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)});
       if (r.ok){
@@ -2733,7 +2733,7 @@ async function buildPdf(){
   });
 
   const gen = new Date().toLocaleString('nl-BE');
-  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Match Tracker · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `Pagina ${i + 1} / ${pages.length}`, 8, false, '#999999'); });
+  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Matchpuls · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `Pagina ${i + 1} / ${pages.length}`, 8, false, '#999999'); });
   return pdfAssemble(pages, `${hn} - ${an}`, logo);
 }
 function pdfAssemble(pageOps, title, logo){
@@ -2741,7 +2741,7 @@ function pdfAssemble(pageOps, title, logo){
   add('<< /Type /Catalog /Pages 2 0 R >>'); add(null);
   const f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   const f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  const info = add(`<< /Title (${pdfStr('Wedstrijdverslag ' + title)}) /Producer (Match Tracker) >>`);
+  const info = add(`<< /Title (${pdfStr('Wedstrijdverslag ' + title)}) /Producer (Matchpuls) >>`);
   const im = logo ? add(`<< /Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.data.length} >>\nstream\n${logo.data}\nendstream`) : 0;
   const kids = [];
   pageOps.forEach(ops => {
@@ -2846,7 +2846,7 @@ async function buildResultImage(){
   });
   // voet
   if (icon) c.drawImage(icon, P, H - 92, 44, 44);
-  txt('Match Tracker', P + (icon ? 58 : 0), H - 60, F(600, 26), '#8a8a8a');
+  txt('Matchpuls', P + (icon ? 58 : 0), H - 60, F(600, 26), '#8a8a8a');
   txt('matchpuls.be', W - P, H - 60, F(400, 26), '#8a8a8a', 'right');
   return new Promise(res => cv.toBlob(res, 'image/png'));
 }
@@ -3043,7 +3043,7 @@ async function fetchLic(){
   } catch {}
 }
 const licDate = t => new Date(t).toLocaleDateString('nl-BE', {day: 'numeric', month: 'long'});
-const licMail = () => `mailto:${LIC_MAIL}?subject=${encodeURIComponent('Licentie verlengen – ' + CLUB.name)}&body=${encodeURIComponent(`Hallo,\n\nWe willen de licentie van de Match Tracker verlengen voor ${CLUB.name} (${CLUB.id}).\n\nNaam:\nFunctie in de club:\nFacturatie (naam vzw, adres, ondernemingsnummer):\n\nGroeten,`)}`;
+const licMail = () => `mailto:${LIC_MAIL}?subject=${encodeURIComponent('Licentie verlengen – ' + CLUB.name)}&body=${encodeURIComponent(`Hallo,\n\nWe willen de licentie van Matchpuls verlengen voor ${CLUB.name} (${CLUB.id}).\n\nNaam:\nFunctie in de club:\nFacturatie (naam vzw, adres, ondernemingsnummer):\n\nGroeten,`)}`;
 const licLink = () => `<a href="${licMail()}">Licentie verlengen</a>`;
 const daysBox = n => `<div class="days">${n}<small>${n === 1 ? 'DAG' : 'DAGEN'}</small></div>`;
 function licHtml(where){
@@ -3435,7 +3435,7 @@ function startDemo(){
   $('#w-demo-share').addEventListener('click', e => {
     e.preventDefault();
     const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}?volg=demo&club=${CLUB.id}`;
-    if (navigator.share) navigator.share({title:`${CLUB.name} Match Tracker – demo`, text:'Zo volg je een wedstrijd live:', url}).catch(() => {});
+    if (navigator.share) navigator.share({title:`${CLUB.name} Matchpuls – demo`, text:'Zo volg je een wedstrijd live:', url}).catch(() => {});
     else navigator.clipboard.writeText(url).then(() => toast('Link gekopieerd'), () => prompt('Kopieer de link:', url));
   });
   let sig = '', lastFull = 0;
@@ -3461,7 +3461,7 @@ $('#w-close').addEventListener('click', () => {
 
 /* ---------- start ---------- */
 brandPage();
-$('#s-version').textContent = `Match Tracker ${APP_VERSION}` + (CLUB.id !== DEFAULT_CLUB ? ` · ${CLUB.name}` : '');
+$('#s-version').textContent = `Matchpuls ${APP_VERSION}` + (CLUB.id !== DEFAULT_CLUB ? ` · ${CLUB.name}` : '');
 if (DEMO){ render(); startDemo(); }
 else if (VIEWER){
   render(); startWatch();

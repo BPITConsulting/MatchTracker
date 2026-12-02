@@ -1,6 +1,6 @@
 # Roadmap
 
-Mogelijke uitbreidingen van de Match Tracker, zodat interessante ideeën niet verloren gaan. Niets hiervan is al gebouwd of gepland: elk punt is een [issue op GitHub](https://github.com/BPITConsulting/MatchTracker/issues?q=is%3Aissue+label%3Aroadmap) met het label `roadmap`, waar de uitleg, open vragen en discussie staan.
+Mogelijke uitbreidingen van Matchpuls, zodat interessante ideeën niet verloren gaan. Niets hiervan is al gebouwd of gepland: elk punt is een [issue op GitHub](https://github.com/BPITConsulting/MatchTracker/issues?q=is%3Aissue+label%3Aroadmap) met het label `roadmap`, waar de uitleg, open vragen en discussie staan.
 
 De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/milestones):
 

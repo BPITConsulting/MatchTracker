@@ -1,6 +1,6 @@
 {
-  "name": "Match Tracker",
-  "short_name": "Match Tracker",
+  "name": "Matchpuls",
+  "short_name": "Matchpuls",
   "lang": "nl",
   "start_url": "../../index.html?club=neutraal",
   "scope": "../../",

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10213a">
-<title>Video-uitleg – Match Tracker</title>
-<meta name="description" content="In één minuut: zo hou je een jeugdwedstrijd bij met de Match Tracker.">
+<title>Video-uitleg – Matchpuls</title>
+<meta name="description" content="In één minuut: zo hou je een jeugdwedstrijd bij met Matchpuls.">
 <link rel="canonical" href="https://matchpuls.be/tutorial.html">
-<meta property="og:title" content="Match Tracker – zo werkt het">
+<meta property="og:title" content="Matchpuls – zo werkt het">
 <meta property="og:description" content="Korte video-tutorial: wedstrijd instellen, acties noteren, live delen met de ouders en het verslag als PDF.">
 <meta property="og:image" content="https://matchpuls.be/brand/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
+<meta property="og:image:alt" content="Logo Matchpuls: een voetbal in een ring van vier kwarten met een rood live-bolletje">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -100,7 +100,7 @@ let start = 0; SCENES.forEach(s => { s.start = start; start += s.dur; });
 const TOTAL = start, FADE = 0.45;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const RECORD = new URLSearchParams(location.search).has('record');
-const ACC = '#4fa3ff', ON_ACC = '#0b1a2e', BG = '#10213a';   // Match Tracker-stijl (brand/logo.svg)
+const ACC = '#4fa3ff', ON_ACC = '#0b1a2e', BG = '#10213a';   // Matchpuls-stijl (brand/logo.svg)
 const imgs = {}, load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 let taps = {};
 
@@ -122,7 +122,7 @@ function drawTitle(a){
   const lg = imgs.logo; if (lg) ctx.drawImage(lg, W / 2 - 130, 300, 260, 260);
   ctx.textAlign = 'center'; ctx.fillStyle = ACC; ctx.font = '800 30px system-ui, "Segoe UI", sans-serif';
   ctx.fillText('JEUGDVOETBAL · LIVE', W / 2, 620);
-  ctx.fillStyle = '#fff'; ctx.font = '900 64px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Match Tracker', W / 2, 700);
+  ctx.fillStyle = '#fff'; ctx.font = '900 64px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Matchpuls', W / 2, 700);
   ctx.fillStyle = '#a9c1e0'; ctx.font = '500 32px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Zo werkt het – in één minuut', W / 2, 760);
   ctx.globalAlpha = 1;
 }

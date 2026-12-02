@@ -1,4 +1,4 @@
-# Match Tracker – instructies voor Claude
+# Matchpuls – instructies voor Claude
 
 Mobiele web-app (PWA) om jeugdvoetbalwedstrijden bij te houden, met live delen via Firebase.
 Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel en de afspraken. `ROADMAP.md` verwijst naar de roadmap-issues.

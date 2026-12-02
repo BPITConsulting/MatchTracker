@@ -1,4 +1,4 @@
-# Match Tracker
+# Matchpuls
 
 Een mobiele web-app om een jeugdvoetbalwedstrijd bij te houden vanaf de zijlijn: klok, score, acties per ploeg, opstelling en wissels, een PDF-verslag achteraf en een live link waarmee de ouders kunnen meekijken. Ontstaan bij KWSC Lauwe, nu bruikbaar voor elke club met een eigen link in de clubkleuren.
 
@@ -44,7 +44,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 | Bestand | Wat het is |
 |---|---|
-| `home.html` | **Homepagina** voor bezoekers van matchpuls.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Schermen in de blauwe Match Tracker-stijl (`docs/home/`). |
+| `home.html` | **Homepagina** voor bezoekers van matchpuls.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Schermen in de blauwe Matchpuls-stijl (`docs/home/`). |
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `aanmelden.html` | Aanmeldpagina voor clubs (contactgegevens, club, website). Verstuurt via een Azure Function (code en stappenplan in de privé-repo `MatchTracker-admin`); zolang die niet gekoppeld is, opent een ingevulde mail. Gelinkt onderaan alle pagina's (*Club aanmelden*). |
 | `privacy.html` | Privacyverklaring (verantwoordelijke en rollen, wat staat waar, live delen met bewaartermijn van 3 maanden, kijkers en reacties, licentie en facturatie, partijen en doorgifte buiten de EU, monitoring, rechtsgronden, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
@@ -75,12 +75,12 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/aanmelden-v3.html` | Mockup van de aanmeldpagina met 1 maand gratis proberen, alle functies (12) en één prijs per seizoen (€ 99; na de proef geen live delen en geen verslagen meer; zie roadmap #13). |
 | `mockups/proef.html` | Mockup van de meldingen voor de trainer tijdens en na de proefperiode, het geblokkeerde verslag en live delen, en de herinnering bij een seizoen (roadmap #13). |
 | `mockups/melden.html` | Mockup van *Idee of probleem melden*: optie in het vraagteken-menu, het venster (A: GitHub of e-mail, B: formulier in de app via de Azure Function) en de formulieren voor issues op GitHub. |
-| `mockups/zonder-clublink.html` | Mockup van wat iemand zonder clublink ziet: de homepagina met de melding *Al een clublink?*, een generiek icoon op het beginscherm en Match Tracker in plaats van KWSC Lauwe als standaard. |
+| `mockups/zonder-clublink.html` | Mockup van wat iemand zonder clublink ziet: de homepagina met de melding *Al een clublink?*, een generiek icoon op het beginscherm en Matchpuls in plaats van KWSC Lauwe als standaard. |
 | `mockups/uitslag-afbeelding.html` | Mockup van *Uitslag delen als afbeelding* (roadmap #25): knop bij trainer en ouders, de kaart in de clubkleuren, delen via het deelmenu (gelijk welk kanaal) of downloaden. |
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |
 | `mockups/meerdere-ploegen.html` | Mockup van *Meerdere ploegen op één toestel* (roadmap #27): ploeg kiezen en beheren op het instellingenscherm, filter per ploeg in *Mijn wedstrijden*. Nog niet gebouwd. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
-| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt, in de algemene Match Tracker-stijl: architectuur (met kijkerssignaal en emoji-reacties via `/reactions`), gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchpuls.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
+| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt, in de algemene Matchpuls-stijl: architectuur (met kijkerssignaal en emoji-reacties via `/reactions`), gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchpuls.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
@@ -98,7 +98,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `ROADMAP.md` | Mogelijke uitbreidingen (o.a. speelminuten per speler), met links naar de roadmap-issues op GitHub. |
 | `clubs.js` | De clubs (naam, logo, kleuren) voor de app en de handleiding. Hier voeg je een club toe (zie [Andere clubs](#andere-clubs)). |
 | `clubs/<id>/` | Huisstijl van een andere club: `logo.png` en `manifest.webmanifest` (zie [Andere clubs](#andere-clubs)). `clubs/voorbeeld/` is een fictieve testclub; `clubs/kfcheist/` is KFC Heist (logo en kleuren van kfcheist.be, met hun akkoord); `clubs/kskvlierzele/` is KSK Vlierzele (logo van kskvlierzele.be, kleur gemeten uit het logo); `clubs/neutraal/` is de grijze fictieve club 'Onze club' voor de schermafbeeldingen. |
-| `brand/` | Generiek logo van de Match Tracker: `logo.svg` (bron) en de afbeeldingen die daaruit gemaakt worden: iconen (512, 192, 180, 32 px, maskable) en `og.png` (1200 × 630, voorbeeld bij delen via WhatsApp). |
+| `brand/` | Generiek logo van Matchpuls: `logo.svg` (bron) en de afbeeldingen die daaruit gemaakt worden: iconen (512, 192, 180, 32 px, maskable) en `og.png` (1200 × 630, voorbeeld bij delen via WhatsApp). |
 | `google52d7d830d9411f84.html` | Verificatiebestand van Google Search Console. Niet verwijderen. |
 | `.github/ISSUE_TEMPLATE/` | Formulieren voor issues op GitHub: *Idee* (`idee.yml`, label `idee`) en *Probleem* (`probleem.yml`, label `probleem`), met een waarschuwing dat het openbaar is; `config.yml` schakelt lege issues uit en toont een contactlink *Liever privé melden?* naar het formulier in de app (`?club=matchtracker&melden`). Gebruik daar enkel `https://`-links: een `mailto:`-link maakt de hele config ongeldig, waarna GitHub de keuze tussen *Idee* en *Probleem* niet meer toont. |
 | `robots.txt` · `sitemap.xml` | Voor zoekmachines: wat gecrawld mag worden en welke pagina's in Google horen (zie [Zoekmachines](#zoekmachines-en-google-search-console)). |
@@ -147,7 +147,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - Bezoekers zonder clublink krijgen de homepagina (`home.html`): uitleg, het live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Trainers, ouders met een live link en apps op het beginscherm gaan meteen naar de app (zie [Homepagina of app?](#homepagina-of-app)).
 - Elke club heeft een eigen link (`?club=<code>`) met naam, logo, kleuren, en icoon en naam op het beginscherm; ook de handleiding en het PDF-verslag volgen de club (zie [Andere clubs](#andere-clubs)).
 - *Club aanmelden* (`aanmelden.html`): wat de club krijgt (12 functies), 1 maand gratis proberen en daarna € 99 per club per seizoen, excl. btw (opstartclubs eerste seizoen € 49; factuur op naam van de vzw, geen automatische verlenging), met de vermelding dat zonder seizoen live delen en verslagen stoppen, en een formulier dat via een Azure Function mailt (code in de privé-repo `MatchTracker-admin`). De proefperiode en licentie worden afgedwongen (v94, roadmap #13): zie [Licentie en proefperiode](#licentie-en-proefperiode).
-- Homepagina, privacy, aanmelden en de handleiding vanaf de homepagina hebben dezelfde nachtblauwe Match Tracker-stijl; het generieke logo staat in `brand/`. Enkel de club `matchtracker` geeft de handleiding en *Wat is er nieuw* die stijl; de grijze club `neutraal` krijgt er zijn eigen clubstijl (logo en kleur), zoals elke andere club.
+- Homepagina, privacy, aanmelden en de handleiding vanaf de homepagina hebben dezelfde nachtblauwe Matchpuls-stijl; het generieke logo staat in `brand/`. Enkel de club `matchtracker` geeft de handleiding en *Wat is er nieuw* die stijl; de grijze club `neutraal` krijgt er zijn eigen clubstijl (logo en kleur), zoals elke andere club.
 
 **Licht of donker thema**
 - Zon/maan-icoon op het instellingenscherm (naast *Mijn wedstrijden*), op het wedstrijdscherm (naast live delen) en op de live pagina van de ouders. Standaard donker; de keuze wordt per toestel onthouden (`mt.theme`).
@@ -299,7 +299,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - Clubs nu: KWSC Lauwe (`?club=KWSCLauwe`), KFC Heist (`?club=KFCHeist`; hoofdletters maken niet uit), KSK Vlierzele (`?club=KSKVlierzele`), de testclub VV Voorbeeld (`?club=voorbeeld`) en de neutrale club 'Onze club' (`?club=neutraal`, enkel voor schermafbeeldingen).
 - Firebase is gedeeld: elke wedstrijd heeft haar eigen code. Let op de limiet van 100 gelijktijdige verbindingen voor alle clubs samen.
 - Het clublogo staat in de app en op het beginscherm. De **handleiding** volgt ook de club: logo, kleur en de clubnaam in de tekst (de app geeft de club mee, en de handleiding kent ook de club die de telefoon onthoudt). Een nieuwe club vraagt daar geen extra werk. Voor *Wat is er nieuw* maak je de uitsnedes van de nieuwe club met `node tools/nieuw-shots.mjs --clubs <id>`.
-- Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Match Tracker-logo en de nachtblauwe stijl (`brand/`).
+- Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Matchpuls-logo en de nachtblauwe stijl (`brand/`).
 
 **Een club toevoegen**
 1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit). `pdfDark` is ook de tekstkleur in de clubkleur bij het lichte thema; kies dus een donkere variant die leesbaar is op wit.

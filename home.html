@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10213a">
-<title>Match Tracker – jeugdwedstrijden bijhouden en live delen</title>
+<title>Matchpuls – jeugdwedstrijden bijhouden en live delen</title>
 <meta name="description" content="Eén web-app voor de trainer langs de lijn: klok per kwart, doelpunten en wissels met één tik, live link voor de ouders en een PDF-verslag. Geen app-store, geen account.">
-<meta property="og:title" content="Match Tracker – volg de wedstrijd live">
+<meta property="og:title" content="Matchpuls – volg de wedstrijd live">
 <meta property="og:description" content="De jeugdwedstrijd bijhouden en live delen met de ouders. Geen app-store, geen account.">
 <meta property="og:image" content="https://matchpuls.be/brand/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://matchpuls.be/">
 <link rel="canonical" href="https://matchpuls.be/home.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Match Tracker","url":"https://matchpuls.be/home.html","description":"Web-app om jeugdvoetbalwedstrijden bij te houden vanaf de zijlijn: klok, score, opstelling, live link voor de ouders en een PDF-verslag in clubkleuren.","applicationCategory":"SportsApplication","operatingSystem":"Web (iPhone, Android, pc)","inLanguage":"nl-BE","image":"https://matchpuls.be/brand/og.png","offers":{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"Per club per seizoen, excl. btw; 1 maand gratis proberen"},"publisher":{"@type":"Organization","name":"BP IT Consulting","email":"hello@bpitconsulting.be","url":"https://matchpuls.be/home.html"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Matchpuls","url":"https://matchpuls.be/home.html","description":"Web-app om jeugdvoetbalwedstrijden bij te houden vanaf de zijlijn: klok, score, opstelling, live link voor de ouders en een PDF-verslag in clubkleuren.","applicationCategory":"SportsApplication","operatingSystem":"Web (iPhone, Android, pc)","inLanguage":"nl-BE","image":"https://matchpuls.be/brand/og.png","offers":{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"Per club per seizoen, excl. btw; 1 maand gratis proberen"},"publisher":{"@type":"Organization","name":"BP IT Consulting","email":"hello@bpitconsulting.be","url":"https://matchpuls.be/home.html"}}
 </script>
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -117,12 +117,20 @@
     .nav .wrap{gap:4px} .logo img{width:34px;height:34px} .logo-name{display:none}   /* telefoon: enkel het logo */
     .lnk{padding:8px 6px;font-size:14px} .btn.sm{padding:0 10px;font-size:13.5px;min-height:38px}
   }
+  .logo-name .puls{color:var(--blue)}   /* woordmerk: "puls" in het blauw van het logo */
+  .naam h2 .puls{color:var(--blue)}
+  .puls3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .puls3 div{background:var(--navy2);border:1px solid var(--steel);border-radius:16px;padding:18px}
+  .puls3 svg{width:48px;height:24px;display:block;margin-bottom:10px;fill:none;stroke:var(--live);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .puls3 b{display:block;font-size:17px;margin-bottom:4px} .puls3 span{color:var(--soft)}
+  .naam .note{color:var(--soft);font-size:14.5px;margin:12px 0 0}
+  @media (max-width:760px){.puls3{grid-template-columns:1fr}}
 </style>
 <script src="versie.js"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="./home.html" aria-label="Match Tracker"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match Tracker</span></a><span class="sp"></span>
+  <a class="logo" href="./home.html" aria-label="Matchpuls"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match<span class="puls">puls</span></span></a><span class="sp"></span>
   <a class="lnk hide-m" href="tutorial.html">Video</a>
   <a class="lnk" href="handleiding.html?club=matchtracker">Handleiding</a>
   <a class="btn p sm" href="aanmelden.html">Club aanmelden</a>
@@ -132,7 +140,7 @@
   <div class="clubnote" id="clubnote" hidden>
     <button class="x" type="button" aria-label="Sluiten">✕</button>
     <b>Al een clublink?</b>
-    <p>Trainers openen de Match Tracker via de link van hun club, bv. <code>…/?club=jouwclub</code>. Vraag hem aan je jeugdverantwoordelijke of open hem opnieuw vanuit WhatsApp of mail; daarna onthoudt deze telefoon je club.</p>
+    <p>Trainers openen Matchpuls via de link van hun club, bv. <code>…/?club=jouwclub</code>. Vraag hem aan je jeugdverantwoordelijke of open hem opnieuw vanuit WhatsApp of mail; daarna onthoudt deze telefoon je club.</p>
     <div class="row"><a class="btn s sm" href="aanmelden.html">Club aanmelden</a><a class="btn s sm" href="index.html?volg=demo&amp;club=matchtracker">Live voorbeeld</a></div>
   </div>
   <script>/* enkel wie zonder club vanuit de app kwam (index.html → home.html?geenclub) ziet de melding */
@@ -198,8 +206,19 @@
     </div>
   </section>
 
+  <section class="naam">
+    <h2>Waarom Match<span class="puls">puls</span>?</h2>
+    <p class="sub">Puls is de hartslag. Matchpuls is dus de hartslag van de match: de trainer houdt bij wat er gebeurt, en wie meevolgt voelt het meteen.</p>
+    <div class="puls3">
+      <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h10l4-8 6 16 5-12 3 4h16"/></svg><b>Live, nu</b><span>De vinger aan de pols: ouders volgen de match vanop afstand alsof ze langs de lijn staan.</span></div>
+      <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h6l3-6 4 12 3-6h6l3-6 4 12 3-6h12"/></svg><b>Het ritme van de wedstrijd</b><span>Elke goal, wissel of nieuw kwart is een klop die meteen doorkomt bij wie meevolgt.</span></div>
+      <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h8l3-4 3 4h4l4-10 6 20 5-14 3 4h8"/></svg><b>Spanning en emotie</b><span>Bij een spannende match gaat de hartslag omhoog. Met de GOAL-animatie juichen de ouders thuis mee.</span></div>
+    </div>
+    <p class="note">En het werkt in elke taal: puls, <i>pulse</i>, <i>pouls</i>.</p>
+  </section>
+
   <section>
-    <div class="band"><div><b>Je club ook in de Match Tracker?</b><span class="muted">Meld je club aan en probeer 1 maand gratis, daarna € 99 per seizoen (excl. btw) voor alle ploegen. We zetten naam, logo en kleuren klaar en sturen je de eigen link.</span></div><a class="btn p" href="aanmelden.html">Club aanmelden</a></div>
+    <div class="band"><div><b>Je club ook op Matchpuls?</b><span class="muted">Meld je club aan en probeer 1 maand gratis, daarna € 99 per seizoen (excl. btw) voor alle ploegen. We zetten naam, logo en kleuren klaar en sturen je de eigen link.</span></div><a class="btn p" href="aanmelden.html">Club aanmelden</a></div>
     <p class="coach">Trainer met een clublink? Open gewoon die link, of tik op het icoon op je beginscherm.</p>
   </section>
 </main>

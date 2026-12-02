@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Match Tracker onder de motorkap</title>
-<meta property="og:title" content="Match Tracker onder de motorkap">
+<title>Matchpuls onder de motorkap</title>
+<meta property="og:title" content="Matchpuls onder de motorkap">
 <meta property="og:description" content="Hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden en alle onderdelen.">
 <meta property="og:image" content="https://matchpuls.be/brand/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
+<meta property="og:image:alt" content="Logo Matchpuls: een voetbal in een ring van vier kwarten met een rood live-bolletje">
 <meta property="og:url" content="https://matchpuls.be/docs/architectuur.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
 <style>
   /* Layout: één smalle kolom zoals de app zelf, met brede diagrammen die op de telefoon horizontaal scrollen.
-     Eén donker thema in de algemene Match Tracker-stijl (nachtblauw met blauwe accenten, zoals de homepagina). */
+     Eén donker thema in de algemene Matchpuls-stijl (nachtblauw met blauwe accenten, zoals de homepagina). */
   :root{
     --ground:#10213a; --panel:#132a47; --panel2:#16304f; --rule:#2c4f7a;
     --ink:#f6f8fb; --soft:#a9c1e0; --accent:#4fa3ff; --on-accent:#0b1a2e;
@@ -74,9 +74,9 @@
 <body style="margin:0">
 <div class="wrap">
   <header>
-    <img src="../brand/icon-192.png" style="border-radius:16px" alt="Logo Match Tracker">
+    <img src="../brand/icon-192.png" style="border-radius:16px" alt="Logo Matchpuls">
     <div>
-      <div class="eyebrow">Match Tracker v101</div>
+      <div class="eyebrow">Matchpuls v101</div>
       <h1>Onder de motorkap</h1>
     </div>
     <p class="lead">De app is <b>één webpagina zonder server</b>. Alles over de wedstrijd staat op de telefoon van de coach. Firebase is enkel een doorgeefluik als je live deelt, en GitHub Pages levert alleen de bestanden. Hieronder zie je hoe die stukken samenwerken, wat er tijdens een wedstrijd gebeurt en welk bestand wat doet.</p>
@@ -461,7 +461,7 @@
           <div><dt>nieuw.html · nieuw.js</dt><dd>Wat is er nieuw, voor trainers en (gefilterd) voor ouders, in licht of donker thema.</dd></div>
           <div><dt>home.html · aanmelden.html · privacy.html</dt><dd>Homepagina met live voorbeeld, Club aanmelden (via de Azure Function) en de privacyverklaring.</dd></div>
           <div><dt>tutorial.html · tutorial.mp4</dt><dd>Video-uitleg van één minuut om te delen.</dd></div>
-          <div><dt>brand/</dt><dd>Het generieke Match Tracker-logo (logo.svg) met iconen en de deelafbeelding (og.png).</dd></div>
+          <div><dt>brand/</dt><dd>Het generieke Matchpuls-logo (logo.svg) met iconen en de deelafbeelding (og.png).</dd></div>
           <div><dt>database.rules.json</dt><dd>Firebase-regels; met de hand in de console geplakt.</dd></div>
           <div><dt>CNAME</dt><dd>Koppelt de repo aan het eigen domein.</dd></div>
         </dl>
