@@ -178,6 +178,8 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .rx .pop{animation:rxpop .45s ease}
   @keyframes rxpop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
   [data-rx]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:12px;transition:transform .15s}
+  .rxh-mouse{display:none}
+  @media (hover:hover) and (pointer:fine){ .rxh-touch{display:none} .rxh-mouse{display:inline} }   /* computer met muis */
   .rx-lift{position:relative;z-index:46;background:var(--card);box-shadow:0 0 0 2px var(--accent),0 10px 30px rgba(0,0,0,.45);transform:scale(1.02)}
   #rxlayer{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55)}
   html[data-theme=light] #rxlayer{background:rgba(16,33,58,.3)}
@@ -702,7 +704,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     </div>
     <button class="btn primary block" id="w-img" style="display:none;margin:0 0 12px"><svg class="ico" aria-hidden="true"><use href="#s-image"/></svg>Uitslag delen als afbeelding</button>
     <div class="card" id="w-field"></div>
-    <div class="card"><h2>Doelpunten</h2><div class="rx-hint" id="w-rxhint" hidden><span>👆 Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt om te reageren</span><button type="button" id="w-rxhint-x" aria-label="Sluiten">✕</button></div><div id="w-scorers"></div></div>
+    <div class="card"><h2>Doelpunten</h2><div class="rx-hint" id="w-rxhint" hidden><span class="rxh-touch">👆 Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt om te reageren</span><span class="rxh-mouse">🖱️ Klik met de rechtermuisknop (of houd ingedrukt) op een doelpunt, redding of mooie actie van je ploeg om te reageren</span><button type="button" id="w-rxhint-x" aria-label="Sluiten">✕</button></div><div id="w-scorers"></div></div>
     <div class="card"><h2>Tijdlijn</h2><ul class="tl" id="w-tl"></ul></div>
     <button class="btn block" id="w-pdf"><svg class="ico" aria-hidden="true"><use href="#s-download"/></svg>Verslag downloaden (PDF)</button>
     <div class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@matchpuls.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
@@ -1004,19 +1006,25 @@ function openRxBar(el){
   const r = el.getBoundingClientRect(), h = bar.offsetHeight;
   bar.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : Math.min(innerHeight - h - 8, r.bottom + 10)) + 'px';
 }
-if (VIEWER){   // lang drukken (± 0,45 s) op een actie met data-rx; tik op een teller = die emoji kiezen
-  let t = null, x0 = 0, y0 = 0;
+if (VIEWER){   // lang drukken (± 0,45 s) of rechtsklikken (muis) op een actie met data-rx; tik op een teller = die emoji kiezen
+  let t = null, x0 = 0, y0 = 0, lastType = '';
   const cancel = () => { clearTimeout(t); t = null; };
   const w = $('#v-watch');
   w.addEventListener('pointerdown', e => {
-    if (e.target.closest('.rx')) return;
+    lastType = e.pointerType;
+    if (e.button !== 0 || e.target.closest('.rx')) return;   // enkel de linkerknop of een vinger start het lang drukken
     const el = e.target.closest('[data-rx]'); if (!el) return;
     x0 = e.clientX; y0 = e.clientY; cancel(); t = setTimeout(() => { t = null; openRxBar(el); }, 450);
   });
   w.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) cancel(); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => w.addEventListener(k, cancel));
   window.addEventListener('scroll', cancel, {passive:true});
-  w.addEventListener('contextmenu', e => { if (e.target.closest('[data-rx]')) e.preventDefault(); });
+  w.addEventListener('contextmenu', e => {
+    const el = e.target.closest('[data-rx]'); if (!el) return;
+    e.preventDefault();
+    if ((e.pointerType || lastType) !== 'mouse') return;   // vinger of pen: dat doet het lang drukken al
+    cancel(); openRxBar(el);
+  });
   w.addEventListener('click', e => { const b = e.target.closest('.rx [data-rxe]'); if (b) setRx(b.dataset.rxe, b.dataset.rxc); });
   $('#w-rxhint-x').addEventListener('click', () => { localStorage.setItem('mt.rxHint', '1'); $('#w-rxhint').hidden = true; });
 }

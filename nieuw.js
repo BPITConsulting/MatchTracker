@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v121', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v121', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v127', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v127', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v121', items:[
+ {day:'2 december 2026', ver:'v114 – v127', items:[
+  {t:'new', o:1, h:'Reageren met een rechtsklik', p:'Volg je de wedstrijd op een computer? Klik met de rechtermuisknop op een doelpunt, redding of mooie actie van je ploeg en kies een emoji. Ingedrukt houden werkt ook nog.', oh:'Reageren met een rechtsklik', op:'Volg je op een computer? Klik met de rechtermuisknop op een doelpunt, redding of mooie actie van je ploeg en kies een emoji.'},
   {t:'new', o:1, h:'Nieuw logo', p:'Bij de nieuwe naam hoort een nieuw logo: een voetbal boven een hartslaglijn, de puls van de match. Het icoon op je beginscherm verandert mee zodra je telefoon het bijwerkt; op een iPhone zet je het eventueel opnieuw op je beginscherm.', op:'Matchpuls heeft een nieuw logo: een voetbal boven een hartslaglijn.', img:'N-logo.png', narrow:1},
   {t:'fix', h:'Toetsenbord op Android', p:'Bij het invullen van een naam of rugnummer schuift het formulier nu mee omhoog, in plaats van achter het toetsenbord te verdwijnen.'},
   {t:'new', o:1, h:'Match Tracker heet nu Matchpuls', p:'Nieuwe naam, zelfde app: puls is de hartslag, dus Matchpuls is de hartslag van de match. Alles werkt zoals voordien; je gegevens blijven gewoon staan.', op:'De app heet voortaan Matchpuls: de hartslag van de match.', img:'N-naam.png', narrow:1},
