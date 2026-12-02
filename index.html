@@ -402,6 +402,27 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .pcard.off .gkmark .ico{color:inherit}
   #l-field .ico,#w-field .small .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px}
   .fchips{display:flex;flex-wrap:wrap;gap:6px}
+  /* Op het veld in 3D (ouders, mockups/opstelling-3d.html): gekanteld veld met CSS-perspectief, spelers rechtop */
+  .f3-stage{perspective:760px;perspective-origin:50% 10%;height:min(470px,58dvh);display:flex;align-items:flex-end;overflow:hidden;padding:0 2px}
+  .f3-pitch{--tilt:46deg;position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:.66;max-height:100%;transform-origin:50% 100%;transform-style:preserve-3d;
+    transform:rotateX(var(--tilt));border-radius:10px;box-shadow:0 30px 40px rgba(0,0,0,.45)}
+  .f3-pitch.flat{--tilt:0deg}
+  .f3-pitch.anim{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+  .f3-pitch>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+  .f3-pl{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateX(calc(-1 * var(--tilt)));transform-origin:50% 100%}
+  .f3-pitch.anim .f3-pl{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+  .f3-sh{position:absolute;width:42px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+  .f3-fig{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
+  .f3-fig.drop{animation:f3drop .55s cubic-bezier(.3,1.4,.5,1) both}
+  @keyframes f3drop{from{transform:translateY(-140px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+  .f3-shirt{position:relative;width:46px;height:44px}
+  .f3-shirt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+  .f3-shirt b{position:absolute;inset:9px 0 0;text-align:center;font-weight:900;font-size:17px}
+  .f3-shirt .f3-c{position:absolute;right:-6px;top:-4px;width:16px;height:16px;border-radius:4px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #111}
+  .f3-shirt .f3-y{position:absolute;left:-6px;top:-4px;width:12px;height:17px;border-radius:2px;background:#ffd400;border:1.5px solid #111;transform:rotate(-12deg)}
+  .f3-name{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .f3-illu{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
+  @media (prefers-reduced-motion:reduce){ .f3-pitch.anim,.f3-pitch.anim .f3-pl{transition:none} .f3-fig.drop{animation:none} }
   .fchip{padding:7px 10px;border-radius:10px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.5);font-weight:700;font-size:14px}
   .fchip b{color:var(--accent-text);margin-right:5px}
   .fchip .yc .ico{margin:0 0 0 5px;width:13px;height:13px;vertical-align:-2px}
@@ -1026,6 +1047,7 @@ if (VIEWER){   // lang drukken (± 0,45 s) of rechtsklikken (muis) op een actie 
     cancel(); openRxBar(el);
   });
   w.addEventListener('click', e => { const b = e.target.closest('.rx [data-rxe]'); if (b) setRx(b.dataset.rxe, b.dataset.rxc); });
+  w.addEventListener('click', e => { if (e.target.closest('[data-field3d]')) openField3d(); });   // Op het veld in 3D
   $('#w-rxhint-x').addEventListener('click', () => { localStorage.setItem('mt.rxHint', '1'); $('#w-rxhint').hidden = true; });
 }
 async function pollReactions(){   // trainer
@@ -1775,7 +1797,58 @@ function renderField(box, editable){
     <div class="fchips">${on.map(([n, l]) => { const name = String(l).replace(/^#\d+\s*/, ''), gk = lu.keeper && pnum(lu.keeper) === n;
       const cp = lu.captain && pnum(lu.captain) === n;
       return `<span class="fchip">${gk ? `<i class="cap kp" title="Keeper">${sym('keeper')}</i>` : ''}${cp ? '<i class="cap" title="Kapitein">C</i>' : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
-    ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num}${p.name ? ' ' + esc(p.name) : ''}`).join(' · ')}</div>` : ''}${offHtml}`;
+    ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num}${p.name ? ' ' + esc(p.name) : ''}`).join(' · ')}</div>` : ''}${offHtml}
+    ${editable ? '' : `<button class="btn block" data-field3d style="margin-top:10px">${sym('lineup')}Bekijk op het veld</button>`}`;
+  if (!editable && $('#f3p')) f3Draw(false);   // live bijwerken als het veld open staat (bv. een wissel)
+}
+/* ---------- Op het veld in 3D (ouders; mockups/opstelling-3d.html) ----------
+   Gekanteld veld met gewone CSS (perspective + rotateX), geen bibliotheek. Enkel de gegevens van de live link:
+   wie op het veld staat, keeper, kapitein en gele kaarten. De posities kiest de app: de keeper in doel (onderaan,
+   onze ploeg speelt naar boven), de anderen in een vaste opstelling per aantal (bv. 3-3-1 bij 8), bij de start
+   van laag naar hoog rugnummer. Wie invalt, neemt de plaats in van wie eruit ging (f3Slot). Ter illustratie. */
+const F3_FORM = {1: [1], 2: [1, 1], 3: [2, 1], 4: [2, 1, 1], 5: [2, 2, 1], 6: [3, 2, 1], 7: [3, 3, 1], 8: [3, 3, 2], 9: [3, 4, 2], 10: [4, 3, 3]};
+let f3Slot = {};   // rugnummer → plaats (index), zolang het veld open staat
+function f3Spots(m){
+  const lines = F3_FORM[m] || [Math.ceil(m / 3), Math.ceil(m / 3), m - 2 * Math.ceil(m / 3)].filter(x => x > 0);
+  const ys = {1: [55], 2: [70, 34], 3: [76, 54, 28], 4: [78, 60, 42, 26]}[lines.length], out = [];
+  lines.forEach((cnt, li) => { for (let i = 0; i < cnt; i++) out.push({x: cnt === 1 ? 50 : 16 + 68 * i / (cnt - 1), y: ys[li]}); });
+  return out;
+}
+function f3Grass(){
+  const st = Array.from({length: 8}, (_, i) => `<rect x="0" y="${i * 12.5}" width="100" height="12.5" fill="${i % 2 ? '#2f8f3a' : '#2a8234'}"/>`).join('');
+  const l = 'fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".7"';
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${st}<rect x="3" y="2" width="94" height="96" ${l}/><line x1="3" y1="50" x2="97" y2="50" ${l}/>
+    <ellipse cx="50" cy="50" rx="12" ry="8" ${l}/><rect x="28" y="2" width="44" height="13" ${l}/><rect x="40" y="2" width="20" height="5" ${l}/>
+    <rect x="28" y="85" width="44" height="13" ${l}/><rect x="40" y="93" width="20" height="5" ${l}/>
+    <rect x="43" y="98" width="14" height="1.6" fill="rgba(255,255,255,.9)"/><rect x="43" y=".4" width="14" height="1.6" fill="rgba(255,255,255,.9)"/></svg>`;
+}
+function f3Draw(intro){
+  const box = $('#f3p'); if (!box) return;
+  const lu = lineupNow(); if (!lu || !lu.size){ closeSheet(); return; }
+  const gk = lu.keeper ? pnum(lu.keeper) : null, booked = yellowNow(), cp = lu.captain ? pnum(lu.captain) : null;
+  const outf = [...lu.keys()].filter(n => n !== gk).sort((a, b) => a - b), spots = f3Spots(outf.length);
+  // plaatsen behouden: wie al stond, blijft staan; nieuwe spelers nemen een vrije plaats (van wie eruit ging)
+  const keep = {}, used = new Set();
+  outf.forEach(n => { const s = f3Slot[n]; if (s != null && s < spots.length && !used.has(s)){ keep[n] = s; used.add(s); } });
+  outf.forEach(n => { if (keep[n] == null){ const s = spots.findIndex((_, i) => !used.has(i)); keep[n] = s; used.add(s); } });
+  const fresh = new Set(outf.filter(n => f3Slot[n] == null)); if (gk != null && f3Slot[gk] == null) fresh.add(gk);
+  f3Slot = {...keep}; if (gk != null) f3Slot[gk] = -1;
+  const pos = n => n === gk ? {x: 50, y: 95} : spots[keep[n]];
+  const shirt = (n, isGk) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${isGk ? '#ff7a1a' : 'var(--accent)'}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
+    <b style="color:${isGk ? '#111' : 'var(--on-accent)'}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}${booked.has(n) ? '<span class="f3-y"></span>' : ''}</div>`;
+  const order = [...(gk != null ? [gk] : []), ...outf];
+  box.innerHTML = f3Grass() + order.map((n, i) => { const p = pos(n), name = String(lu.get(n) || '').replace(/^#\d+\s*/, '');
+    return `<div class="f3-sh" style="left:${p.x}%;top:${p.y}%"></div><div class="f3-pl" style="left:${p.x}%;top:${p.y}%">
+      <div class="f3-fig${intro || fresh.has(n) ? ' drop' : ''}" style="animation-delay:${intro ? 700 + i * 90 : 0}ms">${shirt(n, n === gk)}${name ? `<div class="f3-name">${esc(name)}</div>` : ''}</div></div>`; }).join('');
+  if (intro){ box.classList.remove('anim'); box.classList.add('flat'); void box.offsetWidth; box.classList.add('anim'); requestAnimationFrame(() => box.classList.remove('flat')); }
+}
+function openField3d(){
+  f3Slot = {};
+  const when = st.status === 'running' || st.status === 'paused' ? pLong(st.period) : st.status === 'break' ? 'Rust' : 'Voor de aftrap';
+  openSheet(`<h3>${sym('lineup')} Op het veld</h3><div class="sub">${esc(when)} · ${esc(sideName('us'))} speelt naar boven</div>
+    <div class="f3-stage"><div class="f3-pitch flat" id="f3p"></div></div>
+    <div class="f3-illu">Opstelling ter illustratie, niet de echte posities.</div>`);
+  setTimeout(() => f3Draw(true), 250);
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
 /* ---------- Aanwezig vandaag? (roadmap #24, mockups/aanwezig.html) ----------
@@ -3278,6 +3351,7 @@ function renderWatch(){
   $('#w-rxhint').hidden = !(st.events.some(canReact) && !localStorage.getItem('mt.rxHint') && !new URLSearchParams(location.search).has('embed'));
   // na het einde van de wedstrijd is "Op het veld" niet meer relevant voor de ouders
   $('#w-field').style.display = st.status === 'finished' ? 'none' : '';
+  if (st.status === 'finished' && $('#f3p')) closeSheet();
   if (st.status !== 'finished') renderField($('#w-field'), false);
   renderTimeline($('#w-tl'), true);
   $('#w-pdf').style.display = st.status === 'finished' ? '' : 'none';
