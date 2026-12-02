@@ -989,7 +989,7 @@ function defaultSetup(){
   // klok start altijd op "gespeeld"; tijdens de match kan je wisselen
   return Object.assign({team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, players:{}}, p, {opponent:'', oppColor:THEM_COLOR, countDown:false, kickoff:nextHalfHour(), whenTouched:false});
 }
-function newMatch(){ return {teamId:curTeamId(), setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
+function newMatch(){ return {teamId:curTeamId(), ver0:APP_VERSION, setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
 const VOLG = new URLSearchParams(location.search).get('volg');
 const PROEF_TEST = new URLSearchParams(location.search).get('proef');   // ?club=voorbeeld&proef=5: test van de proefmeldingen
@@ -3265,7 +3265,8 @@ function liveEvents(){
 }
 function liveBody(uidv, ended){
   const s = S();
-  return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, date:st.date, status:st.status, period:st.period,
+  // ver: app-versie van deze update; ver0: versie waarmee de wedstrijd op de telefoon aangemaakt werd (ontbreekt bij wedstrijden van vóór v140)
+  return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, ver:APP_VERSION, ...(st.ver0 ? {ver0:st.ver0} : {}), date:st.date, status:st.status, period:st.period,
     acc: ended ? elapsed() : st.acc, runStart: ended ? null : st.runStart, liveEnded: !!ended,
     setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown},
     events:liveEvents(),
