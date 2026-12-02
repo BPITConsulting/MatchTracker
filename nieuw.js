@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v138', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v139', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v138', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v138', items:[
+ {day:'2 december 2026', ver:'v114 – v139', items:[
+  {t:'imp', h:'Keeper niet vergeten', p:'De app onthoudt de keeper van je ploeg: kies je hem bij Wie begint de match?, dan staat hij meteen als keeper ingevuld. Duidde je toch geen keeper aan en geef je een redding aan een speler, dan kan je hem in de melding onderaan met één tik keeper maken. Vanaf dan gaan reddingen vanzelf naar hem en staat hij bij de ouders in doel.', img:'N-keeper-onthouden.png'},
   {t:'imp', o:1, h:'Stand boven het veld', p:'Bij Bekijk op het veld staan nu bovenaan de logo\'s van beide ploegen met de stand. Bij een goal verspringt de stand pas als de bal in het net zit.', img:'N-veld-stand.png'},
   {t:'fix', o:1, h:'Wedstrijd niet gevonden', p:'Vind de live pagina de wedstrijd niet (verwijderd of een verkeerde link), dan staat de knop Uitslag delen als afbeelding er niet meer.'},
   {t:'new', o:1, h:'Redding naspelen op het veld', p:'Staat Bekijk op het veld open op de live pagina en houdt de keeper van je ploeg een bal tegen, dan speelt het veld de redding na: een schot op de hoek, de keeper duikt en tikt de bal naast het doel. Daarna verschijnt een banner met de keeper en de minuut.', oh:'Redding naspelen op het veld', op:'Staat Bekijk op het veld open en houdt onze keeper een bal tegen, dan speelt het veld de redding na: de keeper duikt en tikt de bal naast het doel.', img:'N-redding-veld.png', narrow:1},

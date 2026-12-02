@@ -515,6 +515,8 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .toast span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toast button{flex:none}
   .toast button{color:var(--on-accent);font-weight:900;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.12)}
+  .toast button.tb2{background:#fff;color:#111;margin-right:6px}
+  .toast.two span{white-space:normal;line-height:1.25} .toast.two #toastBtn .lbl{display:none}   /* met een tweede knop: tekst mag over twee regels, Ongedaan enkel als icoon */
 
   /* ---------- licht thema ---------- */
   html[data-theme=light]{--bg:#f3f5f8;--card:#ffffff;--card2:#eef1f5;--line:#d6dde6;--text:#141a22;--muted:#5d6b7c;--icon:#5d6b7c;--tk:58%;color-scheme:light}
@@ -832,7 +834,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   <div class="sheet-xwrap"><button class="sheet-x" id="sheetX" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
   <div class="grab"></div><div id="sheetBody"></div>
 </div>
-<div class="toastwrap"><div class="toast" id="toast"><span id="toastTx"></span><button id="toastBtn"><svg class="ico" aria-hidden="true"><use href="#s-undo"/></svg>Ongedaan</button></div></div>
+<div class="toastwrap"><div class="toast" id="toast"><span id="toastTx"></span><button id="toastBtn2" class="tb2" style="display:none"></button><button id="toastBtn" aria-label="Ongedaan"><svg class="ico" aria-hidden="true"><use href="#s-undo"/></svg><span class="lbl">Ongedaan</span></button></div></div>
 
 <script>
 'use strict';
@@ -967,7 +969,7 @@ function loadPrefs(){ try { return JSON.parse(localStorage.getItem(PREF)) || {};
    wedstrijden); save() werkt de voorkeuren van die ploeg bij. Een telefoon zonder ploegen krijgt bij het eerste gebruik
    één ploeg met de huidige voorkeuren (korte naam = ploegnaam). Club, tegenstanders, thema en login blijven gedeeld. */
 const TEAMS_KEY = 'mt.teams', TEAM_KEY = 'mt.team', TEAMS_MAX = 8;
-const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly', 'fieldPos'];   // fieldPos: laatste posities op het veld {nr: [x, y]}
+const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly', 'fieldPos', 'keeperNr'];   // fieldPos: laatste posities op het veld {nr: [x, y]}; keeperNr: laatste keeper (rugnummer)
 const prefsOf = s => Object.fromEntries(PREF_KEYS.map(k => [k, k === 'liveNumbersOnly' ? !!s[k] : s[k]]));
 const saveTeams = t => localStorage.setItem(TEAMS_KEY, JSON.stringify(t));
 function loadTeams(){
@@ -2070,6 +2072,8 @@ function openLineupSheet(opts){
   const cur = lineupNow(), off = sentOffNow(), absent = absentSet();
   const sel = new Set(cur ? [...cur.keys()].filter(n => !absent.has(n)) : []);
   let gk = cur && cur.keeper ? pnum(cur.keeper) : null;
+  // nog geen opstelling met spelers: de keeper van vorige keer (per ploeg) staat klaar zodra hij gekozen is (mockups/keeper-vergeten.html, A)
+  let gkMemo = !gk && !(cur && cur.size) && S().keeperNr && !absent.has(S().keeperNr) && !off.has(S().keeperNr) ? S().keeperNr : null, gkAuto = false;
   let cap = cur && cur.cap ? pnum(cur.cap) : null;   // kapitein (mag ook de keeper zijn)
   const max = Math.max(1, (S().fieldSize || 8) - off.size);   // na een rode kaart (of 2x geel) speel je met één minder
   // posities op het veld (optioneel, mockups/opstelling-trainer.html): van de huidige opstelling, anders de laatst gebruikte van deze ploeg
@@ -2116,6 +2120,7 @@ function openLineupSheet(opts){
   };
   const draw = () => {
     const list = presentList();
+    if (!gk && gkMemo && sel.has(gkMemo)){ gk = gkMemo; gkMemo = null; gkAuto = true; }   // één keer; daarna kiest de trainer zelf
     if (gk && !sel.has(gk)) gk = null;
     if (cap && !sel.has(cap)) cap = null;
     const chosen = list.filter(p => sel.has(p.num));
@@ -2126,7 +2131,8 @@ function openLineupSheet(opts){
         : `<button class="pcard ${sel.has(p.num) ? 'on' : ''}" data-n="${p.num}">${gk === p.num ? '<i class="gkmark">' + sym('keeper') + '</i>' : ''}${cap === p.num ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
       ${chosen.length ? (() => { const opts = sel => '<option value="">–</option>' + chosen.map(p => `<option value="${p.num}" ${sel === p.num ? 'selected' : ''}>${p.num}${p.name ? ' ' + esc(p.name) : ''}</option>`).join('');
         return `<div class="lu-pick"><label><span class="q">${sym('keeper')} Keeper</span><select id="lu-gk">${opts(gk)}</select></label>
-          <label><span class="q"><i class="cap">C</i> Kapitein</span><select id="lu-cap">${opts(cap)}</select></label></div>`; })()
+          <label><span class="q"><i class="cap">C</i> Kapitein</span><select id="lu-cap">${opts(cap)}</select></label></div>
+          ${gkAuto && gk ? '<div class="small muted lu-hint" style="margin-top:6px">↺ Zelfde keeper als de vorige wedstrijd. Andere keeper? Kies hem hierboven.</div>' : ''}`; })()
         : `<div class="q" style="margin-top:16px">${sym('keeper')} Keeper en <i class="cap">C</i> kapitein</div><div class="muted small">Kies eerst de spelers hierboven.</div>`}
       <div class="q" style="margin-top:16px">${sym('lineup')} Posities op het veld <span class="muted small" style="font-weight:600">(optioneel)</span></div>
       ${chosen.length ? posHtml(chosen) : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
@@ -2134,7 +2140,7 @@ function openLineupSheet(opts){
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
     bindDrag();
     $('#sheetBody').onchange = e => {   // keuzelijsten keeper en kapitein
-      if (e.target.id === 'lu-gk'){ gk = e.target.value ? Number(e.target.value) : null; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
+      if (e.target.id === 'lu-gk'){ gk = e.target.value ? Number(e.target.value) : null; gkAuto = false; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
       if (e.target.id === 'lu-cap'){ cap = e.target.value ? Number(e.target.value) : null; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
     };
     $('#sheetBody').onclick = e => {
@@ -2159,6 +2165,7 @@ function openLineupSheet(opts){
         const ev = {id:uid(), sys:true, type:'lineup', team:'us', start:!!start, players, keeper, captain, period, sec: start ? 0 : capture().sec, ts:Date.now()};
         if (usePos){ fillPos(); ev.pos = Object.fromEntries(outfield().map(n => [n, [Math.round(pos[n].x), Math.round(pos[n].y)]]));
           st.setup.fieldPos = {...(S().fieldPos || {}), ...ev.pos}; }   // onthouden voor de volgende wedstrijd van deze ploeg
+        if (gk) st.setup.keeperNr = gk;   // onthouden voor de volgende wedstrijd van deze ploeg
         st.events.push(ev);
         save(); closeSheet(); renderLive(); onDone && onDone(true);
       }
@@ -2250,7 +2257,23 @@ function logEvent(ev){
   const e = {id:uid(), ts:Date.now(), player:'', assist:'', in:'', out:'', note:'', ...ev};
   st.events.push(e); save(); renderLive();
   if (navigator.vibrate) navigator.vibrate(30);
-  toast(evMsg(e), () => { st.events = st.events.filter(x => x.id !== e.id); save(); render(); });
+  toast(evMsg(e), () => { st.events = st.events.filter(x => x.id !== e.id); save(); render(); }, keeperOffer(e));
+}
+/* Redding door een speler terwijl er geen keeper aangeduid is: in de melding "Keeper maken" (mockups/keeper-vergeten.html, C).
+   Voegt een opstellingswijziging toe met dezelfde spelers, kapitein en posities, en deze speler als keeper. */
+function keeperOffer(e){
+  if (e.type !== 'save' || e.team !== 'us' || !e.player) return null;
+  const lu = lineupNow(), n = pnum(e.player);
+  if (!lu || !lu.size || lu.keeper || !lu.has(n) || !['running', 'paused', 'break'].includes(st.status)) return null;
+  return {label: 'Keeper maken', fn: () => {
+    const cur = lineupNow(); if (!cur || cur.keeper || !cur.has(n)) return;
+    const pos = cur.pos ? Object.fromEntries(Object.entries(cur.pos).filter(([k]) => Number(k) !== n)) : null;
+    const ev = {id:uid(), sys:true, type:'lineup', team:'us', start:false, players:[...cur.keys()].sort((a, b) => a - b).map(k => cur.get(k)),
+      keeper:cur.get(n), captain:cur.cap || null, period:st.period, sec:capture().sec, ts:Date.now()};
+    if (pos && Object.keys(pos).length) ev.pos = pos;
+    st.events.push(ev); st.setup.keeperNr = n; save(); renderLive();
+    toast(`${sym('keeper')}${esc(String(cur.get(n)).replace(/^#/, ''))} is nu keeper`, () => { st.events = st.events.filter(x => x.id !== ev.id); save(); render(); });
+  }};
 }
 function evMsg(e){
   const who = e.player || e.in || sideName(e.team);
@@ -2758,12 +2781,15 @@ $('#s-history').addEventListener('click', e => {
 
 /* ---------- toast ---------- */
 let toastTimer;
-function toast(msg, undo){
+function toast(msg, undo, extra){   // extra: {label, fn} = een tweede knop (bv. Keeper maken)
   $('#toastTx').innerHTML = msg;   // alle meldingen zijn vaste tekst of al ge-escaped
   const b = $('#toastBtn'); b.style.display = undo ? '' : 'none';
   b.onclick = () => { undo && undo(); $('#toast').classList.remove('on'); };
+  const x = $('#toastBtn2'); x.style.display = extra ? '' : 'none'; x.textContent = extra ? extra.label : '';
+  x.onclick = () => { $('#toast').classList.remove('on'); extra && extra.fn(); };
+  $('#toast').classList.toggle('two', !!extra);
   $('#toast').classList.add('on'); clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('#toast').classList.remove('on'), undo ? 4000 : 2200);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('on'), extra ? 6000 : undo ? 4000 : 2200);
 }
 
 /* ---------- alarm / scherm aan houden ---------- */

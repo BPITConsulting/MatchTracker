@@ -113,7 +113,7 @@ async function club(id, light){
   await go(`${BASE}/index.html?club=${id}${id === 'voorbeeld' ? '&proef=30' : ''}`);   // voorbeeld is altijd verlopen; ?proef=30 laat de wedstrijd toe
   await evaluate(`window.confirm = () => true;
     Object.assign(st.setup, {team: CLUB.team + ' U10', opponent: ${JSON.stringify(OPP)}, oppColor: ${JSON.stringify(OPPCOLOR)}, weAreHome: true, periods: 4, periodMin: 15, fieldSize: 8, squadSize: 12,
-      kickoff: '10:30', whenTouched: true, players: {1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
+      kickoff: '10:30', whenTouched: true, keeperNr: 1, players: {1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
     save(); render(); window.scrollTo(0, 0);`);
   await crop('N-thema-knop.png', ['#v-setup .brand']);
   await crop('N-naam.png', ['#v-setup .brand']);
@@ -142,8 +142,9 @@ async function club(id, light){
   await evaluate(`[3, 12].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click()); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-aanwezig.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
-    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click());
-    const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); await new Promise(r => setTimeout(r, 300));
+    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click()); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-keeper-onthouden.png', ['#sheet .lu-pick', '#sheet .lu-hint'], { pad: 12 });   // keeper van vorige keer staat al klaar
+  await evaluate(`    const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); await new Promise(r => setTimeout(r, 300));
     pick('#lu-cap', 7); await new Promise(r => setTimeout(r, 200));`);
   await crop('N-keuzelijst.png', ['#sheet .lu-pick'], { pad: 12 });
   await evaluate(`document.querySelector('[data-posopen]').click(); await new Promise(r => setTimeout(r, 300));
