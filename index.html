@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">   <!-- de app en live links niet in Google; de homepagina (home.html) wel -->
 <meta property="og:title" content="Match Tracker – volg de wedstrijd live">
 <meta property="og:description" content="Volg de wedstrijd live: score, klok, doelpunten en opstelling.">
-<meta property="og:image" content="https://matchtracker.bpitconsulting.be/brand/og.png?v=2">
+<meta property="og:image" content="https://matchpuls.be/brand/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
@@ -2847,7 +2847,7 @@ async function buildResultImage(){
   // voet
   if (icon) c.drawImage(icon, P, H - 92, 44, 44);
   txt('Match Tracker', P + (icon ? 58 : 0), H - 60, F(600, 26), '#8a8a8a');
-  txt('matchtracker.bpitconsulting.be', W - P, H - 60, F(400, 26), '#8a8a8a', 'right');
+  txt('matchpuls.be', W - P, H - 60, F(400, 26), '#8a8a8a', 'right');
   return new Promise(res => cv.toBlob(res, 'image/png'));
 }
 async function shareResultImage(trainer){

@@ -208,7 +208,7 @@ try {
   await evaluate(`LIVE.dbUrl = 'http://127.0.0.1:9'; publish = async () => {}; getToken = async () => ({id: 'demo', uid: 'demo'});
     st.live = 'demo1234567890'; setPub('ok'); viewerCount = 7; showViewerCount();
     await new Promise(r => setTimeout(r, 300)); openLiveSheet(); await new Promise(r => setTimeout(r, 500));
-    document.querySelector('.linkbox').textContent = 'https://matchtracker.bpitconsulting.be/?volg=k3x9p2m7q4w8z1';`);
+    document.querySelector('.linkbox').textContent = 'https://matchpuls.be/?volg=k3x9p2m7q4w8z1';`);
   await tap('T09-live-delen.png', '#lv-share');
   await crop('H06-live-delen.png', ['#sheetBody'], { maxH: 560, scroll: false });
   await tshot('T09-live-delen.png');

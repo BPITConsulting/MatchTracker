@@ -5,7 +5,7 @@ Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel
 
 ## Belangrijk
 
-- **Een push naar `main` staat binnen een minuut live** op https://matchtracker.bpitconsulting.be (GitHub Pages), en clubs gebruiken de app tijdens wedstrijden.
+- **Een push naar `main` staat binnen een minuut live** op https://matchpuls.be (GitHub Pages), en clubs gebruiken de app tijdens wedstrijden.
   Werk daarom op een aparte branch en maak een pull request. Push nooit rechtstreeks naar `main`, tenzij ik dat expliciet vraag.
 - Verwijder of hernoem nooit `CNAME` of `google52d7d830d9411f84.html`.
 - Geen build-stap en geen externe bibliotheken: de app is één `index.html` met HTML, CSS en JS. Hou dat zo.

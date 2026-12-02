@@ -5,4 +5,4 @@ Disallow: /mockups/
 Disallow: /tools/
 Disallow: /docs/architectuur.html
 
-Sitemap: https://matchtracker.bpitconsulting.be/sitemap.xml
+Sitemap: https://matchpuls.be/sitemap.xml

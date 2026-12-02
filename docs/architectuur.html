@@ -7,11 +7,11 @@
 <title>Match Tracker onder de motorkap</title>
 <meta property="og:title" content="Match Tracker onder de motorkap">
 <meta property="og:description" content="Hoe de app werkt: architectuur, gegevensmodel, wedstrijdtoestanden en alle onderdelen.">
-<meta property="og:image" content="https://matchtracker.bpitconsulting.be/brand/og.png?v=2">
+<meta property="og:image" content="https://matchpuls.be/brand/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Match Tracker: een voetbal in een ring van vier kwarten met een rood live-bolletje">
-<meta property="og:url" content="https://matchtracker.bpitconsulting.be/docs/architectuur.html">
+<meta property="og:url" content="https://matchpuls.be/docs/architectuur.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../brand/favicon-32.png" type="image/png">
@@ -103,7 +103,7 @@
           <!-- GitHub Pages -->
           <rect x="20" y="16" width="960" height="62" rx="12" fill="#16304f" stroke="#2c4f7a"/>
           <text x="40" y="42" class="disp" font-size="15" fill="#4fa3ff">GITHUB PAGES</text>
-          <text x="40" y="63" class="mono" font-size="12" fill="#a9c1e0">repo BPITConsulting/MatchTracker → matchtracker.bpitconsulting.be (DNS-alias + HTTPS) · enkel bestanden, geen code op de server</text>
+          <text x="40" y="63" class="mono" font-size="12" fill="#a9c1e0">repo BPITConsulting/MatchTracker → matchpuls.be (DNS-alias + HTTPS) · enkel bestanden, geen code op de server</text>
 
           <line x1="135" y1="78" x2="135" y2="124" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
           <text x="145" y="106" font-size="11.5" fill="#a9c1e0">laadt de app via ?club=&lt;id&gt; (1× daarna offline)</text>
@@ -238,7 +238,7 @@
       <div class="group">
         <h3>Zonder clubcode</h3>
         <dl>
-          <div><dt>Nieuwe bezoeker</dt><dd>Zonder clubcode, live link of eerdere wedstrijd op het toestel gaat matchtracker.bpitconsulting.be naar de homepagina.</dd></div>
+          <div><dt>Nieuwe bezoeker</dt><dd>Zonder clubcode, live link of eerdere wedstrijd op het toestel gaat matchpuls.be naar de homepagina.</dd></div>
           <div><dt>Voorbeeldclubs</dt><dd>matchtracker (nachtblauw, homepagina en live voorbeeld), neutraal (grijs, voor screenshots) en voorbeeld worden nooit onthouden en kunnen niet live delen (app én Firebase-regels).</dd></div>
           <div><dt>Nieuwe club</dt><dd>Regel in clubs.js, map clubs/&lt;id&gt;/ met logo en manifest, en de nieuws-uitsnedes maken met tools/nieuw-shots.mjs.</dd></div>
         </dl>
@@ -443,7 +443,7 @@
         <dl>
           <div><dt>GitHub Pages</dt><dd>Host de bestanden van de repo BPITConsulting/MatchTracker. Gratis, HTTPS.</dd></div>
           <div><dt>Azure Function (aanmelden)</dt><dd>Mailt aanmeldingen van clubs via Microsoft Graph vanuit matchtracker@ naar hello@bpitconsulting.be. Enkel mailen vanuit die ene mailbox (Exchange RBAC).</dd></div>
-          <div><dt>DNS bpitconsulting.be</dt><dd>CNAME matchtracker → bpitconsulting.github.io, plus een TXT-record dat het domein verifieert.</dd></div>
+          <div><dt>DNS matchpuls.be</dt><dd>A-records naar GitHub Pages en www als CNAME naar bpitconsulting.github.io, plus een TXT-record dat het domein verifieert (tot v113: matchpuls.be).</dd></div>
           <div><dt>Firebase Authentication</dt><dd>Anonieme login via REST (signUp en token vernieuwen), geen SDK.</dd></div>
           <div><dt>Firebase Realtime Database</dt><dd>/clubs (licentie per club), /matches, /viewers en /reactions in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
         </dl>
@@ -493,7 +493,7 @@
     <div class="note"><span><b>Privacy.</b> De volledige spelerslijst verlaat de coach-telefoon nooit. Bij live delen gaan alleen de voornamen mee die bij een actie of in de opstelling gekozen zijn. Kijkers zijn een willekeurige code met een tijdstip, en eventueel een emoji-reactie bij diezelfde code, zonder naam.</span></div>
   </section>
 
-  <footer>Gebaseerd op <code>index.html</code> v101 van de repo BPITConsulting/MatchTracker. Live op matchtracker.bpitconsulting.be. · <a href="../privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@bpitconsulting.be" style="color:inherit">Contact</a> · <a href="../aanmelden.html" style="color:inherit">Club aanmelden</a></footer>
+  <footer>Gebaseerd op <code>index.html</code> v101 van de repo BPITConsulting/MatchTracker. Live op matchpuls.be. · <a href="../privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@bpitconsulting.be" style="color:inherit">Contact</a> · <a href="../aanmelden.html" style="color:inherit">Club aanmelden</a></footer>
 </div>
 
 </body>
