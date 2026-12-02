@@ -79,7 +79,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/naam-matchpuls.html` | Mockup van de naamswijziging Match Tracker → Matchpuls (v115): schrijfwijze (gekozen: tweekleurig woordmerk op de homepagina), de zichtbare plaatsen en wat technisch hetzelfde blijft. |
 | `mockups/logo-matchpuls.html` | Mockup van het nieuwe logo na de naamswijziging: het oude logo en de varianten A tot D (met C3 tot C6). Gekozen: C4, de voetbal boven een hartslaglijn (v121). |
 | `mockups/home-hartslag.html` | Mockup van de homepagina met "De hartslag van de match" boven de titel en een compacter blok *Waarom Matchpuls?* (v125, gebouwd zoals in de mockup). |
-| `mockups/opstelling-3d.html` · `mockups/opstelling-trainer.html` | Mockups van *Op het veld in 3D* voor de ouders (gebouwd in v128: keeper in doel, automatische opstelling per aantal spelers, ter illustratie) en van een latere stap waarin de trainer de spelers op hun echte plaats sleept (nog niet gebouwd). |
+| `mockups/opstelling-3d.html` · `mockups/opstelling-trainer.html` | Mockups van *Op het veld in 3D* voor de ouders (gebouwd in v128: keeper in doel, automatische opstelling per aantal spelers, ter illustratie) en van de stap waarin de trainer de spelers op hun echte plaats sleept (gebouwd in v129: *Posities op het veld* in *Opstelling kiezen*, `pos` in de opstelling, onthouden per ploeg als `fieldPos`). |
 | `mockups/uitslag-afbeelding.html` | Mockup van *Uitslag delen als afbeelding* (roadmap #25): knop bij trainer en ouders, de kaart in de clubkleuren, delen via het deelmenu (gelijk welk kanaal) of downloaden. |
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |
 | `mockups/meerdere-ploegen.html` | Mockup van *Meerdere ploegen op één toestel* (roadmap #27): ploeg kiezen en beheren op het instellingenscherm, filter per ploeg in *Mijn wedstrijden*. Nog niet gebouwd. |
@@ -202,7 +202,7 @@ Alle sleutels beginnen met `mt.`. Tot v106 was dat `kwsc.` (uit de tijd dat de a
 Een wedstrijd is een lijst **acties** (`events`). Score, statistieken, opstelling, keeper en uitsluitingen worden telkens **uit die lijst afgeleid** in plaats van apart bijgehouden. Daardoor blijft alles kloppen na ongedaan maken, bewerken of verwijderen.
 
 - Gewone actie: `{type, team:'us'|'them', period, sec, player, assist, in, out, note}`
-- Systeemactie (`sys:true`): `period_start`, `period_end` en `lineup` (opstelling met `players`, `keeper` en `captain`).
+- Systeemactie (`sys:true`): `period_start`, `period_end` en `lineup` (opstelling met `players`, `keeper` en `captain`, en optioneel `pos`: de posities die de trainer koos, `{rugnummer: [x, y]}` in procent van het veld, keeper niet meegerekend; bij een wissel neemt de invaller de positie over, zie `walkLineup`).
 - Spelers worden opgeslagen als label, bv. `"#7 Lucas"`.
 
 ### Live delen (Firebase)

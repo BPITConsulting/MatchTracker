@@ -421,6 +421,13 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .f3-shirt .f3-c{position:absolute;right:-6px;top:-4px;width:16px;height:16px;border-radius:4px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #111}
   .f3-shirt .f3-y{position:absolute;left:-6px;top:-4px;width:12px;height:17px;border-radius:2px;background:#ffd400;border:1.5px solid #111;transform:rotate(-12deg)}
   .f3-name{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .f2-board{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:.72;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  .f2-board>svg{position:absolute;inset:0;width:100%;height:100%}
+  .f2-tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none}
+  .f2-tok i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,.35);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .f2-tok span{margin-top:2px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;white-space:nowrap}
+  .f2-tok.gk{cursor:default} .f2-tok.gk i{background:#ff7a1a;color:#111}
+  .f2-tok.drag{z-index:5;cursor:grabbing} .f2-tok.drag i{transform:scale(1.15)} .f2-tok.tgt i{outline:3px dashed #fff;outline-offset:2px}
   .f3-illu{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
   @media (prefers-reduced-motion:reduce){ .f3-pitch.anim,.f3-pitch.anim .f3-pl{transition:none} .f3-fig.drop{animation:none} }
   .fchip{padding:7px 10px;border-radius:10px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.5);font-weight:700;font-size:14px}
@@ -920,7 +927,7 @@ function loadPrefs(){ try { return JSON.parse(localStorage.getItem(PREF)) || {};
    wedstrijden); save() werkt de voorkeuren van die ploeg bij. Een telefoon zonder ploegen krijgt bij het eerste gebruik
    één ploeg met de huidige voorkeuren (korte naam = ploegnaam). Club, tegenstanders, thema en login blijven gedeeld. */
 const TEAMS_KEY = 'mt.teams', TEAM_KEY = 'mt.team', TEAMS_MAX = 8;
-const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly'];
+const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly', 'fieldPos'];   // fieldPos: laatste posities op het veld {nr: [x, y]}
 const prefsOf = s => Object.fromEntries(PREF_KEYS.map(k => [k, k === 'liveNumbersOnly' ? !!s[k] : s[k]]));
 const saveTeams = t => localStorage.setItem(TEAMS_KEY, JSON.stringify(t));
 function loadTeams(){
@@ -1659,14 +1666,15 @@ function sentOffNow(){
    min uitgesloten spelers). cb(e, m, keeper) na elke actie, met m = Map rugnummer → label (of null zonder opstelling).
    Gedeeld door lineupNow() en playMinutes(), zodat beide dezelfde regels volgen. */
 function walkLineup(cb){
-  let m = null, keeper = null, captain = null;
+  let m = null, keeper = null, captain = null, pos = null;   // pos: posities van de trainer {nr: [x, y]} (optioneel)
   const yellows = {}, off = new Set();
   const sendOff = n => { off.add(n); if (m) m.delete(n); if (keeper && pnum(keeper) === n) keeper = null; };
   for (const e of sortedEvents()){
-    if (e.type === 'lineup'){ m = new Map((e.players || []).map(l => [pnum(l), l]).filter(([n]) => !off.has(n))); keeper = e.keeper || null; captain = e.captain || null; }
+    if (e.type === 'lineup'){ m = new Map((e.players || []).map(l => [pnum(l), l]).filter(([n]) => !off.has(n))); keeper = e.keeper || null; captain = e.captain || null; pos = e.pos ? {...e.pos} : null; }
     else if (e.type === 'sub' && e.team === 'us' && m){
       if (e.out) m.delete(pnum(e.out)); if (e.in && !off.has(pnum(e.in))) m.set(pnum(e.in), e.in);
       if (keeper && e.out && pnum(e.out) === pnum(keeper)) keeper = e.in || null;   // wie de keeper vervangt, gaat in doel
+      if (pos && e.out && e.in && pos[pnum(e.out)]){ pos[pnum(e.in)] = pos[pnum(e.out)]; delete pos[pnum(e.out)]; }   // invaller neemt de plaats over
     }
     // rode kaart of tweede gele kaart: speler moet van het veld en mag niet meer terug
     else if (e.team === 'us' && e.player && (e.type === 'red' || e.type === 'yellow')){
@@ -1676,11 +1684,12 @@ function walkLineup(cb){
     }
     if (cb) cb(e, m, keeper);
   }
-  return {m, keeper, captain, off};
+  return {m, keeper, captain, off, pos};
 }
 function lineupNow(){
-  const {m, keeper, captain, off} = walkLineup();
+  const {m, keeper, captain, off, pos} = walkLineup();
   if (m){
+    m.pos = pos;   // posities van de trainer (of null)
     m.keeper = keeper && m.has(pnum(keeper)) ? m.get(pnum(keeper)) : null;
     m.cap = captain && !off.has(pnum(captain)) ? captain : null;              // kapitein van de laatste opstelling (ook even op de bank)
     m.captain = m.cap && m.has(pnum(m.cap)) ? m.get(pnum(m.cap)) : null;      // ... en op het veld
@@ -1807,9 +1816,11 @@ function renderField(box, editable){
    onze ploeg speelt naar boven), de anderen in een vaste opstelling per aantal (bv. 3-3-1 bij 8), bij de start
    van laag naar hoog rugnummer. Wie invalt, neemt de plaats in van wie eruit ging (f3Slot). Ter illustratie. */
 const F3_FORM = {1: [1], 2: [1, 1], 3: [2, 1], 4: [2, 1, 1], 5: [2, 2, 1], 6: [3, 2, 1], 7: [3, 3, 1], 8: [3, 3, 2], 9: [3, 4, 2], 10: [4, 3, 3]};
+// keuzes voor de trainer (veldspelers zonder keeper); de eerste is de standaard van F3_FORM
+const F3_CHOICES = {4: ['2-1-1', '1-2-1', '2-2'], 5: ['2-2-1', '3-1-1', '2-1-2'], 6: ['3-2-1', '2-3-1', '3-1-2'], 7: ['3-3-1', '2-3-2', '3-2-2', '2-4-1'], 8: ['3-3-2', '4-3-1', '3-4-1'], 9: ['3-4-2', '4-4-1', '4-3-2'], 10: ['4-3-3', '4-4-2', '3-5-2', '4-2-3-1']};
 let f3Slot = {};   // rugnummer → plaats (index), zolang het veld open staat
-function f3Spots(m){
-  const lines = F3_FORM[m] || [Math.ceil(m / 3), Math.ceil(m / 3), m - 2 * Math.ceil(m / 3)].filter(x => x > 0);
+function f3Spots(m, form){
+  const lines = form ? form.split('-').map(Number) : F3_FORM[m] || [Math.ceil(m / 3), Math.ceil(m / 3), m - 2 * Math.ceil(m / 3)].filter(x => x > 0);
   const ys = {1: [55], 2: [70, 34], 3: [76, 54, 28], 4: [78, 60, 42, 26]}[lines.length], out = [];
   lines.forEach((cnt, li) => { for (let i = 0; i < cnt; i++) out.push({x: cnt === 1 ? 50 : 16 + 68 * i / (cnt - 1), y: ys[li]}); });
   return out;
@@ -1833,7 +1844,9 @@ function f3Draw(intro){
   outf.forEach(n => { if (keep[n] == null){ const s = spots.findIndex((_, i) => !used.has(i)); keep[n] = s; used.add(s); } });
   const fresh = new Set(outf.filter(n => f3Slot[n] == null)); if (gk != null && f3Slot[gk] == null) fresh.add(gk);
   f3Slot = {...keep}; if (gk != null) f3Slot[gk] = -1;
-  const pos = n => n === gk ? {x: 50, y: 95} : spots[keep[n]];
+  const tp = lu.pos || {}, own = outf.length && outf.every(n => tp[n]);   // own: de trainer koos de posities
+  const pos = n => n === gk ? {x: 50, y: 95} : tp[n] ? {x: tp[n][0], y: tp[n][1]} : spots[keep[n]];
+  const il = $('#f3i'); if (il) il.textContent = own ? 'Opstelling zoals de trainer ze koos.' : 'Opstelling ter illustratie, niet de echte posities.';
   const shirt = (n, isGk) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${isGk ? '#ff7a1a' : 'var(--accent)'}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
     <b style="color:${isGk ? '#111' : 'var(--on-accent)'}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}${booked.has(n) ? '<span class="f3-y"></span>' : ''}</div>`;
   const order = [...(gk != null ? [gk] : []), ...outf];
@@ -1847,7 +1860,7 @@ function openField3d(){
   const when = st.status === 'running' || st.status === 'paused' ? pLong(st.period) : st.status === 'break' ? 'Rust' : 'Voor de aftrap';
   openSheet(`<h3>${sym('lineup')} Op het veld</h3><div class="sub">${esc(when)} · ${esc(sideName('us'))} speelt naar boven</div>
     <div class="f3-stage"><div class="f3-pitch flat" id="f3p"></div></div>
-    <div class="f3-illu">Opstelling ter illustratie, niet de echte posities.</div>`);
+    <div class="f3-illu" id="f3i"></div>`);
   setTimeout(() => f3Draw(true), 250);
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
@@ -1907,6 +1920,48 @@ function openLineupSheet(opts){
   let gk = cur && cur.keeper ? pnum(cur.keeper) : null;
   let cap = cur && cur.cap ? pnum(cur.cap) : null;   // kapitein (mag ook de keeper zijn)
   const max = S().fieldSize || 8;
+  // posities op het veld (optioneel, mockups/opstelling-trainer.html): van de huidige opstelling, anders de laatst gebruikte van deze ploeg
+  const memo = (cur && cur.pos) || S().fieldPos || null;
+  let usePos = !!memo, pos = {}, form = null;
+  if (memo) for (const n of sel) if (memo[n]) pos[n] = {x: memo[n][0], y: memo[n][1]};
+  const outfield = () => [...sel].filter(n => n !== gk).sort((a, b) => a - b);
+  // posities aanvullen: wie nog geen plaats heeft, krijgt een vrije plek uit de standaardopstelling
+  const fillPos = () => {
+    const of = outfield(); Object.keys(pos).forEach(k => { if (!of.includes(Number(k))) delete pos[k]; });
+    const spots = f3Spots(of.length, form && form.split('-').reduce((s, x) => s + Number(x), 0) === of.length ? form : null);
+    for (const n of of) if (!pos[n]){ const free = spots.find(s => !Object.values(pos).some(p => Math.hypot(p.x - s.x, p.y - s.y) < 6)) || {x: 50, y: 50}; pos[n] = {...free}; }
+  };
+  // een opstelling kiezen: spelers zoveel mogelijk in hun linie houden (achteraan eerst, dan van links naar rechts)
+  const applyForm = f => {
+    form = f; fillPos(); const spots = f3Spots(outfield().length, f);
+    outfield().sort((a, b) => (pos[b].y - pos[a].y) || (pos[a].x - pos[b].x)).forEach((n, i) => { pos[n] = {...spots[i]}; });
+  };
+  const posHtml = chosen => {
+    const of = outfield(), choices = F3_CHOICES[of.length] || [];
+    if (!usePos) return `<button class="btn block" data-posopen>${sym('lineup')}Posities kiezen</button><div class="small muted" style="margin-top:6px">Zonder posities zetten de ouders de spelers automatisch op het veld (ter illustratie).</div>`;
+    fillPos();
+    const tok = p => { const isGk = p.num === gk, xy = isGk ? {x: 50, y: 93} : pos[p.num];
+      return `<div class="f2-tok${isGk ? ' gk' : ''}" data-pn="${p.num}" style="left:${xy.x}%;top:${xy.y}%"><i>${p.num}</i>${p.name ? `<span>${esc(p.name)}</span>` : ''}</div>`; };
+    return `${choices.length ? `<div class="chips" style="margin-bottom:8px">${choices.map(f => `<button class="chip ${f === form ? 'on' : ''}" data-form="${f}">${f}</button>`).join('')}</div>` : ''}
+      <div class="f2-board" id="f2b">${f3Grass()}${chosen.map(tok).join('')}</div>
+      <div class="small muted" style="margin-top:6px">Sleep een speler naar zijn plaats, of op een andere speler om te ruilen. ${gk ? 'De keeper staat in doel.' : 'Duid hierboven een keeper aan: die komt in doel.'} Onze ploeg speelt naar boven.</div>
+      <button class="btn block" data-posoff style="margin-top:8px">Geen posities</button>`;
+  };
+  // slepen op het veld; loslaten op een andere speler = van plaats ruilen
+  const bindDrag = () => {
+    const b = $('#f2b'); if (!b) return; let d = null;
+    const set = (n, xy) => { const t = b.querySelector(`[data-pn="${n}"]`); if (t){ t.style.left = xy.x + '%'; t.style.top = xy.y + '%'; } };
+    b.addEventListener('pointerdown', e => { const t = e.target.closest('.f2-tok'); if (!t || t.classList.contains('gk')) return; e.preventDefault();
+      const n = Number(t.dataset.pn); d = {n, t, start: {...pos[n]}}; t.classList.add('drag'); t.setPointerCapture(e.pointerId); });
+    b.addEventListener('pointermove', e => { if (!d) return; const r = b.getBoundingClientRect();
+      const xy = {x: Math.round(Math.min(94, Math.max(6, (e.clientX - r.left) / r.width * 100))), y: Math.round(Math.min(86, Math.max(8, (e.clientY - r.top) / r.height * 100)))};
+      pos[d.n] = xy; set(d.n, xy);
+      b.querySelectorAll('.f2-tok').forEach(o => o.classList.toggle('tgt', o !== d.t && !o.classList.contains('gk') && pos[o.dataset.pn] && Math.hypot(pos[o.dataset.pn].x - xy.x, pos[o.dataset.pn].y - xy.y) < 7)); });
+    const end = () => { if (!d) return; const tg = b.querySelector('.f2-tok.tgt');
+      if (tg){ const o = Number(tg.dataset.pn); pos[d.n] = {...pos[o]}; pos[o] = d.start; set(o, pos[o]); set(d.n, pos[d.n]); }
+      b.querySelectorAll('.f2-tok').forEach(o => o.classList.remove('tgt', 'drag')); d = null; form = null; b.parentElement.querySelectorAll('[data-form]').forEach(x => x.classList.remove('on')); };
+    b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  };
   const draw = () => {
     const list = presentList();
     if (gk && !sel.has(gk)) gk = null;
@@ -1923,9 +1978,16 @@ function openLineupSheet(opts){
       <div class="q" style="margin-top:16px"><i class="cap">C</i> Kapitein</div>
       ${chosen.length ? `<div class="chips">${chosen.map(p => `<button class="chip ${cap === p.num ? 'on' : ''}" data-cap="${p.num}">${p.num}${p.name ? ' ' + esc(p.name) : ''}</button>`).join('')}</div>`
         : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
+      <div class="q" style="margin-top:16px">${sym('lineup')} Posities op het veld <span class="muted small" style="font-weight:600">(optioneel)</span></div>
+      ${chosen.length ? posHtml(chosen) : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
       ${st.status === 'ready' ? `<div class="small muted" style="margin-top:14px">${absent.size ? 'Afwezig: ' + squadList().filter(p => absent.has(p.num)).map(p => '#' + p.num + (p.name ? ' ' + esc(p.name) : '')).join(', ') : 'Iedereen is er'} · <a href="#" data-presence style="color:var(--accent-text);font-weight:700">wijzig</a></div>` : ''}
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
+    bindDrag();
     $('#sheetBody').onclick = e => {
+      const redraw = () => { const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; };
+      if (e.target.closest('[data-posopen]')){ usePos = true; if (!Object.keys(pos).length) applyForm((F3_CHOICES[outfield().length] || [])[0] || null); redraw(); return; }
+      if (e.target.closest('[data-posoff]')){ usePos = false; redraw(); return; }
+      const fb = e.target.closest('[data-form]'); if (fb){ applyForm(fb.dataset.form); redraw(); return; }
       if (e.target.closest('[data-presence]')){ e.preventDefault(); openPresenceSheet(() => openLineupSheet(opts)); return; }
       if (e.target.closest('[data-off]')){ toast('Uitgesloten speler – mag niet meer spelen'); if (navigator.vibrate) navigator.vibrate(80); return; }
       const c = e.target.closest('[data-n]');
@@ -1944,7 +2006,10 @@ function openLineupSheet(opts){
         if (start) st.events = st.events.filter(x => !(x.type === 'lineup' && x.start && x.period === period));
         const keeper = gk ? plabel(gk, (S().players[gk] || '').trim()) : null;
         const captain = cap ? plabel(cap, (S().players[cap] || '').trim()) : null;
-        st.events.push({id:uid(), sys:true, type:'lineup', team:'us', start:!!start, players, keeper, captain, period, sec: start ? 0 : capture().sec, ts:Date.now()});
+        const ev = {id:uid(), sys:true, type:'lineup', team:'us', start:!!start, players, keeper, captain, period, sec: start ? 0 : capture().sec, ts:Date.now()};
+        if (usePos){ fillPos(); ev.pos = Object.fromEntries(outfield().map(n => [n, [Math.round(pos[n].x), Math.round(pos[n].y)]]));
+          st.setup.fieldPos = {...(S().fieldPos || {}), ...ev.pos}; }   // onthouden voor de volgende wedstrijd van deze ploeg
+        st.events.push(ev);
         save(); closeSheet(); renderLive(); onDone && onDone(true);
       }
     };
@@ -2071,7 +2136,7 @@ $('#sheetX').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('on')) closeSheet(); });
 (() => {
   const sh = $('#sheet'); let y0 = null, dy = 0;
-  sh.addEventListener('touchstart', e => { if (sh.scrollTop > 0 || e.target.closest('input,textarea,select')){ y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive:true});
+  sh.addEventListener('touchstart', e => { if (sh.scrollTop > 0 || e.target.closest('input,textarea,select,.f2-board')){ y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive:true});
   sh.addEventListener('touchmove', e => {
     if (y0 === null) return;
     dy = e.touches[0].clientY - y0;
