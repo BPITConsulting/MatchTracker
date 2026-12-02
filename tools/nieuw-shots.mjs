@@ -3,13 +3,16 @@
 //
 // Gebruik (vanuit de projectmap, met een lokale webserver op poort 5173):
 //   python -m http.server 5173
-//   node tools/nieuw-shots.mjs [http://localhost:5173] [--clubs kwsclauwe,kfcheist]
+//   node tools/nieuw-shots.mjs [http://localhost:5173] [--clubs kwsclauwe,kfcheist] [--nieuw] [--jobs 4]
+//
+//   --nieuw    enkel uitsnedes die nog niet bestaan (bij een nieuwtje: de rest blijft zoals hij is)
+//   --jobs N   aantal rondes (club × thema) tegelijk, elk in een eigen Chrome (standaard: aantal processorkernen, max. 4)
 //
 // Vereist Node 22+ (ingebouwde WebSocket) en Google Chrome of Microsoft Edge. Er gaat niets naar Firebase.
 
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, availableParallelism } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,7 +22,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ALL = Object.keys(new Function(readFileSync(join(ROOT, 'clubs.js'), 'utf8') + '; return CLUBS;')());
 const CLUBS = opt('--clubs') ? opt('--clubs').split(',') : ALL;
 const OPP = 'FC De Kampioenen', OPPCOLOR = '#fad800';
-const PORT = 9334;
+const PORT = Number(opt('--port')) || 9334;
+// --worker: één ronde voor het hoofdproces (zie onderaan); --theme dark|light kiest het thema van die ronde
+const WORKER = ARGS.includes('--worker'), NIEUW = ARGS.includes('--nieuw');
+const THEMES = opt('--theme') ? [opt('--theme') === 'light'] : [false, true];
+const JOBS = Math.max(1, Number(opt('--jobs')) || Math.min(4, availableParallelism()));
+const PARALLEL = !WORKER && JOBS > 1 && CLUBS.length * THEMES.length > 1;
 const BROWSERS = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -29,9 +37,12 @@ const BROWSERS = [
 const exe = BROWSERS.find(existsSync);
 if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 
-const profile = mkdtempSync(join(tmpdir(), 'mt-nieuw-'));
-const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+let profile, browser;
+function startBrowser(){
+  profile = mkdtempSync(join(tmpdir(), 'mt-nieuw-'));
+  browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+    '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- minimale Chrome DevTools Protocol-client ----
@@ -61,7 +72,7 @@ async function go(url){ const loaded = once('Page.loadEventFired'); await send('
 let OUT;
 // voortgang: aantal uitsnedes per ronde (club × thema) uit dit script zelf geteld, met een schatting van de resterende tijd
 const PER_ROUND = (readFileSync(fileURLToPath(import.meta.url), 'utf8').match(/await crop\('/g) || []).length;
-const TOTAL = PER_ROUND * CLUBS.length * 2, T0 = Date.now();
+const TOTAL = PER_ROUND * CLUBS.length * THEMES.length, T0 = Date.now();
 let done = 0;
 function progress(){
   done++;
@@ -69,7 +80,11 @@ function progress(){
   const left = Math.max(0, (Date.now() - T0) / done * (TOTAL - done) / 1000), eta = left >= 60 ? `nog ~${Math.round(left / 60)} min` : `nog ~${Math.round(left)} s`;
   return `[${bar}] ${String(pct).padStart(3)}% ${done}/${TOTAL} · ${eta} ·`;
 }
+// een regel per uitsnede; een worker geeft enkel de regel door, het hoofdproces zet de voortgang ervoor
+const report = (sym, name) => { const line = `${sym} ${OUT.split(/[\\/]/).slice(OUT.endsWith('licht') ? -2 : -1).join('/')}/${name}`;
+  console.log(WORKER ? line : `${progress()} ${line}`); };
 async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {}){
+  if (NIEUW && existsSync(join(OUT, name))) return report('·', name);   // bestaat al
   const r = await evaluate(`
     const els = ${JSON.stringify(selectors)}.flatMap(s => [...document.querySelectorAll(s)]);
     if (!els.length) return null;
@@ -77,13 +92,13 @@ async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {})
     const rs = els.map(e => e.getBoundingClientRect());
     const x1 = Math.min(...rs.map(b => b.left)), y1 = Math.min(...rs.map(b => b.top)), x2 = Math.max(...rs.map(b => b.right)), y2 = Math.max(...rs.map(b => b.bottom));
     return {x: x1, y: y1, w: x2 - x1, h: y2 - y1, sx: scrollX, sy: scrollY, vw: innerWidth, vh: innerHeight};`);
-  if (!r){ console.warn(progress(), '✘ niet gevonden:', name); return; }
+  if (!r) return report('✘ niet gevonden:', name);
   const x = Math.max(0, r.x - pad), y = Math.max(0, r.y - pad);
   const w = Math.min(r.vw - x, r.w + 2 * pad), h = Math.min(r.vh - y, maxH || Infinity, r.h + 2 * pad);
   await sleep(300);
   const { data } = await send('Page.captureScreenshot', { format: 'png', clip: { x: x + r.sx, y: y + r.sy, width: w, height: h, scale: 1 } });
   writeFileSync(join(OUT, name), Buffer.from(data, 'base64'));
-  console.log(progress(), '✔', OUT.split(/[\\/]/).slice(-1)[0] + '/' + name);
+  report('✔', name);
 }
 const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
 let THEME_LIGHT = false;   // tweede ronde: alles in het lichte thema (docs/nieuw/<club>/licht/)
@@ -241,16 +256,38 @@ async function club(id, light){
   await crop('N-niet-gevonden.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
 }
 
-try {
-  await connect();
-  await send('Page.enable'); await send('Runtime.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  for (const id of CLUBS){ await club(id, false); await club(id, true); }
-} catch (e) {
-  console.error('Fout:', e.message); process.exitCode = 1;
-} finally {
-  try { ws && ws.close(); } catch {}
-  browser.kill();
-  await sleep(500);
-  try { rmSync(profile, { recursive: true, force: true }); } catch {}
+// Parallel: het hoofdproces verdeelt de rondes (club × thema) over JOBS workers, elk met een eigen Chrome en poort.
+// Elke ronde begint met een lege localStorage in een eigen profiel, dus ze zitten elkaar niet in de weg.
+async function parallel(){
+  const queue = CLUBS.flatMap(id => THEMES.map(light => [id, light]));
+  console.log(`${queue.length} rondes, ${Math.min(JOBS, queue.length)} tegelijk${NIEUW ? ', enkel nieuwe uitsnedes' : ''}`);
+  const runOne = ([id, light], slot) => new Promise(res => {
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), BASE, '--worker', '--clubs', id, '--theme', light ? 'light' : 'dark',
+      '--port', String(9340 + slot), ...(NIEUW ? ['--nieuw'] : [])], { stdio: ['ignore', 'pipe', 'inherit'] });
+    let buf = '';
+    child.stdout.on('data', d => { buf += d; const lines = buf.split('\n'); buf = lines.pop();
+      lines.filter(Boolean).forEach(l => console.log(/^[✔✘·]/.test(l) ? `${progress()} ${l}` : l)); });
+    child.on('close', code => { if (code) process.exitCode = 1; res(); });
+  });
+  await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async (_, slot) => { while (queue.length) await runOne(queue.shift(), slot); }));
+  const s = Math.round((Date.now() - T0) / 1000);
+  console.log(`Klaar in ${Math.floor(s / 60)} min ${s % 60} s.`);
+}
+
+if (PARALLEL) await parallel();
+else {
+  startBrowser();
+  try {
+    await connect();
+    await send('Page.enable'); await send('Runtime.enable');
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    for (const id of CLUBS) for (const light of THEMES) await club(id, light);
+  } catch (e) {
+    console.error('Fout:', e.message); process.exitCode = 1;
+  } finally {
+    try { ws && ws.close(); } catch {}
+    browser.kill();
+    await sleep(500);
+    try { rmSync(profile, { recursive: true, force: true }); } catch {}
+  }
 }
