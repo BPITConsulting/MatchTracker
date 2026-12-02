@@ -2613,6 +2613,7 @@ async function logoJpeg(bg){
     const img = new Image(); img.src = CLUB.logo; await img.decode();
     const c = document.createElement('canvas'); c.width = c.height = 240;
     const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 240, 240);
+    if (CLUB.logo.startsWith('brand/')){ x.beginPath(); x.arc(120, 120, 120, 0, 2 * Math.PI); x.clip(); }   // generiek Matchpuls-logo: rond
     const h = 240 * img.naturalHeight / img.naturalWidth; x.drawImage(img, 0, (240 - h) / 2, 240, h);
     return {w:240, h:240, data:atob(c.toDataURL('image/jpeg', .92).split(',')[1])};
   } catch { return null; }
@@ -2829,8 +2830,9 @@ async function buildResultImage(){
   c.fillStyle = '#0d0d0d'; c.fillRect(0, 0, W, H);
   c.fillStyle = ac; c.fillRect(0, 0, W, 18);
   const [logo, icon] = await Promise.all([loadImg(CLUB.logo), loadImg('brand/icon-192.png')]);
+  const round = (img, x, y, w, h) => { c.save(); c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 2 * Math.PI); c.clip(); c.drawImage(img, x, y, w, h); c.restore(); };
   if (logo){ const lw = logo.naturalWidth || 120, lh = logo.naturalHeight || 120, s = Math.min(120 / lw, 120 / lh);
-    c.drawImage(logo, P + (120 - lw * s) / 2, 84 + (120 - lh * s) / 2, lw * s, lh * s); }
+    (CLUB.logo.startsWith('brand/') ? round : (...a) => c.drawImage(...a))(logo, P + (120 - lw * s) / 2, 84 + (120 - lh * s) / 2, lw * s, lh * s); }
   txt('EINDSTAND', P + 150, 138, F(900, 30), ac);
   const d = new Date((st.date || today()) + 'T12:00').toLocaleDateString('nl-BE', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
   txt(fit(d + (S().kickoff ? ` · aftrap ${S().kickoff}` : ''), F(400, 30), W - 2 * P - 150), P + 150, 182, F(400, 30), '#bdbdbd');
@@ -2867,7 +2869,7 @@ async function buildResultImage(){
       if (room > 120) txt(fit(' · ' + r.sub, F(400, 32), room), wx, y, F(400, 32), '#a8a8a8'); }
   });
   // voet
-  if (icon) c.drawImage(icon, P, H - 92, 44, 44);
+  if (icon) round(icon, P, H - 92, 44, 44);   // generiek Matchpuls-logo: rond
   txt('Matchpuls', P + (icon ? 58 : 0), H - 60, F(600, 26), '#8a8a8a');
   txt('matchpuls.be', W - P, H - 60, F(400, 26), '#8a8a8a', 'right');
   return new Promise(res => cv.toBlob(res, 'image/png'));
