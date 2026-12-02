@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – bekerwedstrijd, verlengingen en strafschoppen</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400;--on:#111;--page:#10213a;--soft:#a9c1e0;--live:#ff3b30;--ok:#2e9e4f;--bad:#e5484d;--opp:#1e63d6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1300px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:26px;margin:0 0 6px} .lead{color:var(--soft);max-width:860px;margin:0 0 22px}
+  .flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 24px}
+  .step h2{font-size:16px;margin:0 0 3px} .step h2 i{font-style:normal;display:inline-flex;width:24px;height:24px;border-radius:50%;background:#2a4a74;color:#cfe3ff;font-size:13px;align-items:center;justify-content:center;margin-right:6px}
+  .step p{color:var(--soft);font-size:13.5px;margin:0 0 10px;min-height:38px}
+  .phone{width:300px;height:680px;border-radius:34px;border:8px solid #000;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:13px}
+  .scr{position:absolute;inset:0;padding:12px 11px}
+  .note{margin-top:34px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;color:var(--soft);font-size:14.5px;max-width:1000px}
+  .note b{color:var(--text)} .note ul{margin:6px 0 0;padding-left:18px} .note li{margin:4px 0}
+
+  /* app-onderdelen (vereenvoudigd) */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:9px}
+  .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .f{display:block;color:var(--muted);font-size:11.5px;margin:7px 0 4px}
+  .in{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700}
+  .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+  .seg span{flex:1;min-height:34px;border-radius:9px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+  .seg span.on{background:var(--accent);color:var(--on)}
+  .seg.big span{min-height:40px;font-size:14px}
+  .ico{width:15px;height:15px;flex:none}
+  .new{outline:2px dashed #4fa3ff;outline-offset:3px;border-radius:12px}
+  .top{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .pill.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live)}
+  .pill.cup{border-color:var(--accent);color:var(--accent)}
+  .sp{flex:1}
+  .ib{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+  .board{background:linear-gradient(180deg,#1c1c1c,#0f0f0f);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:18px;padding:10px 8px 9px;margin-bottom:9px;position:relative}
+  .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+  .tn{text-align:center;font-weight:800;font-size:12px;line-height:1.2} .tn.us{color:var(--accent)}
+  .cr{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+  .cr.us{background:var(--accent);color:var(--on)} .cr.op{background:var(--opp);color:#fff}
+  .goals{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;text-align:center;white-space:nowrap}
+  .sub2{text-align:center;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:4px}
+  .sub2 b{color:var(--accent)}
+  .clock{background:#111;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;margin-top:8px}
+  .clock .t{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
+  .clock .s{color:var(--muted);font-size:11px}
+  .dots4{display:flex;gap:4px;justify-content:center;margin-top:6px} .dots4 i{width:22px;height:4px;border-radius:3px;background:#333} .dots4 i.on{background:var(--accent)} .dots4 i.v{background:#4fa3ff}
+  .btns{display:flex;gap:7px;margin-bottom:9px}
+  .btn{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 6px}
+  .btn.p{background:#e7e7e7;color:#111;border-color:transparent} .btn.y{background:var(--accent);color:var(--on);border-color:transparent}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .grid4 div{height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:9px 12px 14px}
+  .grab{width:36px;height:4px;border-radius:4px;background:#444;margin:0 auto 9px}
+  .sheet h4{margin:0;font-size:17px} .sheet .sub{color:var(--muted);font-size:12px;margin:2px 0 10px}
+  .choice{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:9px 10px;margin-bottom:8px}
+  .choice.on{border:2px solid var(--accent)}
+  .choice b{font-size:14px;display:flex;align-items:center;gap:7px} .choice small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .stepr{display:flex;gap:8px;margin-top:8px}
+  .stepr label{flex:1;font-size:11px;color:var(--muted)}
+  .st{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:4px;font-weight:900;font-size:16px;color:var(--text)}
+  .st span{width:30px;text-align:center;color:var(--muted);font-size:18px}
+  /* strafschoppen */
+  .so{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:9px}
+  .so h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;justify-content:space-between}
+  .so h3 span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:700}
+  .sorow{display:grid;grid-template-columns:62px 1fr 26px;align-items:center;gap:6px;margin:6px 0}
+  .sorow .nm{font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .sorow .nm.us{color:var(--accent)}
+  .pens{display:flex;gap:4px}
+  .pen{width:20px;height:20px;border-radius:50%;border:2px solid #444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+  .pen.ok{background:var(--ok);border-color:var(--ok);color:#fff} .pen.no{background:var(--bad);border-color:var(--bad);color:#fff} .pen.cur{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,212,0,.25)}
+  .sorow .tot{font-size:20px;font-weight:900;text-align:right}
+  .turn{text-align:center;font-weight:800;margin:8px 0 6px;font-size:13px} .turn small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+  .pick{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:800;margin-bottom:8px}
+  .btn.ok{background:var(--ok);color:#fff;border-color:transparent} .btn.no{background:var(--bad);color:#fff;border-color:transparent}
+  .win{display:inline-block;background:var(--accent);color:var(--on);border-radius:999px;padding:2px 9px;font-weight:900;font-size:11.5px;margin-top:6px}
+  .wtitle{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:800;text-transform:uppercase}
+  .wname{font-size:17px;font-weight:800;line-height:1.15}
+  .tl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .tl h3{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .ev{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:12px} .ev:first-of-type{border-top:0} .ev b{min-width:44px;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7M9.5 20.5c0-1.7 1.1-3 2.5-3s2.5 1.3 2.5 3"/></g></symbol>
+<symbol id="league" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="3" cy="6" r=".6" fill="currentColor"/></g></symbol></svg>
+<div class="wrap">
+  <h1>Bekerwedstrijd: verlengingen en strafschoppen</h1>
+  <p class="lead">Bij een nieuwe wedstrijd kies je bovenaan <b>Competitie</b> (standaard) of <b>Beker</b>. Bij een bekermatch staat er een bekericoon bij de trainer en bij de ouders. Eindigt een bekermatch gelijk, dan kies je: verlengingen (zelf het aantal periodes en de duur), meteen strafschoppen, of het gelijkspel laten staan. Is het na de verlengingen nog gelijk, dan volgen eventueel strafschoppen. Blauw gestippeld = nieuw.</p>
+
+  <div class="flow">
+    <!-- 1 -->
+    <div class="step"><h2><i>1</i>Instellen: competitie of beker</h2><p>Bovenaan de kaart Wedstrijd. Standaard Competitie; de keuze geldt enkel voor deze wedstrijd.</p>
+      <div class="phone"><div class="scr">
+        <div class="card"><h3>Wedstrijd</h3>
+          <div class="seg big new"><span><svg class="ico"><use href="#league"/></svg>Competitie</span><span class="on"><svg class="ico"><use href="#cup"/></svg>Beker</span></div>
+          <span class="f">Ons team</span><div class="in">Onze club U10</div>
+          <span class="f">Tegenstander</span><div class="in">FC De Kampioenen</div>
+          <span class="f">Datum · aanvangsuur</span><div class="in">za 5/12/2026 · 10:30</div>
+          <span class="f">Wij spelen</span><div class="seg"><span class="on">Thuis</span><span>Uit</span></div>
+        </div>
+        <div class="card"><h3>Speelwijze</h3><span class="f">Periodes · minuten</span><div class="in">4 × 15 min</div></div>
+      </div></div></div>
+
+    <!-- 2 -->
+    <div class="step"><h2><i>2</i>Wedstrijd bij de trainer</h2><p>Een bekericoon naast de periode bovenaan, en "Beker" onder de score.</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="pill live">3e kwart</span><span class="pill cup new"><svg class="ico"><use href="#cup"/></svg>Beker</span><span class="sp"></span><span class="ib"></span><span class="ib"></span></div>
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">2–2</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div>
+          <div class="sub2 new"><svg class="ico" style="vertical-align:-3px;color:var(--accent)"><use href="#cup"/></svg> Bekerwedstrijd</div>
+          <div class="clock"><div class="t">11:24</div><div class="s">K3 · 3:36 resterend van 15:00</div><div class="dots4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div></div>
+        <div class="btns"><div class="btn p">❚❚ Pauze</div><div class="btn">Einde K3</div></div>
+        <div class="grid4"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div></div></div>
+
+    <!-- 3 -->
+    <div class="step"><h2><i>3</i>Bij de ouders</h2><p>Hetzelfde bekericoon in de live pagina, en "Beker" in de titel van de uitslagafbeelding en het verslag.</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="cr us" style="width:38px;height:38px;margin:0">O</span><div><div class="wtitle">Live volgen</div><div class="wname">Onze club U10 – FC De Kampioenen</div></div></div>
+        <div class="top"><span class="pill live">3e kwart</span><span class="pill cup new"><svg class="ico"><use href="#cup"/></svg>Beker</span><span class="sp"></span><span style="color:var(--muted);font-size:11.5px">👁 9 kijkers</span></div>
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">2–2</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div>
+          <div class="clock"><div class="t">11:24</div><div class="s">4 × 15 min</div><div class="dots4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div></div>
+        <div class="tl"><h3>Doelpunten</h3><div class="ev"><b>38'</b>⚽ #9 Bram</div><div class="ev"><b>35'</b>⚽ FC De Kampioenen</div><div class="ev"><b>21'</b>⚽ #7 Lucas</div></div>
+      </div></div></div>
+
+    <!-- 4 -->
+    <div class="step"><h2><i>4</i>Gelijk na de laatste periode</h2><p>Enkel bij een bekermatch. Een competitiematch eindigt gewoon, zoals nu.</p>
+      <div class="phone"><div class="scr">
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">2–2</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div></div>
+        <div class="dim"></div>
+        <div class="sheet new"><div class="grab"></div>
+          <h4>Gelijkspel – en nu?</h4><div class="sub">Bekerwedstrijd · 2–2 na de reguliere speeltijd</div>
+          <div class="choice on"><b>⏱ Verlengingen</b><small>Daarna eventueel nog strafschoppen.</small>
+            <div class="stepr"><label>Periodes<div class="st"><span>−</span>2<span>+</span></div></label><label>Minuten per periode<div class="st"><span>−</span>5<span>+</span></div></label></div></div>
+          <div class="choice"><b>🥅 Meteen strafschoppen</b><small>Geen verlengingen.</small></div>
+          <div class="choice"><b>🤝 Gelijkspel laten</b><small>De wedstrijd eindigt op 2–2.</small></div>
+          <div class="btns" style="margin:4px 0 0"><div class="btn y">Start verlenging 1</div></div>
+        </div>
+      </div></div></div>
+
+    <!-- 5 -->
+    <div class="step"><h2><i>5</i>Verlenging bezig</h2><p>De klok telt per verlenging; de balk krijgt blauwe stukjes. Bij de ouders "1e verlenging".</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="pill live new">1e verlenging</span><span class="pill cup"><svg class="ico"><use href="#cup"/></svg>Beker</span><span class="sp"></span><span class="ib"></span></div>
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">2–2</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div>
+          <div class="clock"><div class="t">03:12</div><div class="s new">V1 · 1:48 resterend van 5:00</div><div class="dots4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="v"></i><i></i></div></div></div>
+        <div class="btns"><div class="btn p">❚❚ Pauze</div><div class="btn">Einde V1</div></div>
+        <div class="grid4"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div></div></div>
+
+    <!-- 6 -->
+    <div class="step"><h2><i>6</i>Nog gelijk na de verlengingen</h2><p>Kiezen tussen strafschoppen of het gelijkspel laten staan.</p>
+      <div class="phone"><div class="scr">
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">3–3</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div><div class="sub2">na verlengingen</div></div>
+        <div class="dim"></div>
+        <div class="sheet new"><div class="grab"></div>
+          <h4>Nog altijd gelijk</h4><div class="sub">3–3 na verlengingen</div>
+          <div class="choice on"><b>🥅 Strafschoppen</b><small>Om beurten; daarna één voor één tot er een winnaar is.</small>
+            <span class="f">Aantal per ploeg</span><div class="seg"><span>3</span><span class="on">5</span></div>
+            <span class="f">Wie begint?</span><div class="seg"><span class="on">Onze club</span><span>FC De Kampioenen</span></div></div>
+          <div class="choice"><b>🤝 Gelijkspel laten</b><small>De wedstrijd eindigt op 3–3 (n.v.).</small></div>
+          <div class="btns" style="margin:4px 0 0"><div class="btn y">Start strafschoppen</div></div>
+        </div>
+      </div></div></div>
+
+    <!-- 7 -->
+    <div class="step"><h2><i>7</i>Strafschoppen bij de trainer</h2><p>Per strafschop: raak of mis. Bij onze ploeg kies je eventueel de nemer. De app houdt de beurt bij en stopt vanzelf als het beslist is.</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="pill live new">Strafschoppen</span><span class="pill cup"><svg class="ico"><use href="#cup"/></svg>Beker</span><span class="sp"></span><span class="ib"></span></div>
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">3–3</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div><div class="sub2">n.v. · strafschoppen <b>3–2</b></div></div>
+        <div class="so new"><h3>Strafschoppen <span>5 per ploeg</span></h3>
+          <div class="sorow"><span class="nm us">Onze club</span><span class="pens"><span class="pen ok">✓</span><span class="pen ok">✓</span><span class="pen no">✗</span><span class="pen ok">✓</span><span class="pen"></span></span><span class="tot" style="color:var(--accent)">3</span></div>
+          <div class="sorow"><span class="nm">Kampioenen</span><span class="pens"><span class="pen ok">✓</span><span class="pen no">✗</span><span class="pen ok">✓</span><span class="pen cur"></span><span class="pen"></span></span><span class="tot">2</span></div>
+          <div class="turn">FC De Kampioenen – 4e strafschop<small>Nog 1 voor Onze club, 2 voor FC De Kampioenen</small></div>
+          <div class="btns" style="margin:0"><div class="btn ok">⚽ Raak</div><div class="btn no">✗ Mis</div></div>
+          <div class="pick" style="margin:8px 0 0;font-size:12px"><span>🧤 Mis telt als redding van onze keeper</span><span style="color:var(--accent)">aan</span></div>
+        </div>
+      </div></div></div>
+
+    <!-- 8 -->
+    <div class="step"><h2><i>8</i>Afgelopen: bij de ouders en in het verslag</h2><p>De stand blijft het gelijkspel; de strafschoppen staan erbij. Zo ook in het verslag, de PDF, de uitslagafbeelding en Mijn wedstrijden.</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="pill">Afgelopen</span><span class="pill cup"><svg class="ico"><use href="#cup"/></svg>Beker</span></div>
+        <div class="board"><div class="score"><div class="tn us"><span class="cr us">O</span>Onze club U10</div><div class="goals">3–3</div><div class="tn"><span class="cr op">F</span>FC De Kampioenen</div></div>
+          <div class="sub2 new">n.v. · <b>4–2 na strafschoppen</b></div><div style="text-align:center"><span class="win new">🏆 Onze club naar de volgende ronde</span></div></div>
+        <div class="so new"><h3>Strafschoppen <span>4–2</span></h3>
+          <div class="sorow"><span class="nm us">Onze club</span><span class="pens"><span class="pen ok">✓</span><span class="pen ok">✓</span><span class="pen no">✗</span><span class="pen ok">✓</span><span class="pen ok">✓</span></span><span class="tot" style="color:var(--accent)">4</span></div>
+          <div class="sorow"><span class="nm">Kampioenen</span><span class="pens"><span class="pen ok">✓</span><span class="pen no">✗</span><span class="pen ok">✓</span><span class="pen no">✗</span><span class="pen" style="opacity:.3"></span></span><span class="tot">2</span></div>
+        </div>
+        <div class="tl"><h3>Verloop</h3><div class="ev"><b>V2 8'</b>⚽ FC De Kampioenen · 3–3</div><div class="ev"><b>V1 3'</b>⚽ #10 Emma · 3–2</div><div class="ev"><b>38'</b>⚽ #9 Bram · 2–2</div></div>
+      </div></div></div>
+  </div>
+
+  <div class="note"><b>Hoe het werkt</b>
+    <ul>
+      <li><b>Competitie of Beker</b> wordt bewaard bij de wedstrijd (<code>setup.cup</code>) en gaat mee naar de ouders. Bij een nieuwe wedstrijd staat het weer op Competitie.</li>
+      <li><b>Verlengingen</b> zijn extra periodes na de gewone: de klok, de balk en het verloop tonen ze als V1 en V2 (minuten tellen door, bv. 63'). Speelminuten tellen mee. Kies je het aantal en de duur pas bij het gelijkspel, dan hoef je niets vooraf in te stellen.</li>
+      <li><b>Strafschoppen</b> tellen <b>niet</b> mee in de stand of bij de doelpuntenmakers. Ze staan apart: "3–3 n.v. · 4–2 na strafschoppen". Een gemiste strafschop van de tegenstander kan op naam van onze keeper als redding.</li>
+      <li><b>Regels:</b> 3 of 5 per ploeg om beurten, daarna één voor één tot er een verschil is. De app stopt vanzelf zodra het niet meer in te halen is. Ongedaan maken kan zoals altijd.</li>
+      <li><b>Bij de ouders:</b> de bolletjes vullen zich live, en de beslissende strafschop krijgt een korte animatie, zoals een goal.</li>
+      <li><b>Firebase:</b> waarschijnlijk geen nieuwe regels nodig. Reacties op een strafschop vragen wel een uitbreiding van de toegelaten actietypes.</li>
+      <li>Hoort bij roadmap-issue #72 (strafschoppen na een gelijkspel).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

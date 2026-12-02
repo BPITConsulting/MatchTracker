@@ -117,6 +117,10 @@ async function club(id, light){
     save(); render(); window.scrollTo(0, 0);`);
   await crop('N-thema-knop.png', ['#v-setup .brand']);
   await crop('N-naam.png', ['#v-setup .brand']);
+  // competitie of beker (bovenaan de kaart Wedstrijd)
+  await evaluate(`S().cup = true; renderSetup(); document.querySelector('#s-comp').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 200));`);
+  await crop('N-beker.png', ['#s-comp'], { scroll: false, pad: 12 });
+  await evaluate(`S().cup = false; renderSetup(); window.scrollTo(0, 0);`);
   // meerdere ploegen: tijdelijk een tweede ploeg, daarna weer weg
   await evaluate(`const t = loadTeams(); window.__teams = JSON.stringify(t);
     t.push({id: 'tU11', short: 'U11', prefs: {...t[0].prefs, team: CLUB.team + ' U11', squadSize: 10}}); saveTeams(t); render(); openTeamSheet(); await new Promise(r => setTimeout(r, 400));`);
@@ -188,6 +192,14 @@ async function club(id, light){
     h.push(fake('SK Westrand', '2026-11-21', '11:00', [...g('us', 2), ...g('them', 2)]));
     saveHist(h); show('history');`);
   await crop('N-mijn-wedstrijden.png', ['.hm']);
+
+  // strafschoppen na een gelijkspel in de beker (tijdelijke toestand, daarna terug)
+  await evaluate(`window.__keep = JSON.stringify(st); st.setup.cup = true; st.status = 'break'; st.period = st.setup.periods;
+    st.so = {n: 5, first: 'us', kicks: [{team: 'us', res: 'goal', player: '#7 Lucas', ts: 1}, {team: 'them', res: 'goal', player: '', ts: 2},
+      {team: 'us', res: 'goal', player: '#10 Emma', ts: 3}, {team: 'them', res: 'miss', player: '', ts: 4}, {team: 'us', res: 'miss', player: '', ts: 5}]};
+    show('live'); await new Promise(r => setTimeout(r, 400)); document.querySelector('#l-so').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-strafschoppen.png', ['#l-so'], { scroll: false, pad: 0 });
+  await evaluate(`st = JSON.parse(window.__keep); save(); render();`);
 
   // ---- nieuw logo ----
   await go(`${BASE}/home.html`);
