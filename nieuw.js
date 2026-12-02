@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v115', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v117', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v115', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v115', items:[
+ {day:'2 december 2026', ver:'v114 – v117', items:[
+  {t:'fix', h:'Toetsenbord op Android', p:'Bij het invullen van een naam of rugnummer schuift het formulier nu mee omhoog, in plaats van achter het toetsenbord te verdwijnen.'},
   {t:'new', o:1, h:'Match Tracker heet nu Matchpuls', p:'Nieuwe naam, zelfde app: puls is de hartslag, dus Matchpuls is de hartslag van de match. Alles werkt zoals voordien; je gegevens blijven gewoon staan.', op:'De app heet voortaan Matchpuls: de hartslag van de match.'},
   {t:'new', o:1, h:'Nieuw adres: matchpuls.be', p:'De Match Tracker staat voortaan op matchpuls.be. Open je clublink op het nieuwe adres en zet het icoon opnieuw op je beginscherm. Spelers en wedstrijden van het oude adres komen niet mee; neem je spelers mee met Exporteren (oud adres) en Importeren (nieuw adres).', op:'De live wedstrijden staan voortaan op matchpuls.be.'}
  ]},
