@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – live dashboard van de club</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#151515;--card2:#1e1e1e;--line:#262626;--text:#f4f4f4;--muted:#9a9a9a;--faint:#6b6b6b;--accent:#ffd400;--on:#111;--page:#10213a;--soft:#a9c1e0;--live:#ff3b30}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1320px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:26px;margin:0 0 6px} .lead{color:var(--soft);max-width:820px;margin:0 0 20px}
+  .row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .col h2{font-size:17px;margin:0 0 4px} .col p{color:var(--soft);font-size:14px;margin:0 0 12px;max-width:420px}
+  .note{margin-top:32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;color:var(--soft);font-size:14.5px;max-width:1000px}
+  .note b{color:var(--text)} .note ul{margin:6px 0 0;padding-left:18px} .note li{margin:3px 0}
+  @keyframes blink{50%{opacity:.3}}
+
+  /* ---- gedeeld: kop, secties, wedstrijdkaart ---- */
+  .head{display:flex;align-items:center;gap:12px}
+  .crest{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+  .head .eb{display:block;color:var(--muted);font-weight:700;font-size:12.5px}
+  .head b{font-size:20px;line-height:1.15}
+  .head .right{margin-left:auto;text-align:right;color:var(--muted);font-size:12.5px}
+  .sec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+  .sec .dot{width:7px;height:7px;border-radius:50%;background:var(--live);animation:blink 1.4s infinite}
+
+  .match{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 12px;margin-bottom:10px;transition:background .4s}
+  .match .meta{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .ploeg{font-weight:900;color:var(--text);font-size:13px}
+  .status{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+  .status i{width:6px;height:6px;border-radius:50%;background:var(--live);animation:blink 1.4s infinite}
+  .status.rust i{background:var(--accent);animation:none} .status.rust{color:var(--accent)}
+  .team{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:4px 0}
+  .team .dot{width:14px;height:14px;border-radius:50%;justify-self:center;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+  .team .nm{font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .team.us .nm{color:var(--text);font-weight:800}
+  .team .g{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;min-width:22px;text-align:right}
+  .team:not(.us) .g{color:var(--muted)}
+  .match.goal{background:#2a2510} .match.goal .team.us .g{color:var(--accent)}
+
+  .list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+  .li{display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-top:1px solid var(--line)}
+  .li:first-child{border-top:0}
+  .li .p{font-weight:900} .li .o{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .li .s{font-weight:800;font-variant-numeric:tabular-nums} .li .t{color:var(--muted);font-variant-numeric:tabular-nums}
+  .res{font-size:11px;font-weight:900;border-radius:5px;width:20px;text-align:center;padding:1px 0}
+  .res.W{background:#2e7d32;color:#fff} .res.G{background:#5a5a5a;color:#fff} .res.V{background:#b3261e;color:#fff}
+
+  /* ---- telefoon ---- */
+  .phone{width:380px;max-width:100%;height:780px;border-radius:40px;border:10px solid #000;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);flex:none}
+  .scr{position:absolute;inset:0;overflow:auto;padding:18px 14px 20px}
+  .foot{color:var(--faint);font-size:12px;text-align:center;margin-top:16px}
+
+  /* ---- kantine ---- */
+  .tv{width:840px;max-width:100%;aspect-ratio:16/9;border-radius:14px;border:12px solid #111;background:#060606;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:22px 26px 0}
+  .tv .head .crest{width:52px;height:52px;font-size:17px} .tv .head b{font-size:24px}
+  .tv .head .right{font-size:30px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tv .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .tv .match{margin:0;padding:14px 16px 16px}
+  .tv .match .meta{font-size:14px;margin-bottom:10px} .tv .ploeg{font-size:15px}
+  .tv .team{grid-template-columns:20px 1fr auto;padding:7px 0}
+  .tv .team .nm{font-size:16px} .tv .team .g{font-size:36px}
+  .tv .strip{position:absolute;left:0;right:0;bottom:0;border-top:1px solid #1c1c1c;padding:12px 26px;display:flex;gap:26px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden}
+  .tv .strip b{color:var(--text);font-weight:800}
+
+  /* ---- trainer: live delen ---- */
+  .sheetph{width:380px;max-width:100%;height:430px;border-radius:40px 40px 0 0;border:10px solid #000;border-bottom:0;background:#0c0c0c;position:relative;overflow:hidden;flex:none}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:12px 14px 16px;border-top:1px solid var(--line)}
+  .sheet h3{margin:6px 0 2px;font-size:19px} .sheet .sub{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+  .opt{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+  .opt div{flex:1} .opt small{display:block;color:var(--muted);font-size:12.5px}
+  .sw{width:46px;height:28px;border-radius:999px;background:var(--accent);position:relative;flex:none} .sw::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#111}
+  .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px}
+  .seg span{flex:1;text-align:center;padding:7px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)} .seg span.on{background:var(--accent);color:var(--on)}
+  .btnp{background:var(--accent);color:var(--on);border-radius:12px;text-align:center;font-weight:900;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Live dashboard van de club</h1>
+  <p class="lead">Eén vaste link per club, bv. <b>matchpuls.be/?club=fcvoorbeeld&amp;live</b>, voor op de clubwebsite, in de clubgroep of als icoon op het beginscherm. Je ziet alle wedstrijden van de club die nu live zijn, wat er nog komt en wat er vandaag al gespeeld is. Een tik op een wedstrijd opent de gewone live pagina.</p>
+
+  <div class="row">
+    <div class="col">
+      <h2>Op de telefoon</h2>
+      <p>Voor ouders, grootouders en supporters die meerdere ploegen volgen.</p>
+      <div class="phone"><div class="scr" id="ph"></div></div>
+    </div>
+    <div class="col" style="flex:1;min-width:320px">
+      <h2>In de kantine (volledig scherm)</h2>
+      <p>Op een tv of laptop achter de bar: dezelfde kaarten, groter, met de klok en onderaan de uitslagen van vandaag.</p>
+      <div class="tv" id="tv"></div>
+      <div style="margin-top:32px">
+        <h2>Bij de trainer: live delen</h2>
+        <p>Eén extra schakelaar, standaard aan, zodat het dashboard zich vanzelf vult.</p>
+        <div class="sheetph"><div class="sheet">
+          <h3>📡 Live link voor ouders</h3>
+          <div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen.</div>
+          <div class="seg"><span class="on">Voornamen</span><span>Enkel rugnummers</span></div>
+          <div class="opt"><div><b>Op het clubdashboard</b><small>Ploeg, tegenstander en stand verschijnen op de live pagina van FC Voorbeeld. Geen namen.</small></div><span class="sw"></span></div>
+          <div class="btnp">Start live delen</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><b>Hoe het werkt</b>
+    <ul>
+      <li><b>Wat er op het dashboard staat:</b> enkel ploeg, tegenstander met kleur, stand, periode, klok en status. Nooit spelers, ook niet met "Voornamen". Die zie je pas als je de wedstrijd zelf opent.</li>
+      <li><b>Bron:</b> de coach-telefoon houdt naast de wedstrijd een kleine samenvatting bij in Firebase (<code>/live/&lt;club&gt;/&lt;code&gt;</code>). Het dashboard leest enkel die lijst, elke 20 seconden. Dat is zuinig met download en houdt geen verbinding open, dus het telt niet mee voor de limiet van 100 gelijktijdige verbindingen. De klok loopt lokaal verder.</li>
+      <li><b>Straks:</b> een wedstrijd waarvoor de trainer al live deelt vóór de aftrap, toont het aanvangsuur. <b>Vandaag gespeeld:</b> de eindstanden van vandaag, met W, G of V.</li>
+      <li><b>Een goal</b> kleurt de kaart even op, met de nieuwe score in de clubkleur.</li>
+      <li><b>Nodig:</b> nieuwe Firebase-regels voor <code>/live</code> (enkel de eigenaar schrijft, iedereen leest per club), opkuis samen met de wedstrijd, en een zin in de privacyverklaring. Zabbix kan dezelfde lijst lezen (#12).</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const CLUB = 'FC Voorbeeld';
+const LIVE = [
+  {ploeg:'U10', opp:'SK Beekveld', col:'#1e63d6', home:true, us:2, them:1, per:'3e kwart', min:9.2, st:'live'},
+  {ploeg:'U12', opp:'KSV Heidebos', col:'#2e9e4f', home:false, us:0, them:0, per:'Rust', st:'rust'},
+  {ploeg:'U14', opp:'FC Lindeveld', col:'#8e44ad', home:true, us:3, them:3, per:'2e helft', min:31.5, st:'live'},
+];
+const SOON = [{ploeg:'U15', opp:'Sporting Kastelbroek', t:'15:30'}, {ploeg:'U17', opp:'FC Zonnedorp', t:'17:00'}];
+const DONE = [{ploeg:'U8', opp:'RC Hoogmoer', us:5, them:2, home:true}, {ploeg:'U9', opp:'VK Wilgendaal', us:1, them:1, home:false}, {ploeg:'U11', opp:'KFC Eikenhof', us:2, them:4, home:true}];
+const mm = m => String(Math.floor(m)).padStart(2, '0') + ':' + String(Math.floor((m % 1) * 60)).padStart(2, '0');
+const res = d => d.us > d.them ? 'W' : d.us === d.them ? 'G' : 'V';
+// thuisploeg bovenaan, zoals op het scorebord
+const card = (m, i) => {
+  const us = `<div class="team us"><span class="dot" style="background:var(--accent)"></span><span class="nm">${CLUB}</span><span class="g">${m.us}</span></div>`;
+  const them = `<div class="team"><span class="dot" style="background:${m.col}"></span><span class="nm">${m.opp}</span><span class="g">${m.them}</span></div>`;
+  const st = m.st === 'rust' ? '<span class="status rust"><i></i>Rust</span>' : `<span class="status"><i></i>${m.per} · <span class="c">${mm(m.min)}</span></span>`;
+  return `<div class="match" data-i="${i}"><div class="meta"><span class="ploeg">${m.ploeg}</span>${st}</div>${m.home ? us + them : them + us}</div>`;
+};
+function draw(){
+  document.getElementById('ph').innerHTML = `
+    <div class="head"><span class="crest">FV</span><div><span class="eb">Live bij de club</span><b>${CLUB}</b></div><span class="right">za 5 dec<br>11:31</span></div>
+    <div class="sec"><span class="dot"></span>Nu live</div>${LIVE.map(card).join('')}
+    <div class="sec">Straks</div><div class="list">${SOON.map(s => `<div class="li"><span class="p">${s.ploeg}</span><span class="o">${s.opp}</span><span></span><span class="t">${s.t}</span></div>`).join('')}</div>
+    <div class="sec">Vandaag gespeeld</div><div class="list">${DONE.map(d => `<div class="li"><span class="p">${d.ploeg}</span><span class="o">${d.opp}</span><span class="s">${d.home ? d.us + '–' + d.them : d.them + '–' + d.us}</span><span class="res ${res(d)}">${res(d)}</span></div>`).join('')}</div>
+    <div class="foot">Tik op een wedstrijd om ze live te volgen</div>`;
+  document.getElementById('tv').innerHTML = `
+    <div class="head"><span class="crest">FV</span><div><span class="eb">Live bij de club</span><b>${CLUB}</b></div><span class="right">11:31</span></div>
+    <div class="grid">${LIVE.map(card).join('')}</div>
+    <div class="strip"><span>Vandaag</span>${DONE.map(d => `<span><b>${d.ploeg}</b> ${d.home ? d.us + '–' + d.them : d.them + '–' + d.us} ${d.opp}</span>`).join('')}<span>Straks ${SOON.map(s => `<b>${s.ploeg}</b> ${s.t}`).join(' · ')}</span></div>`;
+}
+draw();
+setInterval(() => { LIVE.forEach(m => { if (m.st === 'live') m.min += 1 / 60; });
+  document.querySelectorAll('.match').forEach(t => { const c = t.querySelector('.c'); if (c) c.textContent = mm(LIVE[t.dataset.i].min); }); }, 1000);
+// om de 9 s een goal bij U10 (en terug), zodat de mockup niet blijft optellen
+let flip = false;
+setInterval(() => { flip = !flip; LIVE[0].us += flip ? 1 : -1; draw();
+  if (flip) document.querySelectorAll('.match[data-i="0"]').forEach(t => { t.classList.add('goal'); setTimeout(() => t.classList.remove('goal'), 2500); }); }, 9000);
+</script>
+</body>
+</html>

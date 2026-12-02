@@ -46,6 +46,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#27](https://github.com/BPITConsulting/MatchTracker/issues/27) | **Meerdere ploegen op één toestel**: ploeg kiezen en beheren, eigen spelers en speelwijze, filter in *Mijn wedstrijden* | v112 |
 | [#10](https://github.com/BPITConsulting/MatchTracker/issues/10) | **Eigen naam en domein**: Matchpuls op matchpuls.be (nieuw domein v114, naam v115, logo v121) | v114 |
 | [#14](https://github.com/BPITConsulting/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na 90 dagen, samen met kijkers en reacties: elke nacht via de Azure Function `opkuis` (echt wissen sinds 2/12/2026) | admin |
+| [#72](https://github.com/BPITConsulting/MatchTracker/issues/72) | **Competitie of beker, verlengingen en strafschoppen**: bekericoon, verlengingen (aantal en duur te kiezen), strafschoppen 3 of 5 per ploeg, "3–3 n.v. (4–2 na strafschoppen)" | v142 |
 
 ## Een idee toevoegen
 
