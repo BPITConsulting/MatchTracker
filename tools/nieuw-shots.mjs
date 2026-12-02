@@ -85,20 +85,41 @@ async function club(id, light){
   // ---- trainer ----
   await go(`${BASE}/index.html`);
   await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
-  await go(`${BASE}/index.html?club=${id}`);
+  await go(`${BASE}/index.html?club=${id}${id === 'voorbeeld' ? '&proef=30' : ''}`);   // voorbeeld is altijd verlopen; ?proef=30 laat de wedstrijd toe
   await evaluate(`window.confirm = () => true;
     Object.assign(st.setup, {team: CLUB.team + ' U10', opponent: ${JSON.stringify(OPP)}, oppColor: ${JSON.stringify(OPPCOLOR)}, weAreHome: true, periods: 4, periodMin: 15, fieldSize: 8, squadSize: 12,
       kickoff: '10:30', whenTouched: true, players: {1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
     save(); render(); window.scrollTo(0, 0);`);
   await crop('N-thema-knop.png', ['#v-setup .brand']);
+  await crop('N-naam.png', ['#v-setup .brand']);
+  // meerdere ploegen: tijdelijk een tweede ploeg, daarna weer weg
+  await evaluate(`const t = loadTeams(); window.__teams = JSON.stringify(t);
+    t.push({id: 'tU11', short: 'U11', prefs: {...t[0].prefs, team: CLUB.team + ' U11', squadSize: 10}}); saveTeams(t); render(); openTeamSheet(); await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-ploegen.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`closeSheet(); localStorage.setItem('mt.teams', window.__teams); render(); await new Promise(r => setTimeout(r, 300));
+    openPlayerSheet('3'); await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-rugnummer.png', ['#sheet'], { scroll: false, pad: 0 });
+  // enkel het venster tonen (geen klik op Start live delen: er gaat niets naar Firebase)
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));
+    openSheet('<h3>' + sym('live') + ' Live link voor ouders</h3><div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.</div>' + liveNamesHtml());
+    await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-live-namen.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); openMelden(); await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-melden.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); window.scrollTo(0, 0);`);
   await crop('N-datum.png', ['#s-date', '#s-kickoff'], { pad: 12 });
   await evaluate(`localStorage.setItem('mt.opponents', JSON.stringify([{name: ${JSON.stringify(OPP)}, color: ${JSON.stringify(OPPCOLOR)}, used: 3}, {name: 'SK Westrand', color: '#1e63d6', used: 2}, {name: 'VV Zuidhoek', color: '#2e9e4f', used: 1}]));
     const i = document.querySelector('#s-opponent'); i.value = ''; i.focus(); renderOppSug();`);
   await crop('N-tegenstanders.png', ['#s-opponent', '#s-oppSug']);
   await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);
-    document.querySelector('#s-go').click(); document.querySelector('#l-main').click();
-    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
+    document.querySelector('#s-go').click(); document.querySelector('#l-main').click(); await new Promise(r => setTimeout(r, 400));`);
+  // Wie is er vandaag? (#3 en #12 zijn er niet)
+  await evaluate(`[3, 12].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click()); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-aanwezig.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
+    [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click());
     document.querySelector('[data-gk="1"]').click(); await new Promise(r => setTimeout(r, 300));
+    const cap = document.querySelector('[data-cap="7"]'); if (cap) cap.click(); await new Promise(r => setTimeout(r, 200));
     document.querySelector('#lu-ok').click();
     const log = (sec, ev) => { ${at('sec')} logEvent({...ev, ...capture()}); };
     log(250, {type:'goal', team:'us', player:'#7 Lucas', assist:'#10 Emma'});
@@ -111,6 +132,7 @@ async function club(id, light){
     ${at(504)}
     document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);`);
   await crop('N-geel-veld.png', ['#l-field']);
+  await crop('N-kapitein.png', ['#l-field']);
   await evaluate(`window.scrollTo(0, 0); logEvent({type:'shot', team:'us', player:'#9', ...capture()}); await new Promise(r => setTimeout(r, 400));`);
   await crop('N-melding.png', ['#toast'], { scroll: false, pad: 0 });
   await evaluate(`document.getElementById('toast').classList.remove('on'); st.events.pop(); save(); render(); ${LIGHT(true)} window.scrollTo(0, 0);`);
@@ -118,13 +140,26 @@ async function club(id, light){
   await evaluate(`${LIGHT(false)}`);
   const body = await evaluate(`return liveBody('demo');`);
   // Mijn wedstrijden
-  await evaluate(`${at(905)} finish(); document.getElementById('toast').classList.remove('on');
+  await evaluate(`${at(905)} finish(); document.getElementById('toast').classList.remove('on'); await new Promise(r => setTimeout(r, 500));`);
+  await crop('N-speelminuten.png', ['.card:has(#r-minutes)'], { pad: 0, maxH: 400 });
+  await evaluate(`const blob = await buildResultImage(), img = new Image(); img.src = URL.createObjectURL(blob); await img.decode();
+    const o = document.createElement('div'); o.id = 'shot-img'; o.style.cssText = 'position:fixed;inset:0;z-index:999;background:#000;display:flex;align-items:flex-start;justify-content:center;padding:12px';
+    img.style.cssText = 'width:100%;height:auto;border-radius:10px'; o.appendChild(img); document.body.appendChild(o); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-uitslag.png', ['#shot-img img'], { scroll: false, pad: 0 });
+  await evaluate(`document.getElementById('shot-img').remove();
     const h = loadHist(), base = h[0];
     const fake = (opp, date, kick, ev) => ({id: uid() + uid(), live: null, savedAt: Date.now(), match: {...base.match, date, setup: {...base.match.setup, opponent: opp, kickoff: kick, oppColor: '#1e63d6'}, events: ev}});
     const g = (team, n) => Array.from({length: n}, (_, i) => ({id: uid(), type: 'goal', team, period: 1, sec: 60 * (i + 1), player: '', ts: i}));
     h.push(fake('SK Westrand', '2026-11-21', '11:00', [...g('us', 2), ...g('them', 2)]));
     saveHist(h); show('history');`);
   await crop('N-mijn-wedstrijden.png', ['.hm']);
+
+  // ---- nieuw logo ----
+  await go(`${BASE}/home.html`);
+  await evaluate(`document.body.innerHTML = '<div id="lg" style="display:flex;align-items:center;gap:18px;padding:22px 24px;background:#10213a;width:max-content">'
+    + '<img src="brand/icon-192.png" width="96" height="96" style="border-radius:50%"><b style="font:800 34px system-ui,sans-serif;color:#fff">Match<span style="color:#4fa3ff">puls</span></b></div>';
+    document.body.style.background = '#10213a'; await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-logo.png', ['#lg'], { scroll: false, pad: 0 });
 
   // ---- ouderview ----
   await go(`${BASE}/index.html?volg=demo&club=${id}`);
