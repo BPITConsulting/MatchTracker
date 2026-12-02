@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – logo voor Matchpuls</title>
+<style>
+  :root{--navy:#10213a;--navy2:#16304f;--steel:#2c4f7a;--blue:#4fa3ff;--soft:#a9c1e0;--live:#ff3b30}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy);color:#f6f8fb;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:28px;margin:0 0 6px} .lead{color:var(--soft);margin:0 0 22px;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .card{background:var(--navy2);border:1px solid var(--steel);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .card.cur{border-style:dashed}
+  .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .card h2{font-size:20px;margin:2px 0 0}
+  .card p{margin:0;color:var(--soft);font-size:14.5px}
+  .big{display:flex;align-items:center;justify-content:center;background:#0b1626;border-radius:14px;padding:18px}
+  .big svg{width:180px;height:180px;border-radius:40px}
+  .sizes{display:flex;align-items:flex-end;gap:14px}
+  .sizes svg{display:block}
+  .s64{width:64px;height:64px;border-radius:15px} .s40{width:40px;height:40px;border-radius:10px} .s24{width:24px;height:24px;border-radius:6px} .s16{width:16px;height:16px;border-radius:4px}
+  .lightrow{display:flex;align-items:center;gap:10px;background:#eef2f7;color:#1b2b44;border-radius:10px;padding:8px 12px;font-size:13.5px}
+  .tab{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px 8px 0 0;padding:6px 10px;box-shadow:0 1px 2px #0002}
+  .lock{display:flex;align-items:center;gap:10px;background:rgba(16,33,58,.92);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px}
+  .lock svg{width:36px;height:36px;border-radius:9px}
+  .lock b{font-size:19px;font-weight:800} .lock b span{color:var(--blue)}
+  .home{display:flex;gap:18px;justify-content:center;background:linear-gradient(160deg,#1d3557,#3a0ca3);border-radius:14px;padding:14px 8px}
+  .home div{width:74px;text-align:center;font-size:12px;color:#fff}
+  .home svg{width:56px;height:56px;border-radius:14px;display:block;margin:0 auto 5px;box-shadow:0 2px 6px #0006}
+  .pc{font-size:14px;color:var(--soft);margin:0;padding-left:18px} .pc li{margin:2px 0} .pc b{color:#fff}
+  .rec{outline:2px solid var(--blue)}
+  .note{color:var(--soft);font-size:14px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Logo voor Matchpuls</h1>
+  <p class="lead">Vier alternatieven in dezelfde kleuren (nachtblauw, blauw, wit en het rode live-bolletje), met het huidige logo als vergelijking. Elk logo staat groot, als icoon op het beginscherm, klein (64, 40, 24 en 16 px) en naast het woordmerk. Kijk vooral naar de kleine maten: daar moet het logo nog herkenbaar zijn.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Ontwerpen, nog niet in gebruik. Het gekozen logo wordt <code>brand/logo.svg</code>; de iconen, de favicon en de deelafbeelding maak je daarna met <code>node tools/brand.mjs</code>.</p>
+</div>
+<script>
+const NAVY = '#10213a', NAVY2 = '#16304f', STEEL = '#2c4f7a', BLUE = '#4fa3ff', LIVE = '#ff3b30', W = '#ffffff';
+const PATCH = 'M256.0 216.0 L294.0 243.6 L279.5 288.4 L232.5 288.4 L218.0 243.6Z';
+const PATCHES = 'M332.4 150.8 L343.3 184.4 L314.8 205.1 L286.2 184.4 L297.1 150.8Z M379.6 296.2 L351.1 316.9 L322.6 296.2 L333.5 262.6 L368.7 262.6Z M256.0 386.0 L227.5 365.3 L238.4 331.7 L273.6 331.7 L284.5 365.3Z M132.4 296.2 L143.3 262.6 L178.5 262.6 L189.4 296.2 L160.9 316.9Z M179.6 150.8 L214.9 150.8 L225.8 184.4 L197.2 205.1 L168.7 184.4Z';
+let uid = 0;
+// voetbal (zoals in het huidige logo), middelpunt cx,cy en straal r
+function ball(cx, cy, r){
+  const id = 'b' + (++uid), s = r / 104;
+  return `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-256 -256)">
+    <defs><clipPath id="${id}"><circle cx="256" cy="256" r="93"/></clipPath></defs>
+    <circle cx="256" cy="256" r="104" fill="${W}"/>
+    <g clip-path="url(#${id})" fill="${NAVY}"><path d="${PATCH}"/><path d="${PATCHES}"/></g>
+    <circle cx="256" cy="256" r="104" fill="none" stroke="${NAVY}" stroke-width="6"/></g>`;
+}
+const P = (r, a) => [256 + r * Math.cos(a * Math.PI / 180), 256 + r * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+const arc = (r, a0, a1) => `M${P(r, a0)} A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} 1 ${P(r, a1)}`;
+const base = `<rect width="512" height="512" fill="${NAVY}"/><circle cx="256" cy="256" r="214" fill="${NAVY2}"/>`;
+const dot = (x = 405, y = 107, r = 34) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${LIVE}" stroke="${NAVY}" stroke-width="10"/>`;
+
+const LOGOS = [
+  { key: 'nu', tag: 'Huidig logo', name: 'Bal in vier kwarten', cur: true,
+    text: 'Een voetbal in een ring van vier kwarten, met het rode live-bolletje. Goed herkenbaar, maar het verwijst naar de klok en niet naar "puls".',
+    pro: ['bekend bij de huidige clubs', 'blijft scherp op 16 px'], con: ['geen link met de naam Matchpuls'],
+    svg: () => base + `<g fill="none" stroke-width="34" stroke-linecap="round">
+      <path d="${arc(174, -80, -10)}" stroke="${W}"/><path d="${arc(174, 10, 80)}" stroke="${W}"/><path d="${arc(174, 100, 170)}" stroke="${W}"/><path d="${arc(174, 190, 260)}" stroke="${STEEL}"/></g>` + ball(256, 256, 104) + dot() },
+
+  { key: 'a', tag: 'A · evolutie', name: 'Ring met hartslag', rec: true,
+    text: 'Het huidige logo blijft herkenbaar: de bal in een ring met het rode bolletje. Onderaan wordt de ring een hartslaglijn in het blauw.',
+    pro: ['kleine stap: bestaande clubs herkennen het meteen', 'vertelt het verhaal van de naam (de puls van de match)'], con: ['de hartslag is op 16 px nauwelijks nog te zien'],
+    svg: () => base + `<g fill="none" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M356.5 398 A174 174 0 1 0 155.5 398" stroke="${W}"/>
+      <path d="M155.5 398 L194 398 L212 370 L234 438 L258 346 L282 424 L298 398 L356.5 398" stroke="${BLUE}"/></g>` + ball(256, 238, 84) + dot() },
+
+  { key: 'b', tag: 'B · nieuw', name: 'Hartslag-M',
+    text: 'Een hartslaglijn die een M vormt, met het rode live-bolletje als "cursor" aan het einde. Geen bal meer: het logo draait rond de naam.',
+    pro: ['eenvoudig en modern, sterk op elk formaat', 'M voor Matchpuls'], con: ['minder duidelijk dat het over voetbal gaat', 'het meest afwijkend van het huidige logo'],
+    svg: () => base + `<polyline points="82,300 146,300 186,158 236,338 256,272 276,338 326,158 366,300 396,300" fill="none" stroke="${W}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>` + dot(428, 300, 30) },
+
+  { key: 'c', tag: 'C · nieuw', name: 'Bal met hartslag',
+    text: 'Een grote witte bal waar een hartslaglijn dwars doorloopt: blauw buiten de bal, nachtblauw erin. Het rode bolletje blijft rechtsboven.',
+    pro: ['voetbal en puls in één beeld', 'groot vlak, goed zichtbaar op het beginscherm'], con: ['zonder vlakken is het minder duidelijk een voetbal'],
+    svg: () => { const id = 'c' + (++uid), line = 'M58 262 L176 262 L200 262 L218 208 L242 322 L268 168 L290 296 L306 262 L454 262';
+      return base + `<defs><clipPath id="${id}"><circle cx="256" cy="262" r="136"/></clipPath></defs>
+      <circle cx="256" cy="262" r="136" fill="${W}"/>
+      <path d="${line}" fill="none" stroke="${BLUE}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${line}" fill="none" stroke="${NAVY}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#${id})"/>` + dot(400, 112, 32); } },
+
+  { key: 'd', tag: 'D · nieuw', name: 'Bal met pulsgolven',
+    text: 'De bal in het midden met golven links en rechts, zoals een signaal dat uitzendt: de match gaat live naar de ouders.',
+    pro: ['de bal blijft centraal', '"live" en "puls" zonder hartslaglijn'], con: ['lijkt op een wifi- of uitzendicoon', 'de buitenste golven vallen weg op 16 px'],
+    svg: () => base + `<g fill="none" stroke-width="26" stroke-linecap="round">
+      <path d="${arc(142, -32, 32)}" stroke="${BLUE}"/><path d="${arc(186, -28, 28)}" stroke="${BLUE}" opacity=".55"/>
+      <path d="${arc(142, 148, 212)}" stroke="${BLUE}"/><path d="${arc(186, 152, 208)}" stroke="${BLUE}" opacity=".55"/></g>` + ball(256, 256, 96) + dot(396, 116, 30) },
+];
+
+const svg = (l, cls = '') => `<svg class="${cls}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${l.name}">${l.svg()}</svg>`;
+document.getElementById('grid').innerHTML = LOGOS.map(l => `
+  <div class="card${l.cur ? ' cur' : ''}${l.rec ? ' rec' : ''}">
+    <div><div class="tag">${l.tag}${l.rec ? ' · voorstel' : ''}</div><h2>${l.name}</h2></div>
+    <div class="big">${svg(l)}</div>
+    <p>${l.text}</p>
+    <div class="sizes">${svg(l, 's64')}${svg(l, 's40')}${svg(l, 's24')}${svg(l, 's16')}</div>
+    <div class="home"><div>${svg(l)}Matchpuls</div><div>${svg(l)}KWSC Lauwe</div></div>
+    <div class="lock">${svg(l)}<b>Match<span>puls</span></b></div>
+    <div class="lightrow"><span class="tab">${svg(l, 's16')} Matchpuls – jeugdwedstrijden</span></div>
+    <ul class="pc">${l.pro.map(x => `<li><b>+</b> ${x}</li>`).join('')}${l.con.map(x => `<li><b>−</b> ${x}</li>`).join('')}</ul>
+  </div>`).join('');
+</script>
+</body>
+</html>
