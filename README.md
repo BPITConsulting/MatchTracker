@@ -2,15 +2,15 @@
 
 Een mobiele web-app om een jeugdvoetbalwedstrijd bij te houden vanaf de zijlijn: klok, score, acties per ploeg, opstelling en wissels, een PDF-verslag achteraf en een live link waarmee de ouders kunnen meekijken. Ontstaan bij KWSC Lauwe, nu bruikbaar voor elke club met een eigen link in de clubkleuren.
 
-**Live:** <https://matchtracker.bpitconsulting.be/> (homepagina voor bezoekers; KWSC Lauwe: <https://matchtracker.bpitconsulting.be/?club=KWSCLauwe>)
+**Live:** <https://matchpuls.be/> (homepagina voor bezoekers; KWSC Lauwe: <https://matchpuls.be/?club=KWSCLauwe>)
 
-Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <https://matchtracker.bpitconsulting.be/handleiding.html>.
+Een korte gebruikershandleiding staat in de app zelf (het **?**-icoon) en op <https://matchpuls.be/handleiding.html>.
 
 Om te delen met trainers en ouders:
-- **Homepagina** met uitleg, live voorbeeld en de proefmaand: <https://matchtracker.bpitconsulting.be/>
-- **Club aanmelden** (1 maand gratis proberen, daarna € 99 per seizoen excl. btw): <https://matchtracker.bpitconsulting.be/aanmelden.html>
-- **Video-uitleg** (1 minuut): <https://matchtracker.bpitconsulting.be/tutorial.html>
-- **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchtracker.bpitconsulting.be/?volg=demo>
+- **Homepagina** met uitleg, live voorbeeld en de proefmaand: <https://matchpuls.be/>
+- **Club aanmelden** (1 maand gratis proberen, daarna € 99 per seizoen excl. btw): <https://matchpuls.be/aanmelden.html>
+- **Video-uitleg** (1 minuut): <https://matchpuls.be/tutorial.html>
+- **Live voorbeeld** van de ouderview (fictieve wedstrijd die altijd loopt): <https://matchpuls.be/?volg=demo>
 
 Geschikt voor elk jeugdteam: elke trainer vult zijn eigen ploegnaam en spelers in, alles staat per telefoon. Andere clubs krijgen hun eigen naam, logo en kleur via een eigen link (zie [Andere clubs](#andere-clubs)).
 
@@ -44,7 +44,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 | Bestand | Wat het is |
 |---|---|
-| `home.html` | **Homepagina** voor bezoekers van matchtracker.bpitconsulting.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Schermen in de blauwe Match Tracker-stijl (`docs/home/`). |
+| `home.html` | **Homepagina** voor bezoekers van matchpuls.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Schermen in de blauwe Match Tracker-stijl (`docs/home/`). |
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `aanmelden.html` | Aanmeldpagina voor clubs (contactgegevens, club, website). Verstuurt via een Azure Function (code en stappenplan in de privé-repo `MatchTracker-admin`); zolang die niet gekoppeld is, opent een ingevulde mail. Gelinkt onderaan alle pagina's (*Club aanmelden*). |
 | `privacy.html` | Privacyverklaring (verantwoordelijke en rollen, wat staat waar, live delen met bewaartermijn van 3 maanden, kijkers en reacties, licentie en facturatie, partijen en doorgifte buiten de EU, monitoring, rechtsgronden, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
@@ -53,8 +53,8 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `opslag.js` | Wordt als eerste geladen (app, handleiding, nieuws): kopieert de oude opslagsleutels `kwsc.…` naar `mt.…` (zie [Opslag op de telefoon](#opslag-op-de-telefoon)). |
 | `versie.js` | Het versienummer van de app (`APP_VERSION`), op één plek; elke pagina toont het onderaan (`class="app-version"`). |
 | `nieuw.js` | De inhoud van *Wat is er nieuw* (`NEWS`) en de laatste nieuwsversie (`NEWS_LATEST`), gedeeld met de app voor het bolletje op het vraagteken. |
-| `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchtracker.bpitconsulting.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
-| `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±5 MB), om te downloaden of door te sturen via WhatsApp: **https://matchtracker.bpitconsulting.be/tutorial.mp4**. |
+| `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchpuls.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
+| `tutorial.mp4` | Dezelfde uitleg als videobestand (720×1280, ±5 MB), om te downloaden of door te sturen via WhatsApp: **https://matchpuls.be/tutorial.mp4**. |
 | `mockups/iconen.html` | Ontwerp-mockup van de actie-iconen (variant A/B voor de kaarten). Niet gebruikt door de app. |
 | `mockups/symbolen.html` | Ontwerp-mockup van de overige symbolen (knoppen, menu, live delen). Niet gebruikt door de app. |
 | `mockups/ouderview.html` | Ontwerp-mockup van het doelpuntenoverzicht in de ouderview (variant B is ingebouwd). Niet gebruikt door de app. |
@@ -62,7 +62,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/verloop.html` | Mockup met drie voorstellen om het doelpuntenverloop in kolommen te tonen. |
 | `mockups/verloop-v2.html` | Mockup van het gekozen verloop: stand als bolletje links, daarnaast tijd, scorer en assist (ingebouwd). |
 | `mockups/mijn-wedstrijden.html` | Mockup van een scherm "Mijn wedstrijden": geschiedenis op het toestel, verslag/PDF opnieuw openen, live wedstrijd verwijderen. |
-| `mockups/home.html` | Mockup met drie voorstellen voor een homepagina op matchtracker.bpitconsulting.be (uitleg, schermen, live voorbeeld, Club aanmelden). |
+| `mockups/home.html` | Mockup met drie voorstellen voor een homepagina op matchpuls.be (uitleg, schermen, live voorbeeld, Club aanmelden). |
 | `mockups/home-v2.html` | Mockup v2 van de homepagina (variant C): live demo, delen via verschillende apps, uitleg over offline. |
 | `mockups/aanmelden.html` | Mockup van de aanmeldpagina met wat de club krijgt en de nadruk op gratis (twee varianten). |
 | `mockups/aanmelden-v2.html` | Mockup v2 van de aanmeldpagina: "gratis tijdens de opstart" en sobere lijn-iconen in de stijl van de app. |
@@ -80,7 +80,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |
 | `mockups/meerdere-ploegen.html` | Mockup van *Meerdere ploegen op één toestel* (roadmap #27): ploeg kiezen en beheren op het instellingenscherm, filter per ploeg in *Mijn wedstrijden*. Nog niet gebouwd. |
 | `docs/screenshots/` | Screenshots voor deze README (fictieve demodata). |
-| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt, in de algemene Match Tracker-stijl: architectuur (met kijkerssignaal en emoji-reacties via `/reactions`), gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchtracker.bpitconsulting.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
+| `docs/architectuur.html` | Grafisch overzicht van hoe de app werkt, in de algemene Match Tracker-stijl: architectuur (met kijkerssignaal en emoji-reacties via `/reactions`), gegevensmodel, wedstrijdtoestanden, updates en alle onderdelen. Niet meer gelinkt vanuit de pagina's (enkel voor beheer). Online: **https://matchpuls.be/docs/architectuur.html**. Het logo zit erin ingebed, dus de pagina werkt ook als los bestand. |
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
@@ -102,7 +102,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `google52d7d830d9411f84.html` | Verificatiebestand van Google Search Console. Niet verwijderen. |
 | `.github/ISSUE_TEMPLATE/` | Formulieren voor issues op GitHub: *Idee* (`idee.yml`, label `idee`) en *Probleem* (`probleem.yml`, label `probleem`), met een waarschuwing dat het openbaar is; `config.yml` schakelt lege issues uit en toont een contactlink *Liever privé melden?* naar het formulier in de app (`?club=matchtracker&melden`). Gebruik daar enkel `https://`-links: een `mailto:`-link maakt de hele config ongeldig, waarna GitHub de keuze tussen *Idee* en *Probleem* niet meer toont. |
 | `robots.txt` · `sitemap.xml` | Voor zoekmachines: wat gecrawld mag worden en welke pagina's in Google horen (zie [Zoekmachines](#zoekmachines-en-google-search-console)). |
-| `CNAME` | Eigen domein voor GitHub Pages: `matchtracker.bpitconsulting.be` (niet verwijderen). |
+| `CNAME` | Eigen domein voor GitHub Pages: `matchpuls.be` (niet verwijderen). |
 | `.gitignore` | Sluit lokale instellingen (`.claude/`) uit. |
 
 ---
@@ -163,7 +163,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 **Live link voor ouders**
 - *Namen in de live link* (in het venster *Live link voor ouders*, voor en tijdens live delen): **Voornamen** (standaard) of **Enkel rugnummers** (`liveNumbersOnly`, onthouden per toestel en mee in *Exporteren*). Met enkel rugnummers haalt `liveEvents()` de namen uit alle spelerslabels (`"#7 Lucas"` → `"#7"`) voor ze naar Firebase gaan; notities gaan ongewijzigd mee. Lokaal blijven de namen staan. Geen nieuwe Firebase-regels nodig.
 - Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>&club=<club>`; de code is 18 veilig willekeurige tekens, `rid()` met `crypto.getRandomValues`, en de app gaat eerst na dat ze nog niet bestaat), te delen via WhatsApp, Signal, Messenger, Telegram, sms, Teams, een club-app of e-mail. Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
-- **Live voorbeeld** (`?volg=demo`, ook via de handleiding en ingebed in de homepagina met `&embed`): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchtracker.bpitconsulting.be/?volg=demo
+- **Live voorbeeld** (`?volg=demo`, ook via de handleiding en ingebed in de homepagina met `&embed`): een fictieve wedstrijd die de klok rond loopt, in de echte ouderview. Geen Firebase en geen server: de stand wordt uit het uur berekend, dus iedereen ziet op hetzelfde moment hetzelfde. Elke ronde duurt 30 min (2 min voor de aftrap, 4 × 5 min met 1 min rust, 5 min einde) en heeft een eigen tegenstander, verloop en een fictief aantal kijkers. Deelbaar met iedereen: https://matchpuls.be/?volg=demo
 - Het aantal (anonieme) kijkers is zichtbaar voor ouders en coach.
 - Een knipperend rood bolletje toont dat de klok loopt; ouders sluiten de live pagina met ✕ rechtsboven (terug naar de vorige pagina, of het venster sluiten).
 - Scoort onze ploeg, dan wordt het scorebord bij de ouders ±2,5 s geel met "GOAL!", scorer, assist en nieuwe stand (niet bij een tegendoelpunt en niet als de telefoon "minder beweging" gebruikt).
@@ -268,7 +268,7 @@ python -m http.server 5173
 
 en open <http://localhost:5173>.
 
-**Publiceren:** de site draait op GitHub Pages vanaf de `main`-branch (root), op het eigen domein `matchtracker.bpitconsulting.be` (CNAME-record bij GoDaddy naar `bpitconsulting.github.io`, HTTPS verplicht). De repo staat in de organisatie BPITConsulting; het oude repo-adres `github.com/bertpinoy/MatchTracker` stuurt automatisch door, het oude Pages-adres `bertpinoy.github.io/MatchTracker` niet meer (wel `bpitconsulting.github.io/MatchTracker`). Elke push naar `main` staat binnen ongeveer een minuut online.
+**Publiceren:** de site draait op GitHub Pages vanaf de `main`-branch (root), op het eigen domein `matchpuls.be` (bij GoDaddy: vier A-records voor `matchpuls.be` naar GitHub Pages, `185.199.108.153` tot `185.199.111.153`, en `www` als CNAME naar `bpitconsulting.github.io`; HTTPS verplicht; het domein is geverifieerd met een TXT-record `_github-pages-challenge-BPITConsulting`). Tot v113 draaide de app op `matchpuls.be`; dat adres is niet meer in gebruik en verwijst niet door (bewust: gegevens op de telefoons en oude links gaan niet mee). De repo staat in de organisatie BPITConsulting; het oude repo-adres `github.com/bertpinoy/MatchTracker` stuurt automatisch door, het oude Pages-adres `bertpinoy.github.io/MatchTracker` niet meer (wel `bpitconsulting.github.io/MatchTracker`). Elke push naar `main` staat binnen ongeveer een minuut online.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
@@ -280,7 +280,7 @@ en open <http://localhost:5173>.
 
 ### Homepagina of app?
 
-Wie naar <https://matchtracker.bpitconsulting.be> surft, krijgt de homepagina (`home.html`), tenzij:
+Wie naar <https://matchpuls.be> surft, krijgt de homepagina (`home.html`), tenzij:
 - de link een clubcode (`?club=`), een live link (`?volg=`) of `?app` bevat;
 - de app vanaf het beginscherm start;
 - of deze telefoon de app al gebruikte (een wedstrijd of een onthouden club).
@@ -291,7 +291,7 @@ In al die gevallen opent gewoon de app. De homepagina gebruikt de blauwe voorbee
 
 Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de link en zonder onthouden club gaat de app naar de homepagina; kwam je vanuit de app (beginscherm of `?app`), dan staat daar bovenaan *Al een clublink?* (`home.html?geenclub`, zie `mockups/zonder-clublink.html`). Waar toch een club nodig is (bv. de handleiding zonder `?club=`), wordt het `DEFAULT_CLUB` in `clubs.js`: de generieke `matchtracker` (tot v107 KWSC Lauwe). Telefoons van vóór de clublinks, met gegevens maar zonder onthouden club, onthouden eenmalig KWSC Lauwe (`opslag.js`, `mt.clubCheck`). Het oude `manifest.webmanifest` en `logo.png` in de hoofdmap blijven KWSC Lauwe: oude beginscherm-iconen van KWSC verwijzen ernaar. Alle links die de app zelf maakt (live link, handleiding, beginscherm) bevatten altijd de clubcode, zodat ze juist blijven als de standaardclub ooit wijzigt.
 
-- Link voor de trainer: `https://matchtracker.bpitconsulting.be/?club=<id>` (bv. [`?club=voorbeeld`](https://matchtracker.bpitconsulting.be/?club=voorbeeld), een fictieve testclub). De telefoon onthoudt de club, ook op het beginscherm.
+- Link voor de trainer: `https://matchpuls.be/?club=<id>` (bv. [`?club=voorbeeld`](https://matchpuls.be/?club=voorbeeld), een fictieve testclub). De telefoon onthoudt de club, ook op het beginscherm.
 - Naam, logo en hoofdkleur veranderen overal: schermen, live link, GOAL-animatie, PDF-verslag en het icoon op het beginscherm. Onderaan het instellingenscherm staat de club naast het versienummer.
 - De live link bevat de club (`&club=<id>`) en de club zit ook in de wedstrijdgegevens: ouders zien dus altijd de juiste huisstijl. Een ouder die een link van een andere club opent, houdt zijn eigen instelling.
 - KWSC Lauwe: `?club=KWSCLauwe`. De oude code `kwsc` werkt nog: `CLUB_ALIASES` in `clubs.js` zet ze om, ook op telefoons die ze nog onthouden en in oudere live wedstrijden.
@@ -312,8 +312,8 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - De app zelf (`index.html`, clublinks en live links `?volg=`) staat op `noindex`: live wedstrijden horen niet in Google. Wie zonder clublink op het adres komt (zoals Google), wordt doorgestuurd naar `home.html`.
 - `robots.txt` sluit `mockups/`, `tools/` en `docs/architectuur.html` uit en verwijst naar de sitemap.
 - `home.html` heeft gestructureerde gegevens (schema.org `WebApplication` met prijs).
-- **Search Console:** voeg het best een *domeineigendom* toe voor `matchtracker.bpitconsulting.be` en bevestig met het TXT-record bij de domeinbeheerder (geen wijziging in de repo nodig). Alternatief: *URL-voorvoegsel* met een HTML-tag; plak dan de `<meta name="google-site-verification" …>` in de `<head>` van `home.html`. Dien daarna `https://matchtracker.bpitconsulting.be/sitemap.xml` in bij *Sitemaps*.
-- Gekozen: *URL-voorvoegsel* `https://matchtracker.bpitconsulting.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root. **Niet verwijderen**, anders vervalt de verificatie.
+- **Search Console:** voeg het best een *domeineigendom* toe voor `matchpuls.be` en bevestig met het TXT-record bij de domeinbeheerder (geen wijziging in de repo nodig). Alternatief: *URL-voorvoegsel* met een HTML-tag; plak dan de `<meta name="google-site-verification" …>` in de `<head>` van `home.html`. Dien daarna `https://matchpuls.be/sitemap.xml` in bij *Sitemaps*.
+- Tot v113: *URL-voorvoegsel* `https://matchpuls.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root (**niet verwijderen**). Voor `matchpuls.be` is een nieuwe eigenschap nodig in Search Console (bij voorkeur *domeineigendom* met een TXT-record bij GoDaddy).
 - Status (1/12/2026): eigendom geverifieerd en `sitemap.xml` ingediend in Search Console. `index.html` verschijnt daar onder *Uitgesloten door noindex*; dat is de bedoeling.
 - Pas je een infopagina aan, zet dan in `sitemap.xml` de `lastmod` van die pagina op de datum van vandaag.
 
