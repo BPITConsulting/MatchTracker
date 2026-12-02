@@ -70,6 +70,18 @@ function cLogo(v){
     + `<circle cx="256" cy="270" r="114" fill="${NAVY2}"/>` + ball(256, 270, 104) + dot(400, 112, 32);
 }
 
+// varianten op C: bal + hartslag; de lijn loopt achter een donkere rand rond de bal
+function lineBall(line, cx, cy, r, extra = ''){
+  return base + `<path d="${line}" fill="none" stroke="${BLUE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<circle cx="${cx}" cy="${cy}" r="${r + 10}" fill="${NAVY2}"/>` + ball(cx, cy, r) + extra;
+}
+const C3 = () => lineBall('M64 384 L148 384 L166 354 L190 418 L256 270 L300 440 L318 384 L448 384', 256, 192, 86, dot(404, 108, 30));
+const C4 = () => lineBall('M70 392 L194 392 L212 362 L234 432 L260 322 L284 414 L300 392 L442 392', 256, 202, 98, dot(404, 108, 30));
+const C5 = () => lineBall('M60 262 L110 262 L126 232 L148 306 L174 182 L198 326 L216 262 L300 262', 352, 262, 92, dot(432, 178, 28));
+const C6 = () => base + `<circle cx="244" cy="270" r="134" fill="${NAVY2}"/>` + ball(244, 270, 124)
+    + `<circle cx="390" cy="124" r="66" fill="${LIVE}" stroke="${NAVY}" stroke-width="12"/>`
+    + `<polyline points="342,126 358,126 368,106 382,150 398,94 410,140 420,126 438,126" fill="none" stroke="${W}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+
 const LOGOS = [
   { key: 'nu', tag: 'Huidig logo', name: 'Bal in vier kwarten', cur: true,
     text: 'Een voetbal in een ring van vier kwarten, met het rode live-bolletje. Goed herkenbaar, maar het verwijst naar de klok en niet naar "puls".',
@@ -94,10 +106,25 @@ const LOGOS = [
     pro: ['de bal blijft een echte voetbal', 'de pieken staan hoger en vallen meer op'], con: ['de pieken komen dichter bij het rode bolletje'],
     svg: () => cLogo('hoog') },
 
-  { key: 'c2', tag: 'C2 · variant', name: 'Bal op hartslaglijn (piek boven)', upd: true,
-    text: 'De lijn blijft in het midden, maar de grootste piek loopt achter de bal en steekt er bovenaan boven uit, zoals een hartslag die door de match heen gaat.',
-    pro: ['de hartslag zie je links, rechts én boven de bal', 'speels en meteen duidelijk'], con: ['drie pieken maken het drukker, vooral op 24 en 16 px'],
-    svg: () => cLogo('piek') },
+  { key: 'c3', tag: 'C3 · variant op C', name: 'Bal op de piek', upd: true,
+    text: 'Eén hartslaglijn onderaan; de grootste piek schiet omhoog en draagt de bal, alsof de bal op de hartslag stuitert.',
+    pro: ['één beweging: van hartslag naar bal', 'de bal blijft groot en herkenbaar'], con: ['de schuine lijn naar de bal vraagt even kijken'],
+    svg: C3 },
+
+  { key: 'c4', tag: 'C4 · variant op C', name: 'Bal boven de hartslag', upd: true,
+    text: 'De bal bovenaan, met daaronder één rustige hartslaglijn zoals op een monitor. Bal en lijn raken elkaar niet.',
+    pro: ['rustig en evenwichtig', 'lijn en bal blijven ook klein apart leesbaar'], con: ['iets klassieker, minder verrassend'],
+    svg: C4 },
+
+  { key: 'c5', tag: 'C5 · variant op C', name: 'Hartslag naar de bal', upd: true,
+    text: 'De hartslaglijn komt van links en loopt in de bal, die rechts staat met het rode bolletje erbij: de bal als "cursor" van de hartslag, zoals in B.',
+    pro: ['vertelt een verhaal: de puls loopt naar de match', 'past bij het woordmerk ernaast'], con: ['niet gecentreerd, dus minder geschikt als rond icoon'],
+    svg: C5 },
+
+  { key: 'c6', tag: 'C6 · variant op C', name: 'Bal met hartslag-badge', upd: true,
+    text: 'Een grote voetbal, en het rode live-bolletje wordt een rood badge met een witte hartslag erin, zoals een melding op een app-icoon.',
+    pro: ['de bal is zo groot mogelijk', 'het badge zegt meteen "live puls"'], con: ['de hartslag in het badge verdwijnt op 24 en 16 px'],
+    svg: C6 },
 
   { key: 'd', tag: 'D · nieuw', name: 'Bal met pulsgolven',
     text: 'De bal in het midden met golven links en rechts, zoals een signaal dat uitzendt: de match gaat live naar de ouders.',
