@@ -32,6 +32,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#8](https://github.com/BPITConsulting/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
 | [#11](https://github.com/BPITConsulting/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
 | [#22](https://github.com/BPITConsulting/MatchTracker/issues/22) | **Acties ingeven met een spraakcommando** (bv. "goal nummer 7"): microfoonknop, eerst een proefpagina om langs het veld te testen; open vragen over privacy (opname naar Google/Apple), bereik en lawaai | coach |
+| [#72](https://github.com/BPITConsulting/MatchTracker/issues/72) | **Strafschoppen na een gelijkspel**: aparte reeks met raak/mis per ploeg, stand blijft gelijk met "(4–3 na strafschoppen)", live bij de ouders | coach |
 
 ## Gebouwd
 
