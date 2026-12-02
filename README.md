@@ -44,7 +44,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 | Bestand | Wat het is |
 |---|---|
-| `home.html` | **Homepagina** voor bezoekers van matchpuls.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, en *Club aanmelden*. Schermen in de blauwe Matchpuls-stijl (`docs/home/`). |
+| `home.html` | **Homepagina** voor bezoekers van matchpuls.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, *Waarom Matchpuls?* (uitleg bij de naam) en *Club aanmelden*. Schermen in de blauwe Matchpuls-stijl (`docs/home/`). |
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `aanmelden.html` | Aanmeldpagina voor clubs (contactgegevens, club, website). Verstuurt via een Azure Function (code en stappenplan in de privé-repo `MatchTracker-admin`); zolang die niet gekoppeld is, opent een ingevulde mail. Gelinkt onderaan alle pagina's (*Club aanmelden*). |
 | `privacy.html` | Privacyverklaring (verantwoordelijke en rollen, wat staat waar, live delen met bewaartermijn van 3 maanden, kijkers en reacties, licentie en facturatie, partijen en doorgifte buiten de EU, monitoring, rechtsgronden, rechten). Gelinkt onderaan alle pagina's, samen met *Contact* (hello@bpitconsulting.be). |
@@ -76,6 +76,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/proef.html` | Mockup van de meldingen voor de trainer tijdens en na de proefperiode, het geblokkeerde verslag en live delen, en de herinnering bij een seizoen (roadmap #13). |
 | `mockups/melden.html` | Mockup van *Idee of probleem melden*: optie in het vraagteken-menu, het venster (A: GitHub of e-mail, B: formulier in de app via de Azure Function) en de formulieren voor issues op GitHub. |
 | `mockups/zonder-clublink.html` | Mockup van wat iemand zonder clublink ziet: de homepagina met de melding *Al een clublink?*, een generiek icoon op het beginscherm en Matchpuls in plaats van KWSC Lauwe als standaard. |
+| `mockups/naam-matchpuls.html` | Mockup van de naamswijziging Match Tracker → Matchpuls (v115): schrijfwijze (gekozen: tweekleurig woordmerk op de homepagina), de zichtbare plaatsen en wat technisch hetzelfde blijft. |
 | `mockups/uitslag-afbeelding.html` | Mockup van *Uitslag delen als afbeelding* (roadmap #25): knop bij trainer en ouders, de kaart in de clubkleuren, delen via het deelmenu (gelijk welk kanaal) of downloaden. |
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |
 | `mockups/meerdere-ploegen.html` | Mockup van *Meerdere ploegen op één toestel* (roadmap #27): ploeg kiezen en beheren op het instellingenscherm, filter per ploeg in *Mijn wedstrijden*. Nog niet gebouwd. |
