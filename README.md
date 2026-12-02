@@ -268,7 +268,7 @@ python -m http.server 5173
 
 en open <http://localhost:5173>.
 
-**Publiceren:** de site draait op GitHub Pages vanaf de `main`-branch (root), op het eigen domein `matchpuls.be` (bij GoDaddy: vier A-records voor `matchpuls.be` naar GitHub Pages, `185.199.108.153` tot `185.199.111.153`, en `www` als CNAME naar `bpitconsulting.github.io`; HTTPS verplicht; het domein is geverifieerd met een TXT-record `_github-pages-challenge-BPITConsulting`). Tot v113 draaide de app op `matchpuls.be`; dat adres is niet meer in gebruik en verwijst niet door (bewust: gegevens op de telefoons en oude links gaan niet mee). De repo staat in de organisatie BPITConsulting; het oude repo-adres `github.com/bertpinoy/MatchTracker` stuurt automatisch door, het oude Pages-adres `bertpinoy.github.io/MatchTracker` niet meer (wel `bpitconsulting.github.io/MatchTracker`). Elke push naar `main` staat binnen ongeveer een minuut online.
+**Publiceren:** de site draait op GitHub Pages vanaf de `main`-branch (root), op het eigen domein `matchpuls.be` (bij GoDaddy: vier A-records voor `matchpuls.be` naar GitHub Pages, `185.199.108.153` tot `185.199.111.153`, en `www` als CNAME naar `bpitconsulting.github.io`; HTTPS verplicht; het domein is geverifieerd met een TXT-record `_github-pages-challenge-BPITConsulting`). Tot v113 draaide de app op `matchtracker.bpitconsulting.be`; dat adres is niet meer in gebruik (DNS-record verwijderd op 2/12/2026) en verwijst niet door (bewust: gegevens op de telefoons en oude links gaan niet mee). De repo staat in de organisatie BPITConsulting; het oude repo-adres `github.com/bertpinoy/MatchTracker` stuurt automatisch door, het oude Pages-adres `bertpinoy.github.io/MatchTracker` niet meer (wel `bpitconsulting.github.io/MatchTracker`). Elke push naar `main` staat binnen ongeveer een minuut online.
 
 **Bij een nieuwe functie:** werk ook `handleiding.html` bij als het gebruik verandert.
 
@@ -313,8 +313,8 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - `robots.txt` sluit `mockups/`, `tools/` en `docs/architectuur.html` uit en verwijst naar de sitemap.
 - `home.html` heeft gestructureerde gegevens (schema.org `WebApplication` met prijs).
 - **Search Console:** voeg het best een *domeineigendom* toe voor `matchpuls.be` en bevestig met het TXT-record bij de domeinbeheerder (geen wijziging in de repo nodig). Alternatief: *URL-voorvoegsel* met een HTML-tag; plak dan de `<meta name="google-site-verification" …>` in de `<head>` van `home.html`. Dien daarna `https://matchpuls.be/sitemap.xml` in bij *Sitemaps*.
-- Tot v113: *URL-voorvoegsel* `https://matchpuls.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root (**niet verwijderen**). Voor `matchpuls.be` is een nieuwe eigenschap nodig in Search Console (bij voorkeur *domeineigendom* met een TXT-record bij GoDaddy).
-- Status (1/12/2026): eigendom geverifieerd en `sitemap.xml` ingediend in Search Console. `index.html` verschijnt daar onder *Uitgesloten door noindex*; dat is de bedoeling.
+- Status (2/12/2026): eigendom voor `matchpuls.be` geverifieerd en `https://matchpuls.be/sitemap.xml` ingediend in Search Console. `index.html` verschijnt daar onder *Uitgesloten door noindex*; dat is de bedoeling.
+- Tot v113: *URL-voorvoegsel* `https://matchtracker.bpitconsulting.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root. Dat bestand blijft staan (**niet verwijderen**).
 - Pas je een infopagina aan, zet dan in `sitemap.xml` de `lastmod` van die pagina op de datum van vandaag.
 
 ### Screenshots vernieuwen
