@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – keeper niet vergeten</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f2f2f2;--muted:#9a9a9a;--accent:#1fa34a;--on:#fff;--page:#10213a;--soft:#a9c1e0;--warn:#ffb020;--gk:#ff7a1a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1260px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:26px;margin:0 0 6px} .lead{color:var(--soft);max-width:760px;margin:0 0 22px}
+  .opts{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  .opt{flex:1 1 360px;max-width:390px}
+  .opt h2{font-size:18px;margin:0 0 4px} .opt .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#2a4a74;color:#cfe3ff;margin-bottom:6px}
+  .opt .tag.rec{background:var(--accent);color:#fff}
+  .opt p{color:var(--soft);font-size:14.5px;margin:4px 0 12px} .opt ul{color:var(--soft);font-size:14px;margin:10px 0 0;padding-left:18px}
+  .phone{width:360px;max-width:100%;height:700px;border-radius:38px;border:10px solid #000;background:#000;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .dim{position:absolute;inset:0;background:linear-gradient(#1b1b1b,#0c0c0c)}
+  .dim .hdr{padding:18px 16px;color:#555;font-weight:800}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:10px 14px 16px;border-top:1px solid var(--line)}
+  .grab{width:40px;height:5px;border-radius:5px;background:#444;margin:0 auto 10px}
+  .sheet h3{margin:0;font-size:19px} .sub{color:var(--muted);font-size:13.5px;margin:2px 0 12px} .sub b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .n{border-radius:12px;background:var(--card2);border:1px solid var(--line);text-align:center;padding:7px 2px;font-weight:900;font-size:17px;line-height:1.1}
+  .n small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+  .n.on{background:var(--accent);color:var(--on);border-color:transparent} .n.on small{color:rgba(255,255,255,.85)}
+  .n.gk{background:var(--gk);color:#111} .n.gk small{color:#3a1a00}
+  .pick{display:flex;gap:10px;margin-top:14px}
+  .pick label{flex:1;min-width:0;font-size:13.5px;font-weight:700}
+  .pick .q{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+  .sel{min-height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:800}
+  .sel.warn{border:2px solid var(--warn);color:var(--warn)}
+  .sel.pre{border:2px solid var(--gk)}
+  .hint{margin-top:8px;font-size:12.5px;color:var(--warn);display:flex;gap:6px;align-items:flex-start}
+  .hint.ok{color:var(--soft)}
+  .btns{display:flex;gap:8px;margin-top:14px}
+  .btn{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px}
+  .btn.p{background:var(--accent);color:var(--on);border-color:transparent}
+  .confirm{margin-top:12px;border:1px solid var(--warn);border-radius:14px;padding:10px 12px;background:rgba(255,176,32,.08)}
+  .confirm b{color:var(--warn)} .confirm p{margin:4px 0 10px;font-size:13px;color:var(--soft)}
+  .confirm .btns{margin-top:0}
+  .toast{position:absolute;left:12px;right:12px;bottom:16px;border-radius:14px;background:var(--accent);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .toast span{flex:1} .toast button{font:inherit;font-weight:900;font-size:13px;border:0;border-radius:10px;background:#fff;color:#0c4d22;padding:8px 10px}
+  .board{position:absolute;left:0;right:0;top:0;padding:16px}
+  .board .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+  .board .sc{font-size:44px;font-weight:900;text-align:center} .board .t{color:var(--muted);text-align:center;font-weight:700}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .acts div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:800;text-align:center}
+  .note{margin-top:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;color:var(--soft);font-size:14.5px;max-width:900px}
+  .note b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Keeper niet vergeten</h1>
+  <p class="lead">Vandaag stond er bij een live match geen keeper in de opstelling. De ouders zagen dan niemand in doel, en de trainer moest bij elke redding zelf de speler kiezen. Drie manieren om dat te voorkomen. Ze kunnen ook samen.</p>
+
+  <div class="opts">
+    <!-- A -->
+    <div class="opt">
+      <span class="tag rec">Aanrader</span>
+      <h2>A · Keeper van vorige keer al ingevuld</h2>
+      <p>De app onthoudt de keeper per ploeg, net zoals de posities. Staat die speler vandaag in de selectie, dan staat hij al in de keuzelijst. De trainer hoeft niets te doen.</p>
+      <div class="phone"><div class="dim"><div class="hdr">KFC … U14</div></div>
+        <div class="sheet"><div class="grab"></div>
+          <h3>👕 Wie begint de match?</h3>
+          <div class="sub">Tik de spelers aan die op het veld staan · <b>11 / 11 gekozen</b></div>
+          <div class="grid">
+            <div class="n on">2<small>Lars</small></div><div class="n on">3<small>Ruben</small></div><div class="n on">4<small>Jules</small></div><div class="n on">5<small>Mila</small></div>
+            <div class="n on">6<small>Finn</small></div><div class="n">7<small>Lucas</small></div><div class="n on">8<small>Mats</small></div><div class="n on">9<small>Bram</small></div>
+            <div class="n on">12<small>Wout</small></div><div class="n on">13<small>Lotte</small></div><div class="n gk">17<small>Timo</small></div><div class="n on">18<small>Emma</small></div>
+          </div>
+          <div class="pick">
+            <label><span class="q">🧤 Keeper</span><div class="sel pre">17 Timo <span>▾</span></div></label>
+            <label><span class="q">Ⓒ Kapitein</span><div class="sel">– geen – <span>▾</span></div></label>
+          </div>
+          <div class="hint ok">↺ Zelfde keeper als de vorige wedstrijd. Andere keeper? Kies hem hierboven.</div>
+          <div class="btns"><div class="btn">Aftrap zonder opstelling</div><div class="btn p">Opslaan &amp; aftrap</div></div>
+        </div>
+      </div>
+      <ul><li>Werkt ook voor de volgende periodes (daar staat de keeper nu al ingevuld).</li><li>Niet in de selectie vandaag? Dan blijft de lijst leeg, zoals nu.</li></ul>
+    </div>
+
+    <!-- B -->
+    <div class="opt">
+      <span class="tag">Vangnet</span>
+      <h2>B · Vraag bij opslaan zonder keeper</h2>
+      <p>Is er toch geen keeper gekozen, dan valt de keuzelijst op. Tikt de trainer op opslaan, dan vraagt de app het één keer per wedstrijd. Hij kan altijd verder zonder keeper.</p>
+      <div class="phone"><div class="dim"><div class="hdr">KFC … U14</div></div>
+        <div class="sheet"><div class="grab"></div>
+          <h3>👕 Wie begint de match?</h3>
+          <div class="sub">Tik de spelers aan die op het veld staan · <b>11 / 11 gekozen</b></div>
+          <div class="grid">
+            <div class="n on">2<small>Lars</small></div><div class="n on">3<small>Ruben</small></div><div class="n on">4<small>Jules</small></div><div class="n on">5<small>Mila</small></div>
+            <div class="n on">6<small>Finn</small></div><div class="n">7<small>Lucas</small></div><div class="n on">8<small>Mats</small></div><div class="n on">9<small>Bram</small></div>
+            <div class="n on">12<small>Wout</small></div><div class="n on">13<small>Lotte</small></div><div class="n on">17<small>Timo</small></div><div class="n on">18<small>Emma</small></div>
+          </div>
+          <div class="pick">
+            <label><span class="q">🧤 Keeper</span><div class="sel warn">– kies – <span>▾</span></div></label>
+            <label><span class="q">Ⓒ Kapitein</span><div class="sel">– geen – <span>▾</span></div></label>
+          </div>
+          <div class="confirm"><b>Geen keeper gekozen</b>
+            <p>De ouders zien dan niemand in doel, en bij een redding moet je telkens de speler kiezen.</p>
+            <div class="btns"><div class="btn p">Keeper kiezen</div><div class="btn">Toch opslaan</div></div>
+          </div>
+        </div>
+      </div>
+      <ul><li>Vraagt niets als je bewust zonder keeper speelt (bv. de kleinsten): "Toch opslaan" en het blijft stil voor de rest van de wedstrijd.</li></ul>
+    </div>
+
+    <!-- C -->
+    <div class="opt">
+      <span class="tag">Achteraf</span>
+      <h2>C · Bij een redding: als keeper aanduiden?</h2>
+      <p>Is er geen keeper en kiest de trainer bij een redding een speler, dan biedt de melding onderaan aan om hem keeper te maken. Eén tik, en vanaf dan gaan reddingen vanzelf naar hem.</p>
+      <div class="phone"><div class="dim"></div>
+        <div class="board">
+          <div class="card"><div class="t">KFC … U14 – GL Ruislede</div><div class="sc">1 – 0</div><div class="t">2e helft · 14:29</div></div>
+          <div class="acts"><div>⚽ Goal</div><div>🧤 Redding</div><div>🎯 Schot</div><div>⇄ Wissel</div><div>🟨 Geel</div><div>✨ Mooie actie</div></div>
+        </div>
+        <div class="toast"><span>🧤 Redding – #17 Timo</span><button>Keeper maken</button></div>
+      </div>
+      <ul><li>Voegt een kleine opstellingswijziging toe: #17 is keeper vanaf nu (de ouders zien hem meteen in doel).</li><li>Naast de gewone knop Ongedaan.</li></ul>
+    </div>
+  </div>
+
+  <div class="note"><b>Voorstel:</b> A en C samen. A voorkomt het meestal zonder extra vraag. C herstelt het met één tik als het toch gebeurt, zoals vandaag. B is strenger: een extra vraag bij elke wedstrijd zonder keeper. Dat is handig als trainers het vaak vergeten, maar lastig voor wie bewust zonder vaste keeper speelt.</div>
+</div>
+</body>
+</html>
