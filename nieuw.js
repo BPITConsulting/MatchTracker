@@ -4,10 +4,13 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v137', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v137', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v138', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v138', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v137', items:[
+ {day:'2 december 2026', ver:'v114 – v138', items:[
+  {t:'imp', o:1, h:'Stand boven het veld', p:'Bij Bekijk op het veld staan nu bovenaan de logo\'s van beide ploegen met de stand. Bij een goal verspringt de stand pas als de bal in het net zit.', img:'N-veld-stand.png'},
+  {t:'fix', o:1, h:'Wedstrijd niet gevonden', p:'Vind de live pagina de wedstrijd niet (verwijderd of een verkeerde link), dan staat de knop Uitslag delen als afbeelding er niet meer.'},
+  {t:'new', o:1, h:'Redding naspelen op het veld', p:'Staat Bekijk op het veld open op de live pagina en houdt de keeper van je ploeg een bal tegen, dan speelt het veld de redding na: een schot op de hoek, de keeper duikt en tikt de bal naast het doel. Daarna verschijnt een banner met de keeper en de minuut.', oh:'Redding naspelen op het veld', op:'Staat Bekijk op het veld open en houdt onze keeper een bal tegen, dan speelt het veld de redding na: de keeper duikt en tikt de bal naast het doel.', img:'N-redding-veld.png', narrow:1},
   {t:'new', o:1, h:'Goal naspelen op het veld', p:'Staat Bekijk op het veld open op de live pagina en scoort je ploeg, dan speelt het veld de goal na: de assistgever geeft een hoge bal naar de scoorder, die hem in één keer in het doel trapt. Zonder assist dribbelt de scoorder zelf. Daarna verschijnt een banner met de scoorder, de assist en de minuut. Bij een tegendoelpunt gebeurt er niets op het veld.', oh:'Goal naspelen op het veld', op:'Staat Bekijk op het veld open en scoort je ploeg, dan speelt het veld de goal na: de bal gaat van de assistgever naar de scoorder en zo in het doel.', img:'N-goal-veld.png', narrow:1},
   {t:'fix', h:'Opstelling na een rode kaart', p:'Kreeg een speler rood (of twee keer geel), dan kan je bij de opstelling voor het volgende kwart nog maar één speler minder kiezen, bv. 7 in plaats van 8.', img:'N-rood.png', narrow:1},
   {t:'fix', o:1, h:'Kwart bovenaan het veld in 3D', p:'Staat Bekijk op het veld open, dan volgt de tekst bovenaan nu het kwart en de rust.', img:'N-veld3d.png', narrow:1},

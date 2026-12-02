@@ -59,6 +59,16 @@ async function evaluate(expr){
 async function go(url){ const loaded = once('Page.loadEventFired'); await send('Page.navigate', { url }); await loaded; await sleep(600); }
 
 let OUT;
+// voortgang: aantal uitsnedes per ronde (club × thema) uit dit script zelf geteld, met een schatting van de resterende tijd
+const PER_ROUND = (readFileSync(fileURLToPath(import.meta.url), 'utf8').match(/await crop\('/g) || []).length;
+const TOTAL = PER_ROUND * CLUBS.length * 2, T0 = Date.now();
+let done = 0;
+function progress(){
+  done++;
+  const pct = Math.min(100, Math.round(done / TOTAL * 100)), bar = '█'.repeat(Math.round(pct / 5)).padEnd(20, '░');
+  const left = Math.max(0, (Date.now() - T0) / done * (TOTAL - done) / 1000), eta = left >= 60 ? `nog ~${Math.round(left / 60)} min` : `nog ~${Math.round(left)} s`;
+  return `[${bar}] ${String(pct).padStart(3)}% ${done}/${TOTAL} · ${eta} ·`;
+}
 async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {}){
   const r = await evaluate(`
     const els = ${JSON.stringify(selectors)}.flatMap(s => [...document.querySelectorAll(s)]);
@@ -67,13 +77,13 @@ async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {})
     const rs = els.map(e => e.getBoundingClientRect());
     const x1 = Math.min(...rs.map(b => b.left)), y1 = Math.min(...rs.map(b => b.top)), x2 = Math.max(...rs.map(b => b.right)), y2 = Math.max(...rs.map(b => b.bottom));
     return {x: x1, y: y1, w: x2 - x1, h: y2 - y1, sx: scrollX, sy: scrollY, vw: innerWidth, vh: innerHeight};`);
-  if (!r){ console.warn('✘ niet gevonden:', name); return; }
+  if (!r){ console.warn(progress(), '✘ niet gevonden:', name); return; }
   const x = Math.max(0, r.x - pad), y = Math.max(0, r.y - pad);
   const w = Math.min(r.vw - x, r.w + 2 * pad), h = Math.min(r.vh - y, maxH || Infinity, r.h + 2 * pad);
   await sleep(300);
   const { data } = await send('Page.captureScreenshot', { format: 'png', clip: { x: x + r.sx, y: y + r.sy, width: w, height: h, scale: 1 } });
   writeFileSync(join(OUT, name), Buffer.from(data, 'base64'));
-  console.log('✔', OUT.split(/[\\/]/).slice(-1)[0] + '/' + name);
+  console.log(progress(), '✔', OUT.split(/[\\/]/).slice(-1)[0] + '/' + name);
 }
 const at = sec => `st.runStart = Date.now() - ${sec} * 1000; save();`;
 let THEME_LIGHT = false;   // tweede ronde: alles in het lichte thema (docs/nieuw/<club>/licht/)
@@ -183,6 +193,7 @@ async function club(id, light){
   await crop('N-verloop.png', ['#w-scorers .gs-chrono']);
   await evaluate(`const b = document.querySelector('[data-field3d]'); b.scrollIntoView(); b.click(); await new Promise(r => setTimeout(r, 2800));`);
   await crop('N-veld3d.png', ['#sheet'], { scroll: false, pad: 0 });
+  await crop('N-veld-stand.png', ['#f3sb'], { scroll: false, pad: 12 });
   // goal terwijl het veld open staat: de boogbal van de assistgever naar de scoorder (halverwege de vlucht)
   await evaluate(`const lu = lineupNow(), gk = pnum(lu.keeper), of = [...lu.keys()].filter(n => n !== gk).sort((a, b) => a - b);
     const last = sortedEvents().pop() || {period: 1, sec: 0};
@@ -190,7 +201,13 @@ async function club(id, light){
       assist: lu.get(of[Math.floor(of.length / 2)]), period: last.period || 1, sec: (last.sec || 0) + 5, ts: Date.now()}]};
     prevUsGoals = score().us; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 750));`);
   await crop('N-goal-veld.png', ['#sheet'], { scroll: false, pad: 0 });
-  await evaluate(`await new Promise(r => setTimeout(r, 5500)); window.__b = window.__b0; prevUsGoals = null; applyRemote(demoState(), false);
+  await evaluate(`await new Promise(r => setTimeout(r, 8000)); window.__b = window.__b0; prevUsGoals = null; applyRemote(demoState(), false);`);
+  // redding terwijl het veld open staat: de keeper duikt naar de bal
+  await evaluate(`const lu = lineupNow(), last = sortedEvents().pop() || {period: 1, sec: 0};
+    window.__b = {...window.__b, events: [...window.__b.events, {id: 'ns', type: 'save', team: 'us', player: lu.keeper, period: last.period || 1, sec: (last.sec || 0) + 5, ts: Date.now()}]};
+    applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 900));`);
+  await crop('N-redding-veld.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`await new Promise(r => setTimeout(r, 5500)); window.__b = window.__b0; applyRemote(demoState(), false);
     closeSheet(); await new Promise(r => setTimeout(r, 300));`);
   // reacties: emojibalk boven het eerste doelpunt (met fictieve reacties van andere ouders)
   await evaluate(`localStorage.setItem('mt.rxHint', '1');
