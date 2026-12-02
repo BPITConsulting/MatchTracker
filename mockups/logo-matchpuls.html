@@ -60,6 +60,13 @@ const arc = (r, a0, a1) => `M${P(r, a0)} A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 
 const base = `<rect width="512" height="512" fill="${NAVY}"/><circle cx="256" cy="256" r="214" fill="${NAVY2}"/>`;
 const dot = (x = 405, y = 107, r = 34) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${LIVE}" stroke="${NAVY}" stroke-width="10"/>`;
 
+// C: de voetbal van het huidige logo op een hartslaglijn die achter de bal doorloopt, met een piek links en rechts
+function cLogo(){
+  const line = 'M64 262 L92 262 L106 230 L122 304 L140 196 L156 262 L356 262 L372 296 L390 206 L408 286 L422 262 L448 262';
+  return base + `<path d="${line}" fill="none" stroke="${BLUE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<circle cx="256" cy="262" r="114" fill="${NAVY2}"/>` + ball(256, 262, 104) + dot(400, 112, 32);
+}
+
 const LOGOS = [
   { key: 'nu', tag: 'Huidig logo', name: 'Bal in vier kwarten', cur: true,
     text: 'Een voetbal in een ring van vier kwarten, met het rode live-bolletje. Goed herkenbaar, maar het verwijst naar de klok en niet naar "puls".',
@@ -79,14 +86,10 @@ const LOGOS = [
     pro: ['eenvoudig en modern, sterk op elk formaat', 'M voor Matchpuls'], con: ['minder duidelijk dat het over voetbal gaat', 'het meest afwijkend van het huidige logo'],
     svg: () => base + `<polyline points="82,300 146,300 186,158 236,338 256,272 276,338 326,158 366,300 396,300" fill="none" stroke="${W}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>` + dot(428, 300, 30) },
 
-  { key: 'c', tag: 'C · nieuw', name: 'Bal met hartslag',
-    text: 'Een grote witte bal waar een hartslaglijn dwars doorloopt: blauw buiten de bal, nachtblauw erin. Het rode bolletje blijft rechtsboven.',
-    pro: ['voetbal en puls in één beeld', 'groot vlak, goed zichtbaar op het beginscherm'], con: ['zonder vlakken is het minder duidelijk een voetbal'],
-    svg: () => { const id = 'c' + (++uid), line = 'M58 262 L176 262 L200 262 L218 208 L242 322 L268 168 L290 296 L306 262 L454 262';
-      return base + `<defs><clipPath id="${id}"><circle cx="256" cy="262" r="136"/></clipPath></defs>
-      <circle cx="256" cy="262" r="136" fill="${W}"/>
-      <path d="${line}" fill="none" stroke="${BLUE}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${line}" fill="none" stroke="${NAVY}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#${id})"/>` + dot(400, 112, 32); } },
+  { key: 'c', tag: 'C · nieuw', name: 'Bal op hartslaglijn', upd: true,
+    text: 'De voetbal van het huidige logo, helemaal zichtbaar, op een blauwe hartslaglijn die achter de bal doorloopt, met een piek links en een piek rechts. Het rode bolletje blijft rechtsboven.',
+    pro: ['de bal blijft een echte voetbal, net als nu', 'de hartslag is meteen zichtbaar, ook op het beginscherm'], con: ['op 16 px worden de pieken kleine streepjes naast de bal', 'de ring met de vier kwarten verdwijnt'],
+    svg: () => cLogo() },
 
   { key: 'd', tag: 'D · nieuw', name: 'Bal met pulsgolven',
     text: 'De bal in het midden met golven links en rechts, zoals een signaal dat uitzendt: de match gaat live naar de ouders.',
@@ -99,7 +102,7 @@ const LOGOS = [
 const svg = (l, cls = '') => `<svg class="${cls}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${l.name}">${l.svg()}</svg>`;
 document.getElementById('grid').innerHTML = LOGOS.map(l => `
   <div class="card${l.cur ? ' cur' : ''}${l.rec ? ' rec' : ''}">
-    <div><div class="tag">${l.tag}${l.rec ? ' · voorstel' : ''}</div><h2>${l.name}</h2></div>
+    <div><div class="tag">${l.tag}${l.rec ? ' · voorstel' : ''}${l.upd ? ' · aangepast' : ''}</div><h2>${l.name}</h2></div>
     <div class="big">${svg(l)}</div>
     <p>${l.text}</p>
     <div class="sizes">${svg(l, 's64')}${svg(l, 's40')}${svg(l, 's24')}${svg(l, 's16')}</div>
