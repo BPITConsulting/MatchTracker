@@ -78,6 +78,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/zonder-clublink.html` | Mockup van wat iemand zonder clublink ziet: de homepagina met de melding *Al een clublink?*, een generiek icoon op het beginscherm en Matchpuls in plaats van KWSC Lauwe als standaard. |
 | `mockups/naam-matchpuls.html` | Mockup van de naamswijziging Match Tracker → Matchpuls (v115): schrijfwijze (gekozen: tweekleurig woordmerk op de homepagina), de zichtbare plaatsen en wat technisch hetzelfde blijft. |
 | `mockups/logo-matchpuls.html` | Mockup van het nieuwe logo na de naamswijziging: het oude logo en de varianten A tot D (met C3 tot C6). Gekozen: C4, de voetbal boven een hartslaglijn (v121). |
+| `mockups/home-hartslag.html` | Mockup van de homepagina met "De hartslag van de match" boven de titel en een compacter blok *Waarom Matchpuls?* (v125, gebouwd zoals in de mockup). |
 | `mockups/uitslag-afbeelding.html` | Mockup van *Uitslag delen als afbeelding* (roadmap #25): knop bij trainer en ouders, de kaart in de clubkleuren, delen via het deelmenu (gelijk welk kanaal) of downloaden. |
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |
 | `mockups/meerdere-ploegen.html` | Mockup van *Meerdere ploegen op één toestel* (roadmap #27): ploeg kiezen en beheren op het instellingenscherm, filter per ploeg in *Mijn wedstrijden*. Nog niet gebouwd. |

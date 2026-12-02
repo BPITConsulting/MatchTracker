@@ -126,12 +126,13 @@
   .puls{color:var(--blue)}   /* woordmerk: "puls" in het blauw, overal waar Matchpuls in de tekst staat */
   .logo-name .puls{color:var(--blue)}   /* woordmerk: "puls" in het blauw van het logo */
   .naam h2 .puls{color:var(--blue)}
-  .puls3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .puls3 div{background:var(--navy2);border:1px solid var(--steel);border-radius:16px;padding:18px}
-  .puls3 svg{width:48px;height:24px;display:block;margin-bottom:10px;fill:none;stroke:var(--live);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-  .puls3 b{display:block;font-size:17px;margin-bottom:4px} .puls3 span{color:var(--soft)}
-  .naam .note{color:var(--soft);font-size:14.5px;margin:12px 0 0}
-  @media (max-width:760px){.puls3{grid-template-columns:1fr}}
+  .nm{display:flex;gap:22px;align-items:center;background:var(--navy2);border:1px solid var(--steel);border-radius:18px;padding:22px 24px}
+  .nm svg{width:120px;height:48px;flex:none;fill:none;stroke:var(--live);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .nm h2{font-size:22px;margin:0 0 6px} .nm p{margin:0;color:var(--soft)}
+  .nm .kw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .nm .kw span{font-size:13.5px;font-weight:700;color:#e6edf6;background:rgba(79,163,255,.12);border:1px solid rgba(79,163,255,.35);border-radius:999px;padding:4px 11px}
+  .naam .note{color:var(--soft);font-size:13.5px;margin:10px 0 0}
+  @media (max-width:760px){.nm{flex-direction:column;align-items:flex-start;gap:12px;padding:18px} .nm svg{width:96px;height:38px}}
 </style>
 <script src="versie.js"></script>
 </head>
@@ -154,7 +155,7 @@
   (function(){ if (!/[?&]geenclub(=|&|$)/.test(location.search)) return; var n = document.getElementById('clubnote'); n.hidden = false; n.querySelector('.x').onclick = function(){ n.hidden = true; }; })();</script>
   <div class="hero">
     <div class="txt">
-      <div class="eyebrow"><span class="dot"></span>Live, nu</div>
+      <div class="eyebrow"><span class="dot"></span>De hartslag van de match</div>
       <h1>De jeugdwedstrijd bijhouden en live delen met de ouders</h1>
       <p>Eén web-app voor de trainer langs de lijn. Geen app-store, geen account, en 1 maand gratis proberen.</p>
       <ul class="bul">
@@ -214,14 +215,15 @@
   </section>
 
   <section class="naam">
-    <h2>Waarom Match<span class="puls">puls</span>?</h2>
-    <p class="sub">Puls is de hartslag. Match<span class="puls">puls</span> is dus de hartslag van de match: de trainer houdt bij wat er gebeurt, en wie meevolgt voelt het meteen.</p>
-    <div class="puls3">
-      <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h10l4-8 6 16 5-12 3 4h16"/></svg><b>Live, nu</b><span>De vinger aan de pols: ouders volgen de match vanop afstand alsof ze langs de lijn staan.</span></div>
-      <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h6l3-6 4 12 3-6h6l3-6 4 12 3-6h12"/></svg><b>Het ritme van de wedstrijd</b><span>Elke goal, wissel of nieuw kwart is een klop die meteen doorkomt bij wie meevolgt.</span></div>
-      <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h8l3-4 3 4h4l4-10 6 20 5-14 3 4h8"/></svg><b>Spanning en emotie</b><span>Bij een spannende match gaat de hartslag omhoog. Met de GOAL-animatie juichen de ouders thuis mee.</span></div>
+    <div class="nm">
+      <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M2 26h30l8-14 12 30 10-38 9 30 6-8h41"/></svg>
+      <div>
+        <h2>Waarom Match<span class="puls">puls</span>?</h2>
+        <p>Puls is de hartslag. Match<span class="puls">puls</span> is de hartslag van de match: de trainer houdt bij wat er gebeurt, en wie meevolgt voelt het meteen, ook van thuis.</p>
+        <div class="kw"><span>Live, nu</span><span>Het ritme van de wedstrijd</span><span>Spanning en emotie</span></div>
+        <p class="note">Werkt in elke taal: puls, <i>pulse</i>, <i>pouls</i>. Tot december 2026 heette de app Match Tracker.</p>
+      </div>
     </div>
-    <p class="note">En het werkt in elke taal: puls, <i>pulse</i>, <i>pouls</i>. Tot december 2026 heette de app Match Tracker.</p>
   </section>
 
   <section>
