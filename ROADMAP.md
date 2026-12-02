@@ -22,7 +22,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van een club | ouders |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
-| [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm; Zabbix zuiniger laten opvragen (uit #14) | techniek |
+| [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm (Zabbix vraagt sinds 2/12/2026 zuinig op: actieve wedstrijden elke 2 min, de dag elke 15 min; zie `zabbix/` in de admin-repo) | techniek |
 | [#26](https://github.com/BPITConsulting/MatchTracker/issues/26) | **Tornooimodus**: meerdere korte wedstrijden na elkaar, één live link en een overzicht van de hele dag | coach |
 
 ## Ideeën
