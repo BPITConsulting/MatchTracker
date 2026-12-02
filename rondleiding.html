@@ -97,7 +97,7 @@
 // schermen: docs/rondleiding/*.jpg, gemaakt met tools/rondleiding.mjs (club 'matchtracker', blauwe stijl)
 const IMG = n => `docs/rondleiding/${n}.jpg`;
 const SCREENS = {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd', 'T05-goal', 'T06-wie-scoorde', 'T08-veld'],
-  ouder: ['T10-ouderview', 'T11-goal', 'T10b-veld3d'], club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']};
+  ouder: ['T10-ouderview', 'T11-goal', 'T10b-veld3d', 'T10c-goal-veld'], club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']};
 // plaatsing van de drie telefoons per "camerastand" (x in px, z in px, rotateY in graden) en de draaiing van het hele podium
 const POSE = {
   intro:   {rig: 'rotateX(8deg) rotateY(0deg)',   ouder: [-330, -160, 28], trainer: [0, 0, 0],    club: [330, -160, -28]},
@@ -121,7 +121,7 @@ const SCENES = [
   {pose: 'intro', step: 'Rondleiding', h: 'De hartslag van de match', p: 'Eén web-app voor de trainer langs de lijn, live gedeeld met de ouders.', dur: 4200, show: {trainer: 'T04-wedstrijd', ouder: 'T10-ouderview', club: 'T12b-uitslag'}},
   {pose: 'trainer', step: '1 · De trainer', h: 'Alles met één duim', p: 'Tegenstander, wie er is, de opstelling – en de klok loopt per kwart.', dur: 7600, seq: {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd']}, focus: 'trainer'},
   {pose: 'goal', step: '2 · Goal!', h: 'Eén tik voor een doelpunt…', p: '…en de ouders zien meteen de GOAL, met scorer en assist.', dur: 6400, seq: {trainer: ['T05-goal', 'T06-wie-scoorde'], ouder: ['T10-ouderview', 'T11-goal']}, goal: 2600, focus: 'ouder'},
-  {pose: 'ouder', step: '3 · De ouders', h: 'Live, zonder app of account', p: 'Score, klok, verloop – en de opstelling op het veld in 3D.', dur: 6400, seq: {ouder: ['T11-goal', 'T10b-veld3d']}, focus: 'ouder'},
+  {pose: 'ouder', step: '3 · De ouders', h: 'Live, zonder app of account', p: 'Score, klok, verloop – en op het veld in 3D zien ze de goal nagespeeld.', dur: 7600, seq: {ouder: ['T11-goal', 'T10b-veld3d', 'T10c-goal-veld']}, focus: 'ouder'},
   {pose: 'club', step: '4 · Na de match', h: 'Verslag in jullie clubkleuren', p: 'PDF met speelminuten, uitslag als afbeelding, alle wedstrijden bewaard.', dur: 8000, seq: {club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']}, focus: 'club'},
   {pose: 'end', step: 'Matchpuls', h: 'Ook voor jullie club?', p: 'Eigen naam, logo en kleuren. Werkt op elke telefoon, ook zonder bereik langs het veld.', dur: 0, end: true,
     show: {trainer: 'T08-veld', ouder: 'T10b-veld3d', club: 'T12b-uitslag'}},
