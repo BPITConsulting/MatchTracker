@@ -290,7 +290,7 @@
     var navy = {'--bg':'#10213a', '--card':'#16304f', '--line':'#2c4f7a', '--text':'#f6f8fb', '--muted':'#a9c1e0', '--accent':'#4fa3ff', '--on-accent':'#0b1a2e'};
     Object.keys(navy).forEach(function(k){ r.setProperty(k, navy[k]); });
     document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10213a');
-    document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = 'brand/icon-192.png'; i.alt = 'Matchpuls'; i.style.borderRadius = '12px'; });
+    document.querySelectorAll('img.club-logo').forEach(function(i){ i.src = 'brand/icon-192.png'; i.alt = 'Matchpuls'; i.style.borderRadius = '50%'; });
   }
   document.title = homeStyle ? 'Handleiding – Matchpuls' : 'Handleiding – ' + c.name + ' Matchpuls';
   // club uit de link onthouden (zoals de app), ook als het de standaardclub is
