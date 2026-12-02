@@ -123,6 +123,7 @@
     .nav .wrap{gap:4px} .logo img{width:34px;height:34px} .logo-name{display:none}   /* telefoon: enkel het logo */
     .lnk{padding:8px 6px;font-size:14px} .btn.sm{padding:0 10px;font-size:13.5px;min-height:38px}
   }
+  .puls{color:var(--blue)}   /* woordmerk: "puls" in het blauw, overal waar Matchpuls in de tekst staat */
   .logo-name .puls{color:var(--blue)}   /* woordmerk: "puls" in het blauw van het logo */
   .naam h2 .puls{color:var(--blue)}
   .puls3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -146,7 +147,7 @@
   <div class="clubnote" id="clubnote" hidden>
     <button class="x" type="button" aria-label="Sluiten">✕</button>
     <b>Al een clublink?</b>
-    <p>Trainers openen Matchpuls via de link van hun club, bv. <code>…/?club=jouwclub</code>. Vraag hem aan je jeugdverantwoordelijke of open hem opnieuw vanuit WhatsApp of mail; daarna onthoudt deze telefoon je club.</p>
+    <p>Trainers openen Match<span class="puls">puls</span> via de link van hun club, bv. <code>…/?club=jouwclub</code>. Vraag hem aan je jeugdverantwoordelijke of open hem opnieuw vanuit WhatsApp of mail; daarna onthoudt deze telefoon je club.</p>
     <div class="row"><a class="btn s sm" href="aanmelden.html">Club aanmelden</a><a class="btn s sm" href="index.html?volg=demo&amp;club=matchtracker">Live voorbeeld</a></div>
   </div>
   <script>/* enkel wie zonder club vanuit de app kwam (index.html → home.html?geenclub) ziet de melding */
@@ -214,7 +215,7 @@
 
   <section class="naam">
     <h2>Waarom Match<span class="puls">puls</span>?</h2>
-    <p class="sub">Puls is de hartslag. Matchpuls is dus de hartslag van de match: de trainer houdt bij wat er gebeurt, en wie meevolgt voelt het meteen.</p>
+    <p class="sub">Puls is de hartslag. Match<span class="puls">puls</span> is dus de hartslag van de match: de trainer houdt bij wat er gebeurt, en wie meevolgt voelt het meteen.</p>
     <div class="puls3">
       <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h10l4-8 6 16 5-12 3 4h16"/></svg><b>Live, nu</b><span>De vinger aan de pols: ouders volgen de match vanop afstand alsof ze langs de lijn staan.</span></div>
       <div><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h6l3-6 4 12 3-6h6l3-6 4 12 3-6h12"/></svg><b>Het ritme van de wedstrijd</b><span>Elke goal, wissel of nieuw kwart is een klop die meteen doorkomt bij wie meevolgt.</span></div>
@@ -224,7 +225,7 @@
   </section>
 
   <section>
-    <div class="band"><div><b>Je club ook op Matchpuls?</b><span class="muted">Meld je club aan en probeer 1 maand gratis, daarna € 99 per seizoen (excl. btw) voor alle ploegen. We zetten naam, logo en kleuren klaar en sturen je de eigen link.</span></div><a class="btn p" href="aanmelden.html">Club aanmelden</a></div>
+    <div class="band"><div><b>Je club ook op Match<span class="puls">puls</span>?</b><span class="muted">Meld je club aan en probeer 1 maand gratis, daarna € 99 per seizoen (excl. btw) voor alle ploegen. We zetten naam, logo en kleuren klaar en sturen je de eigen link.</span></div><a class="btn p" href="aanmelden.html">Club aanmelden</a></div>
     <p class="coach">Trainer met een clublink? Open gewoon die link, of tik op het icoon op je beginscherm.</p>
   </section>
 </main>
