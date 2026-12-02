@@ -412,7 +412,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .f3-pl{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateX(calc(-1 * var(--tilt)));transform-origin:50% 100%}
   .f3-pitch.anim .f3-pl{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
   .f3-sh{position:absolute;width:42px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);transform:translate(-50%,-50%)}
-  .f3-fig{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
+  .f3-fig{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
   .f3-fig.drop{animation:f3drop .55s cubic-bezier(.3,1.4,.5,1) both}
   @keyframes f3drop{from{transform:translateY(-140px) scale(.7);opacity:0}to{transform:none;opacity:1}}
   .f3-shirt{position:relative;width:46px;height:44px}
@@ -432,7 +432,31 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .f2-tok.gk{cursor:default} .f2-tok.gk i{background:#ff7a1a;color:#111}
   .f2-tok.drag{z-index:5;cursor:grabbing} .f2-tok.drag i{transform:scale(1.15)} .f2-tok.tgt i{outline:3px dashed #fff;outline-offset:2px}
   .f3-illu{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
-  @media (prefers-reduced-motion:reduce){ .f3-pitch.anim,.f3-pitch.anim .f3-pl{transition:none} .f3-fig.drop{animation:none} }
+  /* goal op het veld: boogbal van de assistgever naar de scoorder, dan in het doel (mockups/goal-op-veld.html, optie B) */
+  .f3-wrap{position:relative}
+  .f3-goal svg{display:block;width:62px;height:24px;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))} .f3-goal .net{transform-origin:50% 0}
+  .f3-goal.hit .net{animation:f3net .7s}
+  @keyframes f3net{25%{transform:scale(1.1,1.35)}55%{transform:scale(.97,.9)}80%{transform:scale(1.03,1.08)}}
+  .f3-bsh{position:absolute;width:16px;height:7px;border-radius:50%;background:rgba(0,0,0,.45);transform:translate(-50%,-50%)}
+  .f3-ball svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  .f3-flash{position:absolute;inset:0;pointer-events:none;border-radius:10px;background:radial-gradient(circle at 50% 10%,rgba(255,255,255,.55),transparent 60%);opacity:0}
+  .f3-flash.on{animation:f3fl .9s}
+  @keyframes f3fl{20%{opacity:1}100%{opacity:0}}
+  .f3-sh.hl{background:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 60%,transparent),0 0 18px var(--accent)}
+  .f3-sh.hlw{background:rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(255,255,255,.6),0 0 16px rgba(255,255,255,.7)}
+  .f3-name.hl{background:var(--accent);color:var(--on-accent)} .f3-name.hlw{background:#fff;color:#111}
+  .f3-tag{margin-bottom:3px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap;animation:f3tag .35s cubic-bezier(.3,1.6,.5,1)}
+  .f3-tag.a{background:#fff;color:#111} .f3-tag.g{background:var(--accent);color:var(--on-accent)}
+  @keyframes f3tag{from{transform:scale(.4);opacity:0}}
+  .f3-fig.kick{animation:f3kick .45s}
+  @keyframes f3kick{30%{transform:translateY(-6px) rotate(-6deg)}60%{transform:translateY(0) rotate(3deg)}}
+  .f3-fig.cheer{animation:f3cheer .5s 3}
+  @keyframes f3cheer{50%{transform:translateY(-14px) scale(1.08)}}
+  .f3-ban{position:absolute;left:8px;right:8px;top:8px;z-index:9;border-radius:14px;padding:9px 12px;display:flex;gap:10px;align-items:center;
+    background:rgba(10,10,10,.88);color:#fff;border:1px solid var(--accent);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s;pointer-events:none}
+  .f3-ban.on{transform:none;opacity:1}
+  .f3-ban .i{font-size:24px} .f3-ban b{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase} .f3-ban span{font-weight:800;font-size:14.5px}
+  @media (prefers-reduced-motion:reduce){ .f3-pitch.anim,.f3-pitch.anim .f3-pl{transition:none} .f3-fig.drop,.f3-fig.kick,.f3-fig.cheer,.f3-tag,.f3-goal.hit .net{animation:none} }
   .fchip{padding:7px 10px;border-radius:10px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.5);font-weight:700;font-size:14px}
   .fchip b{color:var(--accent-text);margin-right:5px}
   .fchip .yc .ico{margin:0 0 0 5px;width:13px;height:13px;vertical-align:-2px}
@@ -1854,19 +1878,94 @@ function f3Draw(intro){
   const shirt = (n, isGk) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${isGk ? '#ff7a1a' : 'var(--accent)'}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
     <b style="color:${isGk ? '#111' : 'var(--on-accent)'}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}${booked.has(n) ? '<span class="f3-y"></span>' : ''}</div>`;
   const order = [...(gk != null ? [gk] : []), ...outf];
-  box.innerHTML = f3Grass() + order.map((n, i) => { const p = pos(n), name = String(lu.get(n) || '').replace(/^#\d+\s*/, '');
-    return `<div class="f3-sh" style="left:${p.x}%;top:${p.y}%"></div><div class="f3-pl" style="left:${p.x}%;top:${p.y}%">
-      <div class="f3-fig${intro || fresh.has(n) ? ' drop' : ''}" style="animation-delay:${intro ? 700 + i * 90 : 0}ms">${shirt(n, n === gk)}${name ? `<div class="f3-name">${esc(name)}</div>` : ''}</div></div>`; }).join('');
+  f3Pos = {}; order.forEach(n => { f3Pos[n] = pos(n); });
+  const fx = f3Fx || {tags: {}}, hl = n => fx.tags[n] ? (fx.tags[n] === 'a' ? ' hlw' : ' hl') : '';
+  box.innerHTML = f3Grass() + `<div class="f3-flash"></div><div class="f3-pl f3-goal" style="left:50%;top:2%">${F3_GOAL}</div>` + order.map((n, i) => { const p = pos(n), name = String(lu.get(n) || '').replace(/^#\d+\s*/, '');
+    return `<div class="f3-sh${hl(n)}" id="f3s${n}" style="left:${p.x}%;top:${p.y}%"></div><div class="f3-pl" style="left:${p.x}%;top:${p.y}%">
+      <div class="f3-fig${intro || fresh.has(n) ? ' drop' : ''}" id="f3f${n}" style="animation-delay:${intro ? 700 + i * 90 : 0}ms">${fx.tags[n] ? f3TagHtml(fx.tags[n]) : ''}${shirt(n, n === gk)}${name ? `<div class="f3-name${hl(n)}" id="f3n${n}">${esc(name)}</div>` : ''}</div></div>`; }).join('')
+    + `<div class="f3-bsh" id="f3bs" style="opacity:0"></div><div class="f3-pl f3-ball" id="f3b" style="opacity:0"><div id="f3bz">${F3_BALL}</div></div>`;
+  if (fx.ball) f3SetBall(...fx.ball);
   if (intro){ box.classList.remove('anim'); box.classList.add('flat'); void box.offsetWidth; box.classList.add('anim'); requestAnimationFrame(() => box.classList.remove('flat')); }
 }
 const f3When = () => (st.status === 'running' || st.status === 'paused' ? pLong(st.period) : st.status === 'break' ? 'Rust' : 'Voor de aftrap')
   + ' · ' + sideName('us') + ' speelt naar boven';
 function openField3d(){
-  f3Slot = {};
+  f3Slot = {}; f3Fx = null; f3Run++;
   openSheet(`<h3>${sym('lineup')} Op het veld</h3><div class="sub" id="f3w">${esc(f3When())}</div>
-    <div class="f3-stage"><div class="f3-pitch flat" id="f3p"></div></div>
+    <div class="f3-wrap"><div class="f3-ban" id="f3ban" aria-live="polite"><span class="i">⚽</span><div><b>Goal!</b><span id="f3banT"></span></div></div>
+    <div class="f3-stage"><div class="f3-pitch flat" id="f3p"></div></div></div>
     <div class="f3-illu" id="f3i"></div>`);
   setTimeout(() => f3Draw(true), 250);
+}
+/* Goal van onze ploeg terwijl het veld open staat: de assistgever speelt een boogbal naar de scoorder, die hem
+   in één keer in het doel trapt (zonder assist: de scoorder dribbelt zelf). Geen animatie bij een tegendoelpunt.
+   f3Draw kan tussendoor opnieuw tekenen (live update): de toestand staat in f3Fx en wordt daar opnieuw toegepast. */
+let f3Pos = {}, f3Fx = null, f3Run = 0;
+const F3_GOAL = `<svg viewBox="0 0 62 24" aria-hidden="true"><g class="net"><path d="M4 2 L58 2 L54 14 L8 14 Z" fill="rgba(255,255,255,.18)"/>${
+  Array.from({length: 9}, (_, i) => `<line x1="${4 + i * 6.75}" y1="2" x2="${8 + i * 5.75}" y2="14" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>`).join('')}
+  <line x1="6" y1="8" x2="56" y2="8" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></g><path d="M3 23 L3 2 L59 2 L59 23" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+const F3_BALL = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="#fff" stroke="#222" stroke-width="1"/><path d="M10 6.2 L13.4 8.7 L12.1 12.6 L7.9 12.6 L6.6 8.7 Z" fill="#222"/>
+  <path d="M10 6.2 L10 1.2 M13.4 8.7 L18 7 M12.1 12.6 L15 16.6 M7.9 12.6 L5 16.6 M6.6 8.7 L2 7" stroke="#222" stroke-width="1"/></svg>`;
+const f3TagHtml = t => `<span class="f3-tag ${t}">${t === 'a' ? 'assist' : 'goal'}</span>`;
+function f3SetBall(x, y, z, spin, show){
+  const b = $('#f3b'), s = $('#f3bs'); if (!b || !s) return;
+  b.style.left = s.style.left = x + '%'; b.style.top = s.style.top = y + '%';
+  b.style.opacity = s.style.opacity = show ? 1 : 0;
+  $('#f3bz').style.transform = `translateY(${-z}px) rotate(${spin}deg)`;
+  s.style.transform = `translate(-50%,-50%) scale(${1 / (1 + z / 60)})`; if (show) s.style.opacity = Math.max(.25, 1 - z / 120);
+}
+function f3Goal(e){
+  const box = $('#f3p'); if (!box) return;
+  const run = ++f3Run, sc = pnum(e.player), as = e.assist ? pnum(e.assist) : NaN;
+  const name = l => String(l || '').replace(/^#(\d+)\s*(.*)$/, (m, n, nm) => nm ? `${nm} (${n})` : `#${n}`);
+  const ban = $('#f3ban'), alive = () => run === f3Run && $('#f3p');
+  const banner = () => { if (!alive()) return; $('#f3banT').textContent = (e.player ? name(e.player) : sideName('us')) + (e.type === 'pen_goal' ? ' (pen.)' : '')
+    + (e.assist ? ` · assist ${name(e.assist)}` : '') + ` · ${matchMinute(e)}`; ban.classList.add('on'); };
+  const finish = () => setTimeout(() => { if (run !== f3Run) return; f3Fx = null; if (ban) ban.classList.remove('on');
+    if ($('#f3p')) f3Draw(false); }, 5000);
+  const onField = n => !isNaN(n) && f3Pos[n] && f3Pos[n] !== undefined;
+  f3Fx = {tags: {}, ball: null};
+  const tag = (n, t) => { if (!onField(n)) return; f3Fx.tags[n] = t; const f = $('#f3f' + n);
+    if (f && !f.querySelector('.f3-tag')) f.insertAdjacentHTML('afterbegin', f3TagHtml(t));
+    $('#f3s' + n)?.classList.add(t === 'a' ? 'hlw' : 'hl'); $('#f3n' + n)?.classList.add(t === 'a' ? 'hlw' : 'hl'); };
+  const anim = (n, c) => { const f = $('#f3f' + n); if (!f) return; f.classList.remove('drop', 'kick', 'cheer'); void f.offsetWidth; f.classList.add(c); };
+  // scoorder niet op het veld (onbekend) of minder beweging: enkel de labels en de banner
+  if (!onField(sc) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if (onField(as)) tag(as, 'a'); tag(sc, 'g'); banner(); finish(); return;
+  }
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  let spin = 0;
+  const move = (a, b, ms, h, z1, easing) => new Promise(res => {
+    const t0 = performance.now(), dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const step = now => {
+      if (!alive()) return res(false);
+      const r = Math.min(1, (now - t0) / ms), k = easing(r);
+      const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = 4 * h * k * (1 - k) + z1 * k;
+      spin += dist * .9; f3Fx.ball = [x, y, z, spin, true]; f3SetBall(x, y, z, spin, true);
+      r < 1 ? requestAnimationFrame(step) : res(true);
+    };
+    requestAnimationFrame(step);
+  });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const P = f3Pos[sc], at = [P.x - 3, P.y + 1];
+  (async () => {
+    if (onField(as) && as !== sc){
+      const A = f3Pos[as], from = [A.x + 3, A.y + 1.2];
+      f3Fx.ball = [...from, 0, 0, true]; f3SetBall(...f3Fx.ball); tag(as, 'a'); await wait(250); anim(as, 'kick');
+      if (!await move(from, at, 1300, 70, 0, ease)) return;
+    } else {
+      const from = [P.x - 6, Math.min(97, P.y + 14)];
+      f3Fx.ball = [...from, 0, 0, true]; f3SetBall(...f3Fx.ball);
+      if (!await move(from, at, 900, 0, 0, ease)) return;
+    }
+    tag(sc, 'g'); anim(sc, 'kick'); await wait(60);
+    if (!await move(at, [43.5, 1.6], 520, 0, 7, t => t)) return;
+    const g = $('#f3p .f3-goal'), fl = $('#f3p .f3-flash');
+    g?.classList.add('hit'); fl?.classList.add('on'); banner();
+    await wait(250); if (!alive()) return;
+    f3Fx.ball = null; f3SetBall(43.5, 1.6, 7, spin, false); anim(sc, 'cheer');
+    finish();
+  })();
 }
 /* Opstelling kiezen. start=true: begin van een periode (tijd 0), anders een wijziging nu. */
 /* ---------- Aanwezig vandaag? (roadmap #24, mockups/aanwezig.html) ----------
@@ -3448,7 +3547,11 @@ function applyRemote(d, fresh){
   renderWatch();
   // doelpunt van onze ploeg sinds de vorige update? → animatie (niet bij het eerste laden)
   const us = score().us;
-  if (prevUsGoals !== null && us > prevUsGoals) playGoalFx();
+  if (prevUsGoals !== null && us > prevUsGoals){
+    playGoalFx();
+    const last = sortedEvents().filter(e => scoringSide(e) === 'us').pop();   // veld open: goal naspelen (niet bij een eigen doelpunt)
+    if (last && (last.type === 'goal' || last.type === 'pen_goal') && $('#f3p')) f3Goal(last);
+  }
   prevUsGoals = us;
   // nieuwe actie van onze ploeg op de tijdlijn (geen doelpunt) → korte melding onderaan (niet bij het eerste laden)
   const newEv = st.events.filter(e => !seenEv.has(e.id));

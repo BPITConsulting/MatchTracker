@@ -183,7 +183,15 @@ async function club(id, light){
   await crop('N-verloop.png', ['#w-scorers .gs-chrono']);
   await evaluate(`const b = document.querySelector('[data-field3d]'); b.scrollIntoView(); b.click(); await new Promise(r => setTimeout(r, 2800));`);
   await crop('N-veld3d.png', ['#sheet'], { scroll: false, pad: 0 });
-  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));`);
+  // goal terwijl het veld open staat: de boogbal van de assistgever naar de scoorder (halverwege de vlucht)
+  await evaluate(`const lu = lineupNow(), gk = pnum(lu.keeper), of = [...lu.keys()].filter(n => n !== gk).sort((a, b) => a - b);
+    const last = sortedEvents().pop() || {period: 1, sec: 0};
+    window.__b0 = window.__b; window.__b = {...window.__b, events: [...window.__b.events, {id: 'ng', type: 'goal', team: 'us', player: lu.get(of[of.length - 1]),
+      assist: lu.get(of[Math.floor(of.length / 2)]), period: last.period || 1, sec: (last.sec || 0) + 5, ts: Date.now()}]};
+    prevUsGoals = score().us; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 750));`);
+  await crop('N-goal-veld.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`await new Promise(r => setTimeout(r, 5500)); window.__b = window.__b0; prevUsGoals = null; applyRemote(demoState(), false);
+    closeSheet(); await new Promise(r => setTimeout(r, 300));`);
   // reacties: emojibalk boven het eerste doelpunt (met fictieve reacties van andere ouders)
   await evaluate(`localStorage.setItem('mt.rxHint', '1');
     const g = window.__b.events.filter(canReact), codes = ['clap', 'fire', 'clap', 'love', 'clap', 'ball', 'strong'];

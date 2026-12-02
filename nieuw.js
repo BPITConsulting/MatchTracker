@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v131', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v131', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v137', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v137', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v131', items:[
+ {day:'2 december 2026', ver:'v114 – v137', items:[
+  {t:'new', o:1, h:'Goal naspelen op het veld', p:'Staat Bekijk op het veld open op de live pagina en scoort je ploeg, dan speelt het veld de goal na: de assistgever geeft een hoge bal naar de scoorder, die hem in één keer in het doel trapt. Zonder assist dribbelt de scoorder zelf. Daarna verschijnt een banner met de scoorder, de assist en de minuut. Bij een tegendoelpunt gebeurt er niets op het veld.', oh:'Goal naspelen op het veld', op:'Staat Bekijk op het veld open en scoort je ploeg, dan speelt het veld de goal na: de bal gaat van de assistgever naar de scoorder en zo in het doel.', img:'N-goal-veld.png', narrow:1},
   {t:'fix', h:'Opstelling na een rode kaart', p:'Kreeg een speler rood (of twee keer geel), dan kan je bij de opstelling voor het volgende kwart nog maar één speler minder kiezen, bv. 7 in plaats van 8.', img:'N-rood.png', narrow:1},
   {t:'fix', o:1, h:'Kwart bovenaan het veld in 3D', p:'Staat Bekijk op het veld open, dan volgt de tekst bovenaan nu het kwart en de rust.', img:'N-veld3d.png', narrow:1},
   {t:'imp', h:'Keeper en kapitein in een keuzelijst', p:'Bij Opstelling kiezen kies je de keeper en de kapitein nu in twee keuzelijsten naast elkaar, in plaats van twee rijen met alle namen. Zo past het venster beter op je scherm.', img:'N-keuzelijst.png'},
