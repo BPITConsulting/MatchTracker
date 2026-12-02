@@ -241,15 +241,15 @@
 
 <footer><div class="wrap">
   <a href="home.html">Homepagina</a><a href="handleiding.html?club=matchtracker">Handleiding</a><a href="tutorial.html">Video-uitleg</a>
-  <a href="privacy.html">Privacy</a><a href="mailto:hello@bpitconsulting.be">Contact</a><span class="app-version"></span>
+  <a href="privacy.html">Privacy</a><a href="mailto:hello@matchpuls.be">Contact</a><span class="app-version"></span>
 </div></footer>
 
 <script>
 'use strict';
 /* Adres van de Azure Function (code en stappenplan in de privé-repo MatchTracker-admin). Zolang dit leeg is of het versturen mislukt,
-   opent de knop een ingevulde mail in de mail-app van de aanvrager (aan hello@bpitconsulting.be). */
+   opent de knop een ingevulde mail in de mail-app van de aanvrager (aan hello@matchpuls.be). */
 const API_URL = 'https://func-bpitmatchtracker.azurewebsites.net/api/aanmelden';
-const FALLBACK_TO = 'hello@bpitconsulting.be';
+const FALLBACK_TO = 'hello@matchpuls.be';
 const opened = Date.now();
 const $ = s => document.querySelector(s);
 
