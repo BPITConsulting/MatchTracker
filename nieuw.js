@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v129', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v130', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v129', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v129', items:[
+ {day:'2 december 2026', ver:'v114 – v130', items:[
+  {t:'imp', h:'Keeper en kapitein in een keuzelijst', p:'Bij Opstelling kiezen kies je de keeper en de kapitein nu in twee keuzelijsten naast elkaar, in plaats van twee rijen met alle namen. Zo past het venster beter op je scherm.'},
   {t:'new', o:1, h:'Posities op het veld', p:'Bij Opstelling kiezen kan je nu ook de posities kiezen: een opstelling met één tik (bv. 3-3-1) of spelers naar hun plaats slepen. De ouders zien ze dan op hun echte plaats bij Bekijk op het veld. De app onthoudt de posities voor je ploeg, en bij een wissel neemt de invaller de plaats over. Helemaal optioneel.', oh:'Spelers op hun echte plaats', op:'Kiest de trainer de posities, dan staan de spelers bij Bekijk op het veld op hun echte plaats.'},
   {t:'new', o:1, h:'Op het veld in 3D voor de ouders', p:'Op de live pagina tikken ouders bij Op het veld op Bekijk op het veld: het veld kantelt open met de spelers in de clubkleur, de keeper in doel, de kapitein en gele kaarten. De plaatsen kiest de app (ter illustratie); bij een wissel neemt de invaller de plaats over.', oh:'Op het veld in 3D', op:'Tik bij Op het veld op Bekijk op het veld: het veld kantelt open met de spelers in de clubkleur en de keeper in doel. De plaatsen zijn ter illustratie.'},
   {t:'new', o:1, h:'Reageren met een rechtsklik', p:'Volg je de wedstrijd op een computer? Klik met de rechtermuisknop op een doelpunt, redding of mooie actie van je ploeg en kies een emoji. Ingedrukt houden werkt ook nog.', oh:'Reageren met een rechtsklik', op:'Volg je op een computer? Klik met de rechtermuisknop op een doelpunt, redding of mooie actie van je ploeg en kies een emoji.'},
