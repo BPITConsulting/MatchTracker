@@ -13,13 +13,13 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Thema |
 |---|---|---|
 | [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
+| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Live dashboard van de club**: één vaste link met een tegel per ploeg die nu speelt (stand, kwart, klok), eindstanden van vandaag en een volledig-schermweergave voor de kantine | ouders |
 
 ## Later
 
 | # | Wat | Thema |
 |---|---|---|
 | [#3](https://github.com/BPITConsulting/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
-| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubpagina** met alle live wedstrijden van een club | ouders |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm (Zabbix vraagt sinds 2/12/2026 zuinig op: actieve wedstrijden elke 2 min, de dag elke 15 min; zie `zabbix/` in de admin-repo) | techniek |
