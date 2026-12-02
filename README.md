@@ -44,6 +44,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 
 | Bestand | Wat het is |
 |---|---|
+| `rondleiding.html` | **Rondleiding in 3D** voor clubs (± 40 s, speelt vanzelf): drie telefoons (trainer, ouder, club) in CSS-3D met de belangrijkste schermen in de blauwe Matchpuls-stijl, en op het einde *Club aanmelden*. Op een telefoon telkens één toestel groot. Schermen: `docs/rondleiding/*.jpg`; `docs/rondleiding/matchpuls-rondleiding.html` is dezelfde rondleiding als één bestand (alle schermen erin, ook zonder internet) om mee te sturen. Beide maak je met `tools/rondleiding.mjs` (zie de uitleg bovenaan dat script). `?scene=0…5` start bij een scène. |
 | `home.html` | **Homepagina** voor bezoekers van matchpuls.be: uitleg, live voorbeeld in een telefoon, delen via verschillende apps, wat offline werkt, *Waarom Matchpuls?* (uitleg bij de naam) en *Club aanmelden*. Schermen in de blauwe Matchpuls-stijl (`docs/home/`). |
 | `index.html` | De volledige app: HTML, CSS en JavaScript in één bestand, zonder externe bibliotheken of build-stap. |
 | `aanmelden.html` | Aanmeldpagina voor clubs (contactgegevens, club, website). Verstuurt via een Azure Function (code en stappenplan in de privé-repo `MatchTracker-admin`); zolang die niet gekoppeld is, opent een ingevulde mail. Gelinkt onderaan alle pagina's (*Club aanmelden*). |
@@ -79,6 +80,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `mockups/naam-matchpuls.html` | Mockup van de naamswijziging Match Tracker → Matchpuls (v115): schrijfwijze (gekozen: tweekleurig woordmerk op de homepagina), de zichtbare plaatsen en wat technisch hetzelfde blijft. |
 | `mockups/logo-matchpuls.html` | Mockup van het nieuwe logo na de naamswijziging: het oude logo en de varianten A tot D (met C3 tot C6). Gekozen: C4, de voetbal boven een hartslaglijn (v121). |
 | `mockups/home-hartslag.html` | Mockup van de homepagina met "De hartslag van de match" boven de titel en een compacter blok *Waarom Matchpuls?* (v125, gebouwd zoals in de mockup). |
+| `mockups/tour-3d.html` | Mockup van de rondleiding in 3D (gebouwd als `rondleiding.html`). |
 | `mockups/opstelling-3d.html` · `mockups/opstelling-trainer.html` | Mockups van *Op het veld in 3D* voor de ouders (gebouwd in v128: keeper in doel, automatische opstelling per aantal spelers, ter illustratie) en van de stap waarin de trainer de spelers op hun echte plaats sleept (gebouwd in v129: *Posities op het veld* in *Opstelling kiezen*, `pos` in de opstelling, onthouden per ploeg als `fieldPos`). |
 | `mockups/uitslag-afbeelding.html` | Mockup van *Uitslag delen als afbeelding* (roadmap #25): knop bij trainer en ouders, de kaart in de clubkleuren, delen via het deelmenu (gelijk welk kanaal) of downloaden. |
 | `mockups/aanwezig.html` | Mockup van *Wie is er vandaag?* (roadmap #24): afwezigen aanduiden voor de aftrap, laatkomer toevoegen; afwezigen staan nergens tijdens of na de wedstrijd. |

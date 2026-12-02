@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rondleiding – Matchpuls</title>
+<meta name="description" content="Matchpuls in 40 seconden: de trainer houdt de jeugdwedstrijd bij, de ouders volgen live mee, en na de match is er een verslag in de clubkleuren.">
+<meta property="og:title" content="Matchpuls – rondleiding in 40 seconden">
+<meta property="og:description" content="De jeugdwedstrijd bijhouden en live delen met de ouders. Geen app-store, geen account.">
+<meta property="og:image" content="https://matchpuls.be/brand/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Matchpuls: een voetbal boven een blauwe hartslaglijn, met een rood live-bolletje">
+<meta property="og:url" content="https://matchpuls.be/rondleiding.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matchpuls">
+<meta name="application-name" content="Matchpuls">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://matchpuls.be/rondleiding.html">
+<link rel="icon" href="brand/favicon-32.png" type="image/png">
+<meta name="theme-color" content="#0b1626">
+<style>
+  :root{--navy:#0b1626;--navy2:#16304f;--steel:#2c4f7a;--blue:#4fa3ff;--soft:#a9c1e0;--live:#ff3b30;--on-blue:#0b1a2e}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 30%,#1b3a63 0%,#0b1626 60%,#060d18 100%);color:#f6f8fb;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  .top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:16px 22px;z-index:5}
+  .top img{width:38px;height:38px;border-radius:50%}
+  .top b{font-size:20px;font-weight:800} .top b span{color:var(--blue)}
+  .top .sp{flex:1}
+  .top .dl{border-style:dashed}
+  @media (max-width:520px){ .top .dl{display:none} }
+  .top a{color:var(--soft);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--steel);border-radius:10px;padding:8px 12px}
+  .cap{position:absolute;left:0;right:0;top:9vh;text-align:center;z-index:4;padding:0 16px;pointer-events:none}
+  .cap .step{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .cap .step i{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 8px rgba(255,59,48,.8)}
+  .cap h1{margin:6px 0 4px;font-size:clamp(26px,4.2vw,44px);line-height:1.08;letter-spacing:-.4px;text-wrap:balance}
+  .cap p{margin:0 auto;color:var(--soft);font-size:clamp(15px,1.7vw,18px);max-width:640px}
+  .cap>*{transition:opacity .5s,transform .5s} .cap.out>*{opacity:0;transform:translateY(8px)}
+
+  /* 3D-podium */
+  .stage{position:absolute;inset:0;overflow:hidden;perspective:1400px;perspective-origin:50% 40%}   /* overflow: het brede lichtvlak mag de pagina niet breder maken (telefoon) */
+  .rig{position:absolute;left:50%;top:61%;width:0;height:0;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
+  .phone{position:absolute;width:232px;height:484px;margin:-242px 0 0 -116px;border-radius:38px;background:#05080d;border:9px solid #05080d;
+    box-shadow:0 0 0 2px #2b3d55,0 40px 80px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.3,.7,.2,1),filter .8s,opacity .8s}
+  .phone .scr{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#000}
+  .phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
+  .phone .scr img.on{opacity:1}
+  .phone .notch{position:absolute;left:50%;top:8px;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#05080d;z-index:2}
+  .phone .glare{position:absolute;inset:0;border-radius:30px;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%);pointer-events:none;z-index:3}
+  .phone.dim{filter:brightness(.45) saturate(.7)}
+  .phone .tag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  .phone.glow{box-shadow:0 0 0 2px #ffd400,0 0 60px rgba(255,212,0,.55),0 40px 80px rgba(0,0,0,.55)}
+  /* bal die van trainer naar ouder vliegt (goal) */
+  .pulse{position:absolute;left:50%;top:61%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 20px #ffd400;opacity:0;z-index:3}
+  .pulse.go{animation:fly 1.1s ease-in-out}
+  @keyframes fly{0%{opacity:0;transform:translate(0,-40px) scale(.6)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-300px,-60px) scale(1.2)}}
+  .floor{position:absolute;left:50%;top:61%;width:1400px;height:1400px;margin:-700px;border-radius:50%;transform:rotateX(90deg) translateZ(-280px);
+    background:radial-gradient(circle,rgba(79,163,255,.18) 0%,rgba(79,163,255,.04) 40%,transparent 62%)}
+
+  /* slot */
+  .end{position:absolute;left:0;right:0;bottom:64px;text-align:center;z-index:4;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s;pointer-events:none}
+  .end.on{opacity:1;transform:none;pointer-events:auto}
+  .end .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .end a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:800;text-decoration:none}
+  .end .p{background:var(--blue);color:var(--on-blue)} .end .s{background:var(--navy2);color:#fff;border:1px solid var(--steel)}
+  .end small{display:block;color:var(--soft);margin-top:10px}
+
+  /* bediening */
+  .bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:6}
+  .bar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--steel);background:rgba(22,48,79,.8);color:#fff;font-size:15px;cursor:pointer}
+  .dots{display:flex;gap:6px} .dots i{width:26px;height:5px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+  .dots i b{position:absolute;inset:0;width:0;background:var(--blue)} .dots i.done b{width:100%}
+
+  @media (max-width:760px){ .phone{width:210px;height:438px;margin:-219px 0 0 -105px;border-radius:32px;border-width:7px} .phone .scr,.phone .glare{border-radius:26px}
+    .phone .tag{bottom:-30px;font-size:12px} .phone.dim{filter:brightness(.35) saturate(.6)} .rig,.pulse,.floor{top:61%} .cap{top:9vh} .end{bottom:58px} }
+  @media (prefers-reduced-motion:reduce){ .rig,.phone{transition:none} .pulse.go{animation:none} }
+</style>
+</head>
+<body>
+<div class="top"><img src="brand/icon-192.png" alt=""><b>Match<span>puls</span></b><span class="sp"></span><!-- los: weg --><a href="docs/rondleiding/matchpuls-rondleiding.html" download class="dl" title="De rondleiding als één bestand, ook zonder internet">↓ Als bestand</a><!-- /los --><a href="home.html">matchpuls.be</a></div>
+<div class="cap" id="cap"><div class="step" id="step"><i></i>Rondleiding</div><h1 id="h">De hartslag van de match</h1><p id="p">Eén web-app voor de trainer langs de lijn, live gedeeld met de ouders.</p></div>
+<div class="stage"><div class="floor"></div>
+  <div class="rig" id="rig">
+    <div class="phone" id="ouder"><div class="scr"></div><div class="notch"></div><div class="glare"></div><div class="tag">Ouder</div></div>
+    <div class="phone" id="trainer"><div class="scr"></div><div class="notch"></div><div class="glare"></div><div class="tag">Trainer</div></div>
+    <div class="phone" id="club"><div class="scr"></div><div class="notch"></div><div class="glare"></div><div class="tag">Club</div></div>
+  </div>
+</div>
+<div class="pulse" id="pulse"></div>
+<div class="end" id="end"><div class="btns"><a class="p" href="aanmelden.html">Club aanmelden – 1 maand gratis</a><a class="s" href="tutorial.html">▶ Video (1 min)</a><a class="s" href="index.html?volg=demo&amp;club=matchtracker">Live voorbeeld</a></div>
+  <small>€ 99 per seizoen voor alle ploegen (excl. btw) · geen app-store, geen account</small></div>
+<div class="bar"><button id="pp" aria-label="Pauze">❚❚</button><div class="dots" id="dots"></div><button id="again" aria-label="Opnieuw">↻</button></div>
+<script>
+// schermen: docs/rondleiding/*.jpg, gemaakt met tools/rondleiding.mjs (club 'matchtracker', blauwe stijl)
+const IMG = n => `docs/rondleiding/${n}.jpg`;
+const SCREENS = {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd', 'T05-goal', 'T06-wie-scoorde', 'T08-veld'],
+  ouder: ['T10-ouderview', 'T11-goal', 'T10b-veld3d'], club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']};
+// plaatsing van de drie telefoons per "camerastand" (x in px, z in px, rotateY in graden) en de draaiing van het hele podium
+const POSE = {
+  intro:   {rig: 'rotateX(8deg) rotateY(0deg)',   ouder: [-330, -160, 28], trainer: [0, 0, 0],    club: [330, -160, -28]},
+  trainer: {rig: 'rotateX(6deg) rotateY(-12deg)', ouder: [-360, -260, 34], trainer: [0, 40, 0],   club: [360, -260, -34]},
+  goal:    {rig: 'rotateX(6deg) rotateY(14deg)',  ouder: [-270, 20, 20],   trainer: [60, -40, -6], club: [380, -300, -34]},
+  ouder:   {rig: 'rotateX(6deg) rotateY(18deg)',  ouder: [-110, 70, 8],    trainer: [210, -220, -20], club: [430, -360, -36]},
+  club:    {rig: 'rotateX(6deg) rotateY(-18deg)', ouder: [-430, -360, 36], trainer: [-210, -220, 20], club: [110, 70, -8]},
+  end:     {rig: 'translateY(-70px) rotateX(10deg) rotateY(0deg)', ouder: [-330, -560, 22], trainer: [0, -420, 0], club: [330, -560, -22]},
+};
+// smal scherm (telefoon): het toestel waar het om gaat vooraan in het midden, de andere klein erachter
+const POSE_M = {
+  intro:   {ouder: [-150, -280, 24], trainer: [0, 0, 0],      club: [150, -280, -24]},
+  trainer: {ouder: [-240, -560, 28], trainer: [0, 40, 0],     club: [240, -560, -28]},
+  goal:    {ouder: [-60, 30, 8],     trainer: [120, -300, -16], club: [260, -700, -28]},
+  ouder:   {ouder: [0, 60, 0],       trainer: [220, -520, -24], club: [290, -800, -30]},
+  club:    {ouder: [-290, -800, 30], trainer: [-220, -520, 24], club: [0, 60, 0]},
+  end:     {ouder: [-140, -460, 20], trainer: [0, -330, 0],   club: [140, -460, -20]},
+};
+// de film: per scène een camerastand, tekst en welke schermen er na elkaar komen
+const SCENES = [
+  {pose: 'intro', step: 'Rondleiding', h: 'De hartslag van de match', p: 'Eén web-app voor de trainer langs de lijn, live gedeeld met de ouders.', dur: 4200, show: {trainer: 'T04-wedstrijd', ouder: 'T10-ouderview', club: 'T12b-uitslag'}},
+  {pose: 'trainer', step: '1 · De trainer', h: 'Alles met één duim', p: 'Tegenstander, wie er is, de opstelling – en de klok loopt per kwart.', dur: 7600, seq: {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd']}, focus: 'trainer'},
+  {pose: 'goal', step: '2 · Goal!', h: 'Eén tik voor een doelpunt…', p: '…en de ouders zien meteen de GOAL, met scorer en assist.', dur: 6400, seq: {trainer: ['T05-goal', 'T06-wie-scoorde'], ouder: ['T10-ouderview', 'T11-goal']}, goal: 2600, focus: 'ouder'},
+  {pose: 'ouder', step: '3 · De ouders', h: 'Live, zonder app of account', p: 'Score, klok, verloop – en de opstelling op het veld in 3D.', dur: 6400, seq: {ouder: ['T11-goal', 'T10b-veld3d']}, focus: 'ouder'},
+  {pose: 'club', step: '4 · Na de match', h: 'Verslag in jullie clubkleuren', p: 'PDF met speelminuten, uitslag als afbeelding, alle wedstrijden bewaard.', dur: 8000, seq: {club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']}, focus: 'club'},
+  {pose: 'end', step: 'Matchpuls', h: 'Ook voor jullie club?', p: 'Eigen naam, logo en kleuren. Werkt op elke telefoon, ook zonder bereik langs het veld.', dur: 0, end: true,
+    show: {trainer: 'T08-veld', ouder: 'T10b-veld3d', club: 'T12b-uitslag'}},
+];
+const $ = s => document.querySelector(s);
+// alle schermen vooraf in elke telefoon, enkel opacity wisselt (vloeiende overgang)
+for (const [id, list] of Object.entries(SCREENS)) $('#' + id + ' .scr').innerHTML = list.map(n => `<img data-n="${n}" src="${IMG(n)}" alt="">`).join('');
+const showScr = (id, n) => document.querySelectorAll(`#${id} .scr img`).forEach(i => i.classList.toggle('on', i.dataset.n === n));
+const small = () => innerWidth < 760;
+function pose(name){
+  const P = small() ? POSE_M[name] : POSE[name]; $('#rig').style.transform = small() ? (name === 'end' ? 'translateY(-60px) rotateX(8deg)' : 'rotateX(6deg)') : POSE[name].rig;
+  for (const id of ['ouder', 'trainer', 'club']){ const [x, z, r] = P[id]; $('#' + id).style.transform = `translate3d(${x}px,0,${z}px) rotateY(${r}deg)`; }
+}
+let timers = [], idx = 0, playing = true, sceneStart = 0, remaining = 0;
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+function caption(sc){
+  $('#cap').classList.add('out');
+  later(() => { $('#step').innerHTML = '<i></i>' + sc.step; $('#h').textContent = sc.h; $('#p').textContent = sc.p; $('#cap').classList.remove('out'); }, 450);
+}
+function play(i){
+  timers.forEach(clearTimeout); timers = []; idx = i; const sc = SCENES[i];
+  caption(sc); pose(sc.pose);
+  $('#end').classList.toggle('on', !!sc.end);
+  ['ouder', 'trainer', 'club'].forEach(id => { $('#' + id).classList.toggle('dim', !!sc.focus && sc.focus !== id && !(sc.goal && id === 'trainer')); $('#' + id).classList.remove('glow'); });
+  for (const id of Object.keys(SCREENS)) if (!document.querySelector(`#${id} .scr img.on`)) showScr(id, (sc.seq && sc.seq[id] && sc.seq[id][0]) || SCREENS[id][0]);
+  if (sc.show) for (const [id, n] of Object.entries(sc.show)) showScr(id, n);
+  if (sc.seq) for (const [id, list] of Object.entries(sc.seq)) list.forEach((n, k) => later(() => showScr(id, n), k * (sc.dur / list.length)));
+  if (sc.goal){ later(() => { const pu = $('#pulse'); pu.classList.remove('go'); void pu.offsetWidth; pu.classList.add('go'); }, sc.goal - 900); later(() => $('#ouder').classList.add('glow'), sc.goal); later(() => $('#ouder').classList.remove('glow'), sc.goal + 1800); }
+  dots();
+  if (sc.dur) later(() => play(i + 1), sc.dur);
+}
+function dots(){ $('#dots').innerHTML = SCENES.map((s, k) => `<i class="${k < idx ? 'done' : ''}"><b style="${k === idx && s.dur ? `transition:width ${s.dur}ms linear` : ''}"></b></i>`).join('');
+  const cur = $('#dots').children[idx]; if (cur && SCENES[idx].dur) requestAnimationFrame(() => requestAnimationFrame(() => cur.firstChild.style.width = '100%')); else if (cur) cur.classList.add('done'); }
+$('#again').onclick = () => { playing = true; $('#pp').textContent = '❚❚'; play(0); };
+$('#pp').onclick = () => { playing = !playing; $('#pp').textContent = playing ? '❚❚' : '▶'; if (playing) play(idx); else { timers.forEach(clearTimeout); timers = []; } };
+$('#dots').onclick = e => { const k = [...$('#dots').children].indexOf(e.target.closest('i')); if (k >= 0) play(k); };
+addEventListener('resize', () => pose(SCENES[idx].pose));
+addEventListener('keydown', e => {
+  if (e.key === ' '){ e.preventDefault(); $('#pp').click(); }
+  if (e.key === 'ArrowRight' && idx < SCENES.length - 1) play(idx + 1);
+  if (e.key === 'ArrowLeft' && idx > 0) play(idx - 1);
+});
+// zachte beweging van het hele podium met de muis (enkel op een computer)
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const dx = (e.clientX / innerWidth - .5) * 6, dy = (e.clientY / innerHeight - .5) * -4;
+  $('.stage').style.perspectiveOrigin = `${50 + dx}% ${40 + dy}%`; });
+play(Number(new URLSearchParams(location.search).get('scene')) || 0);
+</script>
+</body>
+</html>
