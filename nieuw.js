@@ -4,10 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v141', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v141', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v142', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v142', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v141', items:[
+ {day:'2 december 2026', ver:'v114 – v142', items:[
+  {t:'new', o:1, h:'Strafschoppen na een gelijkspel', p:'Eindigt een bekermatch gelijk, dan kies je: verlengingen (zelf het aantal periodes en de minuten), meteen strafschoppen, of het gelijkspel laten. Is het na de verlengingen nog gelijk, dan kan je alsnog strafschoppen nemen. Kies 3 of 5 per ploeg en wie begint, en duid per strafschop raak, mis of gestopt aan. De app houdt de beurt bij en stopt vanzelf als het beslist is. De stand blijft het gelijkspel, met de strafschoppen erbij: 3–3 n.v. (4–2 na strafschoppen).', op:'Bij een bekermatch zie je live de verlengingen en de strafschoppen: per ploeg een rij bolletjes, en daarna wie naar de volgende ronde gaat.', img:'N-strafschoppen.png'},
+  {t:'new', o:1, h:'Competitie of beker', p:'Bovenaan de kaart Wedstrijd kies je nu Competitie (standaard) of Beker. Een bekermatch krijgt een bekericoon, ook bij de ouders, en Beker staat mee in het verslag.', op:'Een bekermatch krijgt een bekericoon bovenaan de live pagina.', img:'N-beker.png', narrow:1},
   {t:'imp', o:1, h:'Scherm blijft aan bij de ouders', p:'Wie de live pagina openhoudt, ziet het scherm niet meer uitgaan zolang de wedstrijd bezig is, ook tijdens de rust. Na het eindsignaal mag het weer uit, zoals gewoonlijk.', op:'Zolang de wedstrijd bezig is, gaat het scherm van je telefoon niet meer uit (ook niet tijdens de rust). Na het eindsignaal mag het weer uit.'},
   {t:'imp', h:'Keeper niet vergeten', p:'De app onthoudt de keeper van je ploeg: kies je hem bij Wie begint de match?, dan staat hij meteen als keeper ingevuld. Duidde je toch geen keeper aan en geef je een redding aan een speler, dan kan je hem in de melding onderaan met één tik keeper maken. Vanaf dan gaan reddingen vanzelf naar hem en staat hij bij de ouders in doel.', img:'N-keeper-onthouden.png'},
   {t:'imp', o:1, h:'Stand boven het veld', p:'Bij Bekijk op het veld staan nu bovenaan de logo\'s van beide ploegen met de stand. Bij een goal verspringt de stand pas als de bal in het net zit.', img:'N-veld-stand.png'},

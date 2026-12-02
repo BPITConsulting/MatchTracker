@@ -224,6 +224,23 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .periods{display:flex;gap:6px;justify-content:center;margin-top:8px}
   .periods i{width:28px;height:6px;border-radius:4px;background:var(--line)}
   .periods i.done{background:var(--muted)} .periods i.cur{background:var(--accent)}
+  #l-status,#w-status,.pill.cup{white-space:nowrap} @media (max-width:420px){ .pill.cup .t{display:none} .pill.cup .ico{margin-right:0} }   /* smal scherm: enkel het bekericoon */ .pill.cup{border-color:var(--accent);color:var(--accent-text)} .pill.cup .ico{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+  .xtra{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px} .xtra:empty{display:none} .xtra b{color:var(--accent-text)}
+  .xtra .win{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:3px 11px;font-weight:900;font-size:12.5px} .xtra .win .ico{width:15px;height:15px}
+  .so h2{display:flex;justify-content:space-between;align-items:center} .so h2 span{color:var(--muted);font-size:12px;letter-spacing:0;text-transform:none}
+  .sorow{display:grid;grid-template-columns:minmax(0,96px) 1fr 30px;align-items:center;gap:8px;margin:7px 0}
+  .sorow .nm{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .sorow .nm.us{color:var(--accent-text)}
+  .pens{display:flex;gap:5px;flex-wrap:wrap}
+  .pen{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff}
+  .pen.ok{background:#2e9e4f;border-color:#2e9e4f} .pen.no{background:#e5484d;border-color:#e5484d} .pen.cur{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .sorow .tot{font-size:22px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+  .soturn{text-align:center;font-weight:800;margin:10px 0 8px} .soturn small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+  .sobtns{display:flex;gap:8px} .sobtns .btn{flex:1;min-height:52px;font-size:16px}
+  .sobtns .ok{background:#2e9e4f;color:#fff;border-color:transparent} .sobtns .no{background:#e5484d;color:#fff;border-color:transparent}
+  .dchoice{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+  .dchoice.on{border:2px solid var(--accent);padding:9px 11px} .dchoice b{display:block;font-size:15px} .dchoice small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .dchoice .row{margin-top:8px} .dchoice label.f{margin-top:8px}
+  .periods i.v{width:18px} .periods i.v.done{background:#4f86c6} .periods i.v.cur{background:#4fa3ff}   /* verlengingen */
   .controls{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:12px}
   .controls.single{grid-template-columns:1fr}
   .banner{display:none;background:#3a2607;border:1px solid #6b450c;color:#ffcf8a;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700}
@@ -576,6 +593,8 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     <symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="s-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="s-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.5v13l9-6.5z"/><path d="M18.5 5v14"/></g></symbol>
+    <symbol id="s-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7M9.5 20.5c0-1.7 1.1-3 2.5-3s2.5 1.3 2.5 3"/></g></symbol>
+    <symbol id="s-league" viewBox="0 0 24 24"><path d="M6 6h13M6 12h13M6 18h13M3 6h.01M3 12h.01M3 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="s-finish" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5" fill="none"/><path d="M5 4h14v9H5" fill="none"/><path d="M5 4h4.7v4.5H5zM14.3 4H19v4.5h-4.7zM9.7 8.5h4.6V13H9.7z" fill="currentColor" stroke-width="0"/></g></symbol>
     <symbol id="s-lineup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M7.5 5H5.5v16h13V5h-2"/><circle cx="9" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></g></symbol>
     <symbol id="s-keeper" viewBox="0 0 24 24"><path d="M8 21v-3.5L5 13.8a1.7 1.7 0 0 1 2.6-2.2L9 13V5.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-3 5.2V21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -634,6 +653,10 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
 
     <div class="card">
       <h2>Wedstrijd</h2>
+      <div class="seg" id="s-comp" style="margin-bottom:4px">
+        <button data-cup="0"><svg class="ico" aria-hidden="true"><use href="#s-league"/></svg>Competitie</button>
+        <button data-cup="1"><svg class="ico" aria-hidden="true"><use href="#s-cup"/></svg>Beker</button>
+      </div>
       <label class="f">Ons team</label>
       <input type="text" id="s-team" placeholder="Naam van je ploeg" autocomplete="off">
       <label class="f">Tegenstander</label>
@@ -705,7 +728,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   <!-- ================= LIVE ================= -->
   <section id="v-live" class="view">
     <div class="topbar">
-      <span class="pill" id="l-status">Klaar</span>
+      <div class="row" style="gap:6px"><span class="pill" id="l-status">Klaar</span><span class="pill cup" id="l-cup" title="Bekerwedstrijd" hidden><svg class="ico" aria-hidden="true"><use href="#s-cup"/></svg><span class="t">Beker</span></span></div>
       <div class="row" style="gap:8px">
         <button class="iconbtn themebtn" id="l-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button>
         <button class="iconbtn livebtn" id="l-live" aria-label="Live link delen"><svg class="ico" aria-hidden="true"><use href="#s-live"/></svg></button>
@@ -719,6 +742,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
         <div class="goals"><b id="l-hs">0</b><span>–</span><b id="l-as">0</b></div>
         <div class="tname" id="l-away"></div>
       </div>
+      <div class="xtra" id="l-xtra"></div>
       <div class="clock" id="l-clock" role="button" aria-label="Klok aanpassen">
         <div class="t" id="l-time">15:00</div>
         <div class="bar"><b id="l-bar"></b></div>
@@ -735,6 +759,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
       <button class="btn big" id="l-end"></button>
     </div>
 
+    <div class="card so" id="l-so" hidden></div>
     <div class="teamseg" id="l-teamseg"><button></button><button></button></div>
     <div class="grid" id="l-grid"></div>
 
@@ -754,7 +779,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
       <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
-      <span class="pill" id="w-status">Verbinden…</span>
+      <div class="row" style="gap:6px"><span class="pill" id="w-status">Verbinden…</span><span class="pill cup" id="w-cup" title="Bekerwedstrijd" hidden><svg class="ico" aria-hidden="true"><use href="#s-cup"/></svg><span class="t">Beker</span></span></div>
       <span class="small muted" id="w-upd"></span>
     </div>
     <div class="board" id="w-board">
@@ -765,6 +790,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
         <div class="goals"><b id="w-hs">0</b><span>–</span><b id="w-as">0</b></div>
         <div class="tname" id="w-away"></div>
       </div>
+      <div class="xtra" id="w-xtra"></div>
       <div class="clock">
         <div class="t" id="w-time">00:00</div>
         <div class="bar"><b id="w-bar"></b></div>
@@ -772,6 +798,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
         <div class="periods" id="w-periods"></div>
       </div>
     </div>
+    <div class="card so" id="w-so" hidden></div>
     <button class="btn primary block" id="w-img" style="display:none;margin:0 0 12px"><svg class="ico" aria-hidden="true"><use href="#s-image"/></svg>Uitslag delen als afbeelding</button>
     <div class="card" id="w-field"></div>
     <div class="card"><h2>Doelpunten</h2><div class="rx-hint" id="w-rxhint" hidden><span class="rxh-touch">👆 Houd een doelpunt, redding of mooie actie van je ploeg ingedrukt om te reageren</span><span class="rxh-mouse">🖱️ Klik met de rechtermuisknop (of houd ingedrukt) op een doelpunt, redding of mooie actie van je ploeg om te reageren</span><button type="button" id="w-rxhint-x" aria-label="Sluiten">✕</button></div><div id="w-scorers"></div></div>
@@ -808,8 +835,10 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
         <div class="goals"><b id="r-hs">0</b><span>–</span><b id="r-as">0</b></div>
         <div class="tname" id="r-away"></div>
       </div>
+      <div class="xtra" id="r-xtra"></div>
       <div class="small muted" id="r-meta" style="margin-top:10px;text-align:center"></div>
     </div>
+    <div class="card so" id="r-so" hidden></div>
     <div id="r-lock"></div>
     <div class="actions" style="margin-bottom:12px">
       <button class="btn primary big" id="r-pdf"><svg class="ico" aria-hidden="true"><use href="#s-share"/></svg>PDF-verslag delen</button>
@@ -987,7 +1016,7 @@ const teamLong = (t, name) => name && name !== t.short ? esc(name) : '';   // pl
 function defaultSetup(){
   const p = loadPrefs();
   // klok start altijd op "gespeeld"; tijdens de match kan je wisselen
-  return Object.assign({team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, players:{}}, p, {opponent:'', oppColor:THEM_COLOR, countDown:false, kickoff:nextHalfHour(), whenTouched:false});
+  return Object.assign({team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, players:{}}, p, {opponent:'', oppColor:THEM_COLOR, countDown:false, kickoff:nextHalfHour(), whenTouched:false, cup:false, etN:0, etMin:0});   // beker en verlengingen gelden per wedstrijd
 }
 function newMatch(){ return {teamId:curTeamId(), ver0:APP_VERSION, setup:defaultSetup(), status:'setup', view:'setup', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'}; }
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
@@ -1152,7 +1181,11 @@ const onLight = c => lum(c) > 0.85 ? '#c4c4c4' : c;    // op het witte PDF-blad
 const sideColor = s => s === 'us' ? US_COLOR : onDark(oppColor());
 const homeSide = () => S().weAreHome ? 'us' : 'them';
 const order = () => [homeSide(), other(homeSide())];
-const lenMs = () => S().periodMin * 60000;
+/* Bekerwedstrijd: verlengingen (etN × etMin) komen na de gewone periodes, als V1, V2 … (mockups/beker.html) */
+const totalPeriods = () => S().periods + (S().etN || 0);
+const isET = p => p > S().periods;
+const periodMinOf = p => isET(p) ? (S().etMin || 5) : S().periodMin;
+const lenMs = () => periodMinOf(st.period) * 60000;
 /* Ouders: de klok volgt een anker dat bij elke update van de coach-telefoon gezet wordt,
    zodat een verschil tussen de klokken van beide telefoons geen rol speelt. */
 let watchAnchor = null;   // {el, at}: gespeelde ms volgens de coach op lokaal tijdstip 'at'
@@ -1160,9 +1193,10 @@ const elapsed = () => (VIEWER && watchAnchor)
   ? (st.runStart ? watchAnchor.el + (Date.now() - watchAnchor.at) : st.acc)
   : st.acc + (st.runStart ? Date.now() - st.runStart : 0);
 const mmss = sec => { sec = Math.max(0, Math.floor(sec)); return `${pad(Math.floor(sec/60))}:${pad(sec%60)}`; };
-function pShort(p){ const n = S().periods; return (n === 2 ? 'H' : n === 4 ? 'K' : 'P') + p; }
+function pShort(p){ const n = S().periods; if (p > n) return 'V' + (p - n); return (n === 2 ? 'H' : n === 4 ? 'K' : 'P') + p; }
 function pLong(p){
   const n = S().periods;
+  if (p > n) return `${p - n}e verlenging`;
   if (n === 1) return 'wedstrijd';
   if (n === 2) return `${p}e helft`;
   if (n === 4) return `${p}e kwart`;
@@ -1170,7 +1204,8 @@ function pLong(p){
 }
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function matchMinute(ev){
-  const L = S().periodMin, base = (ev.period - 1) * L, m = Math.floor(ev.sec / 60) + 1;
+  const n = S().periods, L = periodMinOf(ev.period), m = Math.floor(ev.sec / 60) + 1;
+  const base = ev.period > n ? n * S().periodMin + (ev.period - n - 1) * (S().etMin || 5) : (ev.period - 1) * L;
   return m > L ? `${base + L}+${m - L}'` : `${base + m}'`;
 }
 /* spelers: {"7":"Lucas", "11":""}: elk rugnummer in de selectie, met of zonder naam (zie squadList) */
@@ -1239,6 +1274,7 @@ function renderSetup(){
     + `<label class="sw custom ${custom ? 'on' : ''}" style="background:${custom ? cur : 'conic-gradient(#e53935,#ffd400,#2e9e4f,#4fc3f7,#1e63d6,#8e44ad,#e53935)'}" title="Andere kleur">
          <input type="color" id="s-oppCustom" value="${custom ? cur : '#00a0a0'}" aria-label="Andere kleur kiezen"></label>`;
   $$('#s-home button').forEach(b => b.classList.toggle('on', (b.dataset.home === '1') === s.weAreHome));
+  $$('#s-comp button').forEach(b => b.classList.toggle('on', (b.dataset.cup === '1') === !!s.cup));
   $('#s-periods').textContent = s.periods;
   $('#s-periodMin').textContent = s.periodMin;
   $('#s-total').textContent = `${s.periods} × ${s.periodMin} min = ${s.periods * s.periodMin} min speeltijd`;
@@ -1320,6 +1356,7 @@ $('#s-oppSug').addEventListener('click', e => {
   oppInput.value = x.name; oppInput.blur(); renderSetup();
 });
 $$('#s-home button').forEach(b => b.addEventListener('click', () => { S().weAreHome = b.dataset.home === '1'; save(); renderSetup(); }));
+$$('#s-comp button').forEach(b => b.addEventListener('click', () => { S().cup = b.dataset.cup === '1'; save(); renderSetup(); }));   // competitie (standaard) of beker
 $$('[data-step]').forEach(b => b.addEventListener('click', () => {
   const [k, d] = b.dataset.step.split(':');
   if (k === 'squadSize') return stepSquad(Number(d)); const lim = {periods:[1, 8], periodMin:[1, 90], squadSize:[5, 30], fieldSize:[3, 11]}[k];
@@ -1590,22 +1627,125 @@ function openPlayerSheet(num){
 }
 
 /* ---------- LIVE ---------- */
+/* ---------- beker: gelijkspel na de laatste periode, verlengingen en strafschoppen (mockups/beker.html) ----------
+   st.so = {n: 3|5, first: 'us'|'them', kicks: [{team, res: 'goal'|'miss'|'save', player, ts}], done}. Strafschoppen tellen niet
+   mee in de stand: ze staan apart ("3–3 n.v. · 4–2 na strafschoppen"). */
+const isDraw = () => { const sc = score(); return sc.us === sc.them; };
+function soState(so = st.so){
+  const r = {us:{shots:0, goals:0}, them:{shots:0, goals:0}};
+  for (const k of so.kicks || []){ if (!r[k.team]) continue; r[k.team].shots++; if (k.res === 'goal') r[k.team].goals++; }
+  const a = r.us, b = r.them, n = so.n;
+  let winner = null;
+  if (a.shots < n || b.shots < n){   // reeks van n: beslist zodra de ander het niet meer kan inhalen
+    if (a.goals > b.goals + (n - b.shots)) winner = 'us'; else if (b.goals > a.goals + (n - a.shots)) winner = 'them';
+  } else if (a.shots === b.shots && a.goals !== b.goals) winner = a.goals > b.goals ? 'us' : 'them';   // één voor één
+  const second = other(so.first), next = winner ? null : (r[so.first].shots === r[second].shots ? so.first : second);
+  return {r, winner, next};
+}
+const breakText = () => st.period >= totalPeriods() && st.status !== 'finished' ? (st.so ? 'Strafschoppen' : 'Gelijkspel') : `Rust na ${pShort(st.period)}`;
+const afterET = () => st.period > S().periods && st.status !== 'ready';
+function matchWinner(){ const sc = score(); if (sc.us !== sc.them) return sc.us > sc.them ? 'us' : 'them'; return st.so ? soState().winner : null; }
+/* korte tekst achter de score: " n.v." en/of " (4–2 na strafschoppen)" (verslag, PDF, afbeelding, delen) */
+function scoreSuffix(){
+  const [h, a] = order();
+  if (st.so && st.so.kicks && st.so.kicks.length){ const {r} = soState(); return (afterET() ? ' n.v.' : '') + ` (${r[h].goals}–${r[a].goals} na strafschoppen)`; }
+  return afterET() && st.status === 'finished' ? ' n.v.' : '';
+}
+/* regel onder de score op het scorebord */
+function xtraHtml(){
+  const [h, a] = order();
+  let html = '';
+  if (st.so){ const {r} = soState(); html = (afterET() ? 'n.v. · ' : '') + `<b>${r[h].goals}–${r[a].goals} na strafschoppen</b>`; }
+  else if (afterET() && st.status === 'finished') html = 'na verlengingen';
+  const w = st.status === 'finished' && S().cup ? matchWinner() : null;
+  if (w) html += `${html ? '<br>' : ''}<span class="win">${sym('cup')}${esc(sideName(w))} naar de volgende ronde</span>`;
+  return html;
+}
+/* strafschoppen: bolletjes per ploeg; interactive = knoppen voor de trainer */
+function soHtml(interactive){
+  const so = st.so, [h, a] = order(), {r, winner, next} = soState();
+  const D = Math.max(so.n, r.us.shots + (next === 'us' ? 1 : 0), r.them.shots + (next === 'them' ? 1 : 0));
+  const row = side => { const ks = so.kicks.filter(k => k.team === side);
+    return `<div class="sorow"><span class="nm${side === 'us' ? ' us' : ''}">${esc(sideName(side))}</span><span class="pens">${Array.from({length:D}, (_, i) => {
+      const k = ks[i]; if (k) return `<span class="pen ${k.res === 'goal' ? 'ok' : 'no'}" title="${k.res === 'goal' ? 'raak' : k.res === 'save' ? 'gestopt' : 'mis'}${k.player ? ' · ' + esc(k.player) : ''}">${k.res === 'goal' ? '✓' : '✗'}</span>`;
+      return `<span class="pen${interactive && next === side && i === ks.length ? ' cur' : ''}"></span>`; }).join('')}</span><span class="tot">${r[side].goals}</span></div>`; };
+  let html = `<h2>Strafschoppen <span>${winner || !interactive ? `${r[h].goals}–${r[a].goals}` : `${so.n} per ploeg`}</span></h2>${row(h)}${row(a)}`;
+  if (interactive && next){
+    const nth = r[next].shots + 1, sd = r.us.shots >= so.n && r.them.shots >= so.n;
+    const rest = sd ? 'Beslissende reeks: één voor één tot er een verschil is' : `Nog ${so.n - r.us.shots} voor ${esc(sideName('us'))}, ${so.n - r.them.shots} voor ${esc(sideName('them'))}`;
+    const lu = lineupNow(), opts = lu ? [...lu.entries()].sort((x, y) => x[0] - y[0]).map(([n, l]) => `<option value="${esc(l)}">${esc(String(l).replace(/^#/, ''))}</option>`).join('') : '';
+    html += `<div class="soturn">${esc(sideName(next))} – ${nth}e strafschop<small>${rest}</small></div>
+      ${next === 'us' && opts ? `<label class="f" style="margin-top:0">Nemer (optioneel)</label><select id="so-player" style="width:100%;min-height:44px;margin-bottom:8px"><option value="">–</option>${opts}</select>` : ''}
+      <div class="sobtns"><button class="btn ok" data-kick="goal">⚽ Raak</button><button class="btn no" data-kick="miss">✗ Mis</button>${next === 'them' ? `<button class="btn" data-kick="save">${sym('keeper')}Gestopt</button>` : ''}</div>
+      ${so.kicks.length ? `<button class="btn block" data-sounto style="margin-top:8px">${sym('undo')}Laatste strafschop ongedaan</button>` : ''}`;
+  }
+  return html;
+}
+function openDrawSheet(){
+  const sc = score(), [h, a] = order(), canET = !S().etN;
+  let pick = canET ? 'et' : 'so', etN = 2, etMin = 5, n = 5, first = 'us';
+  const choice = (k, title, sub, extra) => `<div class="dchoice${pick === k ? ' on' : ''}" data-pick="${k}"><b>${title}</b><small>${sub}</small>${pick === k ? extra : ''}</div>`;
+  const step = (k, v) => `<div class="stepper"><button data-dr="${k}:-1">−</button><div class="val">${v}</div><button data-dr="${k}:1">+</button></div>`;
+  const draw = () => {
+    openSheet(`<h3>${sym('cup')} ${canET ? 'Gelijkspel – en nu?' : 'Nog altijd gelijk'}</h3>
+      <div class="sub">Bekerwedstrijd · ${sc[h]}–${sc[a]} ${canET ? 'na de reguliere speeltijd' : 'na verlengingen'}</div>
+      ${canET ? choice('et', '⏱ Verlengingen', 'Daarna eventueel nog strafschoppen.', `<div class="row"><div class="grow"><label class="f">Periodes</label>${step('etN', etN)}</div><div class="grow"><label class="f">Minuten per periode</label>${step('etMin', etMin)}</div></div>`) : ''}
+      ${choice('so', canET ? '🥅 Meteen strafschoppen' : '🥅 Strafschoppen', 'Om beurten; daarna één voor één tot er een winnaar is.',
+        `<label class="f">Aantal per ploeg</label><div class="seg"><button data-n="3" class="${n === 3 ? 'on' : ''}">3</button><button data-n="5" class="${n === 5 ? 'on' : ''}">5</button></div>
+         <label class="f">Wie begint?</label><div class="seg"><button data-first="us" class="${first === 'us' ? 'on' : ''}">${esc(sideName('us'))}</button><button data-first="them" class="${first === 'them' ? 'on' : ''}">${esc(sideName('them'))}</button></div>`)}
+      ${choice('draw', '🤝 Gelijkspel laten', `De wedstrijd eindigt op ${sc[h]}–${sc[a]}${canET ? '' : ' (n.v.)'}.`, '')}
+      <button class="btn primary block" id="dr-ok" style="margin-top:6px">${pick === 'et' ? `Verlengingen spelen (${etN} × ${etMin} min)` : pick === 'so' ? 'Start strafschoppen' : 'Wedstrijd beëindigen'}</button>`);
+    $('#sheetBody').onclick = e => {
+      const redraw = () => { const sc0 = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc0; };
+      const d = e.target.closest('[data-dr]');
+      if (d){ const [k, v] = d.dataset.dr.split(':'); if (k === 'etN') etN = Math.min(4, Math.max(1, etN + Number(v))); else etMin = Math.min(30, Math.max(1, etMin + Number(v))); redraw(); return; }
+      const nb = e.target.closest('[data-n]'); if (nb){ n = Number(nb.dataset.n); redraw(); return; }
+      const fb = e.target.closest('[data-first]'); if (fb){ first = fb.dataset.first; redraw(); return; }
+      if (e.target.closest('#dr-ok')){
+        closeSheet();
+        if (pick === 'et'){ S().etN = etN; S().etMin = etMin; save(); renderLive();
+          openLineupSheet({title:`Wie start ${pShort(st.period + 1)}?`, period:st.period + 1, start:true, primary:'Opslaan', skip:'Later'}); }
+        else if (pick === 'so'){ st.so = {n, first, kicks:[]}; save(); renderLive(); }
+        else finish();
+        return;
+      }
+      const pc = e.target.closest('[data-pick]'); if (pc && pc.dataset.pick !== pick){ pick = pc.dataset.pick; redraw(); }
+    };
+  };
+  draw();
+}
+$('#l-so').addEventListener('click', e => {
+  if (!st.so || st.so.done) return;
+  if (e.target.closest('[data-sounto]')){ st.so.kicks.pop(); save(); renderLive(); return; }
+  const b = e.target.closest('[data-kick]'); if (!b) return;
+  const {next} = soState(); if (!next) return;
+  const pl = next === 'us' && $('#so-player') ? $('#so-player').value : '';
+  st.so.kicks.push({team:next, res:b.dataset.kick, player:pl, ts:Date.now()});
+  if (navigator.vibrate) navigator.vibrate(30);
+  const {winner} = soState();
+  if (winner){ st.so.done = true; finish(); toast(`${sym('cup')}${esc(sideName(winner))} wint na strafschoppen`); }
+  else { save(); renderLive(); }
+});
 function renderLive(){
   const sc = score(), [h, a] = order();
   $('#l-home').className = 'tname' + (h === 'us' ? ' us' : ''); $('#l-away').className = 'tname' + (a === 'us' ? ' us' : '');
   $('#l-home').innerHTML = crest(h) + esc(sideName(h));
   $('#l-away').innerHTML = crest(a) + esc(sideName(a));
   $('#l-hs').textContent = sc[h]; $('#l-as').textContent = sc[a];
+  $('#l-cup').hidden = !S().cup; $('#l-xtra').innerHTML = xtraHtml();
+  const soOn = st.status === 'break' && st.so && !st.so.done;
+  $('#l-so').hidden = !soOn; if (soOn) $('#l-so').innerHTML = soHtml(true);
+  ['#l-controls', '#l-teamseg', '#l-grid'].forEach(q => { $(q).style.display = soOn ? 'none' : ''; });
 
   $$('#l-teamseg button').forEach((b, i) => { const s = order()[i]; b.dataset.team = s; b.textContent = sideName(s); b.style.setProperty('--c', sideColor(s)); b.classList.toggle('on', st.sel === s); });
   document.documentElement.style.setProperty('--team', sideColor(st.sel));
   $('#l-grid').innerHTML = Object.entries(TYPES).map(([k, t]) =>
     `<button class="ev ${t.hl ? 'hl' : ''}" data-type="${k}">${ico(k)}${t.short}</button>`).join('');
 
-  const n = S().periods;
+  const n = totalPeriods();
   $('#l-periods').innerHTML = Array.from({length:n}, (_, i) => {
     const p = i + 1, done = p < st.period || (p === st.period && (st.status === 'break' || st.status === 'finished'));
-    return `<i class="${done ? 'done' : p === st.period ? 'cur' : ''}"></i>`;
+    return `<i class="${done ? 'done' : p === st.period ? 'cur' : ''}${isET(p) ? ' v' : ''}"></i>`;
   }).join('');
 
   const main = $('#l-main'), end = $('#l-end'), ctr = $('#l-controls'), status = $('#l-status');
@@ -1616,7 +1756,7 @@ function renderLive(){
     case 'ready':   main.innerHTML = sym('play') + 'Aftrap'; status.textContent = S().kickoff ? `Aftrap ${kickoffText()}` : `${cap(pLong(1))} · nog niet gestart`; ctr.classList.add('single'); end.style.display = 'none'; break;
     case 'running': main.innerHTML = sym('pause') + 'Pauze'; status.textContent = cap(pLong(st.period)); end.innerHTML = endTxt; break;
     case 'paused':  main.innerHTML = sym('play') + 'Hervat'; status.textContent = `${cap(pLong(st.period))} · gepauzeerd`; end.innerHTML = endTxt; break;
-    case 'break':   main.innerHTML = sym('play') + `Start ${pShort(st.period + 1)}`; status.textContent = `Rust na ${pShort(st.period)}`; end.innerHTML = sym('finish') + 'Einde match'; break;
+    case 'break':   main.innerHTML = st.period >= n ? sym('cup') + 'Gelijkspel: kies' : sym('play') + `Start ${pShort(st.period + 1)}`; status.textContent = breakText(); end.innerHTML = sym('finish') + 'Einde match'; break;
     case 'finished':main.innerHTML = sym('report') + 'Verslag & PDF'; status.textContent = 'Einde wedstrijd'; ctr.classList.add('single'); end.style.display = 'none'; break;
   }
   renderField($('#l-field'), true);
@@ -1659,14 +1799,17 @@ function tick(){
     const txt = S().countDown ? (over ? '+' + mmss((el - L) / 1000) : mmss(Math.ceil((L - el) / 1000))) : mmss(el / 1000);
     // tijdens de rust: geen stilstaande tijd, maar dezelfde tekst als bij de ouders (bv. "Rust na K1")
     const brk = st.status === 'break';
-    const t = $('#l-time'); t.textContent = brk ? `Rust na ${pShort(st.period)}` : txt; t.classList.toggle('over', over && !brk); t.classList.toggle('msg', brk);
+    const t = $('#l-time'); t.textContent = brk ? breakText() : txt; t.classList.toggle('over', over && !brk); t.classList.toggle('msg', brk);
     $('#l-bar').style.width = Math.min(100, el / L * 100) + '%';
     $('#l-bar').style.background = over ? 'var(--warn)' : '';
-    $('#l-sub').textContent = st.status === 'ready' ? `${S().periods} × ${S().periodMin} min · tik om aan te passen`
-      : `${pShort(st.period)} · ${S().countDown ? mmss(el / 1000) + ' gespeeld' : mmss(Math.max(0, L - el) / 1000) + ' resterend'} van ${S().periodMin}:00 · tik om aan te passen`;
+    const fin = brk && st.period >= totalPeriods();   // beker: gelijkspel of strafschoppen na de laatste periode
+    $('#l-bar').style.width = fin ? '100%' : $('#l-bar').style.width;
+    $('#l-sub').textContent = fin ? `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${S().etMin} min verlenging` : '')
+      : st.status === 'ready' ? `${S().periods} × ${S().periodMin} min · tik om aan te passen`
+      : `${pShort(st.period)} · ${S().countDown ? mmss(el / 1000) + ' gespeeld' : mmss(Math.max(0, L - el) / 1000) + ' resterend'} van ${periodMinOf(st.period)}:00 · tik om aan te passen`;
     const showBan = st.status === 'running' && over;
     $('#l-banner').classList.toggle('on', showBan);
-    if (showBan){ $('#l-bannerTx').innerHTML = sym('bell') + `Tijd is om (${pShort(st.period)})`; $('#l-bannerBtn').textContent = st.period >= S().periods ? 'Einde match' : `Einde ${pShort(st.period)}`; }
+    if (showBan){ $('#l-bannerTx').innerHTML = sym('bell') + `Tijd is om (${pShort(st.period)})`; $('#l-bannerBtn').textContent = st.period >= totalPeriods() ? 'Einde match' : `Einde ${pShort(st.period)}`; }
   }
   if (st.view === 'watch'){
     const over = el > L, running = st.status === 'running' || st.status === 'paused';
@@ -1746,7 +1889,7 @@ function lineupNow(){
    opstelling], late:[periodes waar de opstelling pas later ingevuld werd], any}. Tijden in seconden. */
 const LINEUP_GRACE = 30;
 function playMinutes(){
-  const n = S().periods, rows = new Map(), len = Array(n).fill(0), started = new Set(), none = new Set(), late = new Set();
+  const n = totalPeriods(), rows = new Map(), len = Array(n).fill(0), started = new Set(), none = new Set(), late = new Set();
   const row = (num, label) => {
     if (!rows.has(num)) rows.set(num, {num, label: label || '#' + num, tot:0, p:Array(n).fill(0), gk:0});
     return rows.get(num);
@@ -2185,6 +2328,7 @@ function addSys(type){ st.events.push({id:uid(), sys:true, type, team:null, ...c
 
 function mainAction(){
   unlockAudio();
+  if (st.status === 'break' && st.period >= totalPeriods()) return st.so ? null : openDrawSheet();   // beker: gelijkspel na de laatste periode
   if (st.status === 'ready' && !hasStartLineup(1))
     return openLineupSheet({title:'Wie begint de match?', period:1, start:true, primary:'Opslaan & aftrap', skip:'Aftrap zonder opstelling', onDone:kickoffNow});
   if (st.status === 'break' && !hasStartLineup(st.period + 1))
@@ -2209,10 +2353,11 @@ function kickoffNow(){
 }
 function endPeriod(){
   if (st.status === 'break'){ if (confirm('De wedstrijd nu beëindigen?')) finish(); return; }
-  const el = elapsed(), last = st.period >= S().periods;
+  const el = elapsed(), last = st.period >= totalPeriods();
   if (el < lenMs() - 5000 && !confirm(`Pas ${mmss(el / 1000)} gespeeld. ${cap(pLong(st.period))} toch beëindigen?`)) return;
   st.acc = el; st.runStart = null; addSys('period_end'); st.status = 'break';
-  if (last) finish();
+  if (last && S().cup && isDraw() && !st.so){ keepAwake(false); save(); renderLive(); openDrawSheet(); }   // beker en gelijk: verlengingen of strafschoppen?
+  else if (last) finish();
   else {
     keepAwake(false); save(); renderLive();
     // meteen de spelers voor de volgende periode laten aanduiden (kan ook later via ✏️ of bij de start)
@@ -2399,7 +2544,7 @@ function openEditSheet(ev){
     <h3>${ico(ev.type)} ${t.label} bewerken</h3>
     <div class="seg" id="ed-team" style="margin:8px 0 4px">${order().map(s => `<button data-team="${s}">${esc(sideName(s))}</button>`).join('')}</div>
     <label class="f">Tijd</label>
-    <div class="row"><select id="ed-period" style="width:100px">${Array.from({length:S().periods}, (_, i) => `<option value="${i + 1}" ${i + 1 === ev.period ? 'selected' : ''}>${pShort(i + 1)}</option>`).join('')}</select>
+    <div class="row"><select id="ed-period" style="width:100px">${Array.from({length:totalPeriods()}, (_, i) => `<option value="${i + 1}" ${i + 1 === ev.period ? 'selected' : ''}>${pShort(i + 1)}</option>`).join('')}</select>
       <div class="mmss grow"><input type="number" inputmode="numeric" id="ed-m" min="0" value="${Math.floor(ev.sec / 60)}"><b>:</b><input type="number" inputmode="numeric" id="ed-s" min="0" max="59" value="${ev.sec % 60}"></div></div>
     ${fields.map(f => `<label class="f">${FIELD_LABEL[f]}</label><input type="text" data-field="${f}" value="${esc(ev[f])}" placeholder="bv. #7 Lucas" autocomplete="off">`).join('')}
     <label class="f">Notitie</label>
@@ -2538,7 +2683,7 @@ async function checkLive(ids){
 function histInfo(e){
   return withMatch(e.match, () => {
     const sc = score(), [h, a] = order();
-    return {h, a, hn:sideName(h), an:sideName(a), hc:sideColor(h), ac:sideColor(a), sh:sc[h], sa:sc[a], us:sc.us, them:sc.them,
+    return {h, a, hn:sideName(h), an:sideName(a), hc:sideColor(h), ac:sideColor(a), sh:sc[h], sa:sc[a], us:sc.us, them:sc.them, win:matchWinner(), suf:scoreSuffix(),
       when:new Date((st.date || today()) + 'T12:00').toLocaleDateString('nl-BE', {weekday:'short', day:'numeric', month:'short'}) + (st.setup.kickoff ? ' · ' + st.setup.kickoff : ''),
       meta:metaLine().join(' · '), finished:st.status === 'finished'};
   });
@@ -2570,10 +2715,10 @@ function renderHistory(){
   });
   $('#h-list').innerHTML = list.length ? list.map(e => {
     const i = histInfo(e), [cls, txt] = liveLabel(e);
-    const res = !i.finished ? ['Niet afgewerkt', 'd'] : i.us > i.them ? ['Gewonnen', 'w'] : i.us < i.them ? ['Verloren', 'l'] : ['Gelijk', 'd'];
+    const res = !i.finished ? ['Niet afgewerkt', 'd'] : i.win === 'us' ? ['Gewonnen', 'w'] : i.win === 'them' ? ['Verloren', 'l'] : ['Gelijk', 'd'];
     return `<button class="hm" data-h="${e.id}"><div class="hm-t"><span>${multi && shortOf(e) ? `<span class="hm-team">${esc(shortOf(e))}</span>` : ''}${esc(i.when)}</span><span class="hm-chip ${cls}">${esc(txt)}</span></div>
       <div class="hm-r"><div class="hm-teams"><div><i style="background:${i.hc}"></i>${esc(i.hn)}</div><div><i style="background:${i.ac}"></i>${esc(i.an)}</div></div>
-      <div class="hm-sc">${i.sh}–${i.sa}<small class="${res[1]}">${res[0]}</small></div></div></button>`;
+      <div class="hm-sc">${i.sh}–${i.sa}${i.suf ? `<small class="d" style="font-weight:700">${esc(i.suf.trim())}</small>` : ''}<small class="${res[1]}">${res[0]}</small></div></div></button>`;
   }).join('') : `<div class="empty">${all.length ? 'Geen wedstrijden voor deze filter.' : 'Nog geen wedstrijden. Na "Einde match" verschijnt de wedstrijd hier.'}</div>`;
   // live-status ophalen voor wat nog niet gekend is, daarna opnieuw tekenen
   const todo = [...new Set(all.map(e => e.live).filter(id => id && liveState[id] === undefined))];
@@ -2848,7 +2993,7 @@ function scorers(side){
 function metaLine(){
   const d = new Date((st.date || today()) + 'T12:00');
   return [d.toLocaleDateString('nl-BE', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (S().kickoff ? ` · aftrap ${S().kickoff}` : ''),
-    `${S().periods} × ${S().periodMin} min`];
+    `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${S().etMin} min verlenging` : ''), ...(S().cup ? ['Beker'] : [])];
 }
 /* "om 10:30", of "za 29 nov om 10:30" als de match niet vandaag is */
 function kickoffText(){
@@ -2862,10 +3007,11 @@ function renderSummary(){
   $('#r-home').innerHTML = crest(h) + esc(sideName(h));
   $('#r-away').innerHTML = crest(a) + esc(sideName(a));
   $('#r-hs').textContent = sc[h]; $('#r-as').textContent = sc[a];
+  $('#r-xtra').innerHTML = xtraHtml(); $('#r-so').hidden = !st.so; if (st.so) $('#r-so').innerHTML = soHtml(false);
   $('#r-meta').textContent = metaLine().join(' · ');
   $('#r-pill').textContent = st._history ? 'Mijn wedstrijden' : st.status === 'finished' ? 'Einde wedstrijd' : 'Tussenstand';
   $('#r-new').style.display = st._history ? 'none' : '';
-  const n = S().periods, ps = Array.from({length:n}, (_, i) => score(i + 1));
+  const n = totalPeriods(), ps = Array.from({length:n}, (_, i) => score(i + 1));
   $('#r-ptable').innerHTML = `<tr><th></th>${ps.map((_, i) => `<th>${pShort(i + 1)}</th>`).join('')}<th>Totaal</th></tr>` +
     order().map(s => `<tr><td>${esc(sideName(s))}</td>${ps.map(p => `<td>${p[s]}</td>`).join('')}<td>${sc[s]}</td></tr>`).join('');
   $('#r-stats').innerHTML = stats().map(r => { const tot = r[h] + r[a] || 1; return `<div class="stat"><div class="v">${r[h]}</div>
@@ -2893,7 +3039,7 @@ $('#r-img').addEventListener('click', () => shareResultImage(true));
 function shareText(){
   if (!licOk()){ openLicSheet('report'); return; }
   const sc = score(), run = runningScores(), [h, a] = order();
-  const lines = [`⚽ ${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}`, metaLine().join(' · '), ''];
+  const lines = [`⚽ ${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}${scoreSuffix()}`, metaLine().join(' · '), ''];
   sortedEvents().forEach(e => { if (e.sys) return; lines.push(`${matchMinute(e)} ${TYPES[e.type].icon} ${sideName(e.team)}: ${describe(e)}${run[e.id] ? ' (' + run[e.id] + ')' : ''}`); });
   const pm = playMinutes();
   if (pm.any){
@@ -2972,10 +3118,11 @@ async function buildPdf(){
   T(M, 128, fit(hn, nsz, true, nameW), nsz, true, h === 'us' ? CLUB.color : '#ffffff');
   TR(W - M, 128, fit(an, nsz, true, nameW), nsz, true, a === 'us' ? CLUB.color : '#ffffff');
   TC(mid, 134, `${sc[h]} - ${sc[a]}`, 32, true, '#ffffff');
+  if (scoreSuffix()) TC(mid, 146, scoreSuffix().trim(), 8.5, true, '#bdbdbd');
   y = 170;
 
   section('Score per periode');
-  const n = S().periods, ps = Array.from({length:n}, (_, i) => score(i + 1));
+  const n = totalPeriods(), ps = Array.from({length:n}, (_, i) => score(i + 1));
   const colW = Math.min(60, (CW - 170) / (n + 1)), x0 = W - M - colW * (n + 1);
   ps.forEach((_, i) => TC(x0 + colW * i + colW / 2, y + 4, pShort(i + 1), 9, true, '#666666'));
   TC(x0 + colW * n + colW / 2, y + 4, 'Totaal', 9, true, '#666666'); y += 18;
@@ -3166,6 +3313,7 @@ async function buildResultImage(){
   // ploegen en score
   const scoreTxt = `${sc[h]}–${sc[a]}`; c.font = F(900, 190); const sw = c.measureText(scoreTxt).width;
   txt(scoreTxt, W / 2, 404, F(900, 190), '#ffffff', 'center');
+  if (scoreSuffix()) txt(fit(scoreSuffix().trim(), F(700, 30), W - 2 * P), W / 2, 452, F(700, 30), '#bdbdbd', 'center');
   const nw = (W - 2 * P - sw - 60) / 2;
   const name = (t, x, align, col) => {   // grootste letter (46 → 28) waarbij de naam in 2 regels past
     let size = 46, lines;
@@ -3180,7 +3328,7 @@ async function buildResultImage(){
   name(sideName(h), P, 'left', h === 'us' ? ac : '#ffffff');
   name(sideName(a), W - P, 'right', a === 'us' ? ac : '#ffffff');
   // score per periode
-  const ps = Array.from({length:S().periods}, (_, i) => [pShort(i + 1) + ' ', `${score(i + 1)[h]}–${score(i + 1)[a]}`]);
+  const ps = Array.from({length:totalPeriods()}, (_, i) => [pShort(i + 1) + ' ', `${score(i + 1)[h]}–${score(i + 1)[a]}`]);
   const gap = ps.length > 4 ? 22 : 34; c.font = F(400, 30); const lw = ps.map(([l]) => c.measureText(l).width); c.font = F(800, 30);
   const vw = ps.map(([, v]) => c.measureText(v).width), tot = lw.reduce((s, x, i) => s + x + vw[i], 0) + gap * (ps.length - 1);
   let x = (W - tot) / 2;
@@ -3203,7 +3351,7 @@ async function buildResultImage(){
 }
 async function shareResultImage(trainer){
   if (trainer && !licOk()){ openLicSheet('report'); return; }   // bij de ouders altijd
-  const sc = score(), [h, a] = order(), text = `${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}`;
+  const sc = score(), [h, a] = order(), text = `${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}${scoreSuffix()}`;
   const blob = await buildResultImage().catch(() => null);
   if (!blob){ toast('De afbeelding maken lukte niet'); return; }
   const name = text.replace(/[\\/:*?"<>|]+/g, '').trim() + '.png', file = new File([blob], name, {type:'image/png'});
@@ -3273,7 +3421,9 @@ function liveBody(uidv, ended){
   // ver: app-versie van deze update; ver0: versie waarmee de wedstrijd op de telefoon aangemaakt werd (ontbreekt bij wedstrijden van vóór v140)
   return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, ver:APP_VERSION, ...(st.ver0 ? {ver0:st.ver0} : {}), date:st.date, status:st.status, period:st.period,
     acc: ended ? elapsed() : st.acc, runStart: ended ? null : st.runStart, liveEnded: !!ended,
-    setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown},
+    setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown,
+      cup:!!s.cup, etN:s.etN || 0, etMin:s.etMin || 0},
+    so: st.so ? {...st.so, kicks: st.so.kicks.map(k => ({...k, player: k.player && s.liveNumbersOnly ? String(k.player).replace(/^(#\d+).*$/, '$1') : k.player || ''}))} : null,
     events:liveEvents(),
     // reacties: welke acties ouders mogen beantwoorden (de regels kijken hiernaar) + de reacties zelf
     react:Object.fromEntries(st.events.filter(canReact).map(e => [e.id, 1])),
@@ -3574,24 +3724,26 @@ function goalsCompactHtml(withChrono = true, chronoFirst = false){
 let lastUpdate = 0, watchConnected = false;
 function watchStatusText(){
   return {ready: S().kickoff ? `Aftrap ${kickoffText()}` : 'Nog niet begonnen', running:cap(pLong(st.period)), paused:`${cap(pLong(st.period))} · gepauzeerd`,
-    break:`Rust na ${pShort(st.period)}`, finished:'Einde wedstrijd'}[st.status] || '';
+    break:breakText(), finished:'Einde wedstrijd'}[st.status] || '';
 }
 function renderWatch(){
   const sc = score(), [h, a] = order();
   ['home', 'away'].forEach((k, i) => { const s = order()[i], el = $('#w-' + k); el.className = 'tname' + (s === 'us' ? ' us' : ''); el.innerHTML = crest(s) + esc(sideName(s)); });
   $('#w-hs').textContent = sc[h]; $('#w-as').textContent = sc[a];
+  $('#w-cup').hidden = !S().cup; $('#w-xtra').innerHTML = xtraHtml();
+  $('#w-so').hidden = !st.so; if (st.so) $('#w-so').innerHTML = soHtml(false);
   $('#w-title').textContent = `${sideName(h)} – ${sideName(a)}`;
   document.title = `${sc[h]}–${sc[a]} · ${sideName(h)} – ${sideName(a)}`;
-  const n = S().periods;
+  const n = totalPeriods();
   $('#w-periods').innerHTML = Array.from({length:n}, (_, i) => {
     const p = i + 1, done = p < st.period || (p === st.period && (st.status === 'break' || st.status === 'finished'));
-    return `<i class="${done ? 'done' : p === st.period && st.status !== 'ready' ? 'cur' : ''}"></i>`;
+    return `<i class="${done ? 'done' : p === st.period && st.status !== 'ready' ? 'cur' : ''}${isET(p) ? ' v' : ''}"></i>`;
   }).join('');
   const txt = watchStatusText();
   const ended = st.liveEnded && st.status !== 'finished';
   const ws = $('#w-status'); ws.textContent = ended ? 'Live gestopt' : watchConnected || lastUpdate ? txt : 'Verbinden…';
   ws.className = 'pill' + (st.status === 'running' && !ended ? ' live' : '');
-  $('#w-sub').textContent = `${n} × ${S().periodMin} min`;   // "Aftrap om …" staat al in de klok
+  $('#w-sub').textContent = `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${S().etMin} min verlenging` : '');   // "Aftrap om …" staat al in de klok
   $('#w-upd').innerHTML = wUpdText();
   $('#w-scorers').innerHTML = goalsCompactHtml(true, true);
   relift();
@@ -3621,7 +3773,9 @@ function applyRemote(d, fresh){
   const dk = clubKey(dc);
   if (dk && dk !== CLUB.id){ useClub(dk); brandPage(); }
   Object.assign(st.setup, d.setup || {});
+  const prevKicks = st.so ? st.so.kicks.length : 0;
   st.status = d.status || 'ready'; st.period = d.period || 1; st.acc = d.acc || 0; st.runStart = d.runStart || null;
+  st.so = d.so ? {...d.so, kicks: Array.isArray(d.so.kicks) ? d.so.kicks.filter(Boolean) : Object.values(d.so.kicks || {})} : null;
   st.events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
   st.date = d.date || today(); st.liveEnded = !!d.liveEnded; lastUpdate = d.updated || Date.now(); st.rx = d.rx || {};
   renderWatch(); watchAwake();
@@ -3643,6 +3797,8 @@ function applyRemote(d, fresh){
     if (svFx) f3Save(sv);
     const show = newEv.filter(e => !e.sys && e.team === 'us' && TYPES[e.type] && !TYPES[e.type].score).sort((a, b) => (a.ts || 0) - (b.ts || 0)).pop();
     if (show && !(svFx && show === sv)) toast(evMsg(show));   // de redding staat al op het veld
+    if (st.so && st.so.kicks.length > prevKicks){ const k = st.so.kicks[st.so.kicks.length - 1];   // strafschop: korte melding
+      toast(`${esc(sideName(k.team))}: ${k.res === 'goal' ? '⚽ raak' : k.res === 'save' ? 'gestopt' : 'mis'}${k.player ? ' · ' + esc(k.player) : ''}`); }
   }
   seenReady = true;
 }
