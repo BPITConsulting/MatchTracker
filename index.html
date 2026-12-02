@@ -216,7 +216,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .mld-meta{color:var(--muted);font-size:12.5px;margin:0 0 10px}
   .mld-done{text-align:center;padding:10px 4px 4px} .mld-done .ok{width:56px;height:56px;border-radius:50%;background:rgba(91,211,138,.15);color:#5bd38a;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px}
   .badge,.helpmenu .badge{display:inline-block;margin-left:auto;font-size:10.5px;line-height:1.5;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
-  #v-watch.gone > .board,#v-watch.gone > .card,#v-watch.gone > #w-pdf{display:none !important}
+  #v-watch.gone > .board,#v-watch.gone > .card,#v-watch.gone > #w-pdf,#v-watch.gone > #w-img{display:none !important}
   .clock .t.msg{font-size:34px;letter-spacing:0;padding:10px 0 6px}   /* ouderview tijdens de rust: tekst i.p.v. tijd */
   .clock .s{font-size:13px;color:var(--muted)}
   .bar{height:6px;background:#222;border-radius:6px;overflow:hidden;margin:8px 14px 2px}
@@ -434,6 +434,15 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .f3-illu{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
   /* goal op het veld: boogbal van de assistgever naar de scoorder, dan in het doel (mockups/goal-op-veld.html, optie B) */
   .f3-wrap{position:relative}
+  /* stand boven het veld: logo's van beide ploegen en de score */
+  .f3-sb{position:absolute;left:0;right:0;top:6px;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;pointer-events:none}
+  .f3-sb .t{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+  .f3-sb .t span{font-weight:800;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .f3-sb .t.us span{color:var(--accent-text)}
+  .f3-sb .crest{display:block;width:40px;height:40px;object-fit:contain}
+  .f3-sb .crest.opp{border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;border:2px solid rgba(127,127,127,.35)}
+  .f3-sb b{font-size:36px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .f3-sb b.bump{animation:f3bump .6s} @keyframes f3bump{40%{transform:scale(1.35);color:var(--accent-text)}}
   .f3-goal svg{display:block;width:62px;height:24px;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))} .f3-goal .net{transform-origin:50% 0}
   .f3-goal.hit .net{animation:f3net .7s}
   @keyframes f3net{25%{transform:scale(1.1,1.35)}55%{transform:scale(.97,.9)}80%{transform:scale(1.03,1.08)}}
@@ -455,10 +464,11 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   @keyframes f3divel{25%,70%{transform:translate(-20px,-6px) rotate(-68deg)}}
   @keyframes f3diver{25%,70%{transform:translate(20px,-6px) rotate(68deg)}}
   @keyframes f3cheer{50%{transform:translateY(-14px) scale(1.08)}}
-  .f3-ban{position:absolute;left:8px;right:8px;top:8px;z-index:9;border-radius:14px;padding:9px 12px;display:flex;gap:10px;align-items:center;
-    background:rgba(10,10,10,.88);color:#fff;border:1px solid var(--accent);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s;pointer-events:none}
-  .f3-ban.on{transform:none;opacity:1}
-  .f3-ban .i{font-size:24px} .f3-ban b{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase} .f3-ban span{font-weight:800;font-size:14.5px}
+  .f3-ban{position:absolute;left:50%;top:78px;z-index:9;max-width:calc(100% - 16px);border-radius:999px;padding:4px 12px;display:flex;gap:6px;align-items:center;white-space:nowrap;
+    background:rgba(10,10,10,.88);color:#fff;border:1px solid var(--accent);transform:translateX(-50%) scale(.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s;pointer-events:none}
+  .f3-ban.on{transform:translateX(-50%);opacity:1}
+  .f3-ban .i{font-size:15px} .f3-ban>div{display:flex;gap:6px;align-items:baseline;min-width:0}
+  .f3-ban b{color:var(--accent);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase} .f3-ban span{font-weight:800;font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
   @media (prefers-reduced-motion:reduce){ .f3-pitch.anim,.f3-pitch.anim .f3-pl{transition:none} .f3-fig.drop,.f3-fig.kick,.f3-fig.cheer,.f3-fig.divel,.f3-fig.diver,.f3-tag,.f3-goal.hit .net{animation:none} }
   .fchip{padding:7px 10px;border-radius:10px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.5);font-weight:700;font-size:14px}
   .fchip b{color:var(--accent-text);margin-right:5px}
@@ -1876,7 +1886,8 @@ function f3Draw(intro){
   f3Slot = {...keep}; if (gk != null) f3Slot[gk] = -1;
   const tp = lu.pos || {}, own = outf.length && outf.every(n => tp[n]);   // own: de trainer koos de posities
   const pos = n => n === gk ? {x: 50, y: 95} : tp[n] ? {x: tp[n][0], y: tp[n][1]} : spots[keep[n]];
-  const wl = $('#f3w'); if (wl) wl.textContent = f3When();   // kwart of rust volgen terwijl het veld open staat
+  const wl = $('#f3w'); if (wl) wl.textContent = f3When();
+  const sb = $('#f3sb'); if (sb) sb.innerHTML = f3Score();   // stand live bijwerken   // kwart of rust volgen terwijl het veld open staat
   const il = $('#f3i'); if (il) il.textContent = own ? 'Opstelling zoals de trainer ze koos.' : 'Opstelling ter illustratie, niet de echte posities.';
   const shirt = (n, isGk) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${isGk ? '#ff7a1a' : 'var(--accent)'}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
     <b style="color:${isGk ? '#111' : 'var(--on-accent)'}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}${booked.has(n) ? '<span class="f3-y"></span>' : ''}</div>`;
@@ -1892,10 +1903,15 @@ function f3Draw(intro){
 }
 const f3When = () => (st.status === 'running' || st.status === 'paused' ? pLong(st.period) : st.status === 'break' ? 'Rust' : 'Voor de aftrap')
   + ' · ' + sideName('us') + ' speelt naar boven';
+function f3Score(){
+  const sc = {...score()}, [h, a] = order(), t = side => `<div class="t${side === 'us' ? ' us' : ''}">${crest(side)}<span>${esc(sideName(side))}</span></div>`;
+  if (f3Fx && f3Fx.hold) sc.us = Math.max(0, sc.us - 1);   // goal-animatie: de stand verspringt pas als de bal in het net zit
+  return `${t(h)}<b${f3Fx && f3Fx.bump ? ' class="bump"' : ''}>${sc[h]} – ${sc[a]}</b>${t(a)}`;
+}
 function openField3d(){
   f3Slot = {}; f3Fx = null; f3Run++;
   openSheet(`<h3>${sym('lineup')} Op het veld</h3><div class="sub" id="f3w">${esc(f3When())}</div>
-    <div class="f3-wrap"><div class="f3-ban" id="f3ban" aria-live="polite"><span class="i">⚽</span><div><b>Goal!</b><span id="f3banT"></span></div></div>
+    <div class="f3-wrap"><div class="f3-sb" id="f3sb">${f3Score()}</div><div class="f3-ban" id="f3ban" aria-live="polite"><span class="i">⚽</span><div><b>Goal!</b><span id="f3banT"></span></div></div>
     <div class="f3-stage"><div class="f3-pitch flat" id="f3p"></div></div></div>
     <div class="f3-illu" id="f3i"></div>`);
   setTimeout(() => f3Draw(true), 250);
@@ -1953,7 +1969,8 @@ function f3Kit(kind){
 const f3Name = l => String(l || '').replace(/^#(\d+)\s*(.*)$/, (m, n, nm) => nm ? `${nm} (${n})` : `#${n}`);
 function f3Goal(e){
   if (!$('#f3p')) return;
-  const k = f3Kit('goal'), sc = pnum(e.player), as = e.assist ? pnum(e.assist) : NaN;
+  const k = f3Kit('goal'); f3Fx.hold = !k.still; if (f3Fx.hold && $('#f3sb')) $('#f3sb').innerHTML = f3Score();
+  const sc = pnum(e.player), as = e.assist ? pnum(e.assist) : NaN;
   const banner = () => k.banner('⚽', 'Goal!', (e.player ? f3Name(e.player) : sideName('us')) + (e.type === 'pen_goal' ? ' (pen.)' : '')
     + (e.assist ? ` · assist ${f3Name(e.assist)}` : '') + ` · ${matchMinute(e)}`);
   // scoorder niet op het veld (onbekend) of minder beweging: enkel de labels en de banner
@@ -1972,6 +1989,7 @@ function f3Goal(e){
     k.tag(sc, 'g'); k.anim(sc, 'kick'); await k.wait(60);
     if (!await k.move(at, [43.5, 1.6], 520, 0, 7, t => t)) return;
     $('#f3p .f3-goal')?.classList.add('hit'); $('#f3p .f3-flash')?.classList.add('on'); banner();
+    f3Fx.hold = false; f3Fx.bump = true; const sb = $('#f3sb'); if (sb) sb.innerHTML = f3Score();
     await k.wait(250); if (!k.alive()) return;
     k.hide(); k.anim(sc, 'cheer'); k.finish();
   })();
