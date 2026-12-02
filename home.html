@@ -79,7 +79,9 @@
 
   .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
   .card.soon{border-style:dashed;background:linear-gradient(180deg,rgba(79,163,255,.10),var(--navy2) 60%)}   /* binnenkort */
-  .card .tag{display:inline-block;vertical-align:3px;margin-left:8px;background:var(--blue);color:#06203d;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .card .tag{display:inline-block;vertical-align:3px;margin-left:8px;background:linear-gradient(135deg,#ffd400,#ff9f1a);color:#1a1000;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;box-shadow:0 0 0 1px rgba(255,212,0,.35),0 0 14px rgba(255,180,0,.45);animation:soon 2.4s ease-in-out infinite}
+  @keyframes soon{50%{box-shadow:0 0 0 1px rgba(255,212,0,.5),0 0 22px rgba(255,180,0,.75)}}
+  @media (prefers-reduced-motion:reduce){ .card .tag{animation:none} }
   .clubnote{position:relative;margin:24px 0 0;background:var(--navy2);border:1px solid var(--blue);border-radius:18px;padding:18px 48px 18px 20px}
   .clubnote[hidden]{display:none}
   .clubnote b{display:block;font-size:18px;margin-bottom:4px}
