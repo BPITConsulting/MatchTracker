@@ -119,8 +119,13 @@ async function club(id, light){
   await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
     [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click());
     const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); await new Promise(r => setTimeout(r, 300));
-    pick('#lu-cap', 7); await new Promise(r => setTimeout(r, 200));
-    document.querySelector('#lu-ok').click();
+    pick('#lu-cap', 7); await new Promise(r => setTimeout(r, 200));`);
+  await crop('N-keuzelijst.png', ['#sheet .lu-pick'], { pad: 12 });
+  await evaluate(`document.querySelector('[data-posopen]').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector('[data-form="3-3-1"]').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector('#sheet [data-form]').scrollIntoView({block: 'start'}); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-posities.png', ['#sheet [data-form]', '#f2b'], { pad: 10, scroll: false });
+  await evaluate(`document.querySelector('#lu-ok').click();
     const log = (sec, ev) => { ${at('sec')} logEvent({...ev, ...capture()}); };
     log(250, {type:'goal', team:'us', player:'#7 Lucas', assist:'#10 Emma'});
     log(470, {type:'save', team:'us', player:'#1 Noah'});
@@ -138,6 +143,10 @@ async function club(id, light){
   await evaluate(`document.getElementById('toast').classList.remove('on'); st.events.pop(); save(); render(); ${LIGHT(true)} window.scrollTo(0, 0);`);
   await crop('N-licht.png', ['#v-live .topbar', '#v-live .board'], { scroll: false });
   await evaluate(`${LIGHT(false)}`);
+  await evaluate(`window.scrollTo(0, 0); logEvent({type:'red', team:'us', player:'#8 Mats', ...capture()}); document.getElementById('toast').classList.remove('on');
+    editLineup(); await new Promise(r => setTimeout(r, 450)); document.getElementById('sheet').scrollTop = 0;`);
+  await crop('N-rood.png', ['#sheet'], { scroll: false, pad: 0, maxH: 470 });
+  await evaluate(`closeSheet(); st.events = st.events.filter(e => e.type !== 'red'); save(); render(); await new Promise(r => setTimeout(r, 300));`);
   const body = await evaluate(`return liveBody('demo');`);
   // Mijn wedstrijden
   await evaluate(`${at(905)} finish(); document.getElementById('toast').classList.remove('on'); await new Promise(r => setTimeout(r, 500));`);
@@ -172,17 +181,31 @@ async function club(id, light){
   await crop('N-goal.png', ['#w-board'], { scroll: false });
   await evaluate(`await new Promise(r => setTimeout(r, 2600));`);
   await crop('N-verloop.png', ['#w-scorers .gs-chrono']);
+  await evaluate(`const b = document.querySelector('[data-field3d]'); b.scrollIntoView(); b.click(); await new Promise(r => setTimeout(r, 2800));`);
+  await crop('N-veld3d.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));`);
   // reacties: emojibalk boven het eerste doelpunt (met fictieve reacties van andere ouders)
   await evaluate(`localStorage.setItem('mt.rxHint', '1');
     const g = window.__b.events.filter(canReact), codes = ['clap', 'fire', 'clap', 'love', 'clap', 'ball', 'strong'];
     window.__b = {...window.__b, rx: Object.fromEntries(g.map((e, i) => [e.id, Object.fromEntries(codes.slice(0, 3 + (i % 4)).map((c, j) => ['o' + j, c]))]))};
     applyRemote(demoState(), false);
     const el = document.querySelector('.gs-r[data-rx]'); el.scrollIntoView(); window.scrollBy(0, -90); await new Promise(r => setTimeout(r, 250));
-    openRxBar(el); await new Promise(r => setTimeout(r, 300));`);
+    window.__rxid = el.dataset.rx; openRxBar(el); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-reacties.png', ['#rxbar', '.rx-lift'], { scroll: false, pad: 8 });
-  await evaluate(`const id = document.querySelector('.rx-lift').dataset.rx; closeRxBar(); openRxGrid(id); await new Promise(r => setTimeout(r, 450));`);
+  await evaluate(`closeRxBar(); openRxGrid(window.__rxid); await new Promise(r => setTimeout(r, 450));`);
   await crop('N-meer-emoji.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));`);
+  // de tip zoals op een computer met muis (in de telefoonweergave van dit script geldt anders de tip voor aanraken)
+  await evaluate(`localStorage.removeItem('mt.rxHint'); applyRemote(demoState(), false);
+    document.querySelector('.rxh-touch').style.display = 'none'; document.querySelector('.rxh-mouse').style.display = 'inline';
+    document.querySelector('#w-rxhint').scrollIntoView(); window.scrollBy(0, -20); await new Promise(r => setTimeout(r, 250));
+    // een doelpunt ver genoeg onder de tip, zodat de emojibalk de tip niet bedekt
+    const hb = document.querySelector('#w-rxhint').getBoundingClientRect().bottom, els = [...document.querySelectorAll('.gs-r[data-rx]')];
+    const el = els.find(e => e.getBoundingClientRect().top > hb + 85) || els[els.length - 1];
+    openRxBar(el); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-rechtsklik.png', ['#w-rxhint', '#rxbar', '.rx-lift'], { scroll: false, pad: 8 });
+  await evaluate(`closeRxBar(); localStorage.setItem('mt.rxHint', '1'); document.querySelector('.rxh-touch').style.display = ''; document.querySelector('.rxh-mouse').style.display = ''; applyRemote(demoState(), false);`);
+
   await evaluate(`window.scrollTo(0, 0); window.__b = {...window.__b, events: [...window.__b.events, {id: 'n1', type: 'save', team: 'us', player: '#1 Noah', period: 2, sec: 520, ts: Date.now()}]};
     applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 400));`);
   await crop('N-ouder-melding.png', ['#toast'], { scroll: false, pad: 0 });

@@ -15,6 +15,7 @@ Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel
 
 1. Verhoog `CACHE` in `sw.js` **én** `APP_VERSION` in `versie.js` naar hetzelfde nummer (bv. `v101` → `v102`). Anders krijgen de telefoons de nieuwe versie niet.
 2. Merkt een trainer of ouder het verschil? Zet dan een punt bovenaan `NEWS` in `nieuw.js` en zet `NEWS_LATEST` op de nieuwe versie (zie README).
+   **Geef elk nieuwtje een gepaste schermafbeelding** (`img:'N-….png'`): voeg de uitsnede toe in `tools/nieuw-shots.mjs`, draai het script voor alle clubs en commit enkel de nieuwe bestanden in `docs/nieuw/` (zet gewijzigde bestaande afbeeldingen terug). Kan het echt niet zinvol (bv. iets wat je niet op een scherm ziet, zoals een nieuw adres of een fout met het toetsenbord), zeg dat dan in de PR.
 3. Verandert het gebruik? Werk dan ook `handleiding.html` bij.
 
 ## Firebase
@@ -27,7 +28,7 @@ Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel
 
 - Webserver: `python -m http.server 5173` (of `python3`), daarna http://localhost:5173. `file://` werkt niet.
 - Screenshots, de video en de brand-afbeeldingen maak je met de scripts in `tools/` (Node 22+ en Chrome; in de cloud staat Chrome op `/usr/bin/google-chrome`).
-- **In een cloudsessie (Linux) zien screenshots er anders uit dan op Windows** (lettertypes en rendering). Commit vernieuwde afbeeldingen in `docs/`, `brand/` of `tutorial.mp4` dus alleen als ik erom vraag.
+- **In een cloudsessie (Linux) zien screenshots er anders uit dan op Windows** (lettertypes en rendering). Commit vernieuwde afbeeldingen in `docs/`, `brand/` of `tutorial.mp4` dus alleen als ik erom vraag. Uitzondering: **nieuwe** uitsnedes voor *Wat is er nieuw* in `docs/nieuw/` (zie hierboven) horen altijd bij een nieuwtje.
 
 ## Stijl
 
