@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v139', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v138', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v141', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v141', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'2 december 2026', ver:'v114 – v139', items:[
+ {day:'2 december 2026', ver:'v114 – v141', items:[
+  {t:'imp', o:1, h:'Scherm blijft aan bij de ouders', p:'Wie de live pagina openhoudt, ziet het scherm niet meer uitgaan zolang de wedstrijd bezig is, ook tijdens de rust. Na het eindsignaal mag het weer uit, zoals gewoonlijk.', op:'Zolang de wedstrijd bezig is, gaat het scherm van je telefoon niet meer uit (ook niet tijdens de rust). Na het eindsignaal mag het weer uit.'},
   {t:'imp', h:'Keeper niet vergeten', p:'De app onthoudt de keeper van je ploeg: kies je hem bij Wie begint de match?, dan staat hij meteen als keeper ingevuld. Duidde je toch geen keeper aan en geef je een redding aan een speler, dan kan je hem in de melding onderaan met één tik keeper maken. Vanaf dan gaan reddingen vanzelf naar hem en staat hij bij de ouders in doel.', img:'N-keeper-onthouden.png'},
   {t:'imp', o:1, h:'Stand boven het veld', p:'Bij Bekijk op het veld staan nu bovenaan de logo\'s van beide ploegen met de stand. Bij een goal verspringt de stand pas als de bal in het net zit.', img:'N-veld-stand.png'},
   {t:'fix', o:1, h:'Wedstrijd niet gevonden', p:'Vind de live pagina de wedstrijd niet (verwijderd of een verkeerde link), dan staat de knop Uitslag delen als afbeelding er niet meer.'},
