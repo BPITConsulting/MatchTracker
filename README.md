@@ -316,7 +316,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - Naamswijziging (v115, december 2026): de oude naam *Match Tracker* staat als `alternateName` in de gestructureerde gegevens en één keer in de tekst van de homepagina (blok *Waarom Matchpuls?*), zodat wie nog op de oude naam zoekt de site vindt. Elke infopagina heeft `og:site_name` en `application-name` *Matchpuls*.
 - **Search Console:** voeg het best een *domeineigendom* toe voor `matchpuls.be` en bevestig met het TXT-record bij de domeinbeheerder (geen wijziging in de repo nodig). Alternatief: *URL-voorvoegsel* met een HTML-tag; plak dan de `<meta name="google-site-verification" …>` in de `<head>` van `home.html`. Dien daarna `https://matchpuls.be/sitemap.xml` in bij *Sitemaps*.
 - Status (2/12/2026): eigendom voor `matchpuls.be` geverifieerd en `https://matchpuls.be/sitemap.xml` ingediend in Search Console. `index.html` verschijnt daar onder *Uitgesloten door noindex*; dat is de bedoeling.
-- Tot v113: *URL-voorvoegsel* `https://matchtracker.bpitconsulting.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root. Dat bestand blijft staan (**niet verwijderen**).
+- Tot v113: *URL-voorvoegsel* `https://matchtracker.bpitconsulting.be/` met het verificatiebestand `google52d7d830d9411f84.html` in de root. Dat bestand blijft staan (**niet verwijderen**). Op 2/12/2026 is voor dat oude adres een verwijderingsverzoek ingediend (alle URL's met dat voorvoegsel, ongeveer 6 maanden) en is de oude eigenschap uit Search Console verwijderd. Geen *adreswijziging* gebruikt: die vraagt doorverwijzingen, en die zijn er bewust niet.
 - Pas je een infopagina aan, zet dan in `sitemap.xml` de `lastmod` van die pagina op de datum van vandaag.
 
 ### Screenshots vernieuwen
