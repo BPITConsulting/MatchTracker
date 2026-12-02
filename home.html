@@ -77,7 +77,9 @@
   @media (max-width:760px){ .live{width:280px} }
   .live .cap a{color:#fff}
 
-  .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+  .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+  .card.soon{border-style:dashed;background:linear-gradient(180deg,rgba(79,163,255,.10),var(--navy2) 60%)}   /* binnenkort */
+  .card .tag{display:inline-block;vertical-align:3px;margin-left:8px;background:var(--blue);color:#06203d;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
   .clubnote{position:relative;margin:24px 0 0;background:var(--navy2);border:1px solid var(--blue);border-radius:18px;padding:18px 48px 18px 20px}
   .clubnote[hidden]{display:none}
   .clubnote b{display:block;font-size:18px;margin-bottom:4px}
@@ -181,6 +183,7 @@
       <div class="card"><img src="docs/home/trainer.png" alt="Wedstrijdscherm met klok, score en actieknoppen" loading="lazy"><div><b>Voor de trainer</b><span>Alles met één duim. Opstelling, wissels en wie al een kaart kreeg.</span></div></div>
       <div class="card"><img src="docs/home/ouders.png" alt="Live pagina voor de ouders met het verloop van de doelpunten" loading="lazy"><div><b>Voor de ouders</b><span>Live score, verloop en de spelers op het veld. Zonder app of account.</span></div></div>
       <div class="card"><img src="docs/home/club.png" alt="Verslag na de wedstrijd" loading="lazy"><div><b>Voor de club</b><span>Eigen naam, logo en kleuren, en een verslag na elke match.</span></div></div>
+      <div class="card soon"><img src="docs/home/clubdashboard.png" alt="Clubdashboard met de live wedstrijden van alle ploegen van de club" loading="lazy"><div><b>Clubdashboard<span class="tag">Binnenkort</span></b><span>Alle live wedstrijden van de club op één link. Voor de clubwebsite of de kantine.</span></div></div>
     </div>
   </section>
 
