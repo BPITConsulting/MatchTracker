@@ -69,6 +69,7 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .view{display:none}.view.on{display:block}
   .brand{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
   .brand img{width:58px;height:58px}
+  img[src^="brand/"]{border-radius:50%}   /* generiek Matchpuls-logo: rond, zodat de nachtblauwe hoeken niet afsteken op een zwarte achtergrond */
   .brand b{display:block;font-size:22px;letter-spacing:.02em}
   .brand span{color:var(--accent-text);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
   h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text);margin:0 0 10px;font-weight:800}
