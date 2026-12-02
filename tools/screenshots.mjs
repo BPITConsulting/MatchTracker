@@ -281,7 +281,14 @@ try {
   await evaluate(`const b = document.querySelector('[data-field3d]'); b.scrollIntoView({block: 'center'}); b.click(); await new Promise(r => setTimeout(r, 2800));`);
   await crop('H14-veld3d.png', ['#sheet'], { pad: 0, scroll: false });
   await tshot('T10b-veld3d.png');
-  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));`);
+  // goal terwijl het veld open staat: boogbal van de assistgever naar de scoorder (voor de rondleiding)
+  await evaluate(`const lu = lineupNow(), gk = pnum(lu.keeper), of = [...lu.keys()].filter(n => n !== gk).sort((a, b) => a - b);
+    const last = sortedEvents().pop() || {period: 1, sec: 0}, b0 = demoState();
+    window.__b1 = {...b0, events: [...b0.events, {id: 'tg', type: 'goal', team: 'us', player: lu.get(of[of.length - 1]), assist: lu.get(of[Math.floor(of.length / 2)]),
+      period: last.period || 1, sec: (last.sec || 0) + 5, ts: Date.now()}]};
+    demoState = () => ({...window.__b1, updated: Date.now()}); prevUsGoals = score().us; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 380));`);
+  await tshot('T10c-goal-veld.png');
+  await evaluate(`await new Promise(r => setTimeout(r, 6000)); closeSheet(); await new Promise(r => setTimeout(r, 300));`);
 
   // handleiding
   await go(`${BASE}/handleiding.html?club=${CLUB}`);
