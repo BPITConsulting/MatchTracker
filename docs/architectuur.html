@@ -137,7 +137,7 @@
           <!-- Firebase -->
           <rect x="400" y="128" width="200" height="500" rx="18" fill="#132a47" stroke="#2c4f7a" stroke-width="1.5"/>
           <text x="420" y="156" class="disp" font-size="16" fill="currentColor">FIREBASE</text>
-          <text x="420" y="174" class="mono" font-size="11" fill="#a9c1e0">kwsc-matchtracker (historische naam) · europe-west1</text>
+          <text x="420" y="174" class="mono" font-size="11" fill="#a9c1e0">Firebase-project · europe-west1</text>
           <rect x="416" y="190" width="168" height="62" rx="10" fill="#16304f" stroke="#2c4f7a"/>
           <text x="428" y="212" font-size="12" font-weight="600" fill="currentColor">Anonieme login</text>
           <text x="428" y="231" font-size="11.5" fill="#a9c1e0">geeft de coach een uid,</text>
@@ -217,7 +217,7 @@
   <!-- 1b. Clubs -->
   <section>
     <h2>Eén app voor elke club <small>?club=&lt;id&gt;</small></h2>
-    <p>Er is maar één app. Welke club je ziet (naam, logo, kleuren, icoon op het beginscherm) hangt af van de <b>clubcode</b> in de link, bv. <code>?club=KSKVlierzele</code>. Hoofdletters maken niet uit; oude codes (zoals <code>kwsc</code>) worden omgezet.</p>
+    <p>Er is maar één app. Welke club je ziet (naam, logo, kleuren, icoon op het beginscherm) hangt af van de <b>clubcode</b> in de link, bv. <code>?club=FCVoorbeeld</code>. Hoofdletters maken niet uit; oude codes worden omgezet.</p>
     <div class="grid">
       <div class="group">
         <h3>Waar de clubcode vandaan komt</h3>
@@ -232,7 +232,7 @@
         <dl>
           <div><dt>Live link</dt><dd>?volg=&lt;code&gt;&amp;club=&lt;id&gt;; ook in de wedstrijd zelf (setup.club). Ouders onthouden de club niet.</dd></div>
           <div><dt>Handleiding · Wat is er nieuw</dt><dd>Krijgen de club mee in de link en nemen logo, kleur en naam over; nieuws-uitsnedes per club in docs/nieuw/&lt;id&gt;/.</dd></div>
-          <div><dt>Verslag · PDF · export</dt><dd>PDF in de clubkleuren; de exportcode begint met de clubcode (bv. KSKVLIERZELE1:…).</dd></div>
+          <div><dt>Verslag · PDF · export</dt><dd>PDF in de clubkleuren; de exportcode begint met de clubcode (bv. FCVOORBEELD1:…).</dd></div>
         </dl>
       </div>
       <div class="group">
@@ -452,7 +452,7 @@
         <h3>Bestanden in de repo</h3>
         <dl>
           <div><dt>index.html</dt><dd>De volledige app: HTML, CSS, JavaScript, iconen en PDF-generator; trainer, ouderview en live voorbeeld.</dd></div>
-          <div><dt>opslag.js</dt><dd>Wordt als eerste geladen: zet de oude opslagsleutels (kwsc.…, uit de tijd dat de app enkel voor KWSC Lauwe was) om naar mt.…</dd></div>
+          <div><dt>opslag.js</dt><dd>Wordt als eerste geladen: zet de oude opslagsleutels (uit de tijd dat de app voor één club gemaakt was) om naar mt.…</dd></div>
           <div><dt>clubs.js</dt><dd>De clubs: naam, logo, kleuren (ook de donkere tekstkleur voor licht thema en PDF). Gedeeld door app, handleiding en nieuws.</dd></div>
           <div><dt>versie.js</dt><dd>Het versienummer op één plek; elke pagina toont het onderaan.</dd></div>
           <div><dt>sw.js</dt><dd>Service worker: offline werken en updates (CACHE samen met versie.js verhogen).</dd></div>
