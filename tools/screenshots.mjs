@@ -155,9 +155,17 @@ try {
   await evaluate(`document.querySelector('#pr-ok').click(); await new Promise(r => setTimeout(r, 700));
     [1,4,5,6,7,8,10,11].forEach(n => document.querySelector('[data-n="' + n + '"]').click());
     const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); pick('#lu-cap', 10); await new Promise(r => setTimeout(r, 400));
-    const sh = document.querySelector('#sheet'); sh.scrollTop = sh.scrollHeight;`);
-  await tap('T03-opstelling.png', '#lu-gk'); await tap('T03-opstelling.png', '#lu-ok');
+    document.querySelector('#sheet .lu-pick').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 300));`);
+  await tap('T03-opstelling.png', '#lu-gk');
   await tshot('T03-opstelling.png');
+  // posities op het veld (optioneel): opstelling 3-3-1
+  await evaluate(`document.querySelector('[data-posopen]').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector('[data-form="3-3-1"]').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector('#sheet [data-form]').scrollIntoView({block: 'start'}); document.querySelector('#sheet').scrollTop -= 100; await new Promise(r => setTimeout(r, 300));`);
+  await crop('H13-posities.png', ['#sheet [data-form]', '#f2b'], { pad: 14, scroll: false });
+  await tap('T03b-posities.png', '[data-form="3-3-1"]'); await tap('T03b-posities.png', '#f2b [data-pn="11"]');
+  await tshot('T03b-posities.png');
+  await evaluate(`const sh = document.querySelector('#sheet'); sh.scrollTop = sh.scrollHeight; await new Promise(r => setTimeout(r, 300));`);
 
   // wedstrijd opbouwen: opstelling + 1e kwart + 2e kwart
   await evaluate(`
@@ -270,6 +278,10 @@ try {
   await evaluate(`await new Promise(r => setTimeout(r, 2600)); window.scrollTo(0, document.querySelector('#w-scorers').closest('.card').getBoundingClientRect().top + scrollY - 12);`);
   await shot('10-ouderview-verloop.png');
   await crop('H08-verloop.png', ['#w-scorers .gs-chrono']);
+  await evaluate(`const b = document.querySelector('[data-field3d]'); b.scrollIntoView({block: 'center'}); b.click(); await new Promise(r => setTimeout(r, 2800));`);
+  await crop('H14-veld3d.png', ['#sheet'], { pad: 0, scroll: false });
+  await tshot('T10b-veld3d.png');
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));`);
 
   // handleiding
   await go(`${BASE}/handleiding.html?club=${CLUB}`);
