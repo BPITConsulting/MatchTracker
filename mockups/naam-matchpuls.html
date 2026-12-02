@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – Match Tracker wordt Matchpuls</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f2f2f2;--soft:#9a9a9a;--accent:#4fa3ff;--navy:#10213a;--navy2:#16304f;--red:#ff3b30;--old:#ff6b5e;--new:#3ddc84}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:34px 0 4px} p.lead{color:var(--soft);margin:0 0 8px}
+  .note{color:var(--soft);font-size:14px;margin:4px 0 12px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.pair{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+  .tag.old{background:#3a1512;color:var(--old)} .tag.new{background:#0f2e1d;color:var(--new)}
+  /* homepagina-balk */
+  .nav{display:flex;align-items:center;gap:10px;background:#0b1a2e;border-radius:12px;padding:10px 12px}
+  .nav img{width:38px;height:38px;border-radius:10px}
+  .nav .nm{font-weight:800;font-size:19px;white-space:nowrap}
+  .nav .nm .p{color:var(--accent)}
+  .nav .sp{flex:1} .nav .l{color:#cfe3ff;font-size:14px} .nav .b{background:var(--accent);color:#0b1a2e;font-weight:800;font-size:13px;border-radius:10px;padding:8px 10px;white-space:nowrap}
+  /* app-kop */
+  .brand{display:flex;align-items:center;gap:12px;background:#000;border-radius:12px;padding:14px}
+  .brand img{width:46px;height:46px;border-radius:12px}
+  .brand span{display:block;color:var(--accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+  .brand b{display:block;font-size:22px;letter-spacing:.02em}
+  /* beginscherm */
+  .home{display:flex;gap:22px;justify-content:center;background:linear-gradient(160deg,#1d3557,#3a0ca3);border-radius:14px;padding:18px 10px}
+  .ic{width:88px;text-align:center;font-size:12.5px;color:#fff}
+  .ic img{width:60px;height:60px;border-radius:15px;display:block;margin:0 auto 6px;box-shadow:0 2px 6px #0006}
+  /* tabblad */
+  .tab{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border-radius:10px 10px 0 0;padding:8px 14px;font-size:14px;max-width:100%}
+  .tab img{width:16px;height:16px;border-radius:4px}
+  /* uitslag-afbeelding */
+  .res{background:#fff;color:#111;border-radius:12px;padding:16px 18px 12px;font-family:system-ui,sans-serif}
+  .res .sc{font-size:34px;font-weight:900;text-align:center;margin:4px 0 10px}
+  .res .ft{display:flex;align-items:center;gap:8px;border-top:1px solid #eee;padding-top:10px;color:#8a8a8a;font-size:14px;font-weight:600}
+  .res .ft img{width:24px;height:24px;border-radius:6px} .res .ft .sp{flex:1}
+  /* teksten */
+  .tx{font-size:15px} .tx li{margin:6px 0}
+  del{color:var(--old);text-decoration-thickness:2px} ins{color:var(--new);text-decoration:none;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:14.5px} td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--soft);font-weight:600}
+  .ok{color:var(--new);font-weight:700} .keep{color:var(--soft)}
+  code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media (max-width:720px){.choice{grid-template-columns:1fr}}
+  .rec{outline:2px solid var(--new)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Match Tracker wordt Matchpuls</h1>
+  <p class="lead">Mockup van de zichtbare plaatsen. Het logo blijft hetzelfde: er staat geen tekst in. Enkel de naam verandert.</p>
+
+  <h2>1. Schrijfwijze van de naam</h2>
+  <p class="note">De woorden "Match" en "puls" staan altijd aaneen en zonder hoofdletter in het midden. Op de homepagina kan "puls" eventueel in het blauw.</p>
+  <div class="choice">
+    <div class="box rec"><span class="tag new">A · voorstel</span>
+      <div class="nav"><img src="../brand/icon-192.png" alt=""><span class="nm">Matchpuls</span><span class="sp"></span><span class="l">Handleiding</span><span class="b">Club aanmelden</span></div>
+      <p class="note">Eén kleur, rustig en gelijk aan de app.</p></div>
+    <div class="box"><span class="tag new">B · tweekleurig</span>
+      <div class="nav"><img src="../brand/icon-192.png" alt=""><span class="nm">Match<span class="p">puls</span></span><span class="sp"></span><span class="l">Handleiding</span><span class="b">Club aanmelden</span></div>
+      <p class="note">"puls" in het blauw van het logo. Dat oogt meer als een merk, maar je gebruikt het enkel op de homepagina en de infopagina's.</p></div>
+  </div>
+
+  <h2>2. Homepagina (bovenste balk)</h2>
+  <div class="pair">
+    <div class="box"><span class="tag old">Nu</span>
+      <div class="nav"><img src="../brand/icon-192.png" alt=""><span class="nm">Match Tracker</span><span class="sp"></span><span class="l">Handleiding</span><span class="b">Club aanmelden</span></div></div>
+    <div class="box"><span class="tag new">Nieuw</span>
+      <div class="nav"><img src="../brand/icon-192.png" alt=""><span class="nm">Matchpuls</span><span class="sp"></span><span class="l">Handleiding</span><span class="b">Club aanmelden</span></div></div>
+  </div>
+
+  <h2>3. App: startscherm (trainer)</h2>
+  <div class="pair">
+    <div class="box"><span class="tag old">Nu</span>
+      <div class="brand"><img src="../clubs/kwsclauwe/logo.png" alt="" onerror="this.src='../brand/icon-192.png'"><div><span>KWSC Lauwe</span><b>Match Tracker</b></div></div></div>
+    <div class="box"><span class="tag new">Nieuw</span>
+      <div class="brand"><img src="../clubs/kwsclauwe/logo.png" alt="" onerror="this.src='../brand/icon-192.png'"><div><span>KWSC Lauwe</span><b>Matchpuls</b></div></div></div>
+  </div>
+
+  <h2>4. Live volgen (ouders)</h2>
+  <p class="note">Tot de wedstrijd geladen is, staat er de naam van de app. Daarna komt de wedstrijd in de plaats, zoals nu.</p>
+  <div class="pair">
+    <div class="box"><span class="tag old">Nu</span>
+      <div class="brand"><img src="../brand/icon-192.png" alt=""><div><span>Live volgen</span><b>Match Tracker</b></div></div></div>
+    <div class="box"><span class="tag new">Nieuw</span>
+      <div class="brand"><img src="../brand/icon-192.png" alt=""><div><span>Live volgen</span><b>Matchpuls</b></div></div></div>
+  </div>
+
+  <h2>5. Beginscherm van de telefoon en tabblad</h2>
+  <p class="note">Het label onder het icoon is de korte clubnaam. Dat blijft "KWSC Lauwe". De volledige naam, die je ziet bij installeren en in de app-lijst, wordt "KWSC Lauwe Matchpuls". Wie zonder club opent, ziet "Matchpuls". Op een iPhone verandert een icoon dat al op het beginscherm staat niet vanzelf.</p>
+  <div class="pair">
+    <div class="box"><span class="tag old">Nu</span>
+      <div class="home"><div class="ic"><img src="../clubs/kwsclauwe/logo.png" alt="" onerror="this.src='../brand/icon-192.png'">KWSC Lauwe</div><div class="ic"><img src="../brand/icon-192.png" alt="">Match Tracker</div></div>
+      <p style="margin:12px 0 0"><span class="tab"><img src="../brand/favicon-32.png" alt="">KWSC Lauwe – Match Tracker</span></p></div>
+    <div class="box"><span class="tag new">Nieuw</span>
+      <div class="home"><div class="ic"><img src="../clubs/kwsclauwe/logo.png" alt="" onerror="this.src='../brand/icon-192.png'">KWSC Lauwe</div><div class="ic"><img src="../brand/icon-192.png" alt="">Matchpuls</div></div>
+      <p style="margin:12px 0 0"><span class="tab"><img src="../brand/favicon-32.png" alt="">KWSC Lauwe – Matchpuls</span></p></div>
+  </div>
+
+  <h2>6. Gedeelde uitslag (afbeelding) en PDF</h2>
+  <div class="pair">
+    <div class="box"><span class="tag old">Nu</span>
+      <div class="res"><div class="sc">KWSC Lauwe 3 – 2 Tegenstander</div><div class="ft"><img src="../brand/icon-192.png" alt="">Match Tracker<span class="sp"></span>matchpuls.be</div></div></div>
+    <div class="box"><span class="tag new">Nieuw</span>
+      <div class="res"><div class="sc">KWSC Lauwe 3 – 2 Tegenstander</div><div class="ft"><img src="../brand/icon-192.png" alt="">Matchpuls<span class="sp"></span>matchpuls.be</div></div></div>
+  </div>
+  <p class="note">Ook in de PDF komt onderaan "KWSC Lauwe Matchpuls · gemaakt op …", en bij Instellingen "Matchpuls v115".</p>
+
+  <h2>7. Teksten</h2>
+  <p class="note">Voor de naam komt geen lidwoord meer: "de Match Tracker" wordt "Matchpuls". Enkele voorbeelden van de homepagina, de handleiding en de app:</p>
+  <div class="box tx"><ul>
+    <li>Trainers openen <del>de Match Tracker</del> <ins>Matchpuls</ins> via de link van hun club.</li>
+    <li>Je club ook <del>in de Match Tracker</del> <ins>op Matchpuls</ins>? Meld je club aan en probeer 1 maand gratis.</li>
+    <li><del>Match Tracker</del> <ins>Matchpuls</ins> – jeugdwedstrijden bijhouden en live delen <span class="keep">(titel in Google)</span></li>
+    <li>We willen de licentie van <del>de Match Tracker</del> <ins>Matchpuls</ins> verlengen voor …</li>
+    <li>Verzonden via de aanmeldpagina van <del>de Match Tracker</del> <ins>Matchpuls</ins>. <span class="keep">(mail van de Azure Function)</span></li>
+  </ul></div>
+
+  <h2>8. Wat verandert en wat blijft</h2>
+  <div class="box"><table>
+    <tr><th>Onderdeel</th><th>Voorstel</th></tr>
+    <tr><td>Alle zichtbare teksten in de app, op de homepagina, in de handleiding, op de nieuwspagina, bij privacy, aanmelden en de tutorial</td><td class="ok">Matchpuls</td></tr>
+    <tr><td>Namen in de manifests (installeren op de telefoon) en schema.org/og-titels</td><td class="ok">Matchpuls</td></tr>
+    <tr><td>Mails in MatchTracker-admin (welkomst, voorstelling, bevestiging) en de README's</td><td class="ok">Matchpuls (aparte PR in de admin-repo)</td></tr>
+    <tr><td>Tutorial-video en screenshots in de handleiding</td><td class="ok">opnieuw opnemen, want de naam staat in beeld</td></tr>
+    <tr><td>Logo en iconen</td><td class="keep">blijven hetzelfde (zonder tekst)</td></tr>
+    <tr><td>Clubcode <code>?club=matchtracker</code> van de voorbeeldclub</td><td class="keep">blijft: het is een technische code en bestaande links blijven werken</td></tr>
+    <tr><td>Opslag op de telefoons (<code>mt.</code>), cachenaam van de service worker, Firebase-project, Azure Function, repo-namen</td><td class="keep">blijven: onzichtbaar, en hernoemen kost risico zonder winst</td></tr>
+    <tr><td>Afzender <code>matchtracker@bpitconsulting.be</code></td><td class="keep">voorlopig zo. Later eventueel een mailbox op matchpuls.be (dat moet in Microsoft 365, niet in de code)</td></tr>
+    <tr><td>Oude nieuwsmeldingen in <code>nieuw.js</code></td><td class="keep">blijven zoals ze toen waren</td></tr>
+    <tr><td>Versie</td><td class="ok">v115, met een nieuwsmelding "Match Tracker heet nu Matchpuls"</td></tr>
+  </table></div>
+</div>
+</body>
+</html>
