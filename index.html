@@ -2960,8 +2960,9 @@ function openMelden(){
       <div class="mld-seg"><button type="button" data-t="idee" class="${type === 'idee' ? 'on' : ''}">${sym('idea')}Idee</button><button type="button" data-t="probleem" class="${type === 'probleem' ? 'on' : ''}">Probleem</button></div>
       <label class="f" for="mld-tekst">${type === 'idee' ? 'Wat wil je kunnen doen?' : 'Wat ging er mis? Wat deed je en wat gebeurde er?'}</label>
       <textarea id="mld-tekst" maxlength="2000" placeholder="${type === 'idee' ? 'bv. Graag de speelminuten per speler in het verslag.' : 'bv. Na de rust bleef de klok bij de ouders staan.'}"></textarea>
-      <label class="f" for="mld-email">E-mail <span class="muted">(optioneel, als je een antwoord wil)</span></label>
-      <input type="email" id="mld-email" autocomplete="email" maxlength="200" placeholder="jij@voorbeeld.be">
+      <label class="f" for="mld-email">E-mail <span class="muted">(optioneel)</span></label>
+      <input type="email" id="mld-email" autocomplete="email" maxlength="200" placeholder="jij@voorbeeld.be" aria-describedby="mld-mailhint">
+      <div class="hint" id="mld-mailhint" style="margin-top:6px">${type === 'idee' ? 'Dan laten we je weten wanneer je idee in de app zit.' : 'Dan laten we je weten wanneer het opgelost is.'}</div>
       <input type="text" id="mld-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
       <div class="mld-warn">Vermeld geen namen van spelers.</div>
       <div class="mld-meta">Wordt meegestuurd: ${esc(meta)}</div>
@@ -2985,7 +2986,7 @@ function openMelden(){
       const r = await fetch(MELD_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)});
       if (r.ok){
         openSheet(`<div class="mld-done"><div class="ok">✓</div><h3 style="justify-content:center">Bedankt!</h3>
-          <div class="sub">Je ${type === 'idee' ? 'idee' : 'melding'} is verstuurd.${d.email ? ' Je krijgt een antwoord op ' + esc(d.email) + '.' : ''}</div>
+          <div class="sub">Je ${type === 'idee' ? 'idee' : 'melding'} is verstuurd.${d.email ? ` We laten het je weten op ${esc(d.email)}${type === 'idee' ? ' zodra je idee in de app zit' : ' zodra het opgelost is'}.` : ''}</div>
           <button class="btn block" id="mld-close" style="margin-top:12px">Sluiten</button></div>`);
         $('#sheetBody').onclick = ev => { if (ev.target.closest('#mld-close')) closeSheet(); };
         return;

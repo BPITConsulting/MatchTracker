@@ -67,6 +67,17 @@
             ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.parent().exists()",
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 === 0"
           },
+          "antwoorden": {
+            "$a": {
+              ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && !data.exists() && data.parent().parent().exists()",
+              ".validate": "$a.length <= 20 && newData.hasChildren(['t', 'door', 'sjabloon', 'onderwerp']) && newData.child('t').val() === now",
+              "t": { ".validate": "newData.isNumber()" },
+              "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+              "sjabloon": { ".validate": "newData.val() === 'bedankt' || newData.val() === 'opgenomen' || newData.val() === 'opgelost' || newData.val() === 'niet weerhouden' || newData.val() === 'vrij'" },
+              "onderwerp": { ".validate": "newData.isString() && newData.val().length <= 120" },
+              "$ander": { ".validate": false }
+            }
+          },
           "$ander": { ".validate": false }
         }
       },
