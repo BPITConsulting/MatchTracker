@@ -89,6 +89,10 @@
           ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && !data.exists() && newData.exists()",
           ".validate": "newData.hasChildren(['club', 't', 'door', 'naar']) && newData.child('club').isString() && newData.child('t').val() === now && newData.child('door').isString() && newData.child('door').val().length <= 100 && (!newData.hasChild('notitie') || (newData.child('notitie').isString() && newData.child('notitie').val().length <= 200))"
         }
+      },
+      "ketentest": {
+        ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+        ".validate": "newData.hasChildren(['t', 'ok', 'ms', 'door']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('ms').isNumber() && newData.child('door').isString() && newData.child('door').val().length <= 100"
       }
     },
     "matches": {
