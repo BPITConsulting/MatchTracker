@@ -224,7 +224,54 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   .periods{display:flex;gap:6px;justify-content:center;margin-top:8px}
   .periods i{width:28px;height:6px;border-radius:4px;background:var(--line)}
   .periods i.done{background:var(--muted)} .periods i.cur{background:var(--accent)}
-  #l-status,#w-status,.pill.cup{white-space:nowrap} #l-status .ico,#w-status .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px;color:inherit} @media (max-width:420px){ .pill.cup .t{display:none} .pill.cup .ico{margin-right:0} }   /* smal scherm: enkel het bekericoon */ .pill.cup{border-color:var(--accent);color:var(--accent-text)} .pill.cup .ico{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+  #l-status,#w-status,.pill.cup{white-space:nowrap}
+  /* ---------- clubdashboard (mockups/clubdashboard.html, clubdashboard-kantine.html) ---------- */
+  .dash .dhead{display:flex;align-items:center;gap:12px;margin:2px 0 6px} .dash .dhead img{width:46px;height:46px;border-radius:50%;flex:none}
+  .dash .dhead span{display:block;color:var(--muted);font-weight:700;font-size:12.5px} .dash .dhead b{font-size:20px;line-height:1.15}
+  .dash .dhead .right{margin-left:auto;text-align:right;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .dash .dsec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+  .dash .dsec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite}
+  .dash .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .dash .dm{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 12px;transition:background .5s,border-color .2s}
+  .dash a.dm:hover{border-color:var(--muted)} .dash .dm.goal{background:color-mix(in srgb,var(--accent) 14%,var(--card))} .dash .dm.goal .us .g{color:var(--accent-text)}
+  .dash .dmeta{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px;gap:8px}
+  .dash .dmeta b{color:var(--text);font-size:13px;font-weight:900} .dash .dmeta .st{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dash .dmeta .st i{width:6px;height:6px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite} .dash .dmeta .st.brk{color:var(--accent-text)} .dash .dmeta .st.brk i{background:var(--accent);animation:none}
+  .dash .dmeta .ico{width:16px;height:16px;margin-left:4px;color:var(--muted)}
+  .dash .dt{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:4px 0}
+  .dash .dt .d{width:14px;height:14px;border-radius:50%;justify-self:center;box-shadow:0 0 0 2px rgba(127,127,127,.25)}
+  .dash .dt .n{font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dash .dt.us .n{color:var(--text);font-weight:800}
+  .dash .dt .g{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;min-width:22px;text-align:right} .dash .dt:not(.us) .g{color:var(--muted)}
+  .dash .dx{font-size:12px;color:var(--muted);margin-top:2px}
+  .dash .dbar{height:3px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden} .dash .dbar b{display:block;height:100%;background:var(--accent)}
+  .dash .dlists{display:grid;grid-template-columns:1fr;gap:0 14px} @media (min-width:760px){ .dash .dlists{grid-template-columns:3fr 2fr} }
+  .dash .dlist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+  .dash .dli{display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+  .dash .dli:first-child{border-top:0} .dash .dli b{font-weight:900} .dash .dli .o{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dash .dli .s{font-weight:800;font-variant-numeric:tabular-nums} .dash .dli .t{color:var(--muted);font-variant-numeric:tabular-nums}
+  .dash .res{font-size:11px;font-weight:900;border-radius:5px;width:20px;text-align:center;padding:1px 0;color:#fff} .dash .res.W{background:#2e7d32} .dash .res.G{background:#5a5a5a} .dash .res.V{background:#b3261e}
+  .dash .dempty{color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px;text-align:center}
+  .dash .dfoot{color:var(--muted);font-size:12px;text-align:center;margin:18px 0 6px} .dash .dfoot a{color:var(--accent-text);font-weight:700}
+  .dash .dnote{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+  body.dashmode .wrap{max-width:1040px}   /* dashboard op een pc: breder dan de app */
+  /* kantine: volledig scherm, geschaald op de breedte (16:9), zonder links */
+  body.dashtv{overflow:hidden} body.dashtv .wrap{max-width:none;padding:0}
+  body.dashtv #v-dash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+  .dash.tv{--u:min(1vw,1.78vh);width:calc(100 * var(--u));height:calc(56.25 * var(--u));flex:none;position:relative;padding:calc(2.4 * var(--u)) calc(2.8 * var(--u)) 0}
+  .dash.tv .dhead img{width:calc(4.6 * var(--u));height:calc(4.6 * var(--u))} .dash.tv .dhead span{font-size:calc(1.15 * var(--u))} .dash.tv .dhead b{font-size:calc(2.4 * var(--u))}
+  .dash.tv .dhead .right{font-size:calc(1.05 * var(--u))} .dash.tv .dhead .right b{display:block;font-size:calc(3.4 * var(--u));font-weight:900;line-height:1}
+  .dash.tv .dsec{font-size:calc(1 * var(--u));margin:calc(2.2 * var(--u)) 0 calc(1 * var(--u))}
+  .dash.tv .dgrid{grid-template-columns:repeat(3,1fr);gap:calc(1.4 * var(--u))}
+  .dash.tv .dm{border-radius:calc(1.4 * var(--u));padding:calc(1.2 * var(--u)) calc(1.5 * var(--u)) calc(1.4 * var(--u))}
+  .dash.tv .dmeta{font-size:calc(1.15 * var(--u))} .dash.tv .dmeta b{font-size:calc(1.35 * var(--u))}
+  .dash.tv .dt{grid-template-columns:calc(1.8 * var(--u)) 1fr auto;padding:calc(.6 * var(--u)) 0} .dash.tv .dt .d{width:calc(1.2 * var(--u));height:calc(1.2 * var(--u))}
+  .dash.tv .dt .n{font-size:calc(1.55 * var(--u))} .dash.tv .dt .g{font-size:calc(3.4 * var(--u))} .dash.tv .dx{font-size:calc(1 * var(--u))} .dash.tv .dbar{height:calc(.35 * var(--u))}
+  .dash.tv .dlists{grid-template-columns:2fr 1fr;gap:0 calc(1.4 * var(--u))} .dash.tv .dlist{border-radius:calc(1.4 * var(--u))}
+  .dash.tv .dli{grid-template-columns:calc(4 * var(--u)) 1fr auto auto;font-size:calc(1.3 * var(--u));padding:calc(.75 * var(--u)) 0} .dash.tv .res{font-size:calc(.9 * var(--u));width:calc(1.7 * var(--u))}
+  .dash.tv .dempty{font-size:calc(1.3 * var(--u))} .dash.tv .dfoot{position:absolute;left:calc(2.8 * var(--u));right:calc(2.8 * var(--u));bottom:calc(1.2 * var(--u));margin:0;text-align:left;font-size:calc(.95 * var(--u))}
+  /* ouders die van het dashboard komen: terugknop bovenaan */
+  .dashback{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 12px;font-weight:800;font-size:14px;color:var(--text);text-decoration:none}
+  .dashback[hidden]{display:none} .dashback img{width:24px;height:24px;border-radius:50%} .dashback span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #l-status .ico,#w-status .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px;color:inherit} @media (max-width:420px){ .pill.cup .t{display:none} .pill.cup .ico{margin-right:0} }   /* smal scherm: enkel het bekericoon */ .pill.cup{border-color:var(--accent);color:var(--accent-text)} .pill.cup .ico{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
   .xtra{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px} .xtra:empty{display:none} .xtra b{color:var(--accent-text)}
   .xtra .win{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:3px 11px;font-weight:900;font-size:12.5px} .xtra .win .ico{width:15px;height:15px}
   .so h2{display:flex;justify-content:space-between;align-items:center} .so h2 span{color:var(--muted);font-size:12px;letter-spacing:0;text-transform:none}
@@ -599,6 +646,8 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
     <symbol id="s-et" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4M12 2.5V6M18.3 6.8l1.4-1.4"/><path d="M12 10.5v6M9 13.5h6"/></g></symbol>   <!-- verlenging -->
     <symbol id="s-shootout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5V4.5h18v7"/><path d="M7.5 4.5v7M16.5 4.5v7" opacity=".45"/><circle cx="12" cy="16.5" r="4"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/></g></symbol>   <!-- strafschoppen -->
     <symbol id="s-draw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/></g></symbol>   <!-- gelijkspel -->
+    <symbol id="s-back" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="s-league" viewBox="0 0 24 24"><path d="M6 6h13M6 12h13M6 18h13M3 6h.01M3 12h.01M3 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="s-finish" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5" fill="none"/><path d="M5 4h14v9H5" fill="none"/><path d="M5 4h4.7v4.5H5zM14.3 4H19v4.5h-4.7zM9.7 8.5h4.6V13H9.7z" fill="currentColor" stroke-width="0"/></g></symbol>
     <symbol id="s-lineup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M7.5 5H5.5v16h13V5h-2"/><circle cx="9" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></g></symbol>
@@ -779,7 +828,12 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   </section>
 
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
+  <section id="v-dash" class="view">
+    <div class="dash" id="dash"></div>
+  </section>
+
   <section id="v-watch" class="view">
+    <a class="dashback" id="w-dashback" hidden><svg class="ico" aria-hidden="true"><use href="#s-back"/></svg><img class="club-logo" src="brand/icon-192.png" alt=""><span id="w-dashback-t">Alle wedstrijden van de club</span></a>
     <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Matchpuls</b></div>
       <div class="row" style="gap:8px;flex:none;align-self:flex-start"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
@@ -1003,7 +1057,8 @@ function loadPrefs(){ try { return JSON.parse(localStorage.getItem(PREF)) || {};
    wedstrijden); save() werkt de voorkeuren van die ploeg bij. Een telefoon zonder ploegen krijgt bij het eerste gebruik
    één ploeg met de huidige voorkeuren (korte naam = ploegnaam). Club, tegenstanders, thema en login blijven gedeeld. */
 const TEAMS_KEY = 'mt.teams', TEAM_KEY = 'mt.team', TEAMS_MAX = 8;
-const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly', 'fieldPos', 'keeperNr'];   // fieldPos: laatste posities op het veld {nr: [x, y]}; keeperNr: laatste keeper (rugnummer)
+const PREF_KEYS = ['team', 'weAreHome', 'periods', 'periodMin', 'squadSize', 'fieldSize', 'players', 'liveNumbersOnly', 'fieldPos', 'keeperNr', 'liveDash'];   // liveDash: op het clubdashboard (standaard aan)
+// (PREF_KEYS)   // fieldPos: laatste posities op het veld {nr: [x, y]}; keeperNr: laatste keeper (rugnummer)
 const prefsOf = s => Object.fromEntries(PREF_KEYS.map(k => [k, k === 'liveNumbersOnly' ? !!s[k] : s[k]]));
 const saveTeams = t => localStorage.setItem(TEAMS_KEY, JSON.stringify(t));
 function loadTeams(){
@@ -1027,7 +1082,11 @@ function newMatch(){ return {teamId:curTeamId(), ver0:APP_VERSION, setup:default
 /* Meekijkmodus: index.html?volg=<id> toont enkel de live wedstrijd, alleen-lezen. */
 const VOLG = new URLSearchParams(location.search).get('volg');
 const PROEF_TEST = new URLSearchParams(location.search).get('proef');   // ?club=voorbeeld&proef=5: test van de proefmeldingen
-const VIEWER = !!VOLG;
+const QS0 = new URLSearchParams(location.search);
+const DASH = !VOLG && QS0.has('live');        // ?club=<id>&live: clubdashboard, alleen lezen (mockups/clubdashboard.html)
+const DASH_TV = DASH && QS0.has('tv');        // &tv: kantine op volledig scherm, zonder links
+const VIEWER = !!VOLG || DASH;
+const FROM_DASH = !!VOLG && QS0.get('van') === 'dashboard';   // live pagina geopend vanuit het clubdashboard: terugknop
 const DEMO = VOLG === 'demo';   // ?volg=demo: fictieve wedstrijd voor de handleiding, zonder Firebase
 /* ---------- reacties met een emoji ----------
    Ouders houden een eigen doelpunt, redding of mooie actie ingedrukt en kiezen een emoji (één per ouder per actie).
@@ -1149,7 +1208,7 @@ setInterval(pollReactions, 15000);
 let st;
 if (VIEWER){
   st = {setup:{team:CLUB.team, opponent:'', weAreHome:true, periods:4, periodMin:15, countDown:false, squadSize:12, players:{}},
-        status:'ready', view:'watch', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'};
+        status:'ready', view:DASH ? 'dash' : 'watch', date:today(), period:1, acc:0, runStart:null, events:[], alarmed:{}, sel:'us'};
 } else {
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch { st = null; }
   if (!st || !st.setup) st = newMatch();
@@ -1262,6 +1321,7 @@ function render(){
   if (st.view === 'live') renderLive();
   if (st.view === 'summary') renderSummary();
   if (st.view === 'watch') renderWatch();
+  if (st.view === 'dash') renderDash();
   if (st.view === 'history') renderHistory();
 }
 
@@ -2755,6 +2815,7 @@ async function deleteLive(lid){
     }
     else if (!r.ok) return 'err';
     liveState[lid] = false;
+    removeDash(lid);   // ook van het clubdashboard
     localStorage.setItem(PUB_KEY, JSON.stringify(loadPublished().filter(x => x.id !== lid)));
     return 'ok';
   } catch { return 'err'; }
@@ -3446,9 +3507,42 @@ async function endLive(){
   try {
     const a = await getToken();
     await fetch(`${LIVE.dbUrl}/matches/${id}.json?auth=${encodeURIComponent(a.id)}`, {method:'PUT', body:JSON.stringify(liveBody(a.uid, true))});
+    await publishDash(a, id, true);
   } catch (e) { console.warn('Live afsluiten mislukt', e); }   // offline: ouders zien gewoon de laatste stand
 }
 function schedulePublish(){ if (!st.live || VIEWER || !liveReady() || NO_LIVE_CLUBS.includes(CLUB.id) || !licOk()) return; clearTimeout(pubTimer); pubTimer = setTimeout(publish, 500); }
+/* ---------- clubdashboard: korte samenvatting van deze wedstrijd in /live/<club>/<code> ----------
+   Enkel ploeg, tegenstander, stand, periode en klok: geen namen. Staat de trainer het uit (liveDash = false), dan gaat
+   de samenvatting weg. Ontbreken de regels voor /live nog (Firebase-console), dan weigert Firebase en gebeurt er verder
+   niets: live delen zelf werkt gewoon. */
+let dashDenied = false;
+function dashPloeg(t, team){
+  const generic = x => !x || [CLUB.short, CLUB.name, CLUB.team].includes(x);
+  if (t && !generic(t.short)) return t.short;
+  const rest = String(team || '').replace(CLUB.team || '', '').replace(CLUB.name || '', '').trim();
+  return rest || String(team || '').trim();
+}
+const dashOn = () => S().liveDash !== false;
+function dashBody(uidv, ended){
+  const s = S(), sc = score(), t = loadTeams().find(x => x.id === st.teamId);
+  const so = st.so && st.so.kicks && st.so.kicks.length ? soState().r : null;
+  return {uid:uidv, srv:{'.sv':'timestamp'}, updated:Date.now(), date:st.date, kickoff:s.kickoff || '', ploeg:dashPloeg(t, s.team), team:s.team || '',
+    opp:s.opponent || '', oppColor:oppColor(), home:!!s.weAreHome, us:sc.us, them:sc.them, status:st.status, period:st.period,
+    periods:s.periods, periodMin:s.periodMin, etN:s.etN || 0, etMin:s.etMin || 0, acc:ended ? elapsed() : st.acc, runStart:ended ? null : st.runStart,
+    ended:!!ended, cup:!!s.cup, ...(so ? {so:{us:so.us.goals, them:so.them.goals}} : {})};
+}
+async function publishDash(a, id, ended){
+  if (dashDenied || !id || NO_LIVE_CLUBS.includes(CLUB.id)) return;
+  try {
+    const r = await fetch(`${LIVE.dbUrl}/live/${encodeURIComponent(CLUB.id)}/${id}.json?auth=${encodeURIComponent(a.id)}&print=silent`,
+      {method:'PUT', body:JSON.stringify(dashOn() ? dashBody(a.uid, ended) : null)});
+    if (r.status === 401 || r.status === 403) dashDenied = true;   // nog geen regels voor /live: niet blijven proberen
+  } catch {}
+}
+async function removeDash(id){
+  if (!id || NO_LIVE_CLUBS.includes(CLUB.id) || !liveReady()) return;
+  try { const a = await getToken(); await fetch(`${LIVE.dbUrl}/live/${encodeURIComponent(CLUB.id)}/${id}.json?auth=${encodeURIComponent(a.id)}&print=silent`, {method:'DELETE'}); } catch {}
+}
 let srvKnown = false;
 async function publish(){
   if (!st.live || !liveReady()) return;
@@ -3465,6 +3559,7 @@ async function publish(){
     if (!r.ok) throw new Error('db ' + r.status);
     if (!srvKnown) try { const j = await r.json(); if (typeof j.srv === 'number'){ srvOffset = j.srv - Date.now(); srvKnown = true; } } catch {}
     setPub('ok');
+    publishDash(a, st.live, false);
     if (!wasOk){ pollViewers(); pollReactions(); }   // kijkers en reacties bij (her)verbinden; verder elke 30 s / 15 s
   } catch (e) {
     console.warn('Live publiceren mislukt', e); setPub('err');
@@ -3637,7 +3732,16 @@ function liveNamesHtml(){
     <div class="mld-seg" id="lv-names"><button type="button" data-names="0" class="${nr ? '' : 'on'}">Voornamen</button><button type="button" data-names="1" class="${nr ? 'on' : ''}">Enkel rugnummers</button></div>
     <div class="hint" style="margin:-4px 0 12px">${nr ? 'Ouders zien enkel rugnummers; de namen gaan niet mee naar de server. Zet ook geen namen in notities: die gaan wel mee.' : 'Ouders met de link zien de namen die je bij Onze spelers invulde.'}</div>`;
 }
+function liveDashHtml(){
+  const on = dashOn();
+  return `<label class="f">Clubdashboard</label>
+    <div class="mld-seg" id="lv-dash"><button type="button" data-dash="1" class="${on ? 'on' : ''}">Tonen</button><button type="button" data-dash="0" class="${on ? '' : 'on'}">Niet tonen</button></div>
+    <div class="hint" style="margin:-4px 0 12px">${on ? `Ploeg, tegenstander en stand verschijnen op <a href="index.html?club=${CLUB.id}&amp;live" target="_blank" style="color:var(--accent-text);font-weight:700">het clubdashboard</a> van ${esc(CLUB.name)}. Geen namen.` : 'Deze wedstrijd staat niet op het clubdashboard.'}</div>`;
+}
 function liveNamesClick(e){
+  const d = e.target.closest('[data-dash]');
+  if (d){ S().liveDash = d.dataset.dash === '1'; save(); if (!dashOn() && st.live) removeDash(st.live); else schedulePublish(); openLiveSheet();
+    toast(dashOn() ? 'Op het clubdashboard' : 'Niet op het clubdashboard'); return true; }
   const b = e.target.closest('[data-names]'); if (!b) return false;
   S().liveNumbersOnly = b.dataset.names === '1'; save(); schedulePublish(); openLiveSheet();
   toast(S().liveNumbersOnly ? 'Live link: enkel rugnummers' : 'Live link: voornamen');
@@ -3662,7 +3766,7 @@ function openLiveSheet(){
   if (!st.live){
     openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
       <div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.</div>
-      ${liveNamesHtml()}
+      ${liveNamesHtml()}${liveDashHtml()}
       <button class="btn primary big block" id="lv-start">${sym('live')}Start live delen</button>`);
     $('#sheetBody').onclick = e => {
       if (liveNamesClick(e)) return;
@@ -3680,7 +3784,7 @@ function openLiveSheet(){
       <button class="btn grow" id="lv-new">${sym('refresh')}Nieuwe link</button>
     </div>
     <button class="btn danger block" id="lv-stop" style="margin-top:10px">Stop live delen</button>
-    <div style="margin-top:16px">${liveNamesHtml()}</div>`);
+    <div style="margin-top:16px">${liveNamesHtml()}${liveDashHtml()}</div>`);
   $('#sheetBody').onclick = async e => {
     if (liveNamesClick(e)) return;
     const [h, a] = order();
@@ -3691,6 +3795,7 @@ function openLiveSheet(){
     }
     if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast('Link gekopieerd'), () => toast('Kopiëren mislukt'));
     if (e.target.closest('#lv-new') && confirm('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.')){
+      removeDash(st.live);   // de oude link verdwijnt van het clubdashboard
       newLiveId().then(id => { st.live = st.lastLive = id; setPub('busy'); save(); openLiveSheet(); }); return;
     }
     if (e.target.closest('#lv-stop') && confirm('Live delen stoppen? Ouders zien dan geen nieuwe acties meer.')){
@@ -3986,10 +4091,99 @@ $('#w-close').addEventListener('click', () => {
   }, 300);
 });
 
+/* ---------- clubdashboard: ?club=<id>&live (&tv voor de kantine) ----------
+   Leest /live/<club> (iedereen mag lezen) elke 20 s; geen open verbinding, dus het telt niet mee voor de limiet van
+   100 gelijktijdige verbindingen. De klok loopt lokaal verder. Een tik op een wedstrijd opent de gewone live pagina met
+   &van=dashboard (terugknop). Voorbeeldclubs tonen fictieve wedstrijden. */
+let dashData = null, dashErr = false, dashPrev = {};
+const dashPer = x => x.period > x.periods ? `${x.period - x.periods}e verlenging` : x.periods === 2 ? `${x.period}e helft` : x.periods === 4 ? `${x.period}e kwart` : x.periods === 1 ? '' : `periode ${x.period}`;
+const dashEl = x => (x.acc || 0) + (x.runStart ? Math.max(0, Date.now() - x.runStart) : 0);
+const dashLen = x => (x.period > x.periods ? (x.etMin || 5) : x.periodMin) * 60000;
+function dashDemo(){   // voorbeeldclubs: drie live wedstrijden, twee straks, drie gespeeld (zoals de mockup)
+  const now = Date.now(), d = today(), hm = m => { const t = new Date(now + m * 60000); return pad(t.getHours()) + ':' + pad(t.getMinutes()); };
+  const b = (o) => ({date:d, periods:4, periodMin:15, etN:0, etMin:0, acc:0, runStart:null, ended:false, srv:now, home:true, ...o});
+  return {
+    d1: b({ploeg:'U10', opp:'SK Beekveld', oppColor:'#1e63d6', us:2, them:1, status:'running', period:3, runStart:now - 9 * 60000}),
+    d2: b({ploeg:'U12', opp:'KSV Heidebos', oppColor:'#2e9e4f', home:false, us:0, them:0, status:'break', period:1, periods:2, periodMin:25, acc:25 * 60000}),
+    d3: b({ploeg:'U14', opp:'FC Lindeveld', oppColor:'#8e44ad', us:3, them:3, status:'running', period:2, periods:2, periodMin:35, runStart:now - 31 * 60000}),
+    d4: b({ploeg:'U15', opp:'Sporting Kastelbroek', oppColor:'#ff8a1f', status:'ready', period:1, kickoff:hm(120)}),
+    d5: b({ploeg:'U17', opp:'FC Zonnedorp', oppColor:'#e53935', status:'ready', period:1, kickoff:hm(210)}),
+    d6: b({ploeg:'U8', opp:'RC Hoogmoer', oppColor:'#f2f2f2', us:5, them:2, status:'finished', srv:now - 3 * 3600000}),
+    d7: b({ploeg:'U9', opp:'VK Wilgendaal', oppColor:'#4fc3f7', home:false, us:1, them:1, status:'finished', srv:now - 2 * 3600000}),
+    d8: b({ploeg:'U11', opp:'KFC Eikenhof', oppColor:'#8b1e3f', us:2, them:4, status:'finished', srv:now - 3600000})};
+}
+async function loadDash(){
+  if (document.visibilityState !== 'visible' && dashData) return;
+  if (NO_LIVE_CLUBS.includes(CLUB.id)){ if (!dashData) dashData = dashDemo(); renderDash(); return; }
+  try {
+    const r = await fetch(`${LIVE.dbUrl}/live/${encodeURIComponent(CLUB.id)}.json`);
+    if (!r.ok) throw new Error('db ' + r.status);
+    dashData = (await r.json()) || {}; dashErr = false;
+  } catch { dashErr = true; }
+  renderDash();
+}
+function renderDash(){
+  const box = $('#dash'); if (!box) return;
+  const all = Object.entries(dashData || {}).map(([id, x]) => ({id, ...x})).filter(x => x && x.status);
+  const d = today(), now = Date.now(), fresh = x => !x.srv || now - x.srv < 4 * 3600000;   // na 4 uur zonder update: niet meer live
+  const byPloeg = (a, b) => String(a.ploeg || a.team).localeCompare(String(b.ploeg || b.team), 'nl', {numeric:true});
+  const live = all.filter(x => ['running', 'paused', 'break'].includes(x.status) && !x.ended && fresh(x)).sort(byPloeg);
+  const soon = all.filter(x => x.status === 'ready' && !x.ended && x.date === d).sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
+  const done = all.filter(x => x.status === 'finished' && x.date === d).sort((a, b) => (b.srv || 0) - (a.srv || 0));
+  const link = x => DASH_TV ? '' : ` href="index.html?volg=${encodeURIComponent(x.id)}&amp;club=${encodeURIComponent(CLUB.id)}&amp;van=dashboard"`;
+  const tag = DASH_TV ? 'div' : 'a';
+  const pl = x => esc(x.ploeg || dashPloeg(null, x.team) || CLUB.short || '');
+  const sc = x => x.home ? `${x.us}–${x.them}` : `${x.them}–${x.us}`;
+  const res = x => x.us > x.them || (x.us === x.them && x.so && x.so.us > x.so.them) ? 'W' : x.us === x.them && !(x.so && x.so.us !== x.so.them) ? 'G' : 'V';
+  const card = x => {
+    const us = `<div class="dt us"><span class="d" style="background:var(--accent)"></span><span class="n">${esc(CLUB.name)}</span><span class="g">${x.us || 0}</span></div>`;
+    const them = `<div class="dt"><span class="d" style="background:${esc(x.oppColor || '#888')}"></span><span class="n">${esc(x.opp || 'Tegenstander')}</span><span class="g">${x.them || 0}</span></div>`;
+    const brk = x.status === 'break', per = dashPer(x);
+    const st = brk ? `<span class="st brk"><i></i>${x.so ? 'Strafschoppen' : x.period >= x.periods + (x.etN || 0) ? 'Gelijkspel' : 'Rust'}</span>`
+      : `<span class="st"><i></i>${per ? per + ' · ' : ''}<span data-clk="${esc(x.id)}">${mmss(dashEl(x) / 1000)}</span>${x.status === 'paused' ? ' · pauze' : ''}</span>`;
+    const extra = [x.cup ? 'Beker' : '', x.so ? `${x.home ? x.so.us + '–' + x.so.them : x.so.them + '–' + x.so.us} na strafschoppen` : ''].filter(Boolean).join(' · ');
+    const goal = dashPrev[x.id] !== undefined && (x.us || 0) > dashPrev[x.id];
+    return `<${tag} class="dm${goal ? ' goal' : ''}" data-id="${esc(x.id)}"${tag === 'a' ? link(x) : ''}><div class="dmeta"><b>${pl(x)}</b><span style="display:flex;align-items:center">${st}${DASH_TV ? '' : sym('chev')}</span></div>
+      ${x.home ? us + them : them + us}${extra ? `<div class="dx">${esc(extra)}</div>` : ''}${brk ? '' : `<div class="dbar"><b data-bar="${esc(x.id)}" style="width:${Math.min(100, dashEl(x) / dashLen(x) * 100)}%"></b></div>`}</${tag}>`;
+  };
+  const day = new Date().toLocaleDateString('nl-BE', {weekday:'long', day:'numeric', month:'long'});
+  const clock = new Date().toTimeString().slice(0, 5);
+  box.className = 'dash' + (DASH_TV ? ' tv' : '');
+  box.innerHTML = `<div class="dhead"><img src="${CLUB.logo}" alt=""><div><span>Live bij de club</span><b>${esc(CLUB.name)}</b></div>
+      <div class="right">${DASH_TV ? `<b id="dclock">${clock}</b>${day}` : `${day}<br><span id="dclock">${clock}</span>`}</div></div>
+    ${NO_LIVE_CLUBS.includes(CLUB.id) ? `<div class="dnote"><b>Voorbeeld</b> · fictieve wedstrijden. Zo ziet het clubdashboard eruit als trainers live delen.</div>` : ''}
+    ${dashErr ? `<div class="dnote">Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.</div>` : ''}
+    <div class="dsec">${live.length ? '<i></i>' : ''}Nu live${live.length ? ' · ' + live.length : ''}</div>
+    ${live.length ? `<div class="dgrid">${live.map(card).join('')}</div>` : `<div class="dempty">${dashData ? 'Nu geen live wedstrijden.' : 'Wedstrijden ophalen…'}</div>`}
+    ${soon.length || done.length ? `<div class="dlists">
+      <div>${done.length ? `<div class="dsec">Vandaag gespeeld</div><div class="dlist">${done.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="s">${sc(x)}</span><span class="res ${res(x)}">${res(x)}</span></${tag}>`).join('')}</div>` : ''}</div>
+      <div>${soon.length ? `<div class="dsec">Straks</div><div class="dlist">${soon.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''} style="grid-template-columns:44px 1fr auto"><b>${pl(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="t">${esc(x.kickoff || '')}</span></${tag}>`).join('')}</div>` : ''}</div>
+    </div>` : ''}
+    <div class="dfoot">${DASH_TV ? `Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=${esc(CLUB.id)}&amp;live</b>` : `Tik op een wedstrijd om ze live te volgen · <a href="index.html?club=${esc(CLUB.id)}&amp;live&amp;tv">Kantinescherm</a>`}</div>`;
+  dashPrev = Object.fromEntries(live.map(x => [x.id, x.us || 0]));
+  document.title = `Live – ${CLUB.name}`;
+}
+function dashTick(){
+  if (!dashData) return;
+  for (const [id, x] of Object.entries(dashData)){
+    const c = document.querySelector(`[data-clk="${CSS.escape(id)}"]`); if (c) c.textContent = mmss(dashEl(x) / 1000);
+    const b = document.querySelector(`[data-bar="${CSS.escape(id)}"]`); if (b) b.style.width = Math.min(100, dashEl(x) / dashLen(x) * 100) + '%';
+  }
+  const k = $('#dclock'); if (k) k.textContent = new Date().toTimeString().slice(0, 5);
+}
+function startDash(){
+  document.body.classList.add('dashmode'); if (DASH_TV) document.body.classList.add('dashtv');
+  render(); loadDash(); setInterval(loadDash, 20000); setInterval(dashTick, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadDash(); });
+}
+/* ouders die van het dashboard komen: terugknop bovenaan de live pagina */
+if (FROM_DASH){ const b = $('#w-dashback'); b.hidden = false; b.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; $('#w-dashback-t').textContent = `Alle wedstrijden van ${CLUB.name}`; }
+
 /* ---------- start ---------- */
 brandPage();
 $('#s-version').textContent = `Matchpuls ${APP_VERSION}` + (CLUB.id !== DEFAULT_CLUB ? ` · ${CLUB.name}` : '');
-if (DEMO){ render(); startDemo(); }
+if (DASH) startDash();
+else if (DEMO){ render(); startDemo(); }
 else if (VIEWER){
   render(); startWatch();
   viewerBeat(); setInterval(viewerBeat, 30000);

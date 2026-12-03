@@ -208,6 +208,11 @@ async function club(id, light){
     document.body.style.background = '#10213a'; await new Promise(r => setTimeout(r, 400));`);
   await crop('N-logo.png', ['#lg'], { scroll: false, pad: 0 });
 
+  // ---- clubdashboard (fictieve wedstrijden, zoals bij de voorbeeldclubs) ----
+  await go(`${BASE}/index.html?club=${id}&live`);
+  await evaluate(`${LIGHT()} dashErr = false; dashData = dashDemo(); renderDash(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-clubdashboard.png', ['#dash .dhead', '#dash .dgrid'], { scroll: false, pad: 10 });
+
   // ---- ouderview ----
   await go(`${BASE}/index.html?volg=demo&club=${id}`);
   await evaluate(`window.__b = ${JSON.stringify(body)};

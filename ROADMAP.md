@@ -19,7 +19,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Thema |
 |---|---|---|
 | [#3](https://github.com/BPITConsulting/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
-| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Live dashboard van de club**: één vaste link met een tegel per ploeg die nu speelt (stand, kwart, klok), eindstanden van vandaag en een volledig-schermweergave voor de kantine (als er meer clubs aan boord zijn; mockup in `mockups/clubdashboard.html`) | ouders |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm (Zabbix vraagt sinds 2/12/2026 zuinig op: actieve wedstrijden elke 2 min, de dag elke 15 min; zie `zabbix/` in de admin-repo) | techniek |
@@ -47,6 +46,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#10](https://github.com/BPITConsulting/MatchTracker/issues/10) | **Eigen naam en domein**: Matchpuls op matchpuls.be (nieuw domein v114, naam v115, logo v121) | v114 |
 | [#14](https://github.com/BPITConsulting/MatchTracker/issues/14) | **Oude live wedstrijden opruimen** na 90 dagen, samen met kijkers en reacties: elke nacht via de Azure Function `opkuis` (echt wissen sinds 2/12/2026) | admin |
 | [#72](https://github.com/BPITConsulting/MatchTracker/issues/72) | **Competitie of beker, verlengingen en strafschoppen**: bekericoon, verlengingen (aantal en duur te kiezen), strafschoppen 3 of 5 per ploeg, "3–3 n.v. (4–2 na strafschoppen)" | v142 |
+| [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubdashboard**: `?club=<id>&live` met alle live wedstrijden van de club, straks en vandaag gespeeld; doorklikken naar de wedstrijd met een terugknop; `&tv` voor de kantine | v146 |
 
 ## Een idee toevoegen
 

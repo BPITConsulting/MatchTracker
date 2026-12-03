@@ -421,6 +421,7 @@
           <div><dt>Mijn wedstrijden</dt><dd>De laatste 30 wedstrijden op dit toestel: verslag, PDF, live link, live wedstrijd verwijderen.</dd></div>
           <div><dt>Ouderview (?volg=)</dt><dd>Live score en klok, goal-animatie, verloop (nieuwste bovenaan), wie er op het veld staat (met keeper en kapitein), <b>Bekijk op het veld</b> in 3D (stand met beide logo's; goals en reddingen worden nagespeeld), aantal kijkers, meldingen bij acties, emoji-reacties (lang drukken of rechtsklik) en na afloop het verslag en de uitslag als afbeelding.</dd></div>
           <div><dt>Rondleiding (rondleiding.html)</dt><dd>De app in 3D in 40 seconden, voor clubs die Matchpuls nog niet kennen; ook als los bestand om mee te sturen.</dd></div>
+          <div><dt>Clubdashboard (?club=&lt;id&gt;&amp;live)</dt><dd>Alle live wedstrijden van de club, straks en vandaag gespeeld; doorklikken naar de wedstrijd met een terugknop; &amp;tv voor de kantine. Leest /live/&lt;club&gt; elke 20 s.</dd></div>
           <div><dt>Live voorbeeld (?volg=demo)</dt><dd>Fictieve wedstrijd in de echte ouderview, berekend uit de klok: elke 30 minuten een nieuwe ronde, zonder Firebase.</dd></div>
         </dl>
       </div>
@@ -450,7 +451,7 @@
           <div><dt>DNS matchpuls.be</dt><dd>A-records naar GitHub Pages en www als CNAME naar bpitconsulting.github.io, plus een TXT-record dat het domein verifieert (tot v113: matchtracker.bpitconsulting.be).</dd></div>
           <div><dt>Firebase Authentication</dt><dd>Anonieme login via REST (signUp en token vernieuwen), geen SDK.</dd></div>
           <div><dt>Monitoring (Zabbix)</dt><dd>Telt met een alleen-lezen account het aantal live wedstrijden en kijkers (elke 2 minuten enkel de recente wedstrijden, elke 15 minuten het dagoverzicht) en waarschuwt bij problemen. Geen namen.</dd></div>
-          <div><dt>Firebase Realtime Database</dt><dd>/clubs (licentie per club), /matches, /viewers en /reactions in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
+          <div><dt>Firebase Realtime Database</dt><dd>/clubs (licentie per club), /matches, /viewers, /reactions en /live (korte samenvattingen voor het clubdashboard, zonder namen) in europe-west1. Lezen via REST en EventSource. Gratis plan: max. 100 gelijktijdige verbindingen, 1 GB opslag, 10 GB download per maand.</dd></div>
         </dl>
       </div>
       <div class="group">
