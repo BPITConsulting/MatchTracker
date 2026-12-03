@@ -38,7 +38,9 @@
 <script src="nieuw.js"></script>
 <script>
 /* Licht of donker thema (standaard donker), per toestel onthouden; de ingebedde demo op de homepagina blijft donker. */
-try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.dataset.theme = 'light'; } catch (e) {}
+try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg=/.test(q0);   /* clubdashboard: eigen voorkeur, standaard donker */
+  if (dash0 ? (/[?&]licht(=|&|$)/.test(q0) || (localStorage.getItem('mt.themeDash') === 'light' && !/[?&]donker(=|&|$)/.test(q0)))
+      : (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.test(q0))) document.documentElement.dataset.theme = 'light'; } catch (e) {}
 </script>
 <script>
 /* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
@@ -228,7 +230,9 @@ try { if (localStorage.getItem('mt.theme') === 'light' && !/[?&]embed(=|&|$)/.te
   /* ---------- clubdashboard (mockups/clubdashboard.html, clubdashboard-kantine.html) ---------- */
   .dash .dhead{display:flex;align-items:center;gap:12px;margin:2px 0 6px} .dash .dhead img{width:46px;height:46px;border-radius:50%;flex:none}
   .dash .dhead span{display:block;color:var(--muted);font-weight:700;font-size:12.5px} .dash .dhead b{font-size:20px;line-height:1.15}
-  .dash .dhead .right{margin-left:auto;text-align:right;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .dash .dhead .right{margin-left:auto;text-align:right;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dash .dhead .themebtn{flex:none;margin-left:6px}
+  .dash.tv .dhead .themebtn{width:calc(3 * var(--u));height:calc(3 * var(--u));margin-left:calc(1.2 * var(--u));opacity:.3} .dash.tv .dhead .themebtn:hover{opacity:1} .dash.tv .dhead .themebtn .ico{width:calc(1.5 * var(--u));height:calc(1.5 * var(--u))}
   .dash .dsec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
   .dash .dsec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite}
   .dash .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
@@ -953,7 +957,7 @@ function useClub(id){
 }
 /* Licht/donker: in licht krijgt tekst in de clubkleur de donkere variant (pdfDark), want geel op wit leest niet.
    Vlakken en knoppen houden de echte clubkleur. Het icoon toont waar je naartoe gaat: zon = naar licht, maan = naar donker. */
-const THEME_KEY = 'mt.theme';
+const THEME_KEY = /[?&]live(=|&|$)/.test(location.search) && !/[?&]volg=/.test(location.search) ? 'mt.themeDash' : 'mt.theme';   // clubdashboard: eigen voorkeur
 const isLight = () => document.documentElement.dataset.theme === 'light';
 function applyTheme(){
   const light = isLight();
@@ -4146,11 +4150,12 @@ function renderDash(){
     return `<${tag} class="dm${goal ? ' goal' : ''}" data-id="${esc(x.id)}"${tag === 'a' ? link(x) : ''}><div class="dmeta"><b>${pl(x)}</b><span style="display:flex;align-items:center">${st}${DASH_TV ? '' : sym('chev')}</span></div>
       ${x.home ? us + them : them + us}${extra ? `<div class="dx">${esc(extra)}</div>` : ''}${brk ? '' : `<div class="dbar"><b data-bar="${esc(x.id)}" style="width:${Math.min(100, dashEl(x) / dashLen(x) * 100)}%"></b></div>`}</${tag}>`;
   };
-  const day = new Date().toLocaleDateString('nl-BE', {weekday:'long', day:'numeric', month:'long'});
+  const day = new Date().toLocaleDateString('nl-BE', DASH_TV ? {weekday:'long', day:'numeric', month:'long'} : {weekday:'short', day:'numeric', month:'short'});   // telefoon: kort, zodat de kop op één regel past
   const clock = new Date().toTimeString().slice(0, 5);
   box.className = 'dash' + (DASH_TV ? ' tv' : '');
   box.innerHTML = `<div class="dhead"><img src="${CLUB.logo}" alt=""><div><span>Live bij de club</span><b>${esc(CLUB.name)}</b></div>
-      <div class="right">${DASH_TV ? `<b id="dclock">${clock}</b>${day}` : `${day}<br><span id="dclock">${clock}</span>`}</div></div>
+      <div class="right">${DASH_TV ? `<b id="dclock">${clock}</b>${day}` : `${day}<br><span id="dclock">${clock}</span>`}</div>
+      <button class="iconbtn themebtn" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button></div>
     ${NO_LIVE_CLUBS.includes(CLUB.id) ? `<div class="dnote"><b>Voorbeeld</b> · fictieve wedstrijden. Zo ziet het clubdashboard eruit als trainers live delen.</div>` : ''}
     ${dashErr ? `<div class="dnote">Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.</div>` : ''}
     <div class="dsec">${live.length ? '<i></i>' : ''}Nu live${live.length ? ' · ' + live.length : ''}</div>
@@ -4162,6 +4167,7 @@ function renderDash(){
     <div class="dfoot">${DASH_TV ? `Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=${esc(CLUB.id)}&amp;live</b>` : `Tik op een wedstrijd om ze live te volgen · <a href="index.html?club=${esc(CLUB.id)}&amp;live&amp;tv">Kantinescherm</a>`}</div>`;
   dashPrev = Object.fromEntries(live.map(x => [x.id, x.us || 0]));
   document.title = `Live – ${CLUB.name}`;
+  applyTheme();   // icoon van de themaknop
 }
 function dashTick(){
   if (!dashData) return;

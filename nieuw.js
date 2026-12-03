@@ -4,10 +4,11 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v146', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v146', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v147', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v147', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
- {day:'3 december 2026', ver:'v146', items:[
+ {day:'3 december 2026', ver:'v146 – v147', items:[
+  {t:'imp', o:1, h:'Clubdashboard in licht of donker', p:'Het clubdashboard en het kantinescherm zijn standaard donker. Met de knop rechtsboven kies je licht of donker; dat onthoudt het toestel, los van de app. Voor een tv in de kantine kan het ook vast in de link: &licht of &donker.', op:'Het clubdashboard is standaard donker; met de knop rechtsboven kies je licht of donker.', img:'N-dashboard-thema.png', narrow:1},
   {t:'new', o:1, h:'Clubdashboard', p:'Eén vaste link met alle live wedstrijden van je club, wat er straks komt en wat er vandaag al gespeeld is: matchpuls.be/?club=…&live. Zet hem op de clubwebsite of in de clubgroep; een tik op een wedstrijd opent de live pagina, met een knop terug. Voor de kantine zet je er &tv achter. Elke live wedstrijd staat er standaard op, zonder namen; bij Live link voor ouders kan je hem verbergen.', oh:'Alle wedstrijden van de club', op:'Op het clubdashboard zie je alle live wedstrijden van de club, en tik je door naar de wedstrijd die je wil volgen.', img:'N-clubdashboard.png'},
  ]},
  {day:'2 december 2026', ver:'v114 – v142', items:[

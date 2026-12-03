@@ -212,6 +212,7 @@ async function club(id, light){
   await go(`${BASE}/index.html?club=${id}&live`);
   await evaluate(`${LIGHT()} dashErr = false; dashData = dashDemo(); renderDash(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-clubdashboard.png', ['#dash .dhead', '#dash .dgrid'], { scroll: false, pad: 10 });
+  await crop('N-dashboard-thema.png', ['#dash .dhead'], { scroll: false, pad: 10 });   // knop licht/donker rechtsboven
 
   // ---- ouderview ----
   await go(`${BASE}/index.html?volg=demo&club=${id}`);
