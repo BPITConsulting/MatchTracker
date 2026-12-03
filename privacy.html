@@ -131,7 +131,8 @@
   <div class="card">
     <h2>Idee of probleem melden</h2>
     <p>Via <i>Idee of probleem melden</i> in de app stuur je ons je bericht, samen met de versie van de app, de club en het soort toestel en browser (bv. "iPhone · Safari"). Je e-mailadres geef je enkel mee als je een antwoord wil. Het bericht komt als e-mail binnen in de mailbox van hello@matchpuls.be (via dezelfde Azure Function en Microsoft 365-omgeving als de aanmeldingen) en wordt enkel gebruikt om de app te verbeteren en je te antwoorden.</p>
-    <p>Nemen we een idee op in de openbare lijst met ideeën op GitHub, dan zonder je e-mailadres. Meld je zelf iets op GitHub, dan is dat openbaar; vermeld daar geen namen van spelers. Meldingen bewaren we tot ze afgehandeld zijn, en hoogstens 2 jaar.</p>
+    <p>Om de meldingen op te volgen, worden dezelfde gegevens ook bewaard in het afgeschermde deel van de database (Firebase, in de EU), net zoals de aanmeldingen. Enkel de beheerder kan ze lezen. Daar worden ze <b>uiterlijk na 12 maanden</b> automatisch gewist, of eerder als de melding afgehandeld is.</p>
+    <p>Nemen we een idee op in de openbare lijst met ideeën op GitHub, dan zonder je e-mailadres. Meld je zelf iets op GitHub, dan is dat openbaar; vermeld daar geen namen van spelers. De e-mail met je melding bewaren we tot ze afgehandeld is, en hoogstens 2 jaar.</p>
   </div>
 
   <div class="card">
@@ -144,8 +145,8 @@
     <h2>Hosting en andere partijen</h2>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
-      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs (hoogstens 12 maanden).</li>
-      <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, in de eigen omgeving van BP IT Consulting.</li>
+      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs en de meldingen uit de app (hoogstens 12 maanden).</li>
+      <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs en de meldingen uit de app, in de eigen omgeving van BP IT Consulting.</li>
       <li><b>Firebase Authentication</b> (Google) maakt de anonieme code van het toestel van de trainer. Die dienst draait niet enkel in de EU.</li>
       <li><b>Onze eigen monitoringserver</b> controleert of de app werkt en telt het aantal live wedstrijden en kijkers. Hij leest daarvoor de recente live wedstrijden, maar bewaart enkel aantallen per club, geen namen of wedstrijdinhoud.</li>
     </ul>
