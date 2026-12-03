@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – clubdashboard in de kantine (volledig scherm)</title>
+<style>
+  /* zelfde rustige stijl als mockups/clubdashboard.html, geschaald op de schermbreedte (16:9, leesbaar van ver) */
+  :root{--bg:#060606;--card:#141414;--line:#242424;--text:#f4f4f4;--muted:#9a9a9a;--faint:#666;--accent:#ffd400;--on:#111;--live:#ff3b30;
+    --u:min(1vw, 1.78vh)}   /* 1 eenheid = 1/100 van de breedte van een 16:9-scherm */
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  @keyframes blink{50%{opacity:.3}}
+  .screen{position:relative;width:calc(100 * var(--u));height:calc(56.25 * var(--u));margin:0 auto;top:50%;transform:translateY(-50%);padding:calc(2.4 * var(--u)) calc(2.8 * var(--u)) 0}
+  .head{display:flex;align-items:center;gap:calc(1.4 * var(--u))}
+  .crest{width:calc(4.6 * var(--u));height:calc(4.6 * var(--u));border-radius:50%;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(1.6 * var(--u));flex:none}
+  .head .eb{display:block;color:var(--muted);font-weight:700;font-size:calc(1.15 * var(--u))}
+  .head b{font-size:calc(2.4 * var(--u));line-height:1.1}
+  .head .right{margin-left:auto;text-align:right}
+  .head .clock{font-size:calc(3.4 * var(--u));font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1}
+  .head .date{color:var(--faint);font-size:calc(1.05 * var(--u));font-weight:700;margin-top:calc(.3 * var(--u))}
+  .sec{display:flex;align-items:center;gap:calc(.7 * var(--u));font-size:calc(1 * var(--u));font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:calc(2.2 * var(--u)) 0 calc(1 * var(--u))}
+  .sec .dot{width:calc(.7 * var(--u));height:calc(.7 * var(--u));border-radius:50%;background:var(--live);animation:blink 1.4s infinite}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.4 * var(--u))}
+  .match{background:var(--card);border:1px solid var(--line);border-radius:calc(1.4 * var(--u));padding:calc(1.2 * var(--u)) calc(1.5 * var(--u)) calc(1.4 * var(--u));transition:background .5s}
+  .meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:calc(1.15 * var(--u));margin-bottom:calc(.8 * var(--u))}
+  .ploeg{font-weight:900;color:var(--text);font-size:calc(1.35 * var(--u))}
+  .status{display:flex;align-items:center;gap:calc(.5 * var(--u));font-variant-numeric:tabular-nums}
+  .status i{width:calc(.55 * var(--u));height:calc(.55 * var(--u));border-radius:50%;background:var(--live);animation:blink 1.4s infinite}
+  .status.rust{color:var(--accent)} .status.rust i{background:var(--accent);animation:none}
+  .team{display:grid;grid-template-columns:calc(1.8 * var(--u)) 1fr auto;align-items:center;gap:calc(1 * var(--u));padding:calc(.6 * var(--u)) 0}
+  .team .d{width:calc(1.2 * var(--u));height:calc(1.2 * var(--u));border-radius:50%;justify-self:center;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+  .team .nm{font-size:calc(1.55 * var(--u));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .team.us .nm{color:var(--text);font-weight:800}
+  .team .g{font-size:calc(3.4 * var(--u));font-weight:900;font-variant-numeric:tabular-nums;line-height:1;min-width:calc(2.4 * var(--u));text-align:right}
+  .team:not(.us) .g{color:var(--muted)}
+  .bar{height:calc(.35 * var(--u));border-radius:9px;background:#222;margin-top:calc(.9 * var(--u));overflow:hidden} .bar b{display:block;height:100%;background:var(--accent)}
+  .match.goal{background:#2a2510} .match.goal .team.us .g{color:var(--accent)}
+  .lists{display:grid;grid-template-columns:2fr 1fr;gap:calc(1.4 * var(--u))}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:calc(1.4 * var(--u));padding:calc(.2 * var(--u)) calc(1.5 * var(--u))}
+  .li{display:grid;grid-template-columns:calc(4 * var(--u)) 1fr auto auto;align-items:center;gap:calc(1 * var(--u));padding:calc(.75 * var(--u)) 0;font-size:calc(1.3 * var(--u));border-top:1px solid var(--line)}
+  .li:first-child{border-top:0} .li .p{font-weight:900} .li .o{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .li .s{font-weight:800;font-variant-numeric:tabular-nums} .li .t{color:var(--muted);font-variant-numeric:tabular-nums}
+  .res{font-size:calc(.9 * var(--u));font-weight:900;border-radius:calc(.35 * var(--u));width:calc(1.7 * var(--u));text-align:center;padding:1px 0}
+  .res.W{background:#2e7d32;color:#fff} .res.G{background:#5a5a5a;color:#fff} .res.V{background:#b3261e;color:#fff}
+  .foot{position:absolute;left:calc(2.8 * var(--u));right:calc(2.8 * var(--u));bottom:calc(1.2 * var(--u));display:flex;justify-content:space-between;color:var(--faint);font-size:calc(.95 * var(--u))}
+  .foot b{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="screen" id="tv"></div>
+<script>
+const CLUB = 'FC Voorbeeld';
+const LIVE = [
+  {ploeg:'U10', opp:'SK Beekveld', col:'#1e63d6', home:true, us:2, them:1, per:'3e kwart', min:9.2, len:15, st:'live'},
+  {ploeg:'U12', opp:'KSV Heidebos', col:'#2e9e4f', home:false, us:0, them:0, per:'Rust', st:'rust'},
+  {ploeg:'U14', opp:'FC Lindeveld', col:'#8e44ad', home:true, us:3, them:3, per:'2e helft', min:31.5, len:35, st:'live'},
+];
+const SOON = [{ploeg:'U15', opp:'Sporting Kastelbroek', t:'15:30'}, {ploeg:'U17', opp:'FC Zonnedorp', t:'17:00'}];
+const DONE = [{ploeg:'U8', opp:'RC Hoogmoer', us:5, them:2, home:true}, {ploeg:'U9', opp:'VK Wilgendaal', us:1, them:1, home:false}, {ploeg:'U11', opp:'KFC Eikenhof', us:2, them:4, home:true}];
+const mm = m => String(Math.floor(m)).padStart(2, '0') + ':' + String(Math.floor((m % 1) * 60)).padStart(2, '0');
+const res = d => d.us > d.them ? 'W' : d.us === d.them ? 'G' : 'V';
+const sc = d => d.home ? d.us + '–' + d.them : d.them + '–' + d.us;
+const card = (m, i) => {
+  const us = `<div class="team us"><span class="d" style="background:var(--accent)"></span><span class="nm">${CLUB}</span><span class="g">${m.us}</span></div>`;
+  const them = `<div class="team"><span class="d" style="background:${m.col}"></span><span class="nm">${m.opp}</span><span class="g">${m.them}</span></div>`;
+  const st = m.st === 'rust' ? '<span class="status rust"><i></i>Rust</span>' : `<span class="status"><i></i>${m.per} · <span class="c">${mm(m.min)}</span></span>`;
+  const bar = m.st === 'rust' ? '<div class="bar"><b style="width:100%;background:#3a3a3a"></b></div>' : `<div class="bar"><b class="pb" style="width:${Math.min(100, m.min / m.len * 100)}%"></b></div>`;
+  return `<div class="match" data-i="${i}"><div class="meta"><span class="ploeg">${m.ploeg}</span>${st}</div>${m.home ? us + them : them + us}${bar}</div>`;
+};
+function draw(){
+  document.getElementById('tv').innerHTML = `
+    <div class="head"><span class="crest">FV</span><div><span class="eb">Live bij de club</span><b>${CLUB}</b></div>
+      <div class="right"><div class="clock" id="klok">11:31</div><div class="date">zaterdag 5 december</div></div></div>
+    <div class="sec"><span class="dot"></span>Nu live · ${LIVE.length}</div>
+    <div class="grid">${LIVE.map(card).join('')}</div>
+    <div class="lists">
+      <div><div class="sec">Vandaag gespeeld</div><div class="list">${DONE.map(d => `<div class="li"><span class="p">${d.ploeg}</span><span class="o">${d.home ? 'tegen' : 'bij'} ${d.opp}</span><span class="s">${sc(d)}</span><span class="res ${res(d)}">${res(d)}</span></div>`).join('')}</div></div>
+      <div><div class="sec">Straks</div><div class="list">${SOON.map(s => `<div class="li" style="grid-template-columns:calc(4 * var(--u)) 1fr auto"><span class="p">${s.ploeg}</span><span class="o">${s.opp}</span><span class="t">${s.t}</span></div>`).join('')}</div></div>
+    </div>
+    <div class="foot"><span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=fcvoorbeeld&amp;live</b></span><span>Matchpuls</span></div>`;
+}
+draw();
+setInterval(() => { LIVE.forEach(m => { if (m.st === 'live') m.min += 1 / 60; });
+  document.querySelectorAll('.match').forEach(t => { const m = LIVE[t.dataset.i], c = t.querySelector('.c'), b = t.querySelector('.pb');
+    if (c) c.textContent = mm(m.min); if (b) b.style.width = Math.min(100, m.min / m.len * 100) + '%'; }); }, 1000);
+// om de 9 s een goal bij U10 (en terug), zodat de mockup niet blijft optellen
+let flip = false;
+setInterval(() => { flip = !flip; LIVE[0].us += flip ? 1 : -1; draw();
+  if (flip){ const t = document.querySelector('.match[data-i="0"]'); t.classList.add('goal'); setTimeout(() => t.classList.remove('goal'), 2500); } }, 9000);
+</script>
+</body>
+</html>
