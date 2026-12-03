@@ -72,7 +72,7 @@
   <a class="back" href="home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
   <div class="eyebrow">Privacy</div>
   <h1>Zo gaan we om met je gegevens</h1>
-  <p class="upd">Laatst bijgewerkt: 1 december 2026</p>
+  <p class="upd">Laatst bijgewerkt: 3 december 2026</p>
 
   <p class="lead">Matchpuls is een web-app om jeugdwedstrijden bij te houden vanaf de zijlijn en live te delen met de ouders. We bewaren zo weinig mogelijk. Kort samengevat:</p>
   <ul class="sum">
@@ -124,7 +124,8 @@
   <div class="card">
     <h2>Club aanmelden</h2>
     <p>Via de pagina <a href="aanmelden.html">Club aanmelden</a> vraag je de app aan voor je club. Daarbij vragen we je naam, e-mailadres, (optioneel) telefoonnummer, de naam en de website van de club en een opmerking.</p>
-    <p>Die gegevens worden enkel gebruikt om je aanvraag te behandelen en contact met je op te nemen; je krijgt meteen een bevestiging per mail. Ze worden als e-mail verstuurd via de eigen Microsoft 365-omgeving van BP IT Consulting (een kleine Azure Function, in de EU) en bewaard in de mailbox van hello@matchpuls.be, zo lang als nodig voor de opvolging. Er wordt niets in de app of in de database van live wedstrijden bewaard.</p>
+    <p>Die gegevens worden enkel gebruikt om je aanvraag te behandelen en contact met je op te nemen; je krijgt meteen een bevestiging per mail. Ze worden als e-mail verstuurd via de eigen Microsoft 365-omgeving van BP IT Consulting (een kleine Azure Function, in de EU) en bewaard in de mailbox van hello@matchpuls.be, zo lang als nodig voor de opvolging.</p>
+    <p>Om de aanvragen op te volgen, worden dezelfde gegevens ook bewaard in een afgeschermd deel van de database (Firebase, in de EU), los van de live wedstrijden. Enkel de beheerder kan ze lezen; de app, de trainers en de kijkers zien ze niet. Daar worden ze <b>uiterlijk na 12 maanden</b> automatisch gewist, of eerder als de aanvraag afgehandeld is.</p>
   </div>
 
   <div class="card">
@@ -143,7 +144,7 @@
     <h2>Hosting en andere partijen</h2>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
-      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen.</li>
+      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs (hoogstens 12 maanden).</li>
       <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, in de eigen omgeving van BP IT Consulting.</li>
       <li><b>Firebase Authentication</b> (Google) maakt de anonieme code van het toestel van de trainer. Die dienst draait niet enkel in de EU.</li>
       <li><b>Onze eigen monitoringserver</b> controleert of de app werkt en telt het aantal live wedstrijden en kijkers. Hij leest daarvoor de recente live wedstrijden, maar bewaart enkel aantallen per club, geen namen of wedstrijdinhoud.</li>
