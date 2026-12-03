@@ -259,7 +259,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .dash .dnote{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0 0}
   body.dashmode .wrap{max-width:1040px}   /* dashboard op een pc: breder dan de app */
   /* kantine: volledig scherm, geschaald op de breedte (16:9), zonder links */
-  body.dashtv{overflow:hidden} body.dashtv .wrap{max-width:none;padding:0}
+  body.dashtv{overflow:hidden} body.dashtv .wrap{max-width:none;padding:0} body.dashtv #dash-legal{display:none}   /* kantine: versie in de voetregel van het scherm */
+  .dash.tv .dfoot{display:flex;justify-content:space-between;gap:20px}
   body.dashtv #v-dash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
   .dash.tv{--u:min(1vw,1.78vh);width:calc(100 * var(--u));height:calc(56.25 * var(--u));flex:none;position:relative;padding:calc(2.4 * var(--u)) calc(2.8 * var(--u)) 0}
   .dash.tv .dhead img{width:calc(4.6 * var(--u));height:calc(4.6 * var(--u))} .dash.tv .dhead span{font-size:calc(1.15 * var(--u))} .dash.tv .dhead b{font-size:calc(2.4 * var(--u))}
@@ -834,6 +835,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   <!-- ================= MEEKIJKEN (andere ouders) ================= -->
   <section id="v-dash" class="view">
     <div class="dash" id="dash"></div>
+    <div class="legal" id="dash-legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@matchpuls.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span></div>
   </section>
 
   <section id="v-watch" class="view">
@@ -4164,7 +4166,7 @@ function renderDash(){
       <div>${done.length ? `<div class="dsec">Vandaag gespeeld</div><div class="dlist">${done.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="s">${sc(x)}</span><span class="res ${res(x)}">${res(x)}</span></${tag}>`).join('')}</div>` : ''}</div>
       <div>${soon.length ? `<div class="dsec">Straks</div><div class="dlist">${soon.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''} style="grid-template-columns:44px 1fr auto"><b>${pl(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="t">${esc(x.kickoff || '')}</span></${tag}>`).join('')}</div>` : ''}</div>
     </div>` : ''}
-    <div class="dfoot">${DASH_TV ? `Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=${esc(CLUB.id)}&amp;live</b>` : `Tik op een wedstrijd om ze live te volgen · <a href="index.html?club=${esc(CLUB.id)}&amp;live&amp;tv">Kantinescherm</a>`}</div>`;
+    <div class="dfoot">${DASH_TV ? `<span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=${esc(CLUB.id)}&amp;live</b></span><span>Matchpuls ${APP_VERSION}</span>` : `Tik op een wedstrijd om ze live te volgen · <a href="index.html?club=${esc(CLUB.id)}&amp;live&amp;tv">Kantinescherm</a>`}</div>`;
   dashPrev = Object.fromEntries(live.map(x => [x.id, x.us || 0]));
   document.title = `Live – ${CLUB.name}`;
   applyTheme();   // icoon van de themaknop
