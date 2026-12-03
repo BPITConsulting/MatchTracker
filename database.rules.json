@@ -2,7 +2,27 @@
   "rules": {
     "clubs": {
       ".read": true,
-      ".write": false
+      ".write": false,
+      "$club": {
+        ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && newData.exists()",
+        ".validate": "$club.matches(/^[a-z0-9-]+$/) && $club.length <= 40 && ((newData.child('onbeperkt').val() === true && !newData.hasChild('tot') && !newData.hasChild('proef')) || (newData.child('tot').isNumber() && !newData.hasChild('onbeperkt')))",
+        "tot": { ".validate": "newData.isNumber()" },
+        "proef": { ".validate": "newData.val() === true" },
+        "onbeperkt": { ".validate": "newData.val() === true" },
+        "$ander": { ".validate": false }
+      }
+    },
+    "beheer": {
+      ".read": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+      "historiek": {
+        ".indexOn": [
+          "club"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['club', 't', 'door', 'naar']) && newData.child('club').isString() && newData.child('t').val() === now && newData.child('door').isString() && newData.child('door').val().length <= 100 && (!newData.hasChild('notitie') || (newData.child('notitie').isString() && newData.child('notitie').val().length <= 200))"
+        }
+      }
     },
     "matches": {
       ".read": "auth != null && (auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' || auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2')",
