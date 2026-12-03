@@ -13,7 +13,7 @@
       }
     },
     "beheer": {
-      ".read": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+      ".read": "auth != null && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
       "aanmeldingen": {
         ".read": "auth != null && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
         ".indexOn": [
@@ -89,6 +89,10 @@
           ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && !data.exists() && newData.exists()",
           ".validate": "newData.hasChildren(['club', 't', 'door', 'naar']) && newData.child('club').isString() && newData.child('t').val() === now && newData.child('door').isString() && newData.child('door').val().length <= 100 && (!newData.hasChild('notitie') || (newData.child('notitie').isString() && newData.child('notitie').val().length <= 200))"
         }
+      },
+      "backup": {
+        ".write": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852'",
+        ".validate": "newData.hasChildren(['t', 'ok', 'naam', 'bytes', 'clubs', 'historiek']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('naam').isString() && newData.child('naam').val().length <= 100 && newData.child('bytes').isNumber() && newData.child('clubs').isNumber() && newData.child('historiek').isNumber() && (!newData.hasChild('fout') || (newData.child('fout').isString() && newData.child('fout').val().length <= 200))"
       },
       "ketentest": {
         ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
