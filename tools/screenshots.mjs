@@ -290,6 +290,30 @@ try {
   await tshot('T10c-goal-veld.png');
   await evaluate(`await new Promise(r => setTimeout(r, 6000)); closeSheet(); await new Promise(r => setTimeout(r, 300));`);
 
+  // clubdashboard: de voorbeeldwedstrijden van de testclub, zonder de melding "Voorbeeld"
+  const noNote = `const s = document.createElement('style'); s.textContent = '.dash .dnote{display:none} .dash i{animation:none!important}'; document.head.append(s); window.scrollTo(0, 0);`;
+  await go(`${BASE}/index.html?club=${CLUB}&live`);
+  await evaluate(noNote + ` await new Promise(r => setTimeout(r, 400));`);
+  await tap('T14-clubdashboard.png', '#dash .dgrid > :first-child');
+  await tshot('T14-clubdashboard.png');
+  await crop('H15-clubdashboard.png', ['#dash .dhead', '#dash .dgrid > :first-child'], { scroll: false });
+  // doorgeklikt vanuit het dashboard: live pagina met de knop terug
+  await go(`${BASE}/index.html?volg=demo&club=${CLUB}&van=dashboard`);
+  await evaluate(`
+    const body = ${JSON.stringify(body)};
+    demoState = () => { viewerCount = 9; return {...body, updated: Date.now()}; };
+    document.querySelector('#w-demo').hidden = true;
+    prevUsGoals = null; applyRemote(demoState(), false); document.querySelector('#w-upd').innerHTML = wUpdText();
+    window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 300)); document.getElementById('toast').classList.remove('on');
+  `);
+  await tshot('T14b-dashboard-volg.png');
+  // kantinescherm (16:9, voor de rondleiding)
+  await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 540, deviceScaleFactor: 2, mobile: false });
+  await go(`${BASE}/index.html?club=${CLUB}&live&tv`);
+  await evaluate(noNote + ` await new Promise(r => setTimeout(r, 400));`);
+  await tshot('T14c-kantine.png');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+
   // handleiding
   await go(`${BASE}/handleiding.html?club=${CLUB}`);
   await shot('11-handleiding.png');

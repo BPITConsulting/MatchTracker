@@ -2,11 +2,11 @@
  "T01-instellen.png": [
   {
    "x": 390,
-   "y": 674
+   "y": 790
   },
   {
    "x": 561,
-   "y": 818
+   "y": 934
   }
  ],
  "T02-spelers.png": [
@@ -74,19 +74,25 @@
  "T09-live-delen.png": [
   {
    "x": 390,
-   "y": 1071
+   "y": 833
   }
  ],
  "T12-verslag.png": [
   {
    "x": 390,
-   "y": 490
+   "y": 525
   }
  ],
  "T13-mijn-wedstrijden.png": [
   {
    "x": 390,
    "y": 434
+  }
+ ],
+ "T14-clubdashboard.png": [
+  {
+   "x": 390,
+   "y": 342
   }
  ]
 }
