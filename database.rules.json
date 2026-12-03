@@ -40,6 +40,36 @@
           "$ander": { ".validate": false }
         }
       },
+      "meldingen": {
+        ".read": "auth != null && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
+        ".indexOn": [
+          "t"
+        ],
+        "$id": {
+          ".write": "auth != null && ((auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && !data.exists() && newData.exists()) || (!newData.exists() && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || (auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && data.child('t').val() < now - 31536000000))))",
+          ".validate": "$id.length <= 40 && newData.hasChildren(['t', 'status', 'soort', 'tekst']) && (data.exists() || (newData.child('t').val() === now && newData.child('status').val() === 'nieuw'))",
+          "t": { ".validate": "newData.isNumber()" },
+          "soort": { ".validate": "newData.val() === 'idee' || newData.val() === 'probleem'" },
+          "tekst": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+          "club": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "versie": { ".validate": "newData.isString() && newData.val().length <= 12" },
+          "toestel": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "status": {
+            ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.exists()",
+            ".validate": "newData.val() === 'nieuw' || newData.val() === 'in behandeling' || newData.val() === 'opgelost' || newData.val() === 'niet weerhouden'"
+          },
+          "notitie": {
+            ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.parent().exists()",
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "issue": {
+            ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.parent().exists()",
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 === 0"
+          },
+          "$ander": { ".validate": false }
+        }
+      },
       "historiek": {
         ".indexOn": [
           "club"
