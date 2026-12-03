@@ -5,7 +5,7 @@
       ".write": false
     },
     "matches": {
-      ".read": "auth != null && (auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
+      ".read": "auth != null && (auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' || auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2')",
       ".indexOn": [
         "srv"
       ],
@@ -40,7 +40,7 @@
       ".read": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852'"
     },
     "live": {
-      ".read": "auth != null && (auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
+      ".read": "auth != null && (auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' || auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2')",
       "$club": {
         ".read": true,
         "$id": {
