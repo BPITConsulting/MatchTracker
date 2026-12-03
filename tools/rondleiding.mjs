@@ -4,7 +4,7 @@
 //      node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>
 // 2. Daarna:
 //      node tools/rondleiding.mjs <map>/tutorial
-//    Dat maakt docs/rondleiding/<scherm>.jpg (520 px breed, enkel de schermen die rondleiding.html gebruikt)
+//    Dat maakt docs/rondleiding/<scherm>.jpg (520 px breed, het kantinescherm 1040 px; enkel de schermen die rondleiding.html gebruikt)
 //    en docs/rondleiding/matchpuls-rondleiding.html: de rondleiding als één bestand, met alle schermen erin
 //    (werkt ook zonder internet; om mee te sturen naar een club).
 //
@@ -48,7 +48,7 @@ try {
     // in Chrome verkleinen en als JPEG bewaren (canvas)
     const r = await send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => {
       const i = new Image(); i.src = ${JSON.stringify(png)}; await i.decode();
-      const c = document.createElement('canvas'); c.width = ${W}; c.height = Math.round(i.naturalHeight * ${W} / i.naturalWidth);
+      const c = document.createElement('canvas'); c.width = ${/kantine/.test(n) ? 2 * W : W}; c.height = Math.round(i.naturalHeight * c.width / i.naturalWidth);
       const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height);
       return c.toDataURL('image/jpeg', ${Q}); })()` });
     const url = r.result.value; shots[n] = url;

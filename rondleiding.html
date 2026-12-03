@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rondleiding – Matchpuls</title>
-<meta name="description" content="Matchpuls in 40 seconden: de trainer houdt de jeugdwedstrijd bij, de ouders volgen live mee, en na de match is er een verslag in de clubkleuren.">
-<meta property="og:title" content="Matchpuls – rondleiding in 40 seconden">
+<meta name="description" content="Matchpuls in 45 seconden: de trainer houdt de jeugdwedstrijd bij, de ouders volgen live mee, het clubdashboard toont alle wedstrijden van de club, en na de match is er een verslag in de clubkleuren.">
+<meta property="og:title" content="Matchpuls – rondleiding in 45 seconden">
 <meta property="og:description" content="De jeugdwedstrijd bijhouden en live delen met de ouders. Geen app-store, geen account.">
 <meta property="og:image" content="https://matchpuls.be/brand/og.png?v=3">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,13 @@
   .phone .notch{position:absolute;left:50%;top:8px;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#05080d;z-index:2}
   .phone .glare{position:absolute;inset:0;border-radius:30px;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%);pointer-events:none;z-index:3}
   .phone.dim{filter:brightness(.45) saturate(.7)}
+  .phone.away{opacity:0}
   .phone .tag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  /* tv in de kantine (clubdashboard): enkel zichtbaar in die scène */
+  .tv{position:absolute;width:600px;height:338px;margin:-169px 0 0 -300px;border-radius:14px;background:#05080d;border:8px solid #05080d;
+    box-shadow:0 0 0 2px #2b3d55,0 40px 80px rgba(0,0,0,.55);transition:transform 1.6s cubic-bezier(.3,.7,.2,1),opacity .8s;opacity:0}
+  .tv.on{opacity:1} .tv img{display:block;width:100%;height:100%;border-radius:7px;object-fit:cover}
+  .tv .tag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
   .phone.glow{box-shadow:0 0 0 2px #ffd400,0 0 60px rgba(255,212,0,.55),0 40px 80px rgba(0,0,0,.55)}
   /* bal die van trainer naar ouder vliegt (goal) */
   .pulse{position:absolute;left:50%;top:61%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 20px #ffd400;opacity:0;z-index:3}
@@ -74,6 +80,7 @@
   .dots i b{position:absolute;inset:0;width:0;background:var(--blue)} .dots i.done b{width:100%}
 
   @media (max-width:760px){ .phone{width:210px;height:438px;margin:-219px 0 0 -105px;border-radius:32px;border-width:7px} .phone .scr,.phone .glare{border-radius:26px}
+    .tv{width:300px;height:169px;margin:-85px 0 0 -150px;border-width:5px;border-radius:10px} .tv img{border-radius:5px} .tv .tag{display:none}
     .phone .tag{bottom:-30px;font-size:12px} .phone.dim{filter:brightness(.35) saturate(.6)} .rig,.pulse,.floor{top:61%} .cap{top:9vh} .end{bottom:76px} }
   @media (prefers-reduced-motion:reduce){ .rig,.phone{transition:none} .pulse.go{animation:none} }
 </style>
@@ -86,6 +93,7 @@
     <div class="phone" id="ouder"><div class="scr"></div><div class="notch"></div><div class="glare"></div><div class="tag">Ouder</div></div>
     <div class="phone" id="trainer"><div class="scr"></div><div class="notch"></div><div class="glare"></div><div class="tag">Trainer</div></div>
     <div class="phone" id="club"><div class="scr"></div><div class="notch"></div><div class="glare"></div><div class="tag">Club</div></div>
+    <div class="tv" id="tv"><img alt=""><div class="tag">Kantine</div></div>
   </div>
 </div>
 <div class="pulse" id="pulse"></div>
@@ -97,13 +105,15 @@
 // schermen: docs/rondleiding/*.jpg, gemaakt met tools/rondleiding.mjs (club 'matchtracker', blauwe stijl)
 const IMG = n => `docs/rondleiding/${n}.jpg`;
 const SCREENS = {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd', 'T05-goal', 'T06-wie-scoorde', 'T08-veld'],
-  ouder: ['T10-ouderview', 'T11-goal', 'T10b-veld3d', 'T10c-goal-veld'], club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']};
-// plaatsing van de drie telefoons per "camerastand" (x in px, z in px, rotateY in graden) en de draaiing van het hele podium
+  ouder: ['T10-ouderview', 'T11-goal', 'T10b-veld3d', 'T10c-goal-veld'], club: ['T14-clubdashboard', 'T14b-dashboard-volg', 'T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']};
+const TV = 'T14c-kantine';
+// plaatsing van de drie telefoons (en de tv) per "camerastand" (x in px, z in px, rotateY in graden) en de draaiing van het hele podium
 const POSE = {
   intro:   {rig: 'rotateX(8deg) rotateY(0deg)',   ouder: [-330, -160, 28], trainer: [0, 0, 0],    club: [330, -160, -28]},
   trainer: {rig: 'rotateX(6deg) rotateY(-12deg)', ouder: [-360, -260, 34], trainer: [0, 40, 0],   club: [360, -260, -34]},
   goal:    {rig: 'rotateX(6deg) rotateY(14deg)',  ouder: [-270, 20, 20],   trainer: [60, -40, -6], club: [380, -300, -34]},
   ouder:   {rig: 'rotateX(6deg) rotateY(18deg)',  ouder: [-110, 70, 8],    trainer: [210, -220, -20], club: [430, -360, -36]},
+  dash:    {rig: 'rotateX(6deg) rotateY(-10deg)', ouder: [-520, -520, 30], trainer: [-80, -620, 0], club: [-330, 80, 16], tv: [170, -60, -10]},
   club:    {rig: 'rotateX(6deg) rotateY(-18deg)', ouder: [-430, -360, 36], trainer: [-210, -220, 20], club: [110, 70, -8]},
   end:     {rig: 'translateY(-70px) rotateX(10deg) rotateY(0deg)', ouder: [-330, -560, 22], trainer: [0, -420, 0], club: [330, -560, -22]},
 };
@@ -113,6 +123,7 @@ const POSE_M = {
   trainer: {ouder: [-240, -560, 28], trainer: [0, 40, 0],     club: [240, -560, -28]},
   goal:    {ouder: [-60, 30, 8],     trainer: [120, -300, -16], club: [260, -700, -28]},
   ouder:   {ouder: [0, 60, 0],       trainer: [220, -520, -24], club: [290, -800, -30]},
+  dash:    {ouder: [-290, -900, 30], trainer: [0, -900, 0], club: [0, -40, 0], tv: [0, 20, 0], tvY: 120},
   club:    {ouder: [-290, -800, 30], trainer: [-220, -520, 24], club: [0, 60, 0]},
   end:     {ouder: [-140, -460, 20], trainer: [0, -330, 0],   club: [140, -460, -20]},
 };
@@ -122,18 +133,21 @@ const SCENES = [
   {pose: 'trainer', step: '1 · De trainer', h: 'Alles met één duim', p: 'Tegenstander, wie er is, de opstelling – en de klok loopt per kwart.', dur: 7600, seq: {trainer: ['T01-instellen', 'T03-opstelling', 'T03b-posities', 'T04-wedstrijd']}, focus: 'trainer'},
   {pose: 'goal', step: '2 · Goal!', h: 'Eén tik voor een doelpunt…', p: '…en de ouders zien meteen de GOAL, met scorer en assist.', dur: 6400, seq: {trainer: ['T05-goal', 'T06-wie-scoorde'], ouder: ['T10-ouderview', 'T11-goal']}, goal: 2600, focus: 'ouder'},
   {pose: 'ouder', step: '3 · De ouders', h: 'Live, zonder app of account', p: 'Score, klok, verloop – en op het veld in 3D zien ze de goal nagespeeld.', dur: 7600, seq: {ouder: ['T11-goal', 'T10b-veld3d', 'T10c-goal-veld']}, focus: 'ouder'},
-  {pose: 'club', step: '4 · Na de match', h: 'Verslag in jullie clubkleuren', p: 'PDF met speelminuten, uitslag als afbeelding, alle wedstrijden bewaard.', dur: 8000, seq: {club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']}, focus: 'club'},
+  {pose: 'dash', step: '4 · Het clubdashboard', h: 'Alle wedstrijden van de club', p: 'Eén link voor de clubwebsite, en groot op de tv in de kantine. Een tik opent de wedstrijd live.', dur: 8000, seq: {club: ['T14-clubdashboard', 'T14b-dashboard-volg']}, focus: 'club', tv: true},
+  {pose: 'club', step: '5 · Na de match', h: 'Verslag in jullie clubkleuren', p: 'PDF met speelminuten, uitslag als afbeelding, alle wedstrijden bewaard.', dur: 8000, seq: {club: ['T12-verslag', 'T12a-speelminuten', 'T12b-uitslag', 'T13-mijn-wedstrijden']}, focus: 'club'},
   {pose: 'end', step: 'Matchpuls', h: 'Ook voor jullie club?', p: 'Eigen naam, logo en kleuren. Werkt op elke telefoon, ook zonder bereik langs het veld.', dur: 0, end: true,
     show: {trainer: 'T08-veld', ouder: 'T10b-veld3d', club: 'T12b-uitslag'}},
 ];
 const $ = s => document.querySelector(s);
 // alle schermen vooraf in elke telefoon, enkel opacity wisselt (vloeiende overgang)
+$('#tv img').src = IMG(TV);
 for (const [id, list] of Object.entries(SCREENS)) $('#' + id + ' .scr').innerHTML = list.map(n => `<img data-n="${n}" src="${IMG(n)}" alt="">`).join('');
 const showScr = (id, n) => document.querySelectorAll(`#${id} .scr img`).forEach(i => i.classList.toggle('on', i.dataset.n === n));
 const small = () => innerWidth < 760;
 function pose(name){
   const P = small() ? POSE_M[name] : POSE[name]; $('#rig').style.transform = small() ? (name === 'end' ? 'translateY(-60px) rotateX(8deg)' : 'rotateX(6deg)') : POSE[name].rig;
   for (const id of ['ouder', 'trainer', 'club']){ const [x, z, r] = P[id]; $('#' + id).style.transform = `translate3d(${x}px,0,${z}px) rotateY(${r}deg)`; }
+  const [tx, tz, tr] = P.tv || [0, -900, 0]; $('#tv').style.transform = `translate3d(${tx}px,${P.tvY || 0}px,${tz}px) rotateY(${tr}deg)`;
 }
 let timers = [], idx = 0, playing = true, sceneStart = 0, remaining = 0;
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -144,7 +158,8 @@ function caption(sc){
 function play(i){
   timers.forEach(clearTimeout); timers = []; idx = i; const sc = SCENES[i];
   caption(sc); pose(sc.pose);
-  $('#end').classList.toggle('on', !!sc.end);
+  $('#end').classList.toggle('on', !!sc.end); $('#tv').classList.toggle('on', !!sc.tv);
+  ['ouder', 'trainer'].forEach(id => $('#' + id).classList.toggle('away', !!sc.tv));   // clubdashboard: enkel de club en de tv
   ['ouder', 'trainer', 'club'].forEach(id => { $('#' + id).classList.toggle('dim', !!sc.focus && sc.focus !== id && !(sc.goal && id === 'trainer')); $('#' + id).classList.remove('glow'); });
   for (const id of Object.keys(SCREENS)) if (!document.querySelector(`#${id} .scr img.on`)) showScr(id, (sc.seq && sc.seq[id] && sc.seq[id][0]) || SCREENS[id][0]);
   if (sc.show) for (const [id, n] of Object.entries(sc.show)) showScr(id, n);
