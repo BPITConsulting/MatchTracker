@@ -51,6 +51,23 @@
   .phone{width:380px;max-width:100%;height:780px;border-radius:40px;border:10px solid #000;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);flex:none}
   .scr{position:absolute;inset:0;overflow:auto;padding:18px 14px 20px}
   .foot{color:var(--faint);font-size:12px;text-align:center;margin-top:16px}
+  #ph .match{cursor:pointer} #ph .match:active{transform:scale(.98)} #ph .match .meta::after{content:"›";color:var(--faint);font-size:18px;line-height:1;margin-left:8px}
+  /* live pagina van één wedstrijd, geopend vanuit het dashboard */
+  .back{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:-4px 0 14px;font-weight:800;font-size:14px;cursor:pointer}
+  .back .ar{font-size:18px;line-height:1} .back .crest{width:24px;height:24px;font-size:10px} .back span.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lv .ttl{display:flex;gap:10px;align-items:center;margin-bottom:10px} .lv .ttl .crest{width:40px;height:40px}
+  .lv .ttl small{display:block;color:var(--accent);font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase} .lv .ttl b{font-size:16px;line-height:1.2}
+  .lv .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px;margin-bottom:10px}
+  .lv .pill i{width:7px;height:7px;border-radius:50%;background:var(--live)}
+  .lv .board{background:linear-gradient(180deg,#1c1c1c,#0f0f0f);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:18px;padding:12px 10px;text-align:center;margin-bottom:10px}
+  .lv .sc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+  .lv .tn{font-weight:800;font-size:12.5px;line-height:1.2} .lv .tn.us{color:var(--accent)} .lv .tn i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 4px}
+  .lv .goals{font-size:42px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .lv .clock{background:#111;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:10px} .lv .clock b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums} .lv .clock small{display:block;color:var(--muted);font-size:11px}
+  .lv .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+  .lv .box h4{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .lv .ev{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:12.5px} .lv .ev:first-of-type{border-top:0} .lv .ev b{min-width:30px;color:var(--muted)}
+  .lv .chips{display:flex;flex-wrap:wrap;gap:5px} .lv .chips span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
 
   /* ---- kantine ---- */
   .tv{width:840px;max-width:100%;aspect-ratio:16/9;border-radius:14px;border:12px solid #111;background:#060606;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:22px 26px 0}
@@ -79,7 +96,7 @@
 <body>
 <div class="wrap">
   <h1>Live dashboard van de club</h1>
-  <p class="lead">Eén vaste link per club, bv. <b>matchpuls.be/?club=fcvoorbeeld&amp;live</b>, voor op de clubwebsite, in de clubgroep of als icoon op het beginscherm. Je ziet alle wedstrijden van de club die nu live zijn, wat er nog komt en wat er vandaag al gespeeld is. Een tik op een wedstrijd opent de gewone live pagina.</p>
+  <p class="lead">Eén vaste link per club, bv. <b>matchpuls.be/?club=fcvoorbeeld&amp;live</b>, voor op de clubwebsite, in de clubgroep of als icoon op het beginscherm. Je ziet alle wedstrijden van de club die nu live zijn, wat er nog komt en wat er vandaag al gespeeld is. Een tik op een wedstrijd opent de live pagina van die wedstrijd, met bovenaan een knop terug naar het dashboard. Probeer het in de linkse telefoon.</p>
 
   <div class="row">
     <div class="col">
@@ -87,9 +104,16 @@
       <p>Voor ouders, grootouders en supporters die meerdere ploegen volgen.</p>
       <div class="phone"><div class="scr" id="ph"></div></div>
     </div>
+    <div class="col">
+      <h2>Na een tik op een wedstrijd</h2>
+      <p>De gewone live pagina van die wedstrijd, met bovenaan de knop terug naar het dashboard.</p>
+      <div class="phone"><div class="scr" id="pm"></div></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:32px">
     <div class="col" style="flex:1;min-width:320px">
       <h2>In de kantine (volledig scherm)</h2>
-      <p>Op een tv of laptop achter de bar: dezelfde kaarten, groter, met de klok en onderaan de uitslagen van vandaag.</p>
+      <p>Op een tv of laptop achter de bar: dezelfde kaarten, groter, met de klok en onderaan de uitslagen van vandaag. Hier kan je niet doorklikken: het scherm blijft altijd op het dashboard.</p>
       <div class="tv" id="tv"></div>
       <div style="margin-top:32px">
         <h2>Bij de trainer: live delen</h2>
@@ -111,6 +135,8 @@
       <li><b>Bron:</b> de coach-telefoon houdt naast de wedstrijd een kleine samenvatting bij in Firebase (<code>/live/&lt;club&gt;/&lt;code&gt;</code>). Het dashboard leest enkel die lijst, elke 20 seconden. Dat is zuinig met download en houdt geen verbinding open, dus het telt niet mee voor de limiet van 100 gelijktijdige verbindingen. De klok loopt lokaal verder.</li>
       <li><b>Straks:</b> een wedstrijd waarvoor de trainer al live deelt vóór de aftrap, toont het aanvangsuur. <b>Vandaag gespeeld:</b> de eindstanden van vandaag, met W, G of V.</li>
       <li><b>Een goal</b> kleurt de kaart even op, met de nieuwe score in de clubkleur.</li>
+      <li><b>Doorklikken:</b> een tik op een wedstrijd opent de gewone live pagina (<code>?volg=&lt;code&gt;&amp;club=&lt;id&gt;&amp;van=dashboard</code>). Door <code>van=dashboard</code> staat bovenaan de knop <i>← Alle wedstrijden van FC Voorbeeld</i>, die terug naar het dashboard gaat. Met de gewone live link van de trainer (zonder <code>van=dashboard</code>) staat die knop er niet. De terugknop van de telefoon werkt ook. Handig als het dashboard op de clubwebsite staat en mensen van daaruit doorklikken.</li>
+      <li><b>Kantine:</b> de volledig-schermweergave (<code>&amp;tv</code>) toont geen links, zodat niemand het scherm per ongeluk wegklikt.</li>
       <li><b>Nodig:</b> nieuwe Firebase-regels voor <code>/live</code> (enkel de eigenaar schrijft, iedereen leest per club), opkuis samen met de wedstrijd, en een zin in de privacyverklaring. Zabbix kan dezelfde lijst lezen (#12).</li>
     </ul>
   </div>
@@ -134,13 +160,34 @@ const card = (m, i) => {
   const st = m.st === 'rust' ? '<span class="status rust"><i></i>Rust</span>' : `<span class="status"><i></i>${m.per} · <span class="c">${mm(m.min)}</span></span>`;
   return `<div class="match" data-i="${i}"><div class="meta"><span class="ploeg">${m.ploeg}</span>${st}</div>${m.home ? us + them : them + us}</div>`;
 };
+// live pagina van één wedstrijd (zoals de gewone ouderview), met de terugknop als je van het dashboard komt
+const GOALS = [[['5\'', '#7 Lucas'], ['10\'', 'SK Beekveld'], ['19\'', '#10 Emma']], [], [['12\'', '#9 Bram'], ['20\'', 'FC Lindeveld'], ['27\'', '#7 Lucas'], ['30\'', 'FC Lindeveld'], ['33\'', 'FC Lindeveld'], ['35\'', '#4 Jules']]];
+function matchView(i, back){
+  const m = LIVE[i], [hn, an] = m.home ? [CLUB + ' ' + m.ploeg, m.opp] : [m.opp, CLUB + ' ' + m.ploeg], [hs, as] = m.home ? [m.us, m.them] : [m.them, m.us];
+  const hc = m.home ? 'var(--accent)' : m.col, ac = m.home ? m.col : 'var(--accent)';
+  return `${back ? `<div class="back" data-back><span class="ar">←</span><span class="crest">FV</span><span class="x">Alle wedstrijden van ${CLUB}</span></div>` : ''}
+    <div class="lv"><div class="ttl"><span class="crest">FV</span><div><small>Live volgen</small><b>${hn} – ${an}</b></div></div>
+    <span class="pill"><i></i>${m.st === 'rust' ? 'Rust' : m.per}</span>
+    <div class="board"><div class="sc"><div class="tn${m.home ? ' us' : ''}"><i style="background:${hc}"></i>${hn}</div><div class="goals">${hs}–${as}</div><div class="tn${m.home ? '' : ' us'}"><i style="background:${ac}"></i>${an}</div></div>
+      <div class="clock"><b>${m.st === 'rust' ? 'Rust' : mm(m.min || 0)}</b><small>${m.ploeg === 'U14' ? '2 × 35 min' : m.ploeg === 'U12' ? '2 × 25 min' : '4 × 15 min'}</small></div></div>
+    <div class="box"><h4>Op het veld (8)</h4><div class="chips"><span>1 Noah</span><span>4 Jules</span><span>5 Mila</span><span>6 Finn</span><span>7 Lucas</span><span>8 Mats</span><span>9 Bram</span><span>10 Emma</span></div></div>
+    <div class="box"><h4>Doelpunten</h4>${(GOALS[i] || []).slice().reverse().map(([t, w]) => `<div class="ev"><b>${t}</b>⚽ ${w}</div>`).join('') || '<div class="ev">Nog geen doelpunten.</div>'}</div></div>`;
+}
+let phView = null;   // null = dashboard, anders de index van de geopende wedstrijd
+document.getElementById('ph').addEventListener('click', e => {
+  if (e.target.closest('[data-back]')){ phView = null; draw(); document.getElementById('ph').scrollTop = 0; return; }
+  const t = e.target.closest('.match'); if (t){ phView = Number(t.dataset.i); draw(); document.getElementById('ph').scrollTop = 0; }
+});
 function draw(){
-  document.getElementById('ph').innerHTML = `
+  document.getElementById('pm').innerHTML = matchView(0, true);
+  if (phView !== null){ document.getElementById('ph').innerHTML = matchView(phView, true); }
+  else document.getElementById('ph').innerHTML = `
     <div class="head"><span class="crest">FV</span><div><span class="eb">Live bij de club</span><b>${CLUB}</b></div><span class="right">za 5 dec<br>11:31</span></div>
     <div class="sec"><span class="dot"></span>Nu live</div>${LIVE.map(card).join('')}
     <div class="sec">Straks</div><div class="list">${SOON.map(s => `<div class="li"><span class="p">${s.ploeg}</span><span class="o">${s.opp}</span><span></span><span class="t">${s.t}</span></div>`).join('')}</div>
     <div class="sec">Vandaag gespeeld</div><div class="list">${DONE.map(d => `<div class="li"><span class="p">${d.ploeg}</span><span class="o">${d.opp}</span><span class="s">${d.home ? d.us + '–' + d.them : d.them + '–' + d.us}</span><span class="res ${res(d)}">${res(d)}</span></div>`).join('')}</div>
     <div class="foot">Tik op een wedstrijd om ze live te volgen</div>`;
+  // (kantine: geen links)
   document.getElementById('tv').innerHTML = `
     <div class="head"><span class="crest">FV</span><div><span class="eb">Live bij de club</span><b>${CLUB}</b></div><span class="right">11:31</span></div>
     <div class="grid">${LIVE.map(card).join('')}</div>
