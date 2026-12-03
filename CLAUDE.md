@@ -22,7 +22,7 @@ Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel
 
 - `database.rules.json` is enkel ter referentie. Ik plak de regels zelf in de Firebase-console. Zeg het me als een wijziging nieuwe regels nodig heeft.
   Wijzigt `database.rules.json`, geef me dan altijd het pad naar het bestand op de branch (stuur het mee als bestand, en zet de GitHub-link naar de versie op de branch erbij), zodat ik het volledige bestand in één keer kan plakken.
-- `tools/firebase-clubs.json` volgt Firebase `/clubs`. Firebase is de bron.
+- Licenties per club (Firebase `/clubs`) horen niet in deze openbare repo: geen clubnamen met proef, einddatum of `onbeperkt` in code, README of commits. Firebase is de bron; beheer gebeurt in de beheersite (privé-repo `MatchTracker-admin`).
 - Schrijf niets naar de echte Firebase-database tijdens het testen. Gebruik de testclubs (`voorbeeld`, `neutraal`, `matchtracker`); die kunnen niet live delen.
 
 ## Lokaal testen
