@@ -4,7 +4,7 @@
       ".read": true,
       ".write": false,
       "$club": {
-        ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && newData.exists()",
+        ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
         ".validate": "$club.matches(/^[a-z0-9-]+$/) && $club.length <= 40 && ((newData.child('onbeperkt').val() === true && !newData.hasChild('tot') && !newData.hasChild('proef')) || (newData.child('tot').isNumber() && !newData.hasChild('onbeperkt')))",
         "tot": { ".validate": "newData.isNumber()" },
         "proef": { ".validate": "newData.val() === true" },
