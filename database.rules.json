@@ -14,6 +14,32 @@
     },
     "beheer": {
       ".read": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+      "aanmeldingen": {
+        ".read": "auth != null && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
+        ".indexOn": [
+          "t"
+        ],
+        "$id": {
+          ".write": "auth != null && ((auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && !data.exists() && newData.exists()) || (!newData.exists() && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || (auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && data.child('t').val() < now - 31536000000))))",
+          ".validate": "$id.length <= 40 && newData.hasChildren(['t', 'status', 'club', 'naam', 'email']) && (data.exists() || (newData.child('t').val() === now && newData.child('status').val() === 'nieuw'))",
+          "t": { ".validate": "newData.isNumber()" },
+          "club": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "naam": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "telefoon": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "website": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "bericht": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+          "status": {
+            ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.exists()",
+            ".validate": "newData.val() === 'nieuw' || newData.val() === 'behandeld' || newData.val() === 'club gemaakt'"
+          },
+          "notitie": {
+            ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.parent().exists()",
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "$ander": { ".validate": false }
+        }
+      },
       "historiek": {
         ".indexOn": [
           "club"
