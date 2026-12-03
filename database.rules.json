@@ -38,6 +38,16 @@
         }
       },
       ".read": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852'"
+    },
+    "live": {
+      ".read": "auth != null && (auth.uid === 'qqcPVNHZTcOSWH2DOsKbrp6vg913' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
+      "$club": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && ((!data.exists() || data.child('uid').val() === auth.uid) || (auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && !newData.exists() && (!data.child('srv').exists() || data.child('srv').val() < now - 7776000000)))",
+          ".validate": "newData.child('uid').val() === auth.uid && root.child('matches').child($id).child('uid').val() === auth.uid && root.child('matches').child($id).child('setup').child('club').val() === $club"
+        }
+      }
     }
   }
 }
