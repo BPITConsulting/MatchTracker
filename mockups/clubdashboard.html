@@ -51,6 +51,8 @@
   .phone{width:380px;max-width:100%;height:780px;border-radius:40px;border:10px solid #000;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);flex:none}
   .scr{position:absolute;inset:0;overflow:auto;padding:18px 14px 20px}
   .foot{color:var(--faint);font-size:12px;text-align:center;margin-top:16px}
+  .ico{width:20px;height:20px;flex:none;color:currentColor;vertical-align:-4px}
+  .chev{width:16px;height:16px;color:var(--faint);margin-left:6px}
   /* pc: browservenster */
   .browser{max-width:1060px;border-radius:12px;border:1px solid #2c2c2c;background:var(--bg);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
   .browser .chrome{height:38px;background:#1a1a1a;border-bottom:1px solid #262626;display:flex;align-items:center;gap:7px;padding:0 12px}
@@ -60,14 +62,13 @@
   .pcwrap{max-width:980px;margin:0 auto}
   .pcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
   .pcgrid .match{margin:0;cursor:pointer;transition:border-color .2s,background .4s} .pcgrid .match:hover{border-color:#4a4a4a}
-  .pcgrid .match .meta::after{content:"›";color:var(--faint);font-size:18px;line-height:1;margin-left:8px}
   .pccols{display:grid;grid-template-columns:3fr 2fr;gap:14px}
   .pcone{max-width:560px;margin:0 auto}
   .pcone .back{cursor:pointer} .pcone .back:hover{border-color:#4a4a4a}
-  #ph .match{cursor:pointer} #ph .match:active{transform:scale(.98)} #ph .match .meta::after{content:"›";color:var(--faint);font-size:18px;line-height:1;margin-left:8px}
+  #ph .match{cursor:pointer} #ph .match:active{transform:scale(.98)}
   /* live pagina van één wedstrijd, geopend vanuit het dashboard */
   .back{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:-4px 0 14px;font-weight:800;font-size:14px;cursor:pointer}
-  .back .ar{font-size:18px;line-height:1} .back .crest{width:24px;height:24px;font-size:10px} .back span.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .back .ar{width:20px;height:20px} .back .crest{width:24px;height:24px;font-size:10px} .back span.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lv .ttl{display:flex;gap:10px;align-items:center;margin-bottom:10px} .lv .ttl .crest{width:40px;height:40px}
   .lv .ttl small{display:block;color:var(--accent);font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase} .lv .ttl b{font-size:16px;line-height:1.2}
   .lv .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px;margin-bottom:10px}
@@ -107,6 +108,8 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-live" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></g></symbol><symbol id="i-goal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.8 2.8-1.45 4.5h-4.7L8.2 10.4z" fill="currentColor"/><path d="M12 7.6V3.2M15.8 10.4l4.6-1.4M14.35 14.9l2.8 3.9M9.65 14.9l-2.8 3.9M8.2 10.4 3.6 9"/></g></symbol><symbol id="s-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5 8.5 12l6.5 6.5"/></g></symbol><symbol id="s-chev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></g></symbol></defs></svg>
 <div class="wrap">
   <h1>Live dashboard van de club</h1>
   <p class="lead">Eén vaste link per club, bv. <b>matchpuls.be/?club=fcvoorbeeld&amp;live</b>, voor op de clubwebsite, in de clubgroep of als icoon op het beginscherm. Je ziet alle wedstrijden van de club die nu live zijn, wat er nog komt en wat er vandaag al gespeeld is. Een tik op een wedstrijd opent de live pagina van die wedstrijd, met bovenaan een knop terug naar het dashboard. Probeer het in de linkse telefoon.</p>
@@ -137,7 +140,7 @@
         <h2>Bij de trainer: live delen</h2>
         <p>Eén extra schakelaar, standaard aan, zodat het dashboard zich vanzelf vult.</p>
         <div class="sheetph"><div class="sheet">
-          <h3>📡 Live link voor ouders</h3>
+          <h3 style="display:flex;align-items:center;gap:8px"><svg class="ico" aria-hidden="true"><use href="#s-live"/></svg>Live link voor ouders</h3>
           <div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen.</div>
           <div class="seg"><span class="on">Voornamen</span><span>Enkel rugnummers</span></div>
           <div class="opt"><div><b>Op het clubdashboard</b><small>Ploeg, tegenstander en stand verschijnen op de live pagina van FC Voorbeeld. Geen namen.</small></div><span class="sw"></span></div>
@@ -172,24 +175,24 @@ const DONE = [{ploeg:'U8', opp:'RC Hoogmoer', us:5, them:2, home:true}, {ploeg:'
 const mm = m => String(Math.floor(m)).padStart(2, '0') + ':' + String(Math.floor((m % 1) * 60)).padStart(2, '0');
 const res = d => d.us > d.them ? 'W' : d.us === d.them ? 'G' : 'V';
 // thuisploeg bovenaan, zoals op het scorebord
-const card = (m, i) => {
+const card = (m, i, link = true) => {   // link: klikbaar (telefoon, pc), niet in de kantine
   const us = `<div class="team us"><span class="dot" style="background:var(--accent)"></span><span class="nm">${CLUB}</span><span class="g">${m.us}</span></div>`;
   const them = `<div class="team"><span class="dot" style="background:${m.col}"></span><span class="nm">${m.opp}</span><span class="g">${m.them}</span></div>`;
   const st = m.st === 'rust' ? '<span class="status rust"><i></i>Rust</span>' : `<span class="status"><i></i>${m.per} · <span class="c">${mm(m.min)}</span></span>`;
-  return `<div class="match" data-i="${i}"><div class="meta"><span class="ploeg">${m.ploeg}</span>${st}</div>${m.home ? us + them : them + us}</div>`;
+  return `<div class="match" data-i="${i}"><div class="meta"><span class="ploeg">${m.ploeg}</span><span style="display:flex;align-items:center">${st}${link ? '<svg class="ico chev" aria-hidden="true"><use href="#s-chev"/></svg>' : ''}</span></div>${m.home ? us + them : them + us}</div>`;
 };
 // live pagina van één wedstrijd (zoals de gewone ouderview), met de terugknop als je van het dashboard komt
 const GOALS = [[['5\'', '#7 Lucas'], ['10\'', 'SK Beekveld'], ['19\'', '#10 Emma']], [], [['12\'', '#9 Bram'], ['20\'', 'FC Lindeveld'], ['27\'', '#7 Lucas'], ['30\'', 'FC Lindeveld'], ['33\'', 'FC Lindeveld'], ['35\'', '#4 Jules']]];
 function matchView(i, back){
   const m = LIVE[i], [hn, an] = m.home ? [CLUB + ' ' + m.ploeg, m.opp] : [m.opp, CLUB + ' ' + m.ploeg], [hs, as] = m.home ? [m.us, m.them] : [m.them, m.us];
   const hc = m.home ? 'var(--accent)' : m.col, ac = m.home ? m.col : 'var(--accent)';
-  return `${back ? `<div class="back" data-back><span class="ar">←</span><span class="crest">FV</span><span class="x">Alle wedstrijden van ${CLUB}</span></div>` : ''}
+  return `${back ? `<div class="back" data-back><svg class="ico ar" aria-hidden="true"><use href="#s-back"/></svg><span class="crest">FV</span><span class="x">Alle wedstrijden van ${CLUB}</span></div>` : ''}
     <div class="lv"><div class="ttl"><span class="crest">FV</span><div><small>Live volgen</small><b>${hn} – ${an}</b></div></div>
     <span class="pill"><i${m.st === 'rust' ? ' style="background:var(--accent)"' : ''}></i>${m.st === 'rust' ? 'Rust' : m.per}</span>
     <div class="board"><div class="sc"><div class="tn${m.home ? ' us' : ''}"><i style="background:${hc}"></i>${hn}</div><div class="goals">${hs}–${as}</div><div class="tn${m.home ? '' : ' us'}"><i style="background:${ac}"></i>${an}</div></div>
       <div class="clock"><b>${m.st === 'rust' ? 'Rust' : mm(m.min || 0)}</b><small>${m.ploeg === 'U14' ? '2 × 35 min' : m.ploeg === 'U12' ? '2 × 25 min' : '4 × 15 min'}</small></div></div>
     <div class="box"><h4>Op het veld (8)</h4><div class="chips"><span>1 Noah</span><span>4 Jules</span><span>5 Mila</span><span>6 Finn</span><span>7 Lucas</span><span>8 Mats</span><span>9 Bram</span><span>10 Emma</span></div></div>
-    <div class="box"><h4>Doelpunten</h4>${(GOALS[i] || []).slice().reverse().map(([t, w]) => `<div class="ev"><b>${t}</b>⚽ ${w}</div>`).join('') || '<div class="ev">Nog geen doelpunten.</div>'}</div></div>`;
+    <div class="box"><h4>Doelpunten</h4>${(GOALS[i] || []).slice().reverse().map(([t, w]) => `<div class="ev"><b>${t}</b><span style="display:flex;align-items:center;gap:6px"><svg class="ico" style="width:16px;height:16px" aria-hidden="true"><use href="#i-goal"/></svg>${w}</span></div>`).join('') || '<div class="ev">Nog geen doelpunten.</div>'}</div></div>`;
 }
 let phView = null;   // null = dashboard, anders de index van de geopende wedstrijd
 let pcView = null;   // pc: null = dashboard, anders de index van de geopende wedstrijd
@@ -230,7 +233,7 @@ function draw(){
   // (kantine: geen links)
   document.getElementById('tv').innerHTML = `
     <div class="head"><span class="crest">FV</span><div><span class="eb">Live bij de club</span><b>${CLUB}</b></div><span class="right">11:31</span></div>
-    <div class="grid">${LIVE.map(card).join('')}</div>
+    <div class="grid">${LIVE.map((m, i) => card(m, i, false)).join('')}</div>
     <div class="strip"><span>Vandaag</span>${DONE.map(d => `<span><b>${d.ploeg}</b> ${d.home ? d.us + '–' + d.them : d.them + '–' + d.us} ${d.opp}</span>`).join('')}<span>Straks ${SOON.map(s => `<b>${s.ploeg}</b> ${s.t}`).join(' · ')}</span></div>`;
 }
 draw();
