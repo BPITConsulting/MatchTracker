@@ -1,0 +1,13 @@
+{
+  "name": "SV Wevelgem City Matchpuls",
+  "short_name": "Wevelgem City",
+  "lang": "nl",
+  "start_url": "../../index.html?club=svwevelgemcity",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
