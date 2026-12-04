@@ -2805,6 +2805,7 @@ function renderTrnSetup(){
   $('#s-mode').hidden = !!st.trn || st.status !== 'setup';
   $$('#s-mode button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'trn') === on));
   $('#s-trnbox').hidden = !on; $('#s-trnPlan').hidden = !on;
+  $('#s-comp').style.display = on ? 'none' : '';   // competitie of beker is niet van toepassing op een tornooi
   $('#s-matchTitle').textContent = on ? `Wedstrijd ${st.trn ? st.trn.nr : 1}` : 'Wedstrijd';
   if (on && document.activeElement !== $('#s-trnName')) $('#s-trnName').value = st.trn ? st.trn.name : (S().trnName || '');
   $('#s-trnHint').textContent = st.trn ? `Wedstrijd ${st.trn.nr} van het tornooi. Na het eindsignaal start je de volgende wedstrijd met één tik.`
@@ -2813,7 +2814,7 @@ function renderTrnSetup(){
 $('#s-mode').addEventListener('click', e => {
   const b = e.target.closest('[data-mode]'); if (!b || st.trn) return;
   const on = b.dataset.mode === 'trn'; if (on === !!st.trnMode) return;
-  if (on){ st.trnMode = true; st.teamPlan = {periods:st.setup.periods, periodMin:st.setup.periodMin, fieldSize:st.setup.fieldSize}; if (st.setup.periods > 2 || st.setup.periodMin > 15){ st.setup.periods = 1; st.setup.periodMin = 12; } }   // tornooi: meestal 1 korte periode
+  if (on){ st.trnMode = true; st.setup.cup = false; st.teamPlan = {periods:st.setup.periods, periodMin:st.setup.periodMin, fieldSize:st.setup.fieldSize}; if (st.setup.periods > 2 || st.setup.periodMin > 15){ st.setup.periods = 1; st.setup.periodMin = 12; } }   // tornooi: meestal 1 korte periode
   else { delete st.trnMode; Object.assign(st.setup, st.teamPlan || {}); delete st.teamPlan; }
   save(); renderSetup();
 });
@@ -2925,7 +2926,7 @@ async function nextTrnMatch(opp, kickoff, keepLineup){
   const firstLu = prev.events.find(e => e.type === 'lineup'), hit = loadOpps().find(x => oppKey(x.name) === oppKey(opp));
   st = newMatch();
   st.teamId = prev.teamId || st.teamId;
-  Object.assign(st.setup, t.plan, {team:prev.setup.team, weAreHome:prev.setup.weAreHome, cup:!!prev.setup.cup, etN:0, etMin:0, opponent:opp,
+  Object.assign(st.setup, t.plan, {team:prev.setup.team, weAreHome:prev.setup.weAreHome, cup:false, etN:0, etMin:0, opponent:opp,
     oppColor:hit ? hit.color : THEM_COLOR, kickoff:kickoff || st.setup.kickoff, whenTouched:true, liveNumbersOnly:!!prev.setup.liveNumbersOnly, liveDash:prev.setup.liveDash});
   st.date = prev.date || today();
   st.trn = {id:t.id, name:t.name, nr:prev.trn.nr + 1}; st.teamPlan = prev.teamPlan;
