@@ -94,6 +94,46 @@
         ".write": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852'",
         ".validate": "newData.hasChildren(['t', 'ok', 'naam', 'bytes', 'clubs', 'historiek']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('naam').isString() && newData.child('naam').val().length <= 100 && newData.child('bytes').isNumber() && newData.child('clubs').isNumber() && newData.child('historiek').isNumber() && (!newData.hasChild('fout') || (newData.child('fout').isString() && newData.child('fout').val().length <= 200))"
       },
+      "contacten": {
+        "$club": {
+          ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+          ".validate": "$club.matches(/^[a-z0-9-]+$/) && $club.length <= 40 && newData.hasChildren(['t', 'door'])",
+          "personen": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-2]$/) && newData.hasChildren(['naam', 'rol'])",
+              "naam": { ".validate": "newData.isString() && newData.val().length <= 100" },
+              "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
+              "tel": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "rol": { ".validate": "newData.val() === 'hoofdcontact' || newData.val() === 'facturatie' || newData.val() === 'andere'" },
+              "$ander": { ".validate": false }
+            }
+          },
+          "facturatie": {
+            "vzw": { ".validate": "newData.isString() && newData.val().length <= 120" },
+            "adres": { ".validate": "newData.isString() && newData.val().length <= 300" },
+            "ondernemingsnummer": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "$ander": { ".validate": false }
+          },
+          "automatisch": { ".validate": "newData.isBoolean()" },
+          "notitie": { ".validate": "newData.isString() && newData.val().length <= 500" },
+          "t": { ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())" },
+          "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "mails": {
+            "$m": {
+              ".write": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && !data.exists() && newData.exists() && data.parent().parent().exists()",
+              ".validate": "$m.length <= 20 && newData.hasChildren(['t', 'door', 'sjabloon', 'onderwerp']) && newData.child('t').val() === now",
+              "t": { ".validate": "newData.isNumber()" },
+              "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+              "sjabloon": { ".validate": "newData.val() === 'proef' || newData.val() === 'licentie' || newData.val() === 'verlopen' || newData.val() === 'vrij'" },
+              "onderwerp": { ".validate": "newData.isString() && newData.val().length <= 120" },
+              "auto": { ".validate": "newData.isBoolean()" },
+              "$ander": { ".validate": false }
+            }
+          },
+          "$ander": { ".validate": false }
+        }
+      },
       "ketentest": {
         ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
         ".validate": "newData.hasChildren(['t', 'ok', 'ms', 'door']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('ms').isNumber() && newData.child('door').isString() && newData.child('door').val().length <= 100"

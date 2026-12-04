@@ -72,7 +72,7 @@
   <a class="back" href="home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
   <div class="eyebrow">Privacy</div>
   <h1>Zo gaan we om met je gegevens</h1>
-  <p class="upd">Laatst bijgewerkt: 3 december 2026</p>
+  <p class="upd">Laatst bijgewerkt: 4 december 2026</p>
 
   <p class="lead">Matchpuls is een web-app om jeugdwedstrijden bij te houden vanaf de zijlijn en live te delen met de ouders. We bewaren zo weinig mogelijk. Kort samengevat:</p>
   <ul class="sum">
@@ -139,15 +139,17 @@
   <div class="card">
     <h2>Licentie en facturatie</h2>
     <p>Na de proefmaand werkt de club met een licentie per seizoen. Daarvoor bewaren we de naam van de club en de einddatum van de proef of licentie (zonder persoonsgegevens), en voor de factuur de gegevens van de vzw en de contactpersoon (naam, e-mailadres, adres en ondernemingsnummer van de vzw).</p>
-    <p>Factuurgegevens bewaren we zo lang als de boekhoudwetgeving dat vraagt. Vraagt een club de licentie te verlengen via de knop in de app, dan komt die mail binnen in de mailbox van hello@matchpuls.be.</p>
+    <p><b>Contactpersonen van de club.</b> Per club houden we hoogstens drie contactpersonen bij (naam, e-mailadres, telefoonnummer en hun rol: hoofdcontact, facturatie of andere), de facturatiegegevens van de vzw (naam, adres, ondernemingsnummer, e-mailadres voor facturen) en een korte notitie. Dat staat in het afgeschermde deel van de database (Firebase, in de EU), net zoals de aanmeldingen; enkel de beheerder kan het lezen, de app, de trainers en de kijkers zien het niet.</p>
+    <p><b>Herinneringen.</b> We gebruiken die gegevens om de club te laten weten dat de proef of de licentie afloopt: automatisch 14, 7 en 1 dag voor de einddatum, en soms met de hand. De mail gaat naar het hoofdcontact, met wie de facturatie doet in kopie, en vertrekt van hello@matchpuls.be (Microsoft 365). We houden bij wanneer zo'n herinnering vertrok en met welk onderwerp, niet de tekst. Wil de club geen automatische herinneringen, laat het ons weten: dan zetten we ze uit.</p>
+    <p>De contactgegevens blijven bewaard <b>zolang de club Matchpuls gebruikt</b>. Stopt de club, dan wissen we ze samen met de club (ze kunnen daarna nog tot 35 dagen in de nachtelijke back-up staan). Factuurgegevens bewaren we zo lang als de boekhoudwetgeving dat vraagt, in de boekhouding, los van de app. Vraagt een club de licentie te verlengen via de knop in de app, dan komt die mail binnen in de mailbox van hello@matchpuls.be.</p>
   </div>
 
   <div class="card">
     <h2>Hosting en andere partijen</h2>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
-      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs en de meldingen uit de app (hoogstens 12 maanden).</li>
-      <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs en de meldingen uit de app, en bewaren de nachtelijke back-up (35 dagen), in de eigen omgeving van BP IT Consulting in de EU.</li>
+      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs en de meldingen uit de app (hoogstens 12 maanden) en de contactpersonen van de clubs (zolang de club klant is).</li>
+      <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, de meldingen uit de app en de herinneringen aan de clubs, en bewaren de nachtelijke back-up (35 dagen), in de eigen omgeving van BP IT Consulting in de EU.</li>
       <li><b>Firebase Authentication</b> (Google) maakt de anonieme code van het toestel van de trainer. Die dienst draait niet enkel in de EU.</li>
       <li><b>Onze eigen monitoringserver</b> controleert of de app werkt en telt het aantal live wedstrijden en kijkers. Hij leest daarvoor de recente live wedstrijden, maar bewaart enkel aantallen per club, geen namen of wedstrijdinhoud.</li>
     </ul>
@@ -160,7 +162,7 @@
     <ul>
       <li><b>Live delen</b> (wedstrijden, namen, kijkers, reacties): in opdracht van de club, die de app gebruikt voor haar ploegen.</li>
       <li><b>Idee of probleem melden</b>: ons gerechtvaardigd belang om de app te verbeteren en je te antwoorden.</li>
-      <li><b>Club aanmelden, licentie en facturatie</b>: de (voorbereiding van de) overeenkomst met de club, en de wettelijke plicht om facturen te bewaren.</li>
+      <li><b>Club aanmelden, licentie, facturatie en herinneringen aan de contactpersonen</b>: de (voorbereiding van de) overeenkomst met de club, en de wettelijke plicht om facturen te bewaren.</li>
       <li><b>Technische monitoring</b>: ons gerechtvaardigd belang om de app goed en veilig te laten werken.</li>
     </ul>
   </div>
