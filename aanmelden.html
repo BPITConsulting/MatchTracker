@@ -310,11 +310,12 @@ function fallback(d, why){
 }
 
 // knop die meebeweegt: zichtbaar voorbij de knoppen onder de inleiding, weg zodra het formulier in beeld is of na het versturen
-if ('IntersectionObserver' in window){
-  const fab = $('#fab'); let voorbij = false, formZicht = false;
-  const toon = () => { const aan = voorbij && !formZicht && $('#done').hidden; fab.classList.toggle('weg', !aan); fab.setAttribute('aria-hidden', !aan); fab.tabIndex = aan ? 0 : -1; };
-  new IntersectionObserver(es => { formZicht = es[0].isIntersecting; toon(); }, { rootMargin: '0px 0px -10% 0px' }).observe($('#f'));
-  new IntersectionObserver(es => { voorbij = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; toon(); }).observe($('.herocta'));
+{ // bij elke scroll de posities nakijken (ook na een sprong, bv. herladen halverwege de pagina)
+  const fab = $('#fab'); let bezig = false;
+  const toon = () => { bezig = false; const aan = $('#done').hidden && $('.herocta').getBoundingClientRect().bottom < 0 && $('#f').getBoundingClientRect().top > innerHeight * .9;
+    fab.classList.toggle('weg', !aan); fab.setAttribute('aria-hidden', !aan); fab.tabIndex = aan ? 0 : -1; };
+  const plan = () => { if (!bezig){ bezig = true; requestAnimationFrame(toon); } };
+  addEventListener('scroll', plan, { passive: true }); addEventListener('resize', plan); toon();
 }
 
 $('#f').addEventListener('submit', async e => {
