@@ -203,6 +203,37 @@ async function club(id, light){
   await crop('N-strafschoppen.png', ['#l-so'], { scroll: false, pad: 0 });
   await evaluate(`st = JSON.parse(window.__keep); save(); render();`);
 
+  // tornooi: drie korte wedstrijden na elkaar (Volgende wedstrijd), daarna het overzicht van de dag
+  await go(`${BASE}/index.html`);
+  await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
+  await go(`${BASE}/index.html?club=${id}${id === 'voorbeeld' ? '&proef=30' : ''}`);
+  await evaluate(`window.confirm = () => true;
+    Object.assign(st.setup, {team: CLUB.team + ' U9', weAreHome: true, periods: 4, periodMin: 15, fieldSize: 5, squadSize: 8, whenTouched: true, keeperNr: 1,
+      players: {1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',10:'Emma'}});
+    save(); render();
+    document.querySelector('#s-mode [data-mode=trn]').click(); await new Promise(r => setTimeout(r, 200));
+    const nm = document.querySelector('#s-trnName'); nm.value = 'Kersttornooi'; nm.dispatchEvent(new Event('input', {bubbles: true}));
+    const op = document.querySelector('#s-opponent'); op.value = ${JSON.stringify(OPP)}; op.dispatchEvent(new Event('input', {bubbles: true}));
+    document.querySelector('#s-go').click(); await new Promise(r => setTimeout(r, 300)); closeSheet();
+    window.__sim = (us, them) => { const pl = squadList().slice(0, S().fieldSize).map(q => plabel(q.num, q.name)), t0 = Date.now() - 600000;
+      st.events.push({id: uid(), sys: true, type: 'period_start', period: 1, sec: 0, ts: t0});
+      st.events.push({id: uid(), sys: true, type: 'lineup', start: true, period: 1, sec: 0, ts: t0 + 1, players: pl, keeper: pl[0]});
+      for (let i = 0; i < us; i++) st.events.push({id: uid(), type: 'goal', team: 'us', period: 1, sec: 60 + i * 30, player: pl[1 + i % 3], assist: pl[4], ts: t0 + 10 + i});
+      for (let i = 0; i < them; i++) st.events.push({id: uid(), type: 'goal', team: 'them', period: 1, sec: 200 + i * 30, ts: t0 + 50 + i});
+      st.events.push({id: uid(), sys: true, type: 'period_end', period: 1, sec: S().periodMin * 60, ts: t0 + 99});
+      st.status = 'paused'; st.acc = S().periodMin * 60000; finish(); };
+    window.__next = async opp => { document.querySelector('#rt-next').click(); await new Promise(r => setTimeout(r, 300));
+      document.querySelector('#nx-opp').value = opp; document.querySelector('#nx-go').click(); await new Promise(r => setTimeout(r, 500)); closeSheet(); };
+    __sim(3, 1); await new Promise(r => setTimeout(r, 300)); await __next('SK Westrand');
+    __sim(1, 1); await new Promise(r => setTimeout(r, 300)); await __next('VV Zuidhoek');
+    st.events.push({id: uid(), sys: true, type: 'period_start', period: 1, sec: 0, ts: Date.now() - 240000}); st.status = 'running'; st.runStart = Date.now() - 240000; save();
+    document.getElementById('toast').classList.remove('on');`);
+  const trnBody = await evaluate(`return liveBody('demo');`);
+  await evaluate(`st.events.pop(); st.status = 'ready'; st.runStart = null; save(); __sim(2, 0); document.getElementById('toast').classList.remove('on');
+    await new Promise(r => setTimeout(r, 300)); document.querySelector('#rt-ov').click(); await new Promise(r => setTimeout(r, 450));`);
+  await crop('N-tornooi.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`closeSheet(); localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
+
   // ---- nieuw logo ----
   await go(`${BASE}/home.html`);
   await evaluate(`document.body.innerHTML = '<div id="lg" style="display:flex;align-items:center;gap:18px;padding:22px 24px;background:#10213a;width:max-content">'
@@ -273,6 +304,9 @@ async function club(id, light){
   await evaluate(`document.getElementById('toast').classList.remove('on');
     window.__b = {...window.__b, status: 'break', runStart: null}; applyRemote(demoState(), false); window.scrollTo(0, 0);`);
   await crop('N-rust.png', ['#v-watch .topbar', '#w-board'], { scroll: false });
+  // tornooi bij de ouders: de uitslagen van de vorige wedstrijden onder de lopende wedstrijd
+  await evaluate(`window.__b = ${JSON.stringify(trnBody)}; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-tornooi-ouders.png', ['#w-trn'], { pad: 4 });
   await evaluate(`demoState = () => null; applyRemote(null); window.scrollTo(0, 0);`);
   await crop('N-niet-gevonden.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
 }

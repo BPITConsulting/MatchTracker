@@ -101,8 +101,8 @@ if (OUDERS){
 if (OUDERS || demoClub) document.getElementById('idee').remove(); else document.querySelector('#idee a').href = 'index.html?club=' + id + '&melden';
 const days = NEWS.map(d => ({...d, items: OUDERS ? d.items.filter(x => x.o) : d.items})).filter(d => d.items.length);
 document.getElementById('list').innerHTML = days.map(d => `<div class="day"><h2>${d.day}</h2>${OUDERS ? '' : `<small>${d.ver}</small>`}</div>` +
-  d.items.map(x => { const h = OUDERS && x.oh || x.h, t = OUDERS && x.op || x.p;
-    return `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${h}</h3><p>${t}</p>${x.img ? `<img class="${x.narrow ? 'narrow' : ''}" src="docs/nieuw/${id}/${LIGHT ? 'licht/' : ''}${x.img}" alt="" loading="lazy">` : ''}</div>`; }).join('')).join('');
+  d.items.map(x => { const h = OUDERS && x.oh || x.h, t = OUDERS && x.op || x.p, img = OUDERS && x.oimg || x.img;
+    return `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${h}</h3><p>${t}</p>${img ? `<img class="${x.narrow ? 'narrow' : ''}" src="docs/nieuw/${id}/${LIGHT ? 'licht/' : ''}${img}" alt="" loading="lazy">` : ''}</div>`; }).join('')).join('');
 newsSeen(OUDERS);   // gelezen: het bolletje op het vraagteken (trainer) of het nieuws-icoon (ouders) verdwijnt
 </script>
 </body>
