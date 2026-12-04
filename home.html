@@ -157,6 +157,12 @@
   .meer{margin-top:14px} .meer a{font-weight:700}
   @media (max-width:860px){ .veld3d{grid-template-columns:1fr;padding:20px} .feat{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .feat{grid-template-columns:1fr} .veld3d .shots img:last-child{transform:none} }
+  /* tornooimodus (sinds v167): zelfde blok als het veld in 3D, de beelden links */
+  .veld3d.trn{grid-template-columns:1fr 1.1fr;background:linear-gradient(225deg,rgba(255,212,0,.10),rgba(255,212,0,0) 55%),var(--navy2)}
+  .veld3d.trn .shots{align-items:center} .veld3d.trn .shots img:last-child{transform:none}
+  .veld3d.trn .stack{display:grid;gap:12px} .veld3d.trn .stack p{margin:0;color:var(--soft);font-size:14px}
+  .eyebrow .tag2{display:inline-block;margin-right:8px;background:linear-gradient(135deg,#ffd400,#ff9f1a);color:#1a1000;font-size:11px;font-weight:900;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+  @media (max-width:860px){ .veld3d.trn{grid-template-columns:1fr} .veld3d.trn .t{order:-1} }
 </style>
 <script src="versie.js"></script>
 </head>
@@ -187,6 +193,7 @@
         <li>Klok per kwart, doelpunten met scorer en assist, wissels en kaarten</li>
         <li>Live link voor de ouders: het veld in 3D, GOAL-animatie en emoji-reacties</li>
         <li>Verslag met speelminuten per speler, als PDF of als afbeelding voor WhatsApp</li>
+        <li>Tornooimodus: alle wedstrijden van een tornooidag, met één live link</li>
         <li>Alle ploegen van de club, ook zonder bereik langs het veld</li>
       </ul>
       <div class="cta"><a class="btn p" href="aanmelden.html">Club aanmelden</a><a class="btn s" href="tutorial.html">▶ Video (1 min)</a><a class="btn s" href="handleiding.html?club=matchtracker">Handleiding</a></div>
@@ -204,6 +211,25 @@
       <div class="card"><img src="docs/home/ouders.png" alt="Live pagina voor de ouders met het verloop van de doelpunten" loading="lazy"><div><b>Voor de ouders</b><span>Live score, verloop en de spelers op het veld. Zonder app of account.</span></div></div>
       <div class="card"><img src="docs/home/club.png" alt="Verslag na de wedstrijd" loading="lazy"><div><b>Voor de club</b><span>Eigen naam, logo en kleuren, en een verslag na elke match.</span></div></div>
       <a class="card soon" href="index.html?club=matchtracker&amp;live" style="color:inherit;text-decoration:none"><img src="docs/home/clubdashboard.png" alt="Clubdashboard met de live wedstrijden van alle ploegen van de club" loading="lazy"><div><b>Clubdashboard<span class="tag">Nieuw</span></b><span>Alle live wedstrijden van de club op één link. Voor de clubwebsite of de kantine. <u>Bekijk het voorbeeld</u></span></div></a>
+    </div>
+  </section>
+
+  <section id="tornooi">
+    <div class="veld3d trn">
+      <div class="shots"><img src="docs/nieuw/matchtracker/N-tornooi.png" alt="Overzicht van een tornooidag: drie wedstrijden met uitslag, gewonnen, gelijk en verloren, doelpunten en speelminuten" loading="lazy">
+        <div class="stack"><img src="docs/nieuw/matchtracker/N-tornooi-ouders.png" alt="Live pagina van de ouders met de uitslagen van de vorige tornooiwedstrijden" loading="lazy"><p>Bij de ouders: de vorige uitslagen onder het scorebord, en vanzelf door naar de volgende wedstrijd.</p></div></div>
+      <div class="t">
+        <div class="eyebrow"><span class="tag2">NIEUW</span>Klaar voor de wintertornooien</div>
+        <h2>Tornooimodus: de hele tornooidag in één keer</h2>
+        <p class="sub">Kies bij het instellen <b>Tornooi</b>, geef het een naam en een korte speelwijze (bv. 1 × 12 min). Na elke wedstrijd start <b>Volgende wedstrijd</b> de volgende, met dezelfde spelers.</p>
+        <ul class="bul">
+          <li>Eén live link voor de hele dag: de ouders springen vanzelf mee naar de volgende wedstrijd</li>
+          <li>Overzicht van de dag: alle uitslagen, gewonnen, gelijk en verloren, doelpunten en speelminuten</li>
+          <li>Delen als PDF, als afbeelding in de clubkleuren of als tekst voor de groepschat</li>
+          <li>De gewone speelwijze van de ploeg blijft gewoon staan</li>
+        </ul>
+        <div class="cta"><a class="btn p" href="aanmelden.html">Club aanmelden</a><a class="btn s" href="handleiding.html?club=matchtracker#tornooi">Zo werkt het</a></div>
+      </div>
     </div>
   </section>
 
