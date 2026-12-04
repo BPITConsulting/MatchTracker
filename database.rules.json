@@ -134,6 +134,26 @@
           "$ander": { ".validate": false }
         }
       },
+      "gebruik": {
+        "$club": {
+          ".write": "auth != null && (auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' || (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && !newData.exists()))",
+          ".validate": "$club.matches(/^[a-z0-9-]+$/) && $club.length <= 40",
+          "$code": {
+            ".validate": "$code.length <= 40 && newData.hasChildren(['d', 'af', 'kijkers', 'rx'])",
+            "d": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+            "ploeg": { ".validate": "newData.isString() && newData.val().length <= 60" },
+            "af": { ".validate": "newData.isBoolean()" },
+            "kijkers": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+            "rx": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "ver": { ".validate": "newData.isString() && newData.val().length <= 12" },
+            "$ander": { ".validate": false }
+          }
+        }
+      },
+      "gebruikverslag": {
+        ".write": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852'",
+        ".validate": "newData.hasChildren(['t', 'ok', 'gelezen', 'bijgewerkt', 'gewist', 'clubs', 'wedstrijden']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('gelezen').isNumber() && newData.child('bijgewerkt').isNumber() && newData.child('gewist').isNumber() && newData.child('clubs').isNumber() && newData.child('wedstrijden').isNumber() && (!newData.hasChild('eerste') || newData.child('eerste').isBoolean()) && (!newData.hasChild('fout') || (newData.child('fout').isString() && newData.child('fout').val().length <= 200))"
+      },
       "ketentest": {
         ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
         ".validate": "newData.hasChildren(['t', 'ok', 'ms', 'door']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('ms').isNumber() && newData.child('door').isString() && newData.child('door').val().length <= 100"
