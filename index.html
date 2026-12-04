@@ -21,6 +21,7 @@
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matchpuls">
+<link rel="icon" id="h-icon" href="brand/icon-192.png" sizes="192x192" type="image/png">   <!-- vast in de HTML voor Google (die voert geen JS uit); hieronder krijgt het het clublogo -->
 <script src="opslag.js"></script>
 <script>
 /* Homepagina: zonder clublink (?club=), live link (?volg=) of onthouden club is er geen club om te openen: dan home.html.
@@ -46,9 +47,9 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
 /* Club al hier in de head bepalen, zodat manifest, icoon en naam voor het beginscherm meteen juist zijn
    (pas achteraf wisselen is te laat: dan pint de telefoon soms index.html zonder ?club=). */
 (function(){
-  var id = clubId(), c = CLUBS[id], man = 'clubs/' + id + '/manifest.webmanifest';
+  var id = clubId(), c = CLUBS[id], man = 'clubs/' + id + '/manifest.webmanifest', ico = document.getElementById('h-icon');
+  ico.removeAttribute('sizes'); ico.removeAttribute('type'); ico.href = c.logo;
   document.write('<link rel="manifest" id="h-manifest" href="' + man + '">'
-    + '<link rel="icon" id="h-icon" href="' + c.logo + '">'
     + '<link rel="apple-touch-icon" id="h-touch" href="' + c.logo + '">'
     + '<meta name="apple-mobile-web-app-title" id="h-apptitle" content="' + c.short + '">');
 })();
