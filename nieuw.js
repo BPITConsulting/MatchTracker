@@ -1,12 +1,15 @@
 /* "Wat is er nieuw": inhoud van nieuw.html, gedeeld met de app (bolletje op het vraagteken).
    Nieuwste dag bovenaan. t: new = Nieuw, imp = Verbeterd, fix = Opgelost.
    img = uitsnede in docs/nieuw/<club>/ (per club in de clubkleuren, gemaakt met tools/nieuw-shots.mjs).
-   o:1 = ook relevant voor ouders (live pagina); oh/op = titel/tekst voor ouders als die anders moet.
+   o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v156', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v147', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v167', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v167', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'4 december 2026', ver:'v167', items:[
+  {t:'new', o:1, h:'Tornooimodus', p:'Speel je op één dag meerdere korte wedstrijden? Kies bovenaan het instellingenscherm <i>Tornooi</i>, geef het een naam en een eigen speelwijze (bv. 1 × 12 min; die van je ploeg blijft zoals ze is). Na elke wedstrijd start <i>Volgende wedstrijd</i> de volgende met dezelfde spelers en afwezigen. Het overzicht toont alle uitslagen, de doelpunten en de speelminuten van de dag, te delen als PDF, afbeelding of tekst. Live delen doe je één keer: de ouders springen vanzelf mee naar de volgende wedstrijd. In <i>Mijn wedstrijden</i> staat een tornooi als één kaart.', oh:'Tornooien live volgen', op:'Speelt de ploeg een tornooi, dan werkt de live link voor de hele dag: na elke wedstrijd spring je vanzelf mee naar de volgende. Onder het scorebord staan de uitslagen van de vorige wedstrijden, en na het tornooi het eindoverzicht om te delen als afbeelding.', img:'N-tornooi.png', oimg:'N-tornooi-ouders.png', narrow:1},
+ ]},
  {day:'3 december 2026', ver:'v156', items:[
   {t:'imp', h:'We laten je weten wanneer je idee in de app zit', p:'Bij <i>Idee of probleem melden</i> kan je je e-mailadres achterlaten. Dan krijg je een mailtje zodra je idee in de app zit of het probleem opgelost is. Het adres is niet verplicht en we gebruiken het nergens anders voor.', img:'N-melden-mail.png'},
  ]},

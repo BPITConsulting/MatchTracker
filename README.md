@@ -165,6 +165,14 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - **Idee of probleem melden** (vraagteken-menu en *Menu*, ook via `?melden` en de links in *Wat is er nieuw* en de handleiding): een kort formulier (idee of probleem, tekst, optioneel e-mail) dat met versie, club en toestel naar de Azure Function `melding` gaat (privé-repo `MatchTracker-admin`), die mailt naar hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Op GitHub zelf zijn er formulieren voor *Idee* en *Probleem* (`.github/ISSUE_TEMPLATE/`, labels `idee` en `probleem`); lege issues zijn uitgeschakeld. De link *Open een issue* onderaan het formulier in de app (`GH_NEW`) gaat naar `github.com/BPITConsulting/MatchTracker/issues/new/choose`.
 - *Wat is er nieuw* (`nieuw.html`) toont per dag de nieuwe functies, verbeteringen en opgeloste fouten, met uitsnedes in de clubkleuren. Is er nieuws sinds het laatste bezoek, dan krijgt het vraagteken een bolletje in de clubkleur en staat er *Nieuw* bij de optie (`mt.newsSeen`).
 
+**Tornooi** (roadmap #26)
+- Bovenaan het instellingenscherm kies je *Wedstrijd* of *Tornooi*. Een tornooi heeft een naam en een eigen speelwijze (standaard 1 × 12 min) die de speelwijze van de ploeg niet verandert (`st.teamPlan` bewaart die van de ploeg; zie `save()`).
+- Elke wedstrijd van het tornooi is een gewone wedstrijd met `st.trn = {id, name, nr}`. Na het eindsignaal start *Volgende wedstrijd* in het verslag de volgende: tegenstander (suggesties zonder wie al gespeeld werd), aanvangsuur en optioneel de opstelling van de vorige als voorstel (`lineupHint`); afwezigen, ploeg, thuis/uit, beker en de live-keuzes gaan mee.
+- Balk bovenaan het wedstrijdscherm en *Menu → Tornooi* openen het overzicht van de dag: uitslagen (W1, W2 …), gewonnen/gelijk/verloren, doelpunten, speelminuten van vandaag (enkel trainer), delen als PDF, afbeelding (1080 px) of tekst, *Volgende wedstrijd* en *Tornooi afsluiten*.
+- Live: elke wedstrijd heeft haar eigen live code. Na de eerste geslaagde publicatie van een tornooiwedstrijd schrijft de trainer `volgende: <nieuwe code>` in de vorige wedstrijden van het tornooi (enkel zijn eigen wedstrijden, dus geen nieuwe Firebase-regels). Een ouder op een oude link springt vanzelf mee (`switchVolg`, de adresbalk volgt). `liveBody` bevat `trn: {name, nr, closed, prev}` met de vorige uitslagen; tussen twee wedstrijden ziet de ouder *Wachten op de volgende wedstrijd*, na het afsluiten het eindoverzicht (delen als afbeelding). Op het clubdashboard krijgt een tornooiwedstrijd het tornooi-icoon.
+- *Mijn wedstrijden* toont een tornooi als één kaart; een tornooi telt als één plaats in de lijst van 30 (`saveHist`).
+- Het tornooi loopt tot *Tornooi afsluiten* of tot middernacht; *Nieuwe wedstrijd* tijdens een tornooi vraagt eerst of het afgelopen is.
+
 **Live link voor ouders**
 - *Namen in de live link* (in het venster *Live link voor ouders*, voor en tijdens live delen): **Voornamen** (standaard) of **Enkel rugnummers** (`liveNumbersOnly`, onthouden per toestel en mee in *Exporteren*). Met enkel rugnummers haalt `liveEvents()` de namen uit alle spelerslabels (`"#7 Lucas"` → `"#7"`) voor ze naar Firebase gaan; notities gaan ongewijzigd mee. Lokaal blijven de namen staan. Geen nieuwe Firebase-regels nodig.
 - Met 📡 *Start live delen* krijg je een link (`…/index.html?volg=<code>&club=<club>`; de code is 18 veilig willekeurige tekens, `rid()` met `crypto.getRandomValues`, en de app gaat eerst na dat ze nog niet bestaat), te delen via WhatsApp, Signal, Messenger, Telegram, sms, Teams, een club-app of e-mail. Ouders zien zonder account het aanvangsuur (tot de aftrap), de score, de klok, wie op het veld staat (tot het einde van de match), het verloop van de doelpunten met daaronder de doelpuntenmakers en assistgevers, en de tijdlijn, live bijgewerkt.
@@ -196,7 +204,8 @@ Alle sleutels beginnen met `mt.`. Tot v106 was dat `kwsc.` (uit de tijd dat de a
 | `mt.auth` | Anoniem Firebase-account van deze telefoon (tokens), alleen nodig voor live delen. |
 | `mt.published` | Live wedstrijden die deze telefoon aanmaakte. |
 | `mt.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
-| `mt.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties). |
+| `mt.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties); een tornooi telt als één. |
+| `mt.trn` | Het lopende tornooi: `{id, name, date, teamId, plan, lives, closed}` (speelwijze van het tornooi en de live codes van zijn wedstrijden). |
 | `mt.opponents` | Eerdere tegenstanders met hun kleur (max. 80), voor de suggesties bij het typen. |
 
 ### Gegevensmodel
@@ -266,8 +275,9 @@ Het script is opgedeeld in blokken met een kopcommentaar:
 6. **sheets**: keuzevensters (spelers, notitie, bewerken, klok, menu).
 7. **VERSLAG**: verslagscherm, statistieken, delen als tekst.
 8. **PDF**: PDF-generator.
-9. **LIVE DELEN**: Firebase-aanmelding, publiceren, kijkers, meekijkpagina.
-10. **start**: opstarten en updates van de service worker.
+9. **TORNOOI**: tornooimodus, volgende wedstrijd, overzicht, delen (PDF, afbeelding, tekst) en het meespringen van de ouderpagina.
+10. **LIVE DELEN**: Firebase-aanmelding, publiceren, kijkers, meekijkpagina.
+11. **start**: opstarten en updates van de service worker.
 
 ---
 

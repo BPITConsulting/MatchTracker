@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – tornooimodus</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05080d;color:#f6f6f6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .sec{max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+  h1{margin:0 0 6px;font-size:24px} h2.s{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd400;margin:0 0 12px}
+  p.n{color:#a6a6a6;max-width:980px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cap{font-size:13px;color:#a6a6a6;max-width:300px;text-align:center}
+  .phone{width:300px;border-radius:30px;padding:8px;background:#0a0a0a;border:1px solid #2a2f38;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scr{border-radius:22px;overflow:hidden;background:#0a0a0a;color:#f6f6f6;padding:12px 10px 14px;font-size:13px;position:relative;min-height:600px;--ac:#ffd400;--line:#2e2e2e;--card:#161616;--them:#d62828}
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .brand img{width:36px;height:36px}
+  .brand small{display:block;color:var(--ac);font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+  .brand b{font-size:15px;line-height:1.1}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;color:#9a9a9a;font-size:12px}
+  .card h3{margin:0 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ddd}
+  .hl{outline:2px dashed #ff3b30;outline-offset:3px}
+  .dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:1}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;padding:10px 12px 14px}
+  .grip{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+  .sheet h4{margin:0 0 3px;font-size:15px}
+  .sheet .sub{color:#9a9a9a;font-size:11.5px;margin-bottom:8px}
+  .lbl{color:#9a9a9a;font-size:11px;margin:8px 0 3px}
+  .in{border:1px solid var(--line);border-radius:10px;background:#0a0a0a;padding:8px;color:#ddd;font-size:12.5px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}
+  .seg div{min-height:34px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:5px;font-weight:800;font-size:11.5px;color:#9a9a9a;text-align:center;padding:0 4px}
+  .seg div.on{background:var(--ac);color:#111;border-color:transparent}
+  .btn{min-height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:12.5px;border:1px solid var(--line);background:#222;margin-top:8px}
+  .btn.p{background:var(--ac);color:#111;border-color:transparent}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 4px}
+  .chips span{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;color:#bbb}
+  .chk{display:flex;gap:8px;align-items:center;font-size:12px;color:#ddd;margin:6px 0}
+  .chk i{width:16px;height:16px;border-radius:5px;background:var(--ac);color:#111;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:11px}
+  .note{background:#10220f;border:1px solid #2f6b2a;color:#bfe8b8;border-radius:10px;padding:7px 9px;font-size:11.5px;margin:6px 0}
+  .tbar{display:flex;align-items:center;gap:7px;background:#1d1a08;border:1px solid #5a4d0a;border-radius:11px;padding:6px 9px;margin-bottom:8px;font-size:11.5px;color:#f3e7a6}
+  .tbar b{color:var(--ac)} .tbar .r{margin-left:auto;font-weight:800;color:#ddd}
+  .cup{width:15px;height:15px;flex:none}
+  .sb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;text-align:center}
+  .sb .tm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;font-weight:800;font-size:12px}
+  .sb .sc{font-size:34px;font-weight:900;letter-spacing:.02em}
+  .sb .ck{color:#9a9a9a;font-size:12px;margin-top:2px}
+  .sb .ck b{color:#ff3b30}
+  .res{display:grid;grid-template-columns:22px 1fr auto 18px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+  .res:first-of-type{border-top:0}
+  .res .nr{color:#9a9a9a;font-weight:800}
+  .res .s{font-weight:900;font-variant-numeric:tabular-nums}
+  .wgv{width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;color:#111}
+  .wgv.w{background:#5bd38a}.wgv.g{background:#9a9a9a}.wgv.v{background:#ff6b5e}.wgv.x{background:transparent;border:1px dashed #666;color:#999}
+  .res.now{background:#1d1a08;border-radius:8px;padding-inline:6px;border-top-color:transparent}
+  .res.now .nr{color:var(--ac)}
+  .tot{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0 8px}
+  .tot div{background:#0a0a0a;border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px 2px}
+  .tot b{display:block;font-size:18px;color:#fff}
+  .tot span{font-size:10px;color:#9a9a9a}
+  .pl{display:grid;grid-template-columns:76px 1fr 34px;gap:6px;align-items:center;font-size:11.5px;margin:3px 0;color:#ddd}
+  .pl .t{height:9px;background:#222;border-radius:5px;overflow:hidden}
+  .pl .t i{display:block;height:100%;background:var(--ac);border-radius:5px}
+  .pl .v{text-align:right;color:#bbb;font-variant-numeric:tabular-nums}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:7px}
+  .m .t{display:flex;justify-content:space-between;font-weight:800;font-size:12.5px;gap:6px}
+  .m .d{color:#9a9a9a;font-size:10.5px;margin-top:2px}
+  .m.tg{border-color:#5a4d0a;background:#14120a}
+  .m .sub{margin-top:7px;border-top:1px solid var(--line);padding-top:4px}
+  .m .sub div{display:flex;justify-content:space-between;font-size:11.5px;color:#ccc;padding:3px 0}
+  .img{border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#ffd400,#d9b400);color:#111;padding:12px}
+  .img .h{font-weight:900;font-size:15px;line-height:1.1}
+  .img .d{font-size:10.5px;font-weight:700;opacity:.75;margin-bottom:8px}
+  .img .rr{display:flex;justify-content:space-between;background:rgba(0,0,0,.08);border-radius:8px;padding:5px 8px;margin:4px 0;font-weight:800;font-size:12px}
+  .img .big{display:flex;justify-content:space-around;margin-top:8px;text-align:center;font-weight:900;font-size:20px}
+  .img .big small{display:block;font-size:9.5px;font-weight:800;opacity:.7}
+  .wait{text-align:center;padding:14px 6px}
+  .wait .v{font-size:12px;color:#9a9a9a}
+  .wait .o{font-size:18px;font-weight:900;margin:4px 0}
+  .wait .u{font-size:28px;font-weight:900;color:var(--ac)}
+  table.k{border-collapse:collapse;margin-top:6px;font-size:14px;color:#ccc;max-width:1180px;width:100%}
+  table.k td,table.k th{padding:7px 12px 7px 0;vertical-align:top;text-align:left;border-top:1px solid #222}
+  table.k th{color:#f6f6f6;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  table.k td:first-child{font-weight:800;color:#f6f6f6;white-space:nowrap}
+  .kies{display:inline-block;background:#3a2607;border:1px solid #8a5a12;color:#ffd9a0;border-radius:6px;padding:0 6px;font-size:12px;font-weight:800}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7M9.5 20.5c0-1.7 1.1-3 2.5-3s2.5 1.3 2.5 3"/></g></symbol>
+</svg>
+
+<div class="sec">
+  <h1>Tornooimodus – mockup (roadmap #26)</h1>
+  <p class="n">Een jeugdtornooi is een dag met 4 tot 6 korte wedstrijden. Nu start de trainer telkens een nieuwe wedstrijd en deelt hij telkens een nieuwe link. Met de tornooimodus geeft hij één keer een naam, speelt hij de wedstrijden na elkaar met <i>Volgende wedstrijd</i>, houden de ouders <b>één link</b> voor de hele dag, en is er op het einde een <b>overzicht van het tornooi</b> (uitslagen, doelpunten, speelminuten) als PDF, afbeelding of tekst. Rode stippellijn = nieuw.</p>
+</div>
+
+<div class="sec">
+  <h2 class="s">1 · Een tornooi starten</h2>
+  <div class="row" id="r1"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">2 · Na het eindsignaal: de volgende wedstrijd</h2>
+  <div class="row" id="r2"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">3 · De ouders: één link voor de hele dag</h2>
+  <div class="row" id="r3"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">4 · Het overzicht van het tornooi en Mijn wedstrijden</h2>
+  <div class="row" id="r4"></div>
+</div>
+
+<div class="sec">
+  <h2 class="s">5 · Afspraken</h2>
+  <p class="n"><span class="kies">kiezen</span> = graag jouw keuze; de rest is een voorstel.</p>
+  <table class="k">
+    <tr><th>Onderwerp</th><th>Voorstel</th></tr>
+    <tr><td>Wat een tornooi is</td><td>Een naam (bv. "Kersttornooi SV Wevelgem"), de datum, de ploeg en de speelwijze van de dag (bv. 1 × 12 min). Elke wedstrijd blijft een gewone wedstrijd met al haar functies (opstelling, acties, speelminuten, verslag), met een tornooilabel en een nummer (W1, W2 …).</td></tr>
+    <tr><td>Starten</td><td>Op het instellingenscherm een keuze <i>Wedstrijd · Tornooi</i> (standaard Wedstrijd). Bij Tornooi: naam en speelwijze, en enkel de eerste tegenstander. De speelwijze van het tornooi geldt voor die dag en verandert de speelwijze van de ploeg niet.</td></tr>
+    <tr><td>Volgende wedstrijd</td><td>Na <i>Einde match</i> meteen <i>Volgende wedstrijd</i>: enkel tegenstander (met suggesties) en eventueel aanvangsuur. Spelers, afwezigen en speelwijze blijven; de opstelling van de vorige wedstrijd is het voorstel. Ook later te openen via <i>Menu → Tornooi</i>.</td></tr>
+    <tr><td>Aantal wedstrijden</td><td>Niet vooraf vast: <i>Volgende wedstrijd</i> zolang nodig, <i>Tornooi afsluiten</i> als het gedaan is. Vergeet de trainer af te sluiten, dan sluit het tornooi vanzelf na middernacht.</td></tr>
+    <tr><td>Gelijkspel</td><td>Zoals nu bij een bekerwedstrijd: per wedstrijd <i>Strafschoppen</i> mogelijk (v142), bv. in een kruisfinale.</td></tr>
+    <tr><td>Klassement</td><td>Enkel de eigen wedstrijden (winst, gelijk, verlies, doelsaldo), geen poules of klassement van andere ploegen. <span class="kies">kiezen</span> Of toch een vrij veld "fase" per wedstrijd (Poule, Halve finale, Finale)?</td></tr>
+    <tr><td>Live link</td><td>De link van de eerste wedstrijd blijft gelden. Bij elke nieuwe wedstrijd schrijft de trainer in de vorige wedstrijden een verwijzing <code>volgende</code> naar de lopende, en in de nieuwe wedstrijd een korte samenvatting van de vorige uitslagen (<code>trn</code>: naam, nummer, uitslagen). De ouderpagina springt vanzelf naar de lopende wedstrijd en toont de vorige uitslagen. <b>Geen nieuwe Firebase-regels nodig</b>: de trainer schrijft enkel in zijn eigen wedstrijden; de opkuis na 90 dagen blijft dezelfde.</td></tr>
+    <tr><td>Tussen twee wedstrijden</td><td>De ouders zien de laatste uitslag en "Volgende wedstrijd: tegen X om 11:20" zodra de trainer die aanmaakt; voordien "Wachten op de volgende wedstrijd".</td></tr>
+    <tr><td>Overzicht</td><td>Trainer: <i>Menu → Tornooi</i> en in <i>Mijn wedstrijden</i>. Uitslagen, W-G-V, doelpunten voor en tegen, doelpuntenmakers en assists, speelminuten per speler over de hele dag. Als PDF, tekst en afbeelding (zoals <i>Uitslag delen als afbeelding</i>). De ouders zien hetzelfde overzicht, zonder speelminuten.</td></tr>
+    <tr><td>Mijn wedstrijden</td><td>Eén kaart per tornooi (opengeklapt: de wedstrijden). Een tornooi telt als één plaats in de lijst van 30. <span class="kies">kiezen</span> Of elke wedstrijd apart laten tellen (eenvoudiger, maar een paar tornooien duwen dan oude wedstrijden weg)?</td></tr>
+    <tr><td>Clubdashboard</td><td>Toont de lopende wedstrijd met een bekertje en de tornooinaam.</td></tr>
+    <tr><td>Zonder bereik</td><td>Alles werkt offline zoals nu; de verwijzing en de samenvatting gaan mee zodra er weer bereik is.</td></tr>
+    <tr><td>Grootte</td><td>Middelgroot: ± 2 à 3 dagen (instellen en volgende wedstrijd ½ dag, live link ± 1 dag, overzicht met PDF/afbeelding ± 1 dag, Mijn wedstrijden en handleiding ½ dag).</td></tr>
+  </table>
+</div>
+
+<script>
+const phone = (inner, cap, cls = '') => `<div class="col"><div class="phone"><div class="scr ${cls}">${inner}</div></div><div class="cap">${cap}</div></div>`;
+const brand = `<div class="brand"><img src="../clubs/kwsclauwe/logo.png" alt=""><div><small>KWSC Lauwe</small><b>Matchpuls</b></div></div>`;
+const cup = '<svg class="cup"><use href="#s-cup"/></svg>';
+const R = [['1', 'FC Bissegem', '3 – 1', 'w'], ['2', 'SV Wevelgem', '1 – 1', 'g'], ['3', 'KVK Menen', '0 – 2', 'v'], ['4', 'Racing Gullegem', '2 – 0', 'w']];
+const resRows = (n, now) => R.slice(0, n).map(([nr, t, s, w]) => `<div class="res"><span class="nr">W${nr}</span><span>${t}</span><span class="s">${s}</span><span class="wgv ${w}">${w.toUpperCase()}</span></div>`).join('') +
+  (now ? `<div class="res now"><span class="nr">W${n + 1}</span><span>${now[0]}</span><span class="s">${now[1]}</span><span class="wgv x">·</span></div>` : '');
+
+// 1 · starten
+const setupT = brand +
+  `<div class="seg hl"><div>Wedstrijd</div><div class="on">${cup}Tornooi</div></div>
+   <div class="card hl" style="color:#ddd"><h3>Tornooi</h3><div class="lbl" style="margin-top:0">Naam</div><div class="in">Kersttornooi SV Wevelgem</div>
+     <div class="lbl">Speelwijze vandaag</div><div class="two"><div class="in">1 periode</div><div class="in">12 min</div></div>
+     <div class="lbl">Op het veld</div><div class="in">8 spelers (incl. keeper)</div></div>
+   <div class="card" style="color:#ddd"><h3>Wedstrijd 1</h3><div class="lbl" style="margin-top:0">Tegenstander</div><div class="in">FC Bissegem</div>
+     <div class="lbl">Aanvang</div><div class="in">09:30</div></div>
+   <div class="card"><h3>Onze spelers</h3>U9 A · 12 spelers</div>
+   <div class="btn p">Naar wedstrijd 1</div>`;
+const liveStart = `<div class="tbar hl">${cup}<span><b>Kersttornooi</b> · wedstrijd 1</span><span class="r">Menu ›</span></div>
+   <div class="sb"><div class="tm"><span>KWSC Lauwe U9</span><span class="sc">0 – 0</span><span>FC Bissegem</span></div><div class="ck">Aftrap om 09:30</div></div>
+   <div class="card"><h3>Live link voor ouders</h3>Eén link voor het hele tornooi. Deel hem één keer, de ouders volgen vanzelf elke wedstrijd.</div>
+   <div class="btn p">📡 Start live delen</div>`;
+document.getElementById('r1').innerHTML =
+  phone(setupT, '1a · Op het instellingenscherm "Tornooi": naam, speelwijze voor vandaag en enkel de eerste tegenstander.') +
+  phone(liveStart, '1b · Het wedstrijdscherm krijgt een smalle tornooibalk. Live delen werkt zoals nu, maar de link geldt voor de hele dag.');
+
+// 2 · volgende
+const ended = `<div class="tbar">${cup}<span><b>Kersttornooi</b> · wedstrijd 1</span><span class="r">1W</span></div>
+   <div class="sb"><div class="tm"><span>KWSC Lauwe U9</span><span class="sc">3 – 1</span><span>FC Bissegem</span></div><div class="ck">Einde</div></div>`;
+const nextSheet = ended + `<div class="sheet hl"><div class="grip"></div><h4>Wedstrijd 2</h4><div class="sub">Kersttornooi SV Wevelgem · 1 × 12 min</div>
+   <div class="lbl">Tegenstander</div><div class="in">SV Wev|</div>
+   <div class="chips"><span>SV Wevelgem</span><span>SV Wevelhof</span></div>
+   <div class="lbl">Aanvang</div><div class="in">10:05</div>
+   <div class="chk"><i>✓</i>Opstelling van wedstrijd 1 als voorstel</div>
+   <div class="note">De live link blijft dezelfde: de ouders gaan vanzelf mee.</div>
+   <div class="btn p">Naar wedstrijd 2</div><div class="btn">Tornooi afsluiten</div></div>`;
+const menuT = `<div class="tbar">${cup}<span><b>Kersttornooi</b> · wedstrijd 5</span><span class="r">2W 1G 1V</span></div>
+   <div class="sb"><div class="tm"><span>KWSC Lauwe U9</span><span class="sc">1 – 0</span><span>SK Wervik</span></div><div class="ck"><b>●</b> 07:41</div></div>
+   <div class="sheet"><div class="grip"></div><h4>${cup} Kersttornooi SV Wevelgem</h4><div class="sub">za 20 dec · U9 A</div>
+   ${resRows(4, ['SK Wervik', '1 – 0'])}
+   <div class="two"><div class="btn">Overzicht</div><div class="btn">Tornooi afsluiten</div></div></div>`;
+document.getElementById('r2').innerHTML =
+  phone(nextSheet, '2a · Na "Einde match" meteen de volgende wedstrijd: enkel tegenstander en aanvang. Spelers, afwezigen en speelwijze blijven.', 'dim') +
+  phone(menuT, '2b · De tornooibalk (of Menu → Tornooi) toont alle uitslagen van de dag en de lopende wedstrijd.', 'dim');
+
+// 3 · ouders
+const ouderLive = brand.replace('Matchpuls', 'Live') +
+  `<div class="tbar hl">${cup}<span><b>Kersttornooi</b> · wedstrijd 5</span><span class="r">2W 1G 1V</span></div>
+   <div class="sb"><div class="tm"><span>KWSC Lauwe U9</span><span class="sc">1 – 0</span><span>SK Wervik</span></div><div class="ck"><b>●</b> 07:41</div></div>
+   <div class="card hl" style="color:#ddd"><h3>Eerder vandaag</h3>${resRows(4)}</div>
+   <div class="card"><h3>Tijdlijn</h3>4' ⚽ #9 Bram (assist #7 Lucas)</div>`;
+const ouderWacht = brand.replace('Matchpuls', 'Live') +
+  `<div class="tbar">${cup}<span><b>Kersttornooi</b> · na wedstrijd 2</span><span class="r">1W 1G</span></div>
+   <div class="sb hl wait"><div class="v">Volgende wedstrijd</div><div class="o">tegen KVK Menen</div><div class="u">10:40</div><div class="v" style="margin-top:4px">Deze pagina springt vanzelf mee.</div></div>
+   <div class="card" style="color:#ddd"><h3>Uitslagen</h3>${resRows(2)}</div>`;
+const ouderEinde = brand.replace('Matchpuls', 'Live') +
+  `<div class="tbar">${cup}<span><b>Kersttornooi</b> · afgelopen</span></div>
+   <div class="card hl" style="color:#ddd"><h3>Het tornooi</h3>
+   <div class="tot"><div><b>5</b><span>gespeeld</span></div><div><b>3</b><span>gewonnen</span></div><div><b>1</b><span>gelijk</span></div><div><b>1</b><span>verloren</span></div></div>
+   ${resRows(4, null)}<div class="res"><span class="nr">W5</span><span>SK Wervik</span><span class="s">2 – 0</span><span class="wgv w">W</span></div>
+   <div class="lbl">Doelpunten: 8 voor, 4 tegen</div><div style="font-size:12px">#9 Bram 4 · #7 Lucas 2 · #11 Noah 1 · #4 Mats 1</div></div>
+   <div class="btn p">Delen als afbeelding</div>`;
+document.getElementById('r3').innerHTML =
+  phone(ouderLive, '3a · Tijdens een wedstrijd: dezelfde live pagina als nu, met bovenaan de tornooibalk en de uitslagen van eerder op de dag.') +
+  phone(ouderWacht, '3b · Tussen twee wedstrijden: de volgende tegenstander en het uur, zodra de trainer de wedstrijd aanmaakt. De pagina springt vanzelf naar de nieuwe wedstrijd.') +
+  phone(ouderEinde, '3c · Na het tornooi: het overzicht van de dag, ook te delen als afbeelding. Zonder speelminuten (enkel voor de trainer).');
+
+// 4 · overzicht
+const PL = [['#9 Bram', 52], ['#7 Lucas', 50], ['#4 Mats', 48], ['#1 Wout', 60], ['#11 Noah', 40], ['#3 Lars', 36], ['#6 Jules', 34], ['#10 Finn', 30]];
+const overzicht = `<div style="font-size:17px;font-weight:800;margin:2px 0 2px">${cup} Kersttornooi SV Wevelgem</div><div style="color:#9a9a9a;font-size:11px">za 20 dec · U9 A · 5 wedstrijden · 1 × 12 min</div>
+   <div class="tot"><div><b>3</b><span>gewonnen</span></div><div><b>1</b><span>gelijk</span></div><div><b>1</b><span>verloren</span></div><div><b>8–4</b><span>doelpunten</span></div></div>
+   <div class="card" style="color:#ddd;padding-bottom:6px"><h3>Speelminuten vandaag (van 60)</h3>${PL.map(([n, v]) => `<div class="pl"><span>${n}</span><span class="t"><i style="width:${v / 60 * 100}%"></i></span><span class="v">${v}'</span></div>`).join('')}</div>
+   <div class="card" style="color:#ddd"><h3>Doelpunten en assists</h3>#9 Bram 4 · #7 Lucas 2 (3 assists) · #11 Noah 1 · #4 Mats 1</div>
+   <div class="two"><div class="btn p">PDF</div><div class="btn">Afbeelding</div></div>`;
+const beeld = `<div style="font-size:15px;font-weight:800;margin:2px 0 8px">Delen als afbeelding</div>
+   <div class="img hl"><div class="h">KWSC Lauwe U9<br>Kersttornooi SV Wevelgem</div><div class="d">zaterdag 20 december</div>
+   ${[['FC Bissegem', '3 – 1'], ['SV Wevelgem', '1 – 1'], ['KVK Menen', '0 – 2'], ['Racing Gullegem', '2 – 0'], ['SK Wervik', '2 – 0']].map(([t, s]) => `<div class="rr"><span>${t}</span><span>${s}</span></div>`).join('')}
+   <div class="big"><div>3<small>WINST</small></div><div>1<small>GELIJK</small></div><div>1<small>VERLIES</small></div><div>8–4<small>GOALS</small></div></div>
+   <div class="d" style="margin:8px 0 0">⚽ Bram 4 · Lucas 2 · Noah 1 · Mats 1</div></div>
+   <div class="cap" style="max-width:none;margin-top:8px">1080 px breed, in de clubkleuren, via het deelmenu (WhatsApp …).</div>`;
+const hist = `<div style="font-size:17px;font-weight:800;margin:4px 0 6px">Mijn wedstrijden</div>
+   <div class="m tg hl"><div class="t"><span>${cup} Kersttornooi SV Wevelgem</span><span>3·1·1</span></div><div class="d">za 20 dec · U9 A · 5 wedstrijden · 8–4</div>
+     <div class="sub">${[['W1 FC Bissegem', '3 – 1'], ['W2 SV Wevelgem', '1 – 1'], ['W3 KVK Menen', '0 – 2'], ['W4 Racing Gullegem', '2 – 0'], ['W5 SK Wervik', '2 – 0']].map(([t, s]) => `<div><span>${t}</span><b>${s}</b></div>`).join('')}</div>
+     <div class="two"><div class="btn">Overzicht</div><div class="btn">Live link</div></div></div>
+   <div class="m"><div class="t"><span>KWSC Lauwe U9 3 – 1 FC Test</span></div><div class="d">za 13 dec · 10:00 · U9 A</div></div>
+   <div class="m"><div class="t"><span>SK Westrand 2 – 2 KWSC Lauwe U9</span></div><div class="d">za 6 dec · 11:00 · U9 A</div></div>`;
+document.getElementById('r4').innerHTML =
+  phone(overzicht, '4a · Het overzicht voor de trainer: uitslagen, doelpunten en de speelminuten van iedereen over de hele dag. Als PDF, afbeelding of tekst.') +
+  phone(beeld, '4b · De uitslag van de dag als afbeelding, zoals nu bij een gewone wedstrijd.') +
+  phone(hist, '4c · In Mijn wedstrijden één kaart per tornooi; opengeklapt de wedstrijden, met het overzicht en de live link.');
+</script>
+</body>
+</html>
