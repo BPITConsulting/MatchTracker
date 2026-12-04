@@ -111,6 +111,21 @@
   .terms{color:var(--muted);font-size:13.5px;margin:4px 0 22px}
   .logo-name .puls{color:var(--accent)}   /* woordmerk: "puls" in het blauw van het logo */
   footer .co{flex-basis:100%;text-align:center;font-size:12.5px;opacity:.8}   /* wettelijke vermelding (WER boek XII): naam en ondernemingsnummer */
+  /* oproep om aan te melden: knop in de menubalk, knoppen onder de inleiding, en een knop die meebeweegt (verschijnt voorbij die knoppen, verdwijnt bij het formulier) */
+  .navcta{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:900;text-decoration:none;white-space:nowrap}
+  .herocta{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+  .herocta a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-weight:900;font-size:16.5px;text-decoration:none}
+  .herocta .p{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 24px rgba(79,163,255,.22)} .herocta .s{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .fab{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:18px;background:#10233d;border:1px solid rgba(79,163,255,.45);box-shadow:0 14px 40px rgba(0,0,0,.45);color:var(--text);text-decoration:none;transition:transform .25s,opacity .25s}
+  .fab small{display:block;color:var(--muted);font-size:12.5px;font-weight:600} .fab b{display:block;font-size:15px}
+  .fab .go{white-space:nowrap;flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:900}
+  .fab.weg{transform:translateY(140%);opacity:0;pointer-events:none}
+  #f{scroll-margin-top:80px} html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .fab{transition:none} }
+  @media (max-width:600px){
+    .fab{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;border-width:1px 0 0}
+    .fab small .lang{display:none} .navcta{padding:0 11px;min-height:38px;font-size:14px} .herocta a{flex:1 1 auto;justify-content:center}
+  }
 </style>
 <script src="versie.js"></script>
 </head>
@@ -152,7 +167,8 @@
 <header class="nav"><div class="wrap">
   <a class="logo" href="home.html" aria-label="Matchpuls"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match<span class="puls">puls</span></span></a><span class="sp"></span>
   <a class="lnk" href="handleiding.html?club=matchtracker">Handleiding</a>
-  <a class="navbtn" href="tutorial.html">▶ Video</a>
+  <a class="lnk" href="tutorial.html">▶ Video</a>
+  <a class="navcta" href="#f">Club aanmelden</a>
 </div></header>
 
 <main class="wrap">
@@ -163,6 +179,7 @@
   <div id="intro">
     <div class="free"><b>1 MAAND GRATIS</b> proberen, met alle functies</div>
     <p class="lead">Meld je club aan en je trainers kunnen meteen aan de slag, in jullie eigen clubkleuren. Een maand lang gratis, voor alle ploegen.</p>
+    <div class="herocta"><a class="p" href="#f">Meld je club aan →</a><a class="s" href="tutorial.html">▶ Bekijk de video (2 min)</a></div>
 
     <div class="card">
       <h2>Wat je club krijgt</h2>
@@ -251,6 +268,8 @@
   </div>
 </main>
 
+<a class="fab weg" id="fab" href="#f" aria-hidden="true" tabindex="-1"><span><b>Klaar om te starten?</b><small>1 maand gratis<span class="lang"> · alle ploegen</span> · 1 minuut</small></span><span class="go">Club aanmelden</span></a>
+
 <footer><div class="wrap">
   <a href="home.html">Homepagina</a><a href="handleiding.html?club=matchtracker">Handleiding</a><a href="tutorial.html">Video-uitleg</a>
   <a href="privacy.html">Privacy</a><a href="mailto:hello@matchpuls.be">Contact</a><span class="app-version"></span>
@@ -280,13 +299,21 @@ function check(d){
   return null;
 }
 function showErr(text){ const m = $('#f-msg'); m.className = 'msg err'; m.innerHTML = text; }
-function done(d){ $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }
+function done(d){ $('#fab').classList.add('weg'); $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }
 function mailtoUrl(d){
   const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, '', d.message || ''].join('\n');
   return `mailto:${FALLBACK_TO}?subject=${encodeURIComponent('Aanmelding Matchpuls: ' + d.club)}&body=${encodeURIComponent(body)}`;
 }
 function fallback(d, why){
   showErr(`${why} Je kan de aanmelding ook <a href="${mailtoUrl(d)}" style="color:inherit;font-weight:700">via je mail-app versturen</a>, of rechtstreeks mailen naar <b>${FALLBACK_TO}</b>.`);
+}
+
+// knop die meebeweegt: zichtbaar voorbij de knoppen onder de inleiding, weg zodra het formulier in beeld is of na het versturen
+if ('IntersectionObserver' in window){
+  const fab = $('#fab'); let voorbij = false, formZicht = false;
+  const toon = () => { const aan = voorbij && !formZicht && $('#done').hidden; fab.classList.toggle('weg', !aan); fab.setAttribute('aria-hidden', !aan); fab.tabIndex = aan ? 0 : -1; };
+  new IntersectionObserver(es => { formZicht = es[0].isIntersecting; toon(); }, { rootMargin: '0px 0px -10% 0px' }).observe($('#f'));
+  new IntersectionObserver(es => { voorbij = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; toon(); }).observe($('.herocta'));
 }
 
 $('#f').addEventListener('submit', async e => {
