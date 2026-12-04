@@ -147,6 +147,16 @@
   .fab:hover .go{background:#6db3ff} .fab.weg{transform:translateY(140%);opacity:0;pointer-events:none}
   @media (prefers-reduced-motion:reduce){ .fab{transition:none} }
   @media (max-width:600px){ .fab{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;padding:10px 14px calc(10px + var(--safe-b));justify-content:space-between;border-width:1px 0 0} .fab small .lang{display:none} }
+  /* het veld in 3D en de functies (sinds v166) */
+  .veld3d{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,rgba(79,163,255,.12),rgba(79,163,255,0) 60%),var(--navy2);border:1px solid var(--steel);border-radius:20px;padding:28px}
+  .veld3d h2{margin:6px 0 8px} .veld3d .cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .veld3d .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px} .veld3d .shots img{width:100%;border-radius:16px;border:1px solid var(--steel);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .veld3d .shots img:last-child{transform:translateY(22px)}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat .card img{height:170px;object-fit:cover;object-position:top}
+  .meer{margin-top:14px} .meer a{font-weight:700}
+  @media (max-width:860px){ .veld3d{grid-template-columns:1fr;padding:20px} .feat{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .feat{grid-template-columns:1fr} .veld3d .shots img:last-child{transform:none} }
 </style>
 <script src="versie.js"></script>
 </head>
@@ -175,9 +185,9 @@
       <p>Eén web-app voor de trainer langs de lijn. Geen app-store, geen account, en 1 maand gratis proberen.</p>
       <ul class="bul">
         <li>Klok per kwart, doelpunten met scorer en assist, wissels en kaarten</li>
-        <li>Live link voor de ouders, met GOAL-animatie</li>
-        <li>PDF-verslag na de match, in jullie clubkleuren</li>
-        <li>Werkt ook zonder bereik langs het veld</li>
+        <li>Live link voor de ouders: het veld in 3D, GOAL-animatie en emoji-reacties</li>
+        <li>Verslag met speelminuten per speler, als PDF of als afbeelding voor WhatsApp</li>
+        <li>Alle ploegen van de club, ook zonder bereik langs het veld</li>
       </ul>
       <div class="cta"><a class="btn p" href="aanmelden.html">Club aanmelden</a><a class="btn s" href="tutorial.html">▶ Video (1 min)</a><a class="btn s" href="handleiding.html?club=matchtracker">Handleiding</a></div>
       <p class="tour"><a href="rondleiding.html">✨ Bekijk de rondleiding in 3D (45 s)</a></p>
@@ -195,6 +205,37 @@
       <div class="card"><img src="docs/home/club.png" alt="Verslag na de wedstrijd" loading="lazy"><div><b>Voor de club</b><span>Eigen naam, logo en kleuren, en een verslag na elke match.</span></div></div>
       <a class="card soon" href="index.html?club=matchtracker&amp;live" style="color:inherit;text-decoration:none"><img src="docs/home/clubdashboard.png" alt="Clubdashboard met de live wedstrijden van alle ploegen van de club" loading="lazy"><div><b>Clubdashboard<span class="tag">Nieuw</span></b><span>Alle live wedstrijden van de club op één link. Voor de clubwebsite of de kantine. <u>Bekijk het voorbeeld</u></span></div></a>
     </div>
+  </section>
+
+  <section>
+    <div class="veld3d">
+      <div class="t">
+        <div class="eyebrow"><span class="dot"></span>Voor de ouders</div>
+        <h2>De wedstrijd live op het veld, in 3D</h2>
+        <p class="sub">Op de live pagina tikken ouders op <b>Bekijk op het veld</b>: het veld kantelt open met de spelers in de clubkleur, op hun echte plaats.</p>
+        <ul class="bul">
+          <li>De trainer kiest de opstelling met één tik (bv. 3-3-1) of sleept spelers naar hun plaats</li>
+          <li>Een goal of een redding van je ploeg wordt meteen nagespeeld op het veld</li>
+          <li>Keeper, kapitein en kaarten zichtbaar, de stand bovenaan</li>
+        </ul>
+        <div class="cta"><a class="btn p" href="rondleiding.html">✨ Bekijk de rondleiding (45 s)</a><a class="btn s" href="index.html?volg=demo&amp;club=matchtracker">Live voorbeeld</a></div>
+      </div>
+      <div class="shots"><img src="docs/nieuw/matchtracker/N-veld3d.png" alt="Opstelling op het veld in 3D"><img src="docs/nieuw/matchtracker/N-goal-veld.png" alt="Een goal nagespeeld op het veld, met de assist"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wat de trainer en de club er nog bij krijgen</h2>
+    <p class="sub">Elke maand komt er iets bij, op vraag van trainers en ouders. Alles zit in dezelfde prijs.</p>
+    <div class="feat">
+      <div class="card"><img src="docs/nieuw/matchtracker/N-speelminuten.png" alt="Speelminuten per speler per kwart" loading="lazy"><div><b>Speelminuten per speler</b><span>De app rekent zelf uit hoeveel elke speler speelde, per kwart en in totaal. Eerlijke speelkansen, zonder rekenwerk.</span></div></div>
+      <div class="card"><img src="docs/nieuw/matchtracker/N-uitslag.png" alt="Uitslag als afbeelding in de clubkleuren" loading="lazy"><div><b>Uitslag als afbeelding</b><span>Eindstand, score per kwart en de doelpunten in jullie clubkleuren, klaar voor WhatsApp of de clubsocials.</span></div></div>
+      <div class="card"><img src="docs/nieuw/matchtracker/N-meer-emoji.png" alt="Reageren met emoji op een doelpunt" loading="lazy"><div><b>Ouders reageren mee</b><span>Een emoji op een doelpunt, redding of mooie actie, zoals in WhatsApp. De trainer ziet de reacties in de tijdlijn.</span></div></div>
+      <div class="card"><img src="docs/nieuw/matchtracker/N-ploegen.png" alt="Kiezen tussen meerdere ploegen" loading="lazy"><div><b>Alle ploegen van de club</b><span>Elke ploeg met eigen spelers en speelwijze: periodes, minuten en aantal op het veld. Eén licentie voor de hele club.</span></div></div>
+      <div class="card"><img src="docs/nieuw/matchtracker/N-live-namen.png" alt="Kiezen tussen voornamen en enkel rugnummers" loading="lazy"><div><b>Privacy: enkel rugnummers</b><span>Wil de club geen namen online? Dan zien ouders enkel rugnummers en gaan de namen niet naar de server.</span></div></div>
+      <div class="card"><img src="docs/nieuw/matchtracker/N-strafschoppen.png" alt="Bekermatch met verlengingen en strafschoppen" loading="lazy"><div><b>Beker, verlengingen en strafschoppen</b><span>Ook een bekermatch die gelijk eindigt, hou je volledig bij, tot de laatste strafschop.</span></div></div>
+    </div>
+    <p class="meer"><a href="nieuw.html">Alles wat er de laatste maanden bijkwam →</a></p>
   </section>
 
   <section>
