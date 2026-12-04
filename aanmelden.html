@@ -77,10 +77,10 @@
   .ico{width:24px;height:24px;color:#c9d6e8;flex:none}
   .gets{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
   @media (min-width:600px){ .gets{grid-template-columns:repeat(2,1fr)} }
-  @media (min-width:900px){ .gets{grid-template-columns:repeat(3,1fr)} }   /* 18 blokjes: 3 × 6 op een pc */
+  @media (min-width:900px){ .gets{grid-template-columns:repeat(3,1fr)} }   /* 18 blokjes: 3 × 6 op een pc (tornooimodus kwam erbij, spelers overzetten zit nu bij Voor alle ploegen) */
   .gets li{display:flex;gap:12px;align-items:flex-start;background:#0f2742;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .gets .tile{flex:none;width:40px;height:40px;border-radius:11px;background:#0b1e35;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-  .gets li.top .tile{background:linear-gradient(135deg,#ffd400,#ff9f1a);border-color:transparent} .gets li.top .ico{color:#1a1000}   /* de 3 belangrijkste, in de kleur van "Nieuw" op de homepagina */
+  .gets li.top .tile{background:linear-gradient(135deg,#ffd400,#ff9f1a);border-color:transparent} .gets li.top .ico{color:#1a1000}   /* de belangrijkste, in de kleur van "Nieuw" op de homepagina */
   .gets b{display:block;font-size:15px} .gets span{color:var(--muted);font-size:14px}
   .freebox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(91,211,138,.12),rgba(79,163,255,.10));border:1px solid rgba(91,211,138,.45);border-radius:18px;padding:16px 18px;margin-bottom:14px}
   .freebox .big{font-size:15px;font-weight:900;color:var(--ok);letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center}
@@ -128,6 +128,9 @@
     .fab{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;border-width:1px 0 0}
     .fab small .lang{display:none} .navcta{padding:0 11px;min-height:38px;font-size:14px} .herocta a{flex:1 1 auto;justify-content:center}
   }
+  .nieuwtrn{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(255,212,0,.08);border:1px solid rgba(255,190,0,.45);color:#e6edf6;text-decoration:none;font-size:14.5px;line-height:1.45}
+  .nieuwtrn .t{flex:none;background:linear-gradient(135deg,#ffd400,#ff9f1a);color:#1a1000;font-size:11px;font-weight:900;letter-spacing:.08em;padding:3px 9px;border-radius:999px;margin-top:1px}
+  .nieuwtrn:hover{border-color:#ffd400}
 </style>
 <script src="versie.js"></script>
 </head>
@@ -163,6 +166,7 @@
     <symbol id="g-watch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5M10 2.5h4M12 2.5V6"/></g></symbol>
     <symbol id="g-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M3 17l4-4 3 3 2-2 4 4"/><path d="M15 3h6v6M21 3l-6 6"/></g></symbol>
     <symbol id="g-shirt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 4 6l1.5 4H8v10.5h8V10h2.5L20 6l-4.5-2.5a3.5 3.5 0 0 1-7 0z"/><path d="M11 13l1.5-1v6"/></g></symbol>
+    <symbol id="g-trn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5v12H3M8 11h4.5"/><circle cx="16.5" cy="11" r="3.5"/><path d="M16.5 14.5V19M14 19.5h5"/></g></symbol>
     <symbol id="g-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
   </defs>
 </svg>
@@ -181,6 +185,7 @@
   <div id="intro">
     <div class="free"><b>1 MAAND GRATIS</b> proberen, met alle functies</div>
     <p class="lead">Meld je club aan en je trainers kunnen meteen aan de slag, in jullie eigen clubkleuren. Een maand lang gratis, voor alle ploegen.</p>
+    <a class="nieuwtrn" href="home.html#tornooi"><span class="t">NIEUW</span><span><b>Tornooimodus</b>, klaar voor de wintertornooien: de hele tornooidag met één live link en een overzicht van de dag.</span></a>
     <div class="herocta"><a class="p" href="#f">Meld je club aan →</a><a class="s" href="tutorial.html">▶ Bekijk de video (2 min)</a></div>
 
     <div class="card">
@@ -188,9 +193,10 @@
       <ul class="gets" style="margin-top:10px">
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-club"/></svg></span><div><b>Eigen link in clubstijl</b><span>Clubnaam, logo en kleuren in de app, het verslag en de handleiding.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-home"/></svg></span><div><b>App op het beginscherm</b><span>Met het clubicoon, zonder app-store. Werkt ook offline langs het veld.</span></div></li>
-        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-team"/></svg></span><div><b>Voor alle ploegen</b><span>Elke trainer van elke ploeg gebruikt dezelfde link, zonder accounts. Meerdere ploegen? Gewoon bovenaan kiezen.</span></div></li>
+        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-team"/></svg></span><div><b>Voor alle ploegen</b><span>Elke trainer van elke ploeg gebruikt dezelfde link, zonder accounts. Meerdere ploegen? Gewoon bovenaan kiezen. Spelers zet je met één code over naar een andere telefoon.</span></div></li>
         <li class="top"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-live"/></svg></span><div><b>Live voor de ouders</b><span>Een link in de groepschat: score, klok, GOAL! en een melding bij elke actie.</span></div></li>
         <li class="top"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-tv"/></svg></span><div><b>Clubdashboard en kantinescherm</b><span>Eén vaste link met alle live wedstrijden van de club, voor de clubwebsite of de tv in de kantine.</span></div></li>
+        <li class="top"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-trn"/></svg></span><div><b>Tornooimodus</b><span>Alle wedstrijden van een tornooidag na elkaar, één live link voor de ouders en een overzicht van de dag om te delen.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-pitch"/></svg></span><div><b>Op het veld in 3D</b><span>Ouders zien de spelers op hun plaats; goals en reddingen worden nagespeeld.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-react"/></svg></span><div><b>Reageren met een emoji</b><span>Ouders reageren op een doelpunt, redding of mooie actie, zoals bij WhatsApp.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-lineup"/></svg></span><div><b>Opstelling met keeper en kapitein</b><span>Wissels, kaarten en uitsluitingen werken alles vanzelf bij.</span></div></li>
@@ -201,7 +207,6 @@
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-history"/></svg></span><div><b>Mijn wedstrijden</b><span>Vorige wedstrijden blijven op de telefoon: verslag en PDF opnieuw openen.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-shirt"/></svg></span><div><b>Enkel rugnummers, als je dat wilt</b><span>Dan gaan er geen namen naar de server; het verslag op de telefoon van de trainer blijft volledig.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-theme"/></svg></span><div><b>Licht of donker</b><span>Een licht scherm dat goed leesbaar is in fel zonlicht, voor trainer en ouders.</span></div></li>
-        <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-move"/></svg></span><div><b>Spelers overzetten</b><span>Spelers en instellingen met één code naar een andere telefoon.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-spark"/></svg></span><div><b>Altijd de nieuwste versie</b><span>Updates komen vanzelf binnen; in "Wat is er nieuw" zie je wat er veranderde.</span></div></li>
         <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#g-mail"/></svg></span><div><b>Welkomstmail en hulp</b><span>Je link, de video-uitleg en de handleiding. Vragen of een idee? Mailen, of rechtstreeks vanuit de app melden.</span></div></li>
       </ul>
