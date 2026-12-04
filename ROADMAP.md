@@ -13,6 +13,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Thema |
 |---|---|---|
 | [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
+| [#114](https://github.com/BPITConsulting/MatchTracker/issues/114) | **Melding vanuit de beheersite**: banner bij een storing of vooraf bij gepland onderhoud, voor trainers, ouders en het clubdashboard; per club mogelijk, standaard alle clubs ([mockup](mockups/melding.html)) | techniek |
 
 ## Later
 
