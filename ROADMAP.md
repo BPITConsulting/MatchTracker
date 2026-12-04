@@ -18,7 +18,8 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 
 | # | Wat | Thema |
 |---|---|---|
-| [#3](https://github.com/BPITConsulting/MatchTracker/issues/3) | **Eerlijke speeltijd**: minuten tot nu toe zien bij het kiezen van de opstelling (na #1) | coach |
+| [#3](https://github.com/BPITConsulting/MatchTracker/issues/3) | **Gelijke speeltijd**: minuten tot nu toe bij de opstelling, een eerlijk voorstel voor het volgende kwart, een doel per ploeg, eventueel over het seizoen | coach |
+| [#109](https://github.com/BPITConsulting/MatchTracker/issues/109) | **Wisselvoorstellen** tijdens de wedstrijd: wie eruit en wie erin, herinnering als iemand lang op de bank zit, eventueel een wisselschema (na #3) | coach |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm (Zabbix vraagt sinds 2/12/2026 zuinig op: actieve wedstrijden elke 2 min, de dag elke 15 min; zie `zabbix/` in de admin-repo) | techniek |
