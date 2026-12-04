@@ -150,6 +150,12 @@
           }
         }
       },
+      "taken": {
+        "$taak": {
+          ".write": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' && ($taak === 'herinnering' || $taak === 'opkuis')",
+          ".validate": "newData.hasChildren(['t', 'ok', 'ms']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('ms').isNumber() && (!newData.hasChild('fout') || (newData.child('fout').isString() && newData.child('fout').val().length <= 200))"
+        }
+      },
       "gebruikverslag": {
         ".write": "auth != null && auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852'",
         ".validate": "newData.hasChildren(['t', 'ok', 'gelezen', 'bijgewerkt', 'gewist', 'clubs', 'wedstrijden']) && newData.child('t').val() === now && newData.child('ok').isBoolean() && newData.child('gelezen').isNumber() && newData.child('bijgewerkt').isNumber() && newData.child('gewist').isNumber() && newData.child('clubs').isNumber() && newData.child('wedstrijden').isNumber() && (!newData.hasChild('eerste') || newData.child('eerste').isBoolean()) && (!newData.hasChild('fout') || (newData.child('fout').isString() && newData.child('fout').val().length <= 200))"
