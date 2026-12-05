@@ -123,6 +123,11 @@ async function club(id, light){
       voor: 'trainer,ouders,dashboard', clubs: '*', van: 0, tot: Date.now() + 36e5}; localStorage.removeItem('mt.statusSeen'); renderMb(); window.scrollTo(0, 0);`);
   await crop('N-banner.png', ['#mb']);
   await evaluate(`mbData = null; renderMb();`);
+  // kleur tegenstander: knop Kleur in het naamveld, met het paneel open
+  await evaluate(`S().opponent = 'SV Wevelgem'; S().oppColor = '#e53935'; renderSetup(); document.querySelector('#s-opponent').scrollIntoView({block: 'center'});
+    oppPop(true); await new Promise(r => setTimeout(r, 250));`);
+  await crop('N-kleur.png', ['#s-opponent', '#s-oppPop'], { scroll: false, pad: 12 });
+  await evaluate(`oppPop(false); S().opponent = ''; S().oppColor = THEM_COLOR; renderSetup(); window.scrollTo(0, 0);`);
   // competitie of beker (bovenaan de kaart Wedstrijd)
   await evaluate(`S().cup = true; renderSetup(); document.querySelector('#s-comp').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 200));`);
   await crop('N-beker.png', ['#s-comp'], { scroll: false, pad: 12 });

@@ -117,7 +117,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 **Instellen**
 - **Meerdere ploegen** (roadmap #27, `mockups/meerdere-ploegen.html`): bovenaan een ploegkaart met *Wissel*. Elke ploeg (`mt.teams`, gekozen ploeg `mt.team`, max. 8) heeft een korte naam, ploegnaam, spelers, speelwijze en *Enkel rugnummers*; `mt.prefs.v2` blijft de voorkeuren van de gekozen ploeg bevatten. Een wedstrijd onthoudt haar ploeg (`st.teamId`, ook in *Mijn wedstrijden*, met filter per ploeg). Wisselen kan niet terwijl een wedstrijd bezig is. *Exporteren* kan ook alle ploegen samen. Club, tegenstanders, thema en login blijven gedeeld.
 - Datum en aanvangsuur (standaard vandaag en het volgende volle of halve uur, zolang je ze niet zelf aanpast).
-- Ons team (standaard de naam van de club), tegenstander, kleur tegenstander (10 vaste kleuren of een eigen kleur), thuis of uit.
+- Ons team (standaard de naam van de club), tegenstander, kleur tegenstander (knop *Kleur* in het veld Tegenstander: 10 vaste kleuren of een eigen kleur, in een paneel; de knop pulseert tot er één keer op getikt is, `mt.oppKleurGezien`), thuis of uit.
 - Eerdere tegenstanders: de app onthoudt elke tegenstander met zijn kleur (bij *Naar de wedstrijd* en bij het einde van een wedstrijd) en toont suggesties tijdens het typen; aantikken vult naam en kleur in. De lijst wordt de eerste keer aangevuld uit *Mijn wedstrijden*.
 - Speelwijze: aantal periodes, minuten per periode, aantal spelers op het veld (incl. keeper), klok toont gespeelde of resterende tijd.
 - Spelers: raster van rugnummers waar je een naam aan koppelt; het aantal rugnummers in de selectie is instelbaar. Spelers worden onthouden voor volgende wedstrijden.
@@ -211,6 +211,7 @@ Alle sleutels beginnen met `mt.`. Tot v106 was dat `kwsc.` (uit de tijd dat de a
 | `mt.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
 | `mt.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties); een tornooi telt als één. |
 | `mt.trn` | Het lopende tornooi: `{id, name, date, teamId, plan, lives, closed}` (speelwijze van het tornooi en de live codes van zijn wedstrijden). |
+| `mt.oppKleurGezien` | `1` zodra de trainer één keer op de knop *Kleur* (kleur tegenstander) tikte; daarna pulseert die knop niet meer. |
 | `mt.statusSeen` | Id van de laatste melding uit de beheersite die op dit toestel weggetikt werd. |
 | `mt.opponents` | Eerdere tegenstanders met hun kleur (max. 80), voor de suggesties bij het typen. |
 

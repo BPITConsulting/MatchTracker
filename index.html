@@ -137,6 +137,18 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .opp-wrap{position:relative}
   .opp-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.5);max-height:290px;overflow-y:auto}
   .opp-sug[hidden]{display:none}
+  /* kleur tegenstander: knop in het naamveld, de kleuren in een paneel eronder; de eerste keer pulseert de knop */
+  #s-opponent{padding-right:122px}
+  .oppk{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:38px;display:flex;align-items:center;gap:7px;padding:0 10px 0 6px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .oppk .sw{width:26px;height:26px;border-width:1.5px}
+  .oppk .car{font-size:11px;color:var(--muted)}
+  .oppk.pulse{animation:oppk 1.8s ease-out infinite}
+  @keyframes oppk{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.65)}70%,100%{box-shadow:0 0 0 12px rgba(var(--accent-rgb),0)}}
+  @media (prefers-reduced-motion:reduce){.oppk.pulse{animation:none;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.6)}}
+  .opp-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:31;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  .opp-pop[hidden]{display:none}
+  .opp-pop .hd{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+  .opp-pop .swatches{display:grid;grid-template-columns:repeat(6,40px);gap:10px}
   .opp-sug .hd{padding:8px 12px 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
   .opp-sug .it{display:flex;align-items:center;gap:6px;padding:0 4px 0 12px;min-height:46px;border-top:1px solid var(--line)}
   .opp-sug .pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);text-align:left;font:inherit;padding:10px 0;cursor:pointer}
@@ -605,7 +617,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   html[data-theme=light] .clock{background:var(--card2)}
   html[data-theme=light] .bar{background:var(--line)}
   html[data-theme=light] .tname .crest.opp{background:#e4e8ee;border-color:#b8c1cc;color:#5d6b7c}
-  html[data-theme=light] .opp-sug{box-shadow:0 12px 30px rgba(16,33,58,.16)}
+  html[data-theme=light] .opp-sug,html[data-theme=light] .opp-pop{box-shadow:0 12px 30px rgba(16,33,58,.16)}
   html[data-theme=light] .opp-sug .dot,html[data-theme=light] .sw{border-color:#b8c1cc}
   html[data-theme=light] .banner{background:#fff3e0;border-color:#f0c27a;color:#8a4b00}
   html[data-theme=light] .banner .ico{color:#8a4b00}
@@ -783,14 +795,14 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
       <label class="f">Tegenstander</label>
       <div class="opp-wrap">
         <input type="text" id="s-opponent" placeholder="bv. SV Wevelgem" autocomplete="off" autocapitalize="words">
+        <button type="button" class="oppk" id="s-oppKleur" aria-haspopup="true" aria-expanded="false"><span class="sw" id="s-oppDot"></span>Kleur<span class="car" aria-hidden="true">▾</span></button>
         <div class="opp-sug" id="s-oppSug" hidden></div>
+        <div class="opp-pop" id="s-oppPop" hidden><div class="hd">Kleur tegenstander</div><div class="swatches" id="s-oppColor"></div></div>
       </div>
       <div class="row">
         <div class="grow"><label class="f">Datum</label><input type="date" id="s-date"></div>
         <div class="grow"><label class="f">Aanvangsuur</label><input type="time" id="s-kickoff" step="300"></div>
       </div>
-      <label class="f">Kleur tegenstander</label>
-      <div class="swatches" id="s-oppColor"></div>
       <label class="f">Wij spelen</label>
       <div class="seg" id="s-home">
         <button data-home="1"><svg class="ico" aria-hidden="true"><use href="#s-home"/></svg>Thuis</button>
@@ -1310,6 +1322,7 @@ const S = () => st.setup;
 const other = s => s === 'us' ? 'them' : 'us';
 const sideName = s => s === 'us' ? (S().team.trim() || CLUB.team) : (S().opponent.trim() || 'Tegenstander');
 /* Kleuren tegenstander (geel is van ons). Zwart/wit worden aangepast waar ze anders onzichtbaar zijn. */
+const OPPK_SEEN = 'mt.oppKleurGezien';   // de knop Kleur in het veld Tegenstander pulseert tot de trainer er één keer op tikte
 const OPP_COLORS = [['#9ca3af','Grijs'],['#ffffff','Wit'],['#111111','Zwart'],['#e53935','Rood'],['#8b1e3f','Bordeaux'],['#ff7a1a','Oranje'],
   ['#1e63d6','Blauw'],['#4fc3f7','Lichtblauw'],['#2e9e4f','Groen'],['#8e44ad','Paars']];
 function lum(h){ const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
@@ -1407,7 +1420,10 @@ function renderSetup(){
   ['team', 'opponent'].forEach(k => { const el = $('#s-' + k); if (document.activeElement !== el) el.value = s[k] || ''; });
   if (document.activeElement !== $('#s-date')) $('#s-date').value = st.date || today();
   if (document.activeElement !== $('#s-kickoff')) $('#s-kickoff').value = s.kickoff || '';
-  const cur = oppColor(), custom = !OPP_COLORS.some(([c]) => c === cur);
+  const cur = oppColor(), custom = !OPP_COLORS.some(([c]) => c === cur), naam = (OPP_COLORS.find(([c]) => c === cur) || [, 'eigen kleur'])[1];
+  $('#s-oppDot').style.background = cur;
+  $('#s-oppKleur').setAttribute('aria-label', `Kleur tegenstander: ${naam}. Wijzigen`);
+  { let gezien = false; try { gezien = !!localStorage.getItem(OPPK_SEEN); } catch {} $('#s-oppKleur').classList.toggle('pulse', !gezien); }
   $('#s-oppColor').innerHTML = OPP_COLORS.map(([c, n]) =>
     `<button class="sw ${c === cur ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('')
     + `<label class="sw custom ${custom ? 'on' : ''}" style="background:${custom ? cur : 'conic-gradient(#e53935,#ffd400,#2e9e4f,#4fc3f7,#1e63d6,#8e44ad,#e53935)'}" title="Andere kleur">
@@ -1431,15 +1447,23 @@ function renderSetup(){
 // datum en aanvangsuur: na aanpassen niet meer automatisch overschrijven
 $('#s-date').addEventListener('input', e => { if (e.target.value){ st.date = e.target.value; S().whenTouched = true; save(); } });
 $('#s-kickoff').addEventListener('input', e => { S().kickoff = e.target.value; S().whenTouched = true; save(); });
-$('#s-oppColor').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if (!b) return; S().oppColor = b.dataset.color; save(); renderSetup(); });
+function oppPop(open){
+  $('#s-oppPop').hidden = !open; $('#s-oppKleur').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open){ $('#s-oppSug').hidden = true; $('#s-oppKleur').classList.remove('pulse'); try { localStorage.setItem(OPPK_SEEN, '1'); } catch {} }
+}
+$('#s-oppKleur').addEventListener('click', () => oppPop($('#s-oppPop').hidden));
+document.addEventListener('click', e => { if (!$('#s-oppPop').hidden && !e.target.closest('#s-oppPop, #s-oppKleur')) oppPop(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#s-oppPop').hidden) oppPop(false); });
+$('#s-opponent').addEventListener('focus', () => oppPop(false));
+$('#s-oppColor').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if (!b) return; S().oppColor = b.dataset.color; save(); oppPop(false); renderSetup(); });
 // eigen kleur: tijdens het kiezen enkel het bolletje bijwerken (opnieuw tekenen zou de kiezer sluiten)
 $('#s-oppColor').addEventListener('input', e => {
   if (e.target.id !== 's-oppCustom') return;
   S().oppColor = e.target.value.toLowerCase(); save();
   $$('#s-oppColor .sw').forEach(s => s.classList.remove('on'));
-  const l = e.target.closest('.sw'); l.classList.add('on'); l.style.background = e.target.value;
+  const l = e.target.closest('.sw'); l.classList.add('on'); l.style.background = e.target.value; $('#s-oppDot').style.background = e.target.value;
 });
-$('#s-oppColor').addEventListener('change', e => { if (e.target.id === 's-oppCustom') renderSetup(); });
+$('#s-oppColor').addEventListener('change', e => { if (e.target.id === 's-oppCustom'){ oppPop(false); renderSetup(); } });
 
 /* ---------- eerdere tegenstanders: onthouden met hun kleur, suggesties tijdens het typen ---------- */
 const OPP_KEY = 'mt.opponents', OPP_MAX = 80;
