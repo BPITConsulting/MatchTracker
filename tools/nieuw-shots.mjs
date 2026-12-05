@@ -117,6 +117,12 @@ async function club(id, light){
     save(); render(); window.scrollTo(0, 0);`);
   await crop('N-thema-knop.png', ['#v-setup .brand']);
   await crop('N-naam.png', ['#v-setup .brand']);
+  // banner vanuit de beheersite (fictief gepland onderhoud; even wachten zodat het echte /status-antwoord ze niet overschrijft)
+  await evaluate(`await new Promise(r => setTimeout(r, 1500));
+    mbData = {id: 'nieuw-shot', niveau: 'onderhoud', titel: 'Gepland onderhoud zondag 7/12, 8:00–8:30', tekst: 'Live delen kan dan even niet. Het bijhouden van de wedstrijd werkt gewoon.',
+      voor: 'trainer,ouders,dashboard', clubs: '*', van: 0, tot: Date.now() + 36e5}; localStorage.removeItem('mt.statusSeen'); renderMb(); window.scrollTo(0, 0);`);
+  await crop('N-banner.png', ['#mb']);
+  await evaluate(`mbData = null; renderMb();`);
   // competitie of beker (bovenaan de kaart Wedstrijd)
   await evaluate(`S().cup = true; renderSetup(); document.querySelector('#s-comp').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 200));`);
   await crop('N-beker.png', ['#s-comp'], { scroll: false, pad: 12 });

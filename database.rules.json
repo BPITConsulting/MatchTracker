@@ -12,8 +12,43 @@
         "$ander": { ".validate": false }
       }
     },
+    "status": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+      ".validate": "newData.hasChildren(['id', 'niveau', 'titel', 'voor', 'clubs', 'van', 'tot', 't'])",
+      "id": { ".validate": "newData.isString() && newData.val().length <= 40" },
+      "niveau": { ".validate": "newData.val() === 'info' || newData.val() === 'onderhoud' || newData.val() === 'storing'" },
+      "titel": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+      "tekst": { ".validate": "newData.isString() && newData.val().length <= 400" },
+      "voor": { ".validate": "newData.isString() && newData.val().matches(/^(trainer|ouders|dashboard)(,(trainer|ouders|dashboard))*$/)" },
+      "clubs": { ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().matches(/^(\\*|[a-z0-9-]+(,[a-z0-9-]+)*)$/)" },
+      "van": { ".validate": "newData.isNumber()" },
+      "tot": { ".validate": "newData.isNumber() && newData.val() > newData.parent().child('van').val()" },
+      "t": { ".validate": "newData.isNumber()" },
+      "$ander": { ".validate": false }
+    },
     "beheer": {
       ".read": "auth != null && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
+      "statuslog": {
+        ".indexOn": [
+          "t"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+          ".validate": "$id.length <= 40 && newData.hasChildren(['t', 'niveau', 'titel'])",
+          "t": { ".validate": "newData.isNumber()" },
+          "niveau": { ".validate": "newData.val() === 'info' || newData.val() === 'onderhoud' || newData.val() === 'storing'" },
+          "titel": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "tekst": { ".validate": "newData.isString() && newData.val().length <= 400" },
+          "voor": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "clubs": { ".validate": "newData.isString() && newData.val().length <= 400" },
+          "van": { ".validate": "newData.isNumber()" },
+          "tot": { ".validate": "newData.isNumber()" },
+          "weg": { ".validate": "newData.isNumber()" },
+          "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "$ander": { ".validate": false }
+        }
+      },
       "aanmeldingen": {
         ".read": "auth != null && (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' || auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852')",
         ".indexOn": [
