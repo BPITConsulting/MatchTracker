@@ -637,6 +637,20 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .trn-pl .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
   .hm.trn .hm-teams .ico{width:18px;height:18px;color:var(--accent-text);flex:none}
   .hm.trn{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))} .hm.trn .hm-teams div{font-weight:800}
+  /* melding vanuit de beheersite (roadmap #114, mockups/melding.html) */
+  .mb{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.4;border:1px solid}
+  .mb>.ico{width:20px;height:20px;flex:none;margin-top:1px;color:inherit}
+  .mb .t{flex:1;min-width:0;white-space:pre-line} .mb .t b{display:block;font-size:15px;margin-bottom:1px}
+  .mb .x{flex:none;width:30px;height:30px;margin:-4px -6px -4px 0;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;opacity:.85}
+  .mb.info{background:#0d2238;border-color:#2c5d93;color:#cfe4fb} .mb.info>.ico{color:#4fa3ff}
+  .mb.onderhoud{background:#2a1c05;border-color:#8a5a0c;color:#f8deb0} .mb.onderhoud>.ico{color:#ff9f1a}
+  .mb.storing{background:#2d0f0f;border-color:#a33232;color:#f7c9c6} .mb.storing>.ico{color:#ff5a5f}
+  html[data-theme=light] .mb.info{background:#e6f1fd;border-color:#9cc6f3;color:#123a63} html[data-theme=light] .mb.info>.ico{color:#1e6fd0}
+  html[data-theme=light] .mb.onderhoud{background:#fff3df;border-color:#f0bf6a;color:#5b3a00} html[data-theme=light] .mb.onderhoud>.ico{color:#c76e00}
+  html[data-theme=light] .mb.storing{background:#fde8e7;border-color:#f0a19c;color:#6b1512} html[data-theme=light] .mb.storing>.ico{color:#c9302c}
+  .dash .mb{margin:10px 0 0}
+  .dash.tv .mb{align-items:center;gap:calc(1 * var(--u));border-radius:calc(1.2 * var(--u));padding:calc(.7 * var(--u)) calc(1.4 * var(--u));margin:calc(1.2 * var(--u)) 0 0;font-size:calc(1.25 * var(--u))}   /* kantine: compact, titel en tekst op één regel */
+  .dash.tv .mb>.ico{width:calc(2 * var(--u));height:calc(2 * var(--u));margin:0} .dash.tv .mb .t{white-space:normal} .dash.tv .mb .t b{display:inline;font-size:calc(1.4 * var(--u));margin-right:calc(.8 * var(--u))}
 </style>
 </head>
 <body>
@@ -721,10 +735,14 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
     <symbol id="s-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></g></symbol>
     <symbol id="s-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
     <symbol id="s-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="s-mb-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></g></symbol>   <!-- melding: info -->
+    <symbol id="s-mb-onderhoud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>   <!-- melding: gepland onderhoud -->
+    <symbol id="s-mb-storing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></g></symbol>   <!-- melding: storing -->
     <symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 <div class="wrap">
+  <div id="mb" hidden></div>   <!-- melding vanuit de beheersite (roadmap #114) -->
 
   <!-- ================= INSTELLEN ================= -->
   <section id="v-setup" class="view">
@@ -4605,6 +4623,7 @@ function renderDash(){
   box.innerHTML = `<div class="dhead"><img src="${CLUB.logo}" alt=""><div><span>Live bij de club</span><b>${esc(CLUB.name)}</b></div>
       <div class="right">${DASH_TV ? `<b id="dclock">${clock}</b>${day}` : `${day}<br><span id="dclock">${clock}</span>`}</div>
       <button class="iconbtn themebtn" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button></div>
+    ${mbHtml()}
     ${NO_LIVE_CLUBS.includes(CLUB.id) ? `<div class="dnote"><b>Voorbeeld</b> · fictieve wedstrijden. Zo ziet het clubdashboard eruit als trainers live delen.</div>` : ''}
     ${dashErr ? `<div class="dnote">Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.</div>` : ''}
     <div class="dsec">${live.length ? '<i></i>' : ''}Nu live${live.length ? ' · ' + live.length : ''}</div>
@@ -4635,6 +4654,57 @@ function startDash(){
 if (FROM_DASH){ const b = $('#w-dashback'); b.hidden = false; b.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; $('#w-dashback-t').textContent = `Alle wedstrijden van ${CLUB.name}`; }
 
 /* ---------- start ---------- */
+/* =====================================================================
+   MELDING VANUIT DE BEHEERSITE (roadmap #114, mockups/melding.html)
+   Bron: /status in Firebase (iedereen leest, enkel de beheersite schrijft):
+   {id, niveau:'info'|'onderhoud'|'storing', titel, tekst, voor:'trainer,ouders,dashboard', clubs:'*' of 'clubA,clubB', van, tot (ms)}.
+   - Trainer en ouders: banner bovenaan (#mb); clubdashboard: in de kop (mbHtml in renderDash), op het kantinescherm zonder ✕.
+   - Ophalen bij het openen, elke 5 min zolang de pagina zichtbaar is en bij terugkomen. Elke minuut opnieuw nakijken (van/tot).
+   - Weggetikt: onthouden per toestel (mt.statusSeen = id); een nieuwe melding heeft een nieuwe id. Een storing tik je niet weg.
+   - Geen antwoord of offline: niets tonen (geen foutmelding). Niet in het live voorbeeld (?volg=demo, ook ingebed op de homepagina).
+   ===================================================================== */
+const MB_SEEN = 'mt.statusSeen', MB_AUD = DASH ? 'dashboard' : VOLG ? 'ouders' : 'trainer', MB_LEVELS = ['info', 'onderhoud', 'storing'];
+let mbData = null;
+function mbNow(){
+  const s = mbData, now = Date.now();
+  if (!s || !s.id || !s.titel || !MB_LEVELS.includes(s.niveau)) return null;
+  if ((+s.van || 0) > now || (s.tot && +s.tot <= now)) return null;
+  if (!String(s.voor || '').split(',').includes(MB_AUD)) return null;
+  const clubs = String(s.clubs || '*'); if (clubs !== '*' && !clubs.split(',').includes(CLUB.id)) return null;
+  let seen = ''; try { seen = localStorage.getItem(MB_SEEN) || ''; } catch {}
+  if (s.niveau !== 'storing' && !DASH_TV && seen === s.id) return null;
+  return s;
+}
+function mbHtml(){
+  const s = mbNow(); if (!s) return '';
+  const x = s.niveau !== 'storing' && !DASH_TV;
+  return `<div class="mb ${s.niveau}" role="${s.niveau === 'storing' ? 'alert' : 'status'}"><svg class="ico" aria-hidden="true"><use href="#s-mb-${s.niveau}"/></svg>`
+    + `<div class="t"><b>${esc(s.titel)}</b>${esc(s.tekst || '')}</div>${x ? `<button class="x" data-mbx="${esc(s.id)}" aria-label="Melding sluiten">✕</button>` : ''}</div>`;
+}
+function renderMb(){
+  if (DASH){ if (st.view === 'dash' && dashData) renderDash(); return; }
+  const el = $('#mb'), h = mbHtml();
+  if (el.innerHTML !== h) el.innerHTML = h;
+  el.hidden = !h;
+}
+async function fetchMb(){
+  if (DEMO || !liveReady() || document.visibilityState === 'hidden') return;
+  try {
+    const r = await fetch(`${LIVE.dbUrl}/status.json`, {cache:'no-store'}); if (!r.ok) return;
+    mbData = await r.json(); renderMb();
+  } catch {}
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mbx]'); if (!b) return;
+  try { localStorage.setItem(MB_SEEN, b.dataset.mbx); } catch {}
+  renderMb();
+});
+if (!DEMO){
+  fetchMb(); setInterval(fetchMb, 5 * 60000); setInterval(renderMb, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchMb(); });
+  window.addEventListener('online', fetchMb);
+}
+
 brandPage();
 $('#s-version').textContent = `Matchpuls ${APP_VERSION}` + (CLUB.id !== DEFAULT_CLUB ? ` · ${CLUB.name}` : '');
 if (DASH) startDash();

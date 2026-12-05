@@ -165,6 +165,11 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 - **Idee of probleem melden** (vraagteken-menu en *Menu*, ook via `?melden` en de links in *Wat is er nieuw* en de handleiding): een kort formulier (idee of probleem, tekst, optioneel e-mail) dat met versie, club en toestel naar de Azure Function `melding` gaat (privé-repo `MatchTracker-admin`), die mailt naar hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Op GitHub zelf zijn er formulieren voor *Idee* en *Probleem* (`.github/ISSUE_TEMPLATE/`, labels `idee` en `probleem`); lege issues zijn uitgeschakeld. De link *Open een issue* onderaan het formulier in de app (`GH_NEW`) gaat naar `github.com/BPITConsulting/MatchTracker/issues/new/choose`.
 - *Wat is er nieuw* (`nieuw.html`) toont per dag de nieuwe functies, verbeteringen en opgeloste fouten, met uitsnedes in de clubkleuren. Is er nieuws sinds het laatste bezoek, dan krijgt het vraagteken een bolletje in de clubkleur en staat er *Nieuw* bij de optie (`mt.newsSeen`).
 
+**Melding vanuit de beheersite** (roadmap #114, `mockups/melding.html`)
+- Een banner bovenaan voor trainers (`#mb`, op elk scherm), op de live pagina van de ouders en op het clubdashboard (in de kop; op het kantinescherm compact en zonder ✕). Niveau *info* (blauw), *onderhoud* (oranje) of *storing* (rood, niet weg te tikken).
+- Bron: Firebase `/status` = `{id, niveau, titel, tekst, voor:'trainer,ouders,dashboard', clubs:'*' of 'a,b', van, tot, t}`; iedereen leest, enkel het beheeraccount schrijft (tab *Banner* in de beheersite, met een logboek in `/beheer/statuslog`).
+- De app haalt `/status` op bij het openen, elke 5 minuten zolang de pagina zichtbaar is, bij terugkomen en bij terug online (±200 bytes), en kijkt elke minuut of `van`/`tot` voorbij is. Weggetikt: `mt.statusSeen` = id. Offline of geen antwoord: geen banner. Niet in het live voorbeeld (`?volg=demo`).
+
 **Tornooi** (roadmap #26)
 - Bovenaan het instellingenscherm kies je *Wedstrijd* of *Tornooi*. Een tornooi heeft een naam en een eigen speelwijze (standaard 1 × 12 min) die de speelwijze van de ploeg niet verandert (`st.teamPlan` bewaart die van de ploeg; zie `save()`).
 - Elke wedstrijd van het tornooi is een gewone wedstrijd met `st.trn = {id, name, nr}`. Na het eindsignaal start *Volgende wedstrijd* in het verslag de volgende: tegenstander (suggesties zonder wie al gespeeld werd), aanvangsuur en optioneel de opstelling van de vorige als voorstel (`lineupHint`); afwezigen, ploeg, thuis/uit, beker en de live-keuzes gaan mee.
@@ -206,6 +211,7 @@ Alle sleutels beginnen met `mt.`. Tot v106 was dat `kwsc.` (uit de tijd dat de a
 | `mt.viewerId` | Willekeurige anonieme code als deze telefoon als ouder meekijkt. |
 | `mt.history` | Mijn wedstrijden: de laatste 30 wedstrijden (instellingen en alle acties); een tornooi telt als één. |
 | `mt.trn` | Het lopende tornooi: `{id, name, date, teamId, plan, lives, closed}` (speelwijze van het tornooi en de live codes van zijn wedstrijden). |
+| `mt.statusSeen` | Id van de laatste melding uit de beheersite die op dit toestel weggetikt werd. |
 | `mt.opponents` | Eerdere tegenstanders met hun kleur (max. 80), voor de suggesties bij het typen. |
 
 ### Gegevensmodel

@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v167', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v167', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v170', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v170', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'5 december 2026', ver:'v170', items:[
+  {t:'new', o:1, h:'Meldingen bij een storing of onderhoud', p:'Werkt er iets even niet, zoals live delen, of plannen we onderhoud? Dan zie je bovenaan de app een melding: blauw voor info, oranje voor gepland onderhoud, rood bij een storing. Info en onderhoud tik je weg met ✕; een storing blijft staan tot ze opgelost is. Het bijhouden van een wedstrijd werkt altijd gewoon verder.', op:'Werkt er iets even niet, zoals het live volgen, of plannen we onderhoud? Dan zie je een melding bovenaan de live pagina. Ook op het clubdashboard.', img:'N-banner.png'},
+ ]},
  {day:'4 december 2026', ver:'v167', items:[
   {t:'new', o:1, h:'Tornooimodus', p:'Speel je op één dag meerdere korte wedstrijden? Kies bovenaan het instellingenscherm <i>Tornooi</i>, geef het een naam en een eigen speelwijze (bv. 1 × 12 min; die van je ploeg blijft zoals ze is). Na elke wedstrijd start <i>Volgende wedstrijd</i> de volgende met dezelfde spelers en afwezigen. Het overzicht toont alle uitslagen, de doelpunten en de speelminuten van de dag, te delen als PDF, afbeelding of tekst. Live delen doe je één keer: de ouders springen vanzelf mee naar de volgende wedstrijd. In <i>Mijn wedstrijden</i> staat een tornooi als één kaart.', oh:'Tornooien live volgen', op:'Speelt de ploeg een tornooi, dan werkt de live link voor de hele dag: na elke wedstrijd spring je vanzelf mee naar de volgende. Onder het scorebord staan de uitslagen van de vorige wedstrijden, en na het tornooi het eindoverzicht om te delen als afbeelding.', img:'N-tornooi.png', oimg:'N-tornooi-ouders.png', narrow:1},
  ]},

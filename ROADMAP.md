@@ -13,7 +13,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | # | Wat | Thema |
 |---|---|---|
 | [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
-| [#114](https://github.com/BPITConsulting/MatchTracker/issues/114) | **Melding vanuit de beheersite**: banner bij een storing of vooraf bij gepland onderhoud, voor trainers, ouders en het clubdashboard; per club mogelijk, standaard alle clubs ([mockup](mockups/melding.html)) | techniek |
 
 ## Later
 
@@ -49,6 +48,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#72](https://github.com/BPITConsulting/MatchTracker/issues/72) | **Competitie of beker, verlengingen en strafschoppen**: bekericoon, verlengingen (aantal en duur te kiezen), strafschoppen 3 of 5 per ploeg, "3–3 n.v. (4–2 na strafschoppen)" | v142 |
 | [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubdashboard**: `?club=<id>&live` met alle live wedstrijden van de club, straks en vandaag gespeeld; doorklikken naar de wedstrijd met een terugknop; `&tv` voor de kantine | v146 |
 | [#26](https://github.com/BPITConsulting/MatchTracker/issues/26) | **Tornooimodus**: meerdere korte wedstrijden na elkaar met een eigen speelwijze, *Volgende wedstrijd*, één live link voor de hele dag, overzicht (PDF, afbeelding, tekst) en één kaart in *Mijn wedstrijden* | v167 |
+| [#114](https://github.com/BPITConsulting/MatchTracker/issues/114) | **Melding vanuit de beheersite**: banner bij een storing of gepland onderhoud (info, onderhoud, storing) voor trainers, ouders en het clubdashboard; per club mogelijk, standaard alle clubs; met logboek ([mockup](mockups/melding.html)) | v170 |
 
 ## Een idee toevoegen
 
