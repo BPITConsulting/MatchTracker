@@ -154,7 +154,12 @@ async function club(id, light){
     const i = document.querySelector('#s-opponent'); i.value = ''; i.focus(); renderOppSug();`);
   await crop('N-tegenstanders.png', ['#s-opponent', '#s-oppSug']);
   await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);
-    document.querySelector('#s-go').click(); document.querySelector('#l-main').click(); await new Promise(r => setTimeout(r, 400));`);
+    document.querySelector('#s-go').click(); await new Promise(r => setTimeout(r, 400));`);
+  // ploeg verplicht (v175): welke ploeg is dit? U10 B
+  await evaluate(`document.querySelector('[data-u="U10"]').click(); document.querySelector('[data-abc="B"]').click(); await new Promise(r => setTimeout(r, 200));`);
+  await crop('N-ploeg-kiezen.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`document.querySelector('#pg-ok').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector('#l-main').click(); await new Promise(r => setTimeout(r, 400));`);
   // Wie is er vandaag? (#3 en #12 zijn er niet)
   await evaluate(`[3, 12].forEach(n => document.querySelector('#sheet [data-n="' + n + '"]').click()); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-aanwezig.png', ['#sheet'], { scroll: false, pad: 0 });
@@ -228,7 +233,9 @@ async function club(id, light){
     document.querySelector('#s-mode [data-mode=trn]').click(); await new Promise(r => setTimeout(r, 200));
     const nm = document.querySelector('#s-trnName'); nm.value = 'Kersttornooi'; nm.dispatchEvent(new Event('input', {bubbles: true}));
     const op = document.querySelector('#s-opponent'); op.value = ${JSON.stringify(OPP)}; op.dispatchEvent(new Event('input', {bubbles: true}));
-    document.querySelector('#s-go').click(); await new Promise(r => setTimeout(r, 300)); closeSheet();
+    document.querySelector('#s-go').click(); await new Promise(r => setTimeout(r, 300));
+    if (document.querySelector('#pg-ok')){ document.querySelector('[data-u="U9"]').click(); document.querySelector('#pg-ok').click(); await new Promise(r => setTimeout(r, 300)); }   // ploeg verplicht (v175)
+    closeSheet();
     window.__sim = (us, them) => { const pl = squadList().slice(0, S().fieldSize).map(q => plabel(q.num, q.name)), t0 = Date.now() - 600000;
       st.events.push({id: uid(), sys: true, type: 'period_start', period: 1, sec: 0, ts: t0});
       st.events.push({id: uid(), sys: true, type: 'lineup', start: true, period: 1, sec: 0, ts: t0 + 1, players: pl, keeper: pl[0]});
