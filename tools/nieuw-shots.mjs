@@ -164,6 +164,9 @@ async function club(id, light){
   await evaluate(`    const pick = (id, v) => { const s = document.querySelector(id); s.value = String(v); s.dispatchEvent(new Event('change', {bubbles: true})); }; pick('#lu-gk', 1); await new Promise(r => setTimeout(r, 300));
     pick('#lu-cap', 7); await new Promise(r => setTimeout(r, 200));`);
   await crop('N-keuzelijst.png', ['#sheet .lu-pick'], { pad: 12 });
+  // keeper en kapitein even weg- en terugtikken: ze blijven aangeduid (v173)
+  await evaluate(`for (const n of [1, 7, 1, 7]){ document.querySelector('#sheet .pgrid [data-n="' + n + '"]').click(); await new Promise(r => setTimeout(r, 150)); }`);
+  await crop('N-keeper-kapitein.png', ['#sheet .pgrid', '#sheet .lu-pick'], { pad: 12 });
   await evaluate(`document.querySelector('[data-posopen]').click(); await new Promise(r => setTimeout(r, 300));
     document.querySelector('[data-form="3-3-1"]').click(); await new Promise(r => setTimeout(r, 300));
     document.querySelector('#sheet [data-form]').scrollIntoView({block: 'start'}); await new Promise(r => setTimeout(r, 300));`);

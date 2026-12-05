@@ -2394,6 +2394,11 @@ function openLineupSheet(opts){
   // nog geen opstelling met spelers: de keeper van vorige keer (per ploeg) staat klaar zodra hij gekozen is (mockups/keeper-vergeten.html, A)
   let gkMemo = !gk && !(cur && cur.size) && S().keeperNr && !absent.has(S().keeperNr) && !off.has(S().keeperNr) ? S().keeperNr : null, gkAuto = false;
   let cap = cur && cur.cap ? pnum(cur.cap) : null;   // kapitein (mag ook de keeper zijn)
+  /* Keeper en kapitein niet kwijtraken: wie even van het veld gaat (ook als je hem hier weg- en terugtikt, of hij een kwart
+     op de bank zat), krijgt de keepershandschoenen of de band terug zodra hij weer in de opstelling staat.
+     Enkel wie de trainer zelf op "–" zet, blijft zonder. lastLu: de laatst aangeduide keeper of kapitein van deze wedstrijd. */
+  const lastLu = k => { let v = null; for (const e of sortedEvents()) if (e.type === 'lineup' && e[k] && (!start || e.period < period)) v = pnum(e[k]); return v !== null && !isNaN(v) && !off.has(v) && !absent.has(v) ? v : null; };
+  let gkTerug = gk !== null ? gk : lastLu('keeper'), capTerug = cap !== null ? cap : lastLu('captain');
   const max = Math.max(1, (S().fieldSize || 8) - off.size);   // na een rode kaart (of 2x geel) speel je met één minder
   // posities op het veld (optioneel, mockups/opstelling-trainer.html): van de huidige opstelling, anders de laatst gebruikte van deze ploeg
   const memo = (cur && cur.pos) || S().fieldPos || null;
@@ -2442,6 +2447,8 @@ function openLineupSheet(opts){
     if (!gk && gkMemo && sel.has(gkMemo)){ gk = gkMemo; gkMemo = null; gkAuto = true; }   // één keer; daarna kiest de trainer zelf
     if (gk && !sel.has(gk)) gk = null;
     if (cap && !sel.has(cap)) cap = null;
+    if (!gk && gkTerug && sel.has(gkTerug)) gk = gkTerug;      // terug in de opstelling: weer keeper
+    if (!cap && capTerug && sel.has(capTerug)) cap = capTerug;  // ... en weer kapitein
     const chosen = list.filter(p => sel.has(p.num));
     openSheet(`<h3>${sym('lineup')} ${title}</h3>
       <div class="sub">Tik de spelers aan die op het veld staan · <b style="color:${sel.size === max ? 'var(--accent)' : 'var(--warn)'}">${sel.size} / ${max} gekozen</b>${off.size ? ` · ${off.size} uitgesloten, dus ${max} in plaats van ${S().fieldSize || 8}` : ''}</div>
@@ -2459,8 +2466,8 @@ function openLineupSheet(opts){
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
     bindDrag();
     $('#sheetBody').onchange = e => {   // keuzelijsten keeper en kapitein
-      if (e.target.id === 'lu-gk'){ gk = e.target.value ? Number(e.target.value) : null; gkAuto = false; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
-      if (e.target.id === 'lu-cap'){ cap = e.target.value ? Number(e.target.value) : null; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
+      if (e.target.id === 'lu-gk'){ gk = e.target.value ? Number(e.target.value) : null; gkTerug = gk; gkAuto = false; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
+      if (e.target.id === 'lu-cap'){ cap = e.target.value ? Number(e.target.value) : null; capTerug = cap; const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; }
     };
     $('#sheetBody').onclick = e => {
       const redraw = () => { const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; };
