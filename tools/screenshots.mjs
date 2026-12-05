@@ -145,7 +145,9 @@ try {
   await tshot('T02-spelers.png');
 
   // tutorial en handleiding: wie is er vandaag? (#2 Lars afwezig)
-  await evaluate(`window.scrollTo(0, 0); document.querySelector('#s-go').click(); document.querySelector('#l-main').click(); await new Promise(r => setTimeout(r, 400));
+  await evaluate(`window.scrollTo(0, 0); document.querySelector('#s-go').click();
+    if (document.querySelector('#pg-ok')){ document.querySelector('[data-u="U10"]').click(); document.querySelector('#pg-ok').click(); }   // ploeg verplicht (v175)
+    document.querySelector('#l-main').click(); await new Promise(r => setTimeout(r, 400));
     document.querySelector('#sheetBody [data-n="2"]').click(); await new Promise(r => setTimeout(r, 300));`);
   await tap('T03a-aanwezig.png', '#sheetBody [data-n="2"]'); await tap('T03a-aanwezig.png', '#pr-ok');
   await tshot('T03a-aanwezig.png');

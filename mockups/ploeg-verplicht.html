@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ploeg verplicht</title>
+<style>
+/* VOICE work, mockup voor een productkeuze
+   IDEA drie telefoons naast elkaar in de echte app-stijl, elk een variant, met het resultaat op het dashboard eronder
+   PICTURE de drie schermen zelf
+   COLOUR app-zwart #0a0a0a, kaarten #161616, clubgroen KFC Heist #12a150
+   TYPE system-ui zoals de app
+   LAYOUT laptop: drie telefoons naast elkaar, eronder voor/na dashboard; telefoon: onder elkaar */
+:root{color-scheme:light dark;--pg:light-dark(#f3f4f6,#0d0f12);--pink:light-dark(#111827,#eef0f3);--pmuted:light-dark(#5b6472,#9aa3af);--pline:light-dark(#dfe3e8,#23272e);--rec:#12a150;
+--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--acc:#12a150;--warn:#ff9f1a;--danger:#ff5a5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--pink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:24px;letter-spacing:-.01em;margin:0}
+.lead{color:var(--pmuted);max-width:72ch;margin:10px 0 0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.opt h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opt h2 em{font-style:normal;font-size:13px;font-weight:700;background:var(--rec);color:#fff;border-radius:999px;padding:3px 10px}
+.opt>p{color:var(--pmuted);font-size:15px;margin:6px 0 14px;min-height:4.5em}
+.pros{font-size:14px;margin:14px 0 0;padding-left:18px}
+.pros li{margin-bottom:4px}.pros .min{color:var(--pmuted)}
+/* telefoon */
+.ph{background:var(--bg);color:var(--text);border-radius:30px;border:7px solid #2a2d33;height:620px;overflow:hidden;position:relative;font-size:14px;line-height:1.35}
+.scr{padding:14px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.card h4{margin:0 0 8px;font-size:15px}
+.f{display:block;color:var(--muted);font-size:12px;margin:8px 0 4px}
+.in2{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600}
+.in2.err{border-color:var(--danger)}
+.tcard{display:flex;align-items:center;gap:10px}
+.tg{background:var(--acc);color:#fff;font-weight:800;border-radius:8px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.tg.leeg{background:transparent;border:1.5px dashed var(--warn);color:var(--warn)}
+.tcard b{flex:1;font-size:15px}.tcard small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.wis{color:var(--acc);font-weight:700;font-size:13px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 0;text-align:center;font-weight:700;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.wide{grid-column:span 2}
+.abc{display:flex;gap:6px;margin-top:4px}.abc .chip{flex:1}
+.go{background:var(--acc);color:#fff;border-radius:14px;padding:13px;text-align:center;font-weight:800;margin-top:10px}
+.go.off{background:#2a2a2a;color:#777}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}
+.warn{color:var(--warn);font-size:12px;margin-top:6px;font-weight:600}
+.err{color:var(--danger)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1c1c1c;border-radius:20px 20px 0 0;padding:10px 14px 18px;border-top:1px solid var(--line)}
+.grab{width:40px;height:4px;background:#444;border-radius:2px;margin:0 auto 10px}
+.sheet h3{margin:0;font-size:18px}
+.sheet .sub{color:var(--muted);font-size:13px;margin:4px 0 10px}
+.ghost{filter:blur(.3px);opacity:.9}
+/* dashboard */
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.db{background:var(--bg);color:var(--text);border-radius:18px;padding:16px;border:1px solid #23272e}
+.db .lab{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.db .lab i{width:9px;height:9px;border-radius:50%;background:#ff3b30;display:inline-block}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.m .top{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+.m .top span{color:var(--muted);font-weight:500;font-size:13px}
+.m .r{display:flex;align-items:center;gap:10px;font-size:15px;padding:3px 0}
+.m .r i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.m .r b{margin-left:auto;font-size:20px}
+.bad{color:var(--danger)}
+.cap{font-size:14px;color:var(--pmuted);margin-top:8px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.notes div{border-top:3px solid var(--rec);padding-top:10px}
+.notes h3{margin:0 0 6px;font-size:17px}
+.notes ul{margin:0;padding-left:18px;font-size:15px;color:var(--pmuted)}
+@media(max-width:980px){.opts{grid-template-columns:minmax(0,1fr)}.ph{max-width:360px}.opt>p{min-height:0}}
+@media(max-width:640px){.dash,.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="in">
+    <h1>Ploeg verplicht: welke U speelt er?</h1>
+    <p class="lead">Nu kan een trainer een wedstrijd starten als "KFC Heist" zonder leeftijd. Op het clubdashboard staat er dan geen U15, en ouders weten niet welke match het is. Drie manieren om de ploeg verplicht te maken. De keuze wordt telkens bij de ploeg bewaard, dus een trainer kiest maar één keer.</p>
+
+    <div class="opts">
+      <!-- A -->
+      <div class="opt">
+        <h2>A · Vragen bij de start <em>aanrader</em></h2>
+        <p>Tikt de trainer op <i>Naar de wedstrijd</i> en heeft zijn ploeg nog geen leeftijd, dan komt één venster. Daarna nooit meer.</p>
+        <div class="ph">
+          <div class="scr ghost">
+            <div class="card tcard"><span class="tg">KFC Heist</span><b>14 spelers · 4 × 15 min</b><span class="wis">Wissel</span></div>
+            <div class="card"><h4>Wedstrijd</h4><span class="f">Tegenstander</span><div class="in2">SV Wevelgem City</div><span class="f">Datum · aanvangsuur</span><div class="in2">za 6 dec · 10:30</div></div>
+            <div class="go">Naar de wedstrijd</div>
+          </div>
+          <div class="dim"></div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <h3>Welke ploeg is dit?</h3>
+            <div class="sub">Zo staat de match juist op het clubdashboard. Je kiest dit één keer voor deze ploeg.</div>
+            <div class="chips">
+              <span class="chip">U6</span><span class="chip">U7</span><span class="chip">U8</span><span class="chip">U9</span><span class="chip">U10</span>
+              <span class="chip">U11</span><span class="chip">U12</span><span class="chip">U13</span><span class="chip">U14</span><span class="chip on">U15</span>
+              <span class="chip">U16</span><span class="chip">U17</span><span class="chip">U19</span><span class="chip">U21</span><span class="chip">Andere</span>
+            </div>
+            <span class="f">Meerdere U15-ploegen? (mag leeg)</span>
+            <div class="abc"><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div>
+            <div class="go">U15 · naar de wedstrijd</div>
+          </div>
+        </div>
+        <ul class="pros"><li>Eén tik, op het moment dat het ertoe doet</li><li>Werkt ook voor trainers die de app al gebruiken</li><li class="min">Een extra venster de eerste keer</li></ul>
+      </div>
+
+      <!-- B -->
+      <div class="opt">
+        <h2>B · Op het instelscherm</h2>
+        <p>De ploegkaart bovenaan toont een oranje lege plek tot de leeftijd gekozen is. <i>Naar de wedstrijd</i> blijft grijs.</p>
+        <div class="ph">
+          <div class="scr">
+            <div class="card"><div class="tcard"><span class="tg leeg">U?</span><b>KFC Heist<small>14 spelers · 4 × 15 min</small></b><span class="wis">Wissel</span></div>
+              <div class="warn">Kies welke ploeg dit is</div>
+              <div class="chips" style="margin-top:8px">
+                <span class="chip">U6</span><span class="chip">U7</span><span class="chip">U8</span><span class="chip">U9</span><span class="chip">U10</span>
+                <span class="chip">U11</span><span class="chip">U12</span><span class="chip">U13</span><span class="chip">U14</span><span class="chip">U15</span>
+                <span class="chip">U16</span><span class="chip">U17</span><span class="chip">U19</span><span class="chip">U21</span><span class="chip">Andere</span>
+              </div>
+            </div>
+            <div class="card"><h4>Wedstrijd</h4><span class="f">Tegenstander</span><div class="in2">SV Wevelgem City</div><span class="f">Datum · aanvangsuur</span><div class="in2">za 6 dec · 10:30</div></div>
+            <div class="go off">Naar de wedstrijd</div>
+            <div class="hint" style="text-align:center">Kies eerst je ploeg (bv. U15)</div>
+          </div>
+        </div>
+        <ul class="pros"><li>Meteen zichtbaar, geen venster</li><li class="min">Neemt ruimte in op het instelscherm</li><li class="min">Een grijze knop zonder uitleg frustreert sneller</li></ul>
+      </div>
+
+      <!-- C -->
+      <div class="opt">
+        <h2>C · In de ploegnaam</h2>
+        <p>Het veld <i>Ons team</i> moet een leeftijd bevatten. Zonder U kleurt het rood en kan je niet verder.</p>
+        <div class="ph">
+          <div class="scr">
+            <div class="card tcard"><span class="tg">KFC Heist</span><b>14 spelers · 4 × 15 min</b><span class="wis">Wissel</span></div>
+            <div class="card"><h4>Wedstrijd</h4>
+              <span class="f">Ons team</span><div class="in2 err">KFC Heist</div>
+              <div class="warn err">Zet er de leeftijd bij, bv. KFC Heist U15</div>
+              <span class="f">Tegenstander</span><div class="in2">SV Wevelgem City</div><span class="f">Datum · aanvangsuur</span><div class="in2">za 6 dec · 10:30</div></div>
+            <div class="go off">Naar de wedstrijd</div>
+          </div>
+        </div>
+        <ul class="pros"><li>Geen nieuw scherm</li><li class="min">Typen: "U 15", "u15", "-15", "Miniemen"… moeilijk te herkennen</li><li class="min">Per wedstrijd, niet per ploeg</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Wat het oplevert op het clubdashboard</h2>
+    <div class="dash">
+      <div><div class="db"><div class="lab"><i></i>Nu live · vandaag</div>
+        <div class="m"><div class="top"><span class="bad" style="font-weight:800;font-size:14px">KFC Heist</span><span>2e helft · 31:30</span></div><div class="r"><i style="background:#12a150"></i>KFC Heist<b>2</b></div><div class="r" style="color:var(--muted)"><i style="background:#e53935"></i>SV Wevelgem City<b>1</b></div></div>
+      </div><p class="cap">Vandaag: geen leeftijd, enkel de clubnaam twee keer.</p></div>
+      <div><div class="db"><div class="lab"><i></i>Nu live · met de ploeg</div>
+        <div class="m"><div class="top">U15<span>2e helft · 31:30</span></div><div class="r"><i style="background:#12a150"></i>KFC Heist<b>2</b></div><div class="r" style="color:var(--muted)"><i style="background:#e53935"></i>SV Wevelgem City<b>1</b></div></div>
+      </div><p class="cap">Met de ploeg: U15 bovenaan, gesorteerd tussen de andere ploegen.</p></div>
+    </div>
+
+    <div class="notes">
+      <div><h3>Details bij A</h3><ul><li>Enkel als de korte naam van de ploeg nog geen leeftijd heeft (bv. "KFC Heist"); "U15" of "U10 B" vraagt niets</li><li>De keuze wordt de korte naam van de ploeg, net als bij <i>Ploeg toevoegen</i></li><li><i>Andere</i> opent een tekstveld: Dames, Veteranen, G-ploeg…</li><li>Ook bij <i>Ploeg toevoegen</i> wordt de korte naam een keuze uit dezelfde knoppen</li></ul></div>
+      <div><h3>Open vragen</h3><ul><li>Alleen vragen als live delen aan staat, of altijd? (Voorstel: altijd, ook het verslag toont de ploeg)</li><li>Lopende wedstrijden zonder U: ongemoeid laten, de volgende wedstrijd vraagt het</li><li>Kan de trainer het venster overslaan? (Voorstel: nee, maar <i>Andere</i> laat alles toe)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

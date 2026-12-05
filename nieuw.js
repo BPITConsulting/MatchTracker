@@ -8,6 +8,7 @@ var NEWS_LATEST = 'v175', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v172', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
  {day:'5 december 2026', ver:'v175', items:[
+  {t:'new', h:'Welke ploeg is dit?', p:'Tik je op <i>Naar de wedstrijd</i> en weet de app nog niet welke ploeg het is, dan vraagt ze het één keer: kies de leeftijd (bv. U15), eventueel A, B, C of D, of <i>Andere</i> voor bv. Dames. Zo staat je wedstrijd juist op het clubdashboard en in het verslag.', img:'N-ploeg-kiezen.png'},
   {t:'fix', h:'Namen in de speelminuten van een toegevoegde wedstrijd', p:'Voegde je een wedstrijd toe via de live link (het + bij <i>Mijn wedstrijden</i>), dan stonden in de speelminuten en de PDF enkel rugnummers. Nu komen de namen uit de opstellingen van die wedstrijd. Ook wedstrijden die je eerder toevoegde, tonen de namen weer.', img:'N-speelminuten.png'},
  ]},
  {day:'5 december 2026', ver:'v173', items:[

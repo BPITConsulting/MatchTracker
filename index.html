@@ -97,6 +97,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{min-height:42px;padding:0 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700}
   .chip.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .pg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px} .pg-grid .chip{padding:0;border-radius:12px;display:grid;place-items:center} .pg-abc{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #pg-ok[disabled]{opacity:.45}
   .stepper{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .stepper button{width:52px;height:52px;font-size:24px;font-weight:600}
   .stepper .val{flex:1;text-align:center;font-size:20px;font-weight:800}
@@ -1755,8 +1757,47 @@ $('#s-resetPlayers').addEventListener('click', () => {
   if (!confirm(`Alle spelersnamen wissen? De rugnummers worden terug 1 tot ${squadList().length}.`)) return;
   S().squadSize = squadList().length; S().players = {}; save(); renderSetup(); toast('Alle namen gewist');
 });
+/* Ploeg verplicht: welke ploeg (U15, U10 B, Dames…) speelt er? Zonder staat er op het clubdashboard en in het verslag
+   enkel de clubnaam. We vragen het één keer per ploeg, bij de start, zolang de korte naam de clubnaam of "Ploeg 1" is. */
+const PLOEG_U = ['U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15', 'U16', 'U17', 'U19', 'U21'];
+const ploegOnbekend = t => { const k = String(t && t.short || '').trim().toLowerCase();
+  return !k || /^ploeg\s*\d*$/.test(k) || [CLUB.short, CLUB.name, CLUB.team].some(x => x && x.trim().toLowerCase() === k); };
+function openPloegSheet(onDone){
+  const id = st.teamId || curTeamId();
+  let u = '', abc = '', ander = false;
+  openSheet(`<h3>${sym('shirt')} Welke ploeg is dit?</h3>
+    <div class="sub">Zo staat de wedstrijd juist op het clubdashboard en in het verslag. Je kiest dit één keer voor deze ploeg.</div>
+    <div class="pg-grid">${PLOEG_U.map(x => `<button type="button" class="chip" data-u="${x}">${x}</button>`).join('')}<button type="button" class="chip" data-u="">Andere</button></div>
+    <div id="pg-ander" hidden><label class="f" for="pg-naam">Naam van de ploeg</label><input type="text" id="pg-naam" maxlength="20" placeholder="bv. Dames, Veteranen, G-ploeg" autocomplete="off" autocapitalize="words"></div>
+    <div id="pg-abcw"><label class="f">Meerdere ploegen van dezelfde leeftijd? <span class="muted">(mag leeg)</span></label>
+    <div class="pg-grid pg-abc">${['A', 'B', 'C', 'D'].map(x => `<button type="button" class="chip" data-abc="${x}">${x}</button>`).join('')}</div></div>
+    <button class="btn primary block big" id="pg-ok" disabled style="margin-top:16px">Kies je ploeg</button>`);
+  const keuze = () => ander ? ($('#pg-naam').value.trim().slice(0, 20)) : u ? u + (abc ? ' ' + abc : '') : '';
+  const upd = () => {
+    $('#sheetBody').querySelectorAll('[data-u]').forEach(b => b.classList.toggle('on', ander ? b.dataset.u === '' : b.dataset.u === u && !!u));
+    $('#sheetBody').querySelectorAll('[data-abc]').forEach(b => b.classList.toggle('on', b.dataset.abc === abc));
+    $('#pg-ander').hidden = !ander; $('#pg-abcw').hidden = ander;
+    const k = keuze(); $('#pg-ok').disabled = !k; $('#pg-ok').textContent = k ? `${k} · naar de wedstrijd` : 'Kies je ploeg';
+  };
+  $('#sheetBody').onclick = e => {
+    const bu = e.target.closest('[data-u]'), ba = e.target.closest('[data-abc]');
+    if (bu){ ander = bu.dataset.u === ''; u = bu.dataset.u; upd(); if (ander) setTimeout(() => $('#pg-naam').focus(), 50); }
+    if (ba){ abc = abc === ba.dataset.abc ? '' : ba.dataset.abc; upd(); }
+    if (e.target.closest('#pg-ok')){
+      const k = keuze(); if (!k) return;
+      const teams = loadTeams(), t = teams.find(y => y.id === id);
+      if (teams.some(y => y.id !== id && y.short.toLowerCase() === k.toLowerCase())){ toast(`Ploeg ${k} bestaat al op deze telefoon`); return; }
+      if (ploegOnbekend({short:k})){ toast('Kies een leeftijd of geef de ploeg een eigen naam'); return; }
+      if (t){ t.short = k; saveTeams(teams); }
+      closeSheet(); renderSetup(); toast(`Ploeg: ${k}`); onDone();
+    }
+  };
+  $('#sheetBody').oninput = e => { if (e.target.id === 'pg-naam') upd(); };
+}
+
 $('#s-go').addEventListener('click', () => {
   if (!licOk()){ openLicSheet('match'); return; }   // licentie afgelopen: geen wedstrijd starten
+  if (st.status === 'setup' && ploegOnbekend(teamById(st.teamId) || teamById(curTeamId()))){ openPloegSheet(() => $('#s-go').click()); return; }   // ploeg verplicht
   rememberOpp();
   if (st.trnMode && !st.trn && st.status === 'setup') startTrn(); else if (st.trn) trnSyncPlan();   // tornooi (roadmap #26)
   if (st.status === 'setup') st.status = 'ready';
@@ -2621,7 +2662,7 @@ function evMsg(e){
 function editEvent(id){ if (st._history) return; const e = st.events.find(x => x.id === id); if (e && !e.sys) openEditSheet(e); }
 
 /* ---------- sheets ---------- */
-function openSheet(html){ $('#sheetBody').onclick = null; $('#sheetBody').onkeydown = null; $('#sheetBody').onchange = null; $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
+function openSheet(html){ $('#sheetBody').onclick = null; $('#sheetBody').oninput = null; $('#sheetBody').onkeydown = null; $('#sheetBody').onchange = null; $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
 /* Android: het toetsenbord mag het onderblad (bv. speler bewerken) niet bedekken. Met interactive-widget=resizes-content
    (viewport-tag) krimpt de pagina zelf en is --kb 0. Browsers die dat niet kennen, krijgen hier de hoogte van het toetsenbord
    als --kb, zodat het blad erboven blijft. iOS schuift het formulier zelf op; daar doen we niets. */
