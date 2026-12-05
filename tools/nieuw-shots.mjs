@@ -320,6 +320,8 @@ async function club(id, light){
   await crop('N-tornooi-ouders.png', ['#w-trn'], { pad: 4 });
   await evaluate(`demoState = () => null; applyRemote(null); window.scrollTo(0, 0);`);
   await crop('N-niet-gevonden.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
+  // live pagina: knopje Alle wedstrijden (naar het clubdashboard) onder de knoppen rechtsboven
+  await crop('N-alle-wedstrijden.png', ['#v-watch .brand'], { scroll: false });
 }
 
 // Parallel: het hoofdproces verdeelt de rondes (club × thema) over JOBS workers, elk met een eigen Chrome en poort.

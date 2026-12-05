@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v171', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v170', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v172', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v172', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'5 december 2026', ver:'v172', items:[
+  {t:'new', o:1, h:'Van de live pagina naar alle wedstrijden van de club', p:'Op de live pagina voor de ouders staat rechtsboven, onder de knoppen, <i>Alle wedstrijden</i>. Dat opent het clubdashboard: alle wedstrijden van je club die nu live zijn, wat er straks komt en wat er vandaag al gespeeld is.', oh:'Alle wedstrijden van de club', op:'Rechtsboven, onder de knoppen, staat <i>Alle wedstrijden</i>. Daar zie je alle wedstrijden van de club die nu live zijn, wat er straks komt en wat er vandaag al gespeeld is. Tik op een wedstrijd om ze te volgen.', img:'N-alle-wedstrijden.png'}
+ ]},
  {day:'5 december 2026', ver:'v171', items:[
   {t:'imp', h:'Kleur van de tegenstander: compacter', p:'De kleur van de tegenstander kies je nu met de knop <i>Kleur</i> rechts in het veld Tegenstander. Tik erop en kies een kleur, of het regenboogbolletje voor een eigen kleur. Typ je een ploeg die de app al kent, dan staat haar kleur meteen goed. Zo is het instellingenscherm wat korter.', img:'N-kleur.png'}
  ]},
