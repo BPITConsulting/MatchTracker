@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v170', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v171', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v170', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'5 december 2026', ver:'v171', items:[
+  {t:'imp', h:'Kleur van de tegenstander: compacter', p:'De kleur van de tegenstander kies je nu met de knop <i>Kleur</i> rechts in het veld Tegenstander. Tik erop en kies een kleur, of het regenboogbolletje voor een eigen kleur. Typ je een ploeg die de app al kent, dan staat haar kleur meteen goed. Zo is het instellingenscherm wat korter.', img:'N-kleur.png'}
+ ]},
  {day:'5 december 2026', ver:'v170', items:[
   {t:'new', o:1, h:'Meldingen bij een storing of onderhoud', p:'Werkt er iets even niet, zoals live delen, of plannen we onderhoud? Dan zie je bovenaan de app een melding: blauw voor info, oranje voor gepland onderhoud, rood bij een storing. Info en onderhoud tik je weg met ✕; een storing blijft staan tot ze opgelost is. Het bijhouden van een wedstrijd werkt altijd gewoon verder.', op:'Werkt er iets even niet, zoals het live volgen, of plannen we onderhoud? Dan zie je een melding bovenaan de live pagina. Ook op het clubdashboard.', img:'N-banner.png'},
  ]},
