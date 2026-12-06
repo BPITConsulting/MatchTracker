@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <script src="opslag.js"></script>
 <script src="clubs.js"></script>
+<script src="taal.js"></script>
 <script src="nieuw.js"></script>
 <script src="versie.js"></script>
 <script>
@@ -70,7 +71,13 @@ try { if (localStorage.getItem('mt.theme') === 'light') document.documentElement
   <p class="legal"><a href="privacy.html">Privacy</a> · <a href="mailto:hello@matchpuls.be">Contact</a> · <a href="aanmelden.html">Club aanmelden</a> · <span class="app-version"></span><br><span style="font-size:12px;opacity:.8">© 2026 BP IT Consulting · <a style="color:inherit" href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?nummer=0731635861" rel="noopener">BE 0731.635.861</a></span></p>
 </div>
 <script>
-const TAG = {new:'Nieuw', imp:'Verbeterd', fix:'Opgelost'};
+const TAG = {new: tr('Nieuw'), imp: tr('Verbeterd'), fix: tr('Opgelost')};
+const EN = LANG === 'en';
+/* Engels: tekst uit h_en/p_en (oh_en/op_en); ontbreekt die, dan blijft het Nederlands staan */
+const T = (x, k) => EN && x[k + '_en'] || x[k];
+const MAAND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const dag = s => { if (!EN) return s; const m = /^(\d+) (\w+) (\d{4})$/.exec(s), i = m ? MAAND.indexOf(m[2]) : -1;
+  return i < 0 ? s : new Date(+m[3], i, +m[1]).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}); };
 const id = clubId(), c = CLUBS[id], r = document.documentElement.style;
 // ?volg=<code>: geopend vanaf de live pagina van de ouders → enkel wat ouders aanbelangt, "Terug naar de wedstrijd"
 const VOLG = new URLSearchParams(location.search).get('volg'), OUDERS = !!VOLG;
@@ -92,16 +99,24 @@ if (LIGHT){   // licht thema: lichte vlakken, tekst in de clubkleur in de donker
   document.documentElement.style.colorScheme = 'light';
   document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f5f8');
 }
-document.title = homeStyle ? 'Wat is er nieuw – Matchpuls' : 'Wat is er nieuw – ' + c.name + ' Matchpuls';
+document.title = tr('Wat is er nieuw') + ' – ' + (homeStyle ? 'Matchpuls' : c.name + ' Matchpuls');
+if (EN){   // vaste tekst van de pagina; links naar de site gaan naar de Engelse pagina's
+  document.querySelector('.brand span').textContent = tr('Wat is er nieuw');
+  document.querySelector('.intro').innerHTML = tr('Alle nieuwe functies en verbeteringen, de nieuwste bovenaan. Updates komen vanzelf binnen; je gebruikt nu <b id="ver"></b>.');
+  document.querySelector('#idee').innerHTML = tr('Heb je een idee, of loopt er iets mis? <a href="index.html?melden" style="color:var(--accent-text,var(--accent));font-weight:700">Laat het ons weten</a>');
+  document.querySelectorAll('a.back').forEach(a => a.lastChild.textContent = tr('Terug naar de app'));
+  const SITE_EN = {'privacy.html': 'en/privacy.html', 'aanmelden.html': 'en/signup.html'};
+  document.querySelectorAll('.legal a').forEach(a => { const h = a.getAttribute('href'); if (SITE_EN[h]) a.href = SITE_EN[h]; if (a.textContent === 'Club aanmelden') a.textContent = tr('Club aanmelden'); });
+}
 document.getElementById('ver').textContent = OUDERS ? NEWS_LATEST_OUDERS : NEWS_LATEST;
 if (OUDERS){
-  document.querySelector('.intro').innerHTML = 'Nieuw voor wie de wedstrijd live volgt, de nieuwste bovenaan. Updates komen vanzelf binnen.';
-  document.querySelectorAll('a.back').forEach(a => { a.href = 'index.html?volg=' + encodeURIComponent(VOLG) + '&club=' + id; a.lastChild.textContent = 'Terug naar de wedstrijd'; });
+  document.querySelector('.intro').innerHTML = tr('Nieuw voor wie de wedstrijd live volgt, de nieuwste bovenaan. Updates komen vanzelf binnen.');
+  document.querySelectorAll('a.back').forEach(a => { a.href = 'index.html?volg=' + encodeURIComponent(VOLG) + '&club=' + id; a.lastChild.textContent = tr('Terug naar de wedstrijd'); });
 } else document.querySelectorAll('a.back').forEach(a => a.href = 'index.html?club=' + id);
 if (OUDERS || demoClub) document.getElementById('idee').remove(); else document.querySelector('#idee a').href = 'index.html?club=' + id + '&melden';
 const days = NEWS.map(d => ({...d, items: OUDERS ? d.items.filter(x => x.o) : d.items})).filter(d => d.items.length);
-document.getElementById('list').innerHTML = days.map(d => `<div class="day"><h2>${d.day}</h2>${OUDERS ? '' : `<small>${d.ver}</small>`}</div>` +
-  d.items.map(x => { const h = OUDERS && x.oh || x.h, t = OUDERS && x.op || x.p, img = OUDERS && x.oimg || x.img;
+document.getElementById('list').innerHTML = days.map(d => `<div class="day"><h2>${dag(d.day)}</h2>${OUDERS ? '' : `<small>${d.ver}</small>`}</div>` +
+  d.items.map(x => { const h = OUDERS && T(x, 'oh') || T(x, 'h'), t = OUDERS && T(x, 'op') || T(x, 'p'), img = OUDERS && x.oimg || x.img;
     return `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${h}</h3><p>${t}</p>${img ? `<img class="${x.narrow ? 'narrow' : ''}" src="docs/nieuw/${id}/${LIGHT ? 'licht/' : ''}${img}" alt="" loading="lazy">` : ''}</div>`; }).join('')).join('');
 newsSeen(OUDERS);   // gelezen: het bolletje op het vraagteken (trainer) of het nieuws-icoon (ouders) verdwijnt
 </script>

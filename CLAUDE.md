@@ -14,7 +14,7 @@ Lees eerst `README.md`: daar staan alle bestanden, de werking, het gegevensmodel
 ## Bij elke wijziging aan de app
 
 1. Verhoog `CACHE` in `sw.js` **én** `APP_VERSION` in `versie.js` naar hetzelfde nummer (bv. `v101` → `v102`). Anders krijgen de telefoons de nieuwe versie niet.
-2. Merkt een trainer of ouder het verschil? Zet dan een punt bovenaan `NEWS` in `nieuw.js` en zet `NEWS_LATEST` op de nieuwe versie (zie README).
+2. Merkt een trainer of ouder het verschil? Zet dan een punt bovenaan `NEWS` in `nieuw.js`, **ook in het Engels** (`h_en`, `p_en`), en zet `NEWS_LATEST` op de nieuwe versie (zie README).
    **Geef elk nieuwtje een gepaste schermafbeelding** (`img:'N-….png'`): voeg de uitsnede toe in `tools/nieuw-shots.mjs`, draai `node tools/nieuw-shots.mjs --nieuw` (alle clubs, enkel de uitsnedes die nog niet bestaan, 4 rondes tegelijk) en commit de nieuwe bestanden in `docs/nieuw/`. Een bestaande uitsnede vervangen: verwijder ze eerst. Kan het echt niet zinvol (bv. iets wat je niet op een scherm ziet, zoals een nieuw adres of een fout met het toetsenbord), zeg dat dan in de PR.
 3. Verandert het gebruik? Werk dan ook `handleiding.html` bij.
 
