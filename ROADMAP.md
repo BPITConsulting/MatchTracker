@@ -12,7 +12,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 
 | # | Wat | Thema |
 |---|---|---|
-| [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht per speler**: minuten, doelpunten, assists, kaarten over alle wedstrijden (na #1) | coach |
+| [#2](https://github.com/BPITConsulting/MatchTracker/issues/2) | **Seizoensoverzicht en klassement per ploeg**: topscorers, assists, minuten over alle wedstrijden, ook als verschillende mensen ze bijhouden (nachtelijke telling per club en ploeg, ook voor de ouders) | coach, ouders, privacy |
 
 ## Later
 
