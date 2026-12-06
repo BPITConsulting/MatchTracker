@@ -757,5 +757,13 @@ TAAL_EN = {
   'Automatisch': 'Automatic',
   '{taal}, zoals je toestel': '{taal}, same as your device',
   '{taal}, de taal van de club': "{taal}, the club's language",
-  'Namen, ploegen en notities blijven zoals de trainer ze typte.': 'Names, teams and notes stay as the coach typed them.'
+  'Namen, ploegen en notities blijven zoals de trainer ze typte.': 'Names, teams and notes stay as the coach typed them.',
+
+  /* --- Wat is er nieuw (nieuw.html; de nieuwtjes zelf staan als h_en/p_en in nieuw.js) --- */
+  'Verbeterd': 'Improved',
+  'Opgelost': 'Fixed',
+  'Terug naar de app': 'Back to the app',
+  'Alle nieuwe functies en verbeteringen, de nieuwste bovenaan. Updates komen vanzelf binnen; je gebruikt nu <b id="ver"></b>.': 'All new features and improvements, newest first. Updates arrive automatically; you\'re now using <b id="ver"></b>.',
+  'Nieuw voor wie de wedstrijd live volgt, de nieuwste bovenaan. Updates komen vanzelf binnen.': "What's new for people following the match live, newest first. Updates arrive automatically.",
+  'Heb je een idee, of loopt er iets mis? <a href="index.html?melden" style="color:var(--accent-text,var(--accent));font-weight:700">Laat het ons weten</a>': 'Got an idea, or is something not working? <a href="index.html?melden" style="color:var(--accent-text,var(--accent));font-weight:700">Let us know</a>'
 };
