@@ -274,7 +274,7 @@ Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app e
 
 De app wordt vertaald naar het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** legt de basis zonder iets te veranderen voor wie Nederlands gebruikt.
 
-Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*). Nog niet: het clubdashboard, de PDF, de afbeelding en de deelteksten.
+Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. Volgende stap (fase 1): de taalkeuze in de app (`TAAL_AUTO`, taal per club); daarna (fase 2) de website en de handleiding onder `/en/`.
 
 - **Nederlands is de brontaal én de sleutel.** In de code staat `tr('Wie scoorde?')`; in het Nederlands geeft dat gewoon die tekst terug, in het Engels de vertaling uit `taal-en.js` (`TAAL_EN`). Ontbreekt een vertaling, dan blijft het Nederlands staan. De functie heet `tr` en niet `t`: `t` is in `index.html` al vaak een lokale variabele.
 - Plaatshouders: `tr('Bijgewerkt {t}', {t: uur})`. Enkelvoud en meervoud: `tr.n(n, '1 kijker', '{n} kijkers')`. Rangtelwoord: `tr.e(2)` geeft `2e` of `2nd`. Datums en uren gebruiken `LOCALE` (`nl-BE` of `en-GB`), nooit een vaste `'nl-BE'`.
