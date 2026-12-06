@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laatste goals op het kantinescherm</title>
+<style>
+/* Mockup (roadmap #128): kolom of band "Laatste goals" op het kantinescherm (&tv), die zich aanpast aan het aantal live
+   wedstrijden. Zelfde 16:9-canvas als in de app (--u = 1% van de breedte), iconen uit de app, zonder namen. */
+:root{color-scheme:light dark;--pg:light-dark(#f3f4f6,#0d0f12);--pink:light-dark(#111827,#eef0f3);--pmuted:light-dark(#5b6472,#9aa3af);
+--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--acc:#ffd400;--live:#ff3b30}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--pink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:20px;margin:0 0 8px}
+.lead{color:var(--pmuted);max-width:80ch;margin:10px 0 0}
+.tabs{display:inline-flex;gap:4px;background:light-dark(#e5e7eb,#1b1f25);border-radius:999px;padding:4px;margin-top:20px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--pink);padding:7px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#1f6fd1;color:#fff}
+.rule{margin:14px 0 0;color:var(--pmuted);font-size:15px;min-height:3em}.rule b{color:var(--pink)}
+.notes{padding-left:18px;color:var(--pmuted);font-size:15px;max-width:90ch}.notes li{margin-bottom:6px}.notes b{color:var(--pink)}
+.ico{display:block;width:1em;height:1em}
+/* het scherm */
+.tvf{margin-top:18px;border-radius:14px;border:10px solid #1f2329;background:var(--bg);container-type:inline-size;overflow:hidden}
+.tv{--u:1cqw;aspect-ratio:16/9;position:relative;color:var(--text);padding:calc(2.2*var(--u)) calc(2.6*var(--u)) 0;display:flex;flex-direction:column;line-height:1.3}
+.dhead{display:flex;align-items:center;gap:calc(1.2*var(--u))}
+.logo{width:calc(4.2*var(--u));height:calc(4.2*var(--u));border-radius:50%;background:var(--acc);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(2*var(--u));flex:none}
+.dhead small{display:block;color:var(--muted);font-weight:700;font-size:calc(1.1*var(--u))}.dhead b{font-size:calc(2.3*var(--u))}
+.dhead .r{margin-left:auto;text-align:right;color:var(--muted);font-size:calc(1*var(--u))}.dhead .r b{display:block;font-size:calc(3.2*var(--u));color:var(--text);line-height:1}
+.dsec{display:flex;align-items:center;gap:calc(.7*var(--u));color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:calc(.95*var(--u));margin:calc(1.6*var(--u)) 0 calc(.8*var(--u))}
+.dsec i{width:calc(.7*var(--u));height:calc(.7*var(--u));border-radius:50%;background:var(--live)}
+.dsec .ico{width:calc(1.2*var(--u));height:calc(1.2*var(--u))}
+.dsec .pg{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:700}
+.body{flex:1;display:grid;gap:calc(1.6*var(--u));min-height:0}
+.cards{display:grid;gap:calc(1.1*var(--u));align-content:start}
+/* grote kaart (zoals nu) */
+.dm{background:var(--card);border:1px solid var(--line);border-radius:calc(1.2*var(--u));padding:calc(1*var(--u)) calc(1.3*var(--u))}
+.dm.goal{box-shadow:0 0 0 calc(.25*var(--u)) var(--acc)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:calc(1.25*var(--u))}.meta span{color:var(--muted);font-weight:600;font-size:calc(1.05*var(--u))}
+.dt{display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.35*var(--u)) 0}.dt .d{width:calc(1.1*var(--u));height:calc(1.1*var(--u));border-radius:50%;flex:none}
+.dt .n{flex:1;color:var(--muted);font-size:calc(1.4*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dt.us .n{color:var(--text);font-weight:800}.dt .g{font-size:calc(2.8*var(--u));font-weight:900;line-height:1}
+.bar{height:calc(.3*var(--u));background:#2a2a2a;border-radius:9px;margin-top:calc(.5*var(--u))}.bar b{display:block;height:100%;background:var(--acc);border-radius:9px}
+/* compacte kaart: één rij */
+.dc{background:var(--card);border:1px solid var(--line);border-radius:calc(1*var(--u));padding:calc(.7*var(--u)) calc(1*var(--u));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 calc(.9*var(--u));align-items:center}
+.dc.goal{box-shadow:0 0 0 calc(.25*var(--u)) var(--acc)}
+.dc .p{font-weight:900;font-size:calc(1.5*var(--u))}
+.dc .o{color:var(--muted);font-size:calc(1.35*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc .o i{display:inline-block;width:calc(.8*var(--u));height:calc(.8*var(--u));border-radius:50%;margin-right:calc(.5*var(--u))}
+.dc .s{font-size:calc(2.5*var(--u));font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.dc .k{grid-column:2/4;color:var(--muted);font-size:calc(1.05*var(--u))}
+.mid .dm{padding:calc(.8*var(--u)) calc(1.1*var(--u))}.mid .meta{font-size:calc(1.15*var(--u))}.mid .dt{padding:calc(.2*var(--u)) 0}.mid .dt .n{font-size:calc(1.25*var(--u))}.mid .dt .g{font-size:calc(2.3*var(--u))}
+.dc .bar{grid-column:1/4;margin-top:calc(.4*var(--u))}
+/* tijdlijn als kolom */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:calc(1.2*var(--u));padding:0 calc(1.1*var(--u));overflow:hidden}
+.ev{display:grid;grid-template-columns:calc(3*var(--u)) minmax(0,1fr) auto;gap:calc(.8*var(--u));align-items:center;padding:calc(.75*var(--u)) 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .t{color:var(--muted);font-size:calc(1.05*var(--u));text-align:right;font-variant-numeric:tabular-nums}
+.ev .w b{display:block;font-weight:800;font-size:calc(1.25*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .w span{display:block;color:var(--muted);font-size:calc(1*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.them .w b{color:var(--muted);font-weight:700}
+.tag,.ev .w .tag{display:inline-block;background:var(--card2);border-radius:calc(.4*var(--u));padding:0 calc(.5*var(--u));font-weight:800;font-size:.85em;color:var(--text);margin-right:calc(.5*var(--u))}
+.dot,.ev .w .dot{display:inline-block;width:calc(.8*var(--u));height:calc(.8*var(--u));border-radius:50%;margin-right:calc(.5*var(--u))}
+.ev .s{display:flex;align-items:center;gap:calc(.7*var(--u));font-weight:900;font-size:calc(1.6*var(--u));font-variant-numeric:tabular-nums}
+.ic{width:calc(2.4*var(--u));height:calc(2.4*var(--u));border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card2);color:#b4b4b4;flex:none}
+.ic .ico{width:62%;height:62%}
+.us .ic{background:var(--acc);color:#111}
+.new{animation:flash 2.6s ease-out}
+@keyframes flash{0%{background:rgba(255,212,0,.28)}100%{background:transparent}}
+/* compacte tijdlijn: één regel per goal */
+.tl.c .ev{grid-template-columns:auto minmax(0,1fr) auto;padding:calc(.55*var(--u)) 0}
+.tl.c .ev .t{text-align:left}
+.tl.c .ev .w>span{display:none}
+.tl.c .ev .w b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl.c .ic{width:calc(1.9*var(--u));height:calc(1.9*var(--u))}
+.tl.c .ev .s{font-size:calc(1.35*var(--u))}
+/* band onderaan */
+.strip{display:flex;align-items:center;gap:calc(1*var(--u));background:var(--card);border:1px solid var(--line);border-radius:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1*var(--u));margin-top:calc(1*var(--u));overflow:hidden}
+.strip .lbl{display:flex;align-items:center;gap:calc(.5*var(--u));color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:calc(.9*var(--u));flex:none}
+.strip .lbl .ico{width:calc(1.2*var(--u));height:calc(1.2*var(--u))}
+.strip .it{display:flex;align-items:center;gap:calc(.6*var(--u));flex:none;padding-left:calc(1*var(--u));border-left:1px solid var(--line);font-size:calc(1.15*var(--u));white-space:nowrap}
+.strip .it b{font-weight:900;font-size:calc(1.35*var(--u))}
+.strip .it .t{color:var(--muted)}
+.strip .it.them{color:var(--muted)}
+.strip .ic{width:calc(1.8*var(--u));height:calc(1.8*var(--u))}
+.foot{color:var(--muted);font-size:calc(.9*var(--u));padding:calc(.9*var(--u)) 0 calc(1*var(--u));display:flex;justify-content:space-between}
+.sim{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 16px;background:#1f6fd1;color:#fff;cursor:pointer;margin-top:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- iconen uit de app (index.html) -->
+<symbol id="i-goal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.8 2.8-1.45 4.5h-4.7L8.2 10.4z" fill="currentColor"/><path d="M12 7.6V3.2M15.8 10.4l4.6-1.4M14.35 14.9l2.8 3.9M9.65 14.9l-2.8 3.9M8.2 10.4 3.6 9"/></g></symbol>
+<symbol id="i-pen_goal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11V4.5h13V11"/><circle cx="9" cy="17" r="4"/><circle cx="9" cy="17" r="1.3" fill="currentColor"/><path d="M16.5 15.5l2 2 3.5-4"/></g></symbol>
+<symbol id="i-own_goal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V5h18v15"/><path d="M15.5 18v-5a3.5 3.5 0 0 0-7 0v1"/><path d="M6 12.5l2.5 2.5 2.5-2.5"/></g></symbol>
+</defs></svg>
+<div class="band"><div class="wrap">
+<h1>Laatste goals op het kantinescherm</h1>
+<p class="lead">Het scherm past zich aan het aantal live wedstrijden aan: de kaarten blijven het belangrijkste, de goals krijgen de ruimte die overblijft. Kies hieronder hoe druk het is, en simuleer een doelpunt.</p>
+<div class="tabs" id="tabs"><button data-n="3" class="on">Rustig · 3 live</button><button data-n="6">Normaal · 6 live</button><button data-n="10">Druk · 10 live</button><button data-n="16">Topdag · 16 live</button><button data-n="20">Toernooidag · 20 live</button></div>
+<p class="rule" id="rule"></p>
+<div class="tvf"><div class="tv" id="tv"></div></div>
+<button class="sim" id="sim">Simuleer een nieuw doelpunt</button>
+<h2 style="margin-top:28px">Regels</h2>
+<ul class="notes">
+  <li><b>Tot 4 live:</b> grote kaarten in 2 kolommen, rechts een kolom met de laatste 7 goals, met ploeg, tegen wie, minuut, icoon en stand.</li>
+  <li><b>5 tot 6 live:</b> grote kaarten in 3 kolommen; de goalkolom wordt smaller en compact (één regel per goal, zonder <i>tegen …</i>).</li>
+  <li><b>7 tot 12 live:</b> de gewone kaarten, iets kleiner, in 4 kolommen over de volle breedte. De goals schuiven naar een <b>band onderaan</b> met de laatste 5 naast elkaar: icoon, ploeg, bolletje in de kleur van wie scoorde, stand en minuut.</li>
+  <li><b>Meer dan 12 live:</b> compacte kaarten (één rij: ploeg, tegenstander, stand, kwart en klok), tot 16 op het scherm. Zijn er nog meer, dan wisselen ze om de 15 seconden van pagina (<i>1/2</i>, <i>2/2</i>); de band onderaan blijft staan, zodat je geen goal mist.</li>
+  <li><b>Altijd:</b> zonder namen, ook tegendoelpunten (grijs icoon, bolletje in de kleur van de tegenstander), iconen uit de app (doelpunt, strafschop, eigen doelpunt). Een nieuw doelpunt licht op in de lijst én op de kaart van die wedstrijd. Goals ouder dan 2 uur vallen weg.</li>
+  <li><b>Vandaag gespeeld</b> en <b>Straks</b> staan nu onder de kaarten; vanaf 5 live verdwijnen die van het scherm (de ruimte gaat naar de live wedstrijden).</li>
+</ul>
+</div></div>
+<script>
+const CL='KWSC Lauwe';
+const OPP=[['SK Beekveld','#1e63d6'],['KSV Heidebos','#2e9e4f'],['FC Lindeveld','#8e44ad'],['VV Zuidhoek','#e67e22'],['SK Westrand','#1e88e5'],['FC Oosthoek','#c62828'],['KVC Molenbeek','#00897b'],['SV Noordveld','#6d4c41'],['RC Dorpszicht','#3949ab'],['VK Bergvoorde','#d81b60'],['FC Ravelstein','#f4511e'],['SC Kerkhove','#43a047'],['KFC Loverdal','#5e35b1'],['VC Zonnebeke-Oost','#039be5'],['SK Hoogmolen','#7cb342'],['FC Akkerdal','#8d6e63'],['KSK Brugveld','#ec407a'],['VV Meerhout-Zuid','#26a69a'],['FC Haverlo','#757575'],['SK Beverdonk','#fb8c00']];
+const PL=['U6','U7','U8','U9','U10','U10 B','U11','U12','U13','U14','U15','U16','U17','U19','U21','Dames','U9 B','U11 B','U13 B','Veteranen'];
+let N=3,M=[],G=[],fresh=null,page=0,k=0;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function seed(){
+  let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  M=PL.slice(0,20).map((p,i)=>({id:i,ploeg:p,opp:OPP[i][0],oc:OPP[i][1],home:i%3!==1,us:Math.floor(r()*5),them:Math.floor(r()*4),per:['1e kwart','2e kwart','3e kwart','4e kwart','1e helft','2e helft'][i%6],clk:`${String(Math.floor(r()*14)+1).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}`,pct:Math.floor(r()*95)+3}));
+  G=[];
+  M.forEach(m=>{const tot=m.us+m.them;const sides=[...Array(m.us).fill('us'),...Array(m.them).fill('them')].sort(()=>r()-.5);
+    sides.forEach((side,j)=>{const ago=Math.floor(r()*110);G.push({m:m.id,side,k:r()<.12?'pen_goal':r()<.07?'own_goal':'goal',ago,min:0});});});
+  G.sort((a,b)=>a.ago-b.ago);G.forEach((g,i)=>{g.t=i;});
+  const byM={};G.forEach(g=>{(byM[g.m]=byM[g.m]||[]).push(g)});M.forEach(m=>{const [a,b]=m.per.split(' '),i=parseInt(a),c=parseInt(m.clk);m.now=(b==='kwart'?(i-1)*15:(i-1)*30)+c+1;});
+  Object.entries(byM).forEach(([id,a])=>{const now=M[id].now;let mn=now;a.forEach((g,j)=>{mn=Math.max(1,Math.min(mn,now-Math.floor(g.ago/4)));g.min=mn;mn--;});});
+}
+const live=()=>M.slice(0,N);
+function sc(m,us,th){return m.home?`${us}–${th}`:`${th}–${us}`}
+function evRows(lim){const ids=new Set(live().map(m=>m.id));const out=[];const cnt={};
+  for(const g of G){if(!ids.has(g.m))continue;out.push(g);if(out.length>=lim)break;}
+  // stand na elk doelpunt: terugtellen vanaf de huidige stand
+  const left={};live().forEach(m=>left[m.id]={us:m.us,th:m.them});
+  return out.map(g=>{const l=left[g.m],r={...g,score:sc(M[g.m],l.us,l.th)};g.side==='us'?l.us=Math.max(0,l.us-1):l.th=Math.max(0,l.th-1);return r;});}
+const icon=g=>`<span class="ic"><svg class="ico"><use href="#i-${g.k}"/></svg></span>`;
+function ev(g,compact){const m=M[g.m],us=g.side==='us';
+  const who=us?`<span class="dot" style="background:var(--acc)"></span>${CL}`:`<span class="dot" style="background:${m.oc}"></span>${m.opp}`;
+  const kind=g.k==='pen_goal'?' · strafschop':g.k==='own_goal'?' · eigen doelpunt':'';
+  return `<div class="ev ${us?'us':'them'}${fresh&&g.t===fresh.t?' new':''}"><span class="t">${g.min}'</span><div class="w"><b><span class="tag">${m.ploeg}</span>${who}</b><span>tegen ${us?m.opp:CL}${kind}</span></div><span class="s">${icon(g)}${g.score}</span></div>`;}
+function bigCard(m){const us=`<div class="dt us"><span class="d" style="background:var(--acc)"></span><span class="n">${CL}</span><span class="g">${m.us}</span></div>`,th=`<div class="dt"><span class="d" style="background:${m.oc}"></span><span class="n">${m.opp}</span><span class="g">${m.them}</span></div>`;
+  return `<div class="dm${fresh&&fresh.m===m.id?' goal':''}"><div class="meta">${m.ploeg}<span>${m.per} · ${m.clk}</span></div>${m.home?us+th:th+us}<div class="bar"><b style="width:${m.pct}%"></b></div></div>`;}
+function smallCard(m){return `<div class="dc${fresh&&fresh.m===m.id?' goal':''}"><span class="p">${m.ploeg}</span><span class="o"><i style="background:${m.oc}"></i>${m.home?'':'@ '}${m.opp}</span><span class="s">${sc(m,m.us,m.them)}</span><span class="k">${m.per} · ${m.clk}</span><div class="bar"><b style="width:${m.pct}%"></b></div></div>`;}
+function draw(){
+  const L=live(),n=L.length;
+  const head=`<div class="dhead"><div class="logo">★</div><div><small>Live bij de club</small><b>${CL}</b></div><div class="r"><b>15:42</b>zaterdag 6 december</div></div>`;
+  const foot=`<div class="foot"><span>Volg elke wedstrijd live op je telefoon: <b style="color:var(--text)">matchpuls.be/?club=kwsclauwe&amp;live</b></span><span>Matchpuls</span></div>`;
+  const secG=`<div class="dsec"><svg class="ico"><use href="#i-goal"/></svg>Laatste goals</div>`;
+  let html='';
+  if(n<=6){
+    const cols=n<=4?2:3,compact=n>4,lim=compact?9:7;
+    html=`<div class="body" style="grid-template-columns:minmax(0,1fr) ${compact?'27%':'36%'}"><div><div class="dsec"><i></i>Nu live · ${n}</div><div class="cards" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${L.map(bigCard).join('')}</div>
+      ${n<=4?`<div class="dsec">Vandaag gespeeld</div><div style="color:var(--muted);font-size:calc(1.15*var(--u))">U8 · VV Zuidhoek · 2–5 &nbsp;·&nbsp; U13 · FC Oosthoek · 1–1</div>`:''}</div>
+      <div style="display:flex;flex-direction:column;min-height:0">${secG}<div class="tl${compact?' c':''}">${evRows(lim).map(g=>ev(g,compact)).join('')}</div></div></div>`;
+  } else {
+    const mid=n<=12,per=mid?12:16,pages=Math.ceil(n/per),p=page%pages,shown=L.slice(p*per,p*per+per);
+    html=`<div class="dsec"><i></i>Nu live · ${n}${pages>1?`<span class="pg">${p+1}/${pages}</span>`:''}</div><div class="cards${mid?' mid':''}" style="grid-template-columns:repeat(4,minmax(0,1fr))">${shown.map(mid?bigCard:smallCard).join('')}</div>
+      <div style="flex:1"></div><div class="strip"><span class="lbl"><svg class="ico"><use href="#i-goal"/></svg>Laatste goals</span>${evRows(5).map(g=>{const m=M[g.m],us=g.side==='us';return `<span class="it ${us?'us':'them'}${fresh&&g.t===fresh.t?' new':''}">${icon(g)}<span class="tag">${m.ploeg}</span><span class="dot" style="background:${us?'var(--acc)':m.oc}"></span><b>${g.score}</b><span class="t">${g.min}'</span></span>`}).join('')}</div>`;
+  }
+  document.getElementById('tv').innerHTML=head+html+foot;
+  document.getElementById('rule').innerHTML=n<=4?'<b>Tot 4 live:</b> grote kaarten in 2 kolommen, goalkolom rechts met alle details.':n<=6?'<b>5–6 live:</b> kaarten in 3 kolommen, goalkolom smal en compact (één regel per goal).':n<=12?'<b>7–12 live:</b> kaarten in 4 kolommen over de volle breedte, de goals in een band onderaan (de laatste 5).':'<b>Meer dan 12 live:</b> compacte kaarten (één rij per wedstrijd), tot 16 op het scherm; zijn er meer, dan wisselen ze om de 15 s van pagina. De goalband blijft staan.';
+}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;N=+b.dataset.n;page=0;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw();};
+document.getElementById('sim').onclick=()=>{const L=live(),m=L[k%L.length],side=k%3===2?'them':'us';side==='us'?m.us++:m.them++;fresh={m:m.id,side,k:'goal',min:rnd(20,60),t:-(++k)};G.unshift(fresh);draw();setTimeout(()=>{fresh=null},2600);};
+setInterval(()=>{if(N>16){page++;draw();}},15000);
+seed();draw();
+</script>
+</body>
+</html>
