@@ -308,7 +308,8 @@ function check(d){
   if (!d.consent) return ['#f-consent', 'Please confirm that you have read the privacy statement.'];
   return null;
 }
-/* foutmeldingen van de server zijn Nederlands: de gekende vertalen, de rest wordt een algemene melding */
+/* foutmeldingen van de server: Engels als het formulier taal 'en' meestuurt (sinds de Engelse mails), anders Nederlands.
+   Gekende Nederlandse vertalen, gekende Engelse tonen, de rest wordt een algemene melding */
 const SERVER_ERR = {
   'Ongeldige aanvraag': 'Invalid request',
   'Even geduld: probeer het opnieuw': 'Just a moment: please try again',
@@ -321,7 +322,7 @@ const SERVER_ERR = {
 };
 function serverErr(err){
   const k = String(err).trim().replace(/\.$/, '');
-  return (SERVER_ERR[k] || 'Something went wrong. Please check your details and try again') + '.';
+  return (SERVER_ERR[k] || (Object.values(SERVER_ERR).includes(k) && k) || 'Something went wrong. Please check your details and try again') + '.';
 }
 function showErr(text){ const m = $('#f-msg'); m.className = 'msg err'; m.innerHTML = text; }
 function done(d){ $('#fab').classList.add('weg'); $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }

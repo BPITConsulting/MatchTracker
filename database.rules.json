@@ -64,6 +64,7 @@
           "telefoon": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "website": { ".validate": "newData.isString() && newData.val().length <= 300" },
           "bericht": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+          "taal": { ".validate": "newData.val() === 'en'" },
           "status": {
             ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && data.exists()",
             ".validate": "newData.val() === 'nieuw' || newData.val() === 'behandeld' || newData.val() === 'club gemaakt'"
