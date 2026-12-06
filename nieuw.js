@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v178', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v179', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v172', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'6 december 2026', ver:'v179', items:[
+  {t:'new', h:'Laatste goals op het kantinescherm', p:'Het kantinescherm (de link van het clubdashboard met <b>&amp;tv</b> erachter) toont nu ook de laatste goals van alle ploegen van vandaag: minuut, ploeg, wie scoorde (ook de tegenstander), strafschop of eigen doelpunt en de stand. Zonder namen. Op drukke matchdagen schuiven de goals naar een band onderaan, zodat alle wedstrijden op het scherm passen; zijn er meer dan 16 live, dan wisselen ze om de 15 seconden van pagina. Trainers hoeven niets te doen.', img:'N-kantine-goals.png'},
+ ]},
  {day:'6 december 2026', ver:'v178', items:[
   {t:'imp', h:'Kapitein ook zichtbaar op de bank', p:'Zit de kapitein even op de bank, dan staat het C-teken nu ook bij hem: bij de bank onder het veld bij een wissel, in de lijst van wie erin komt en onder <i>Op het veld</i>. Zo zie je meteen wie de band terugkrijgt als hij weer opkomt.', img:'N-kapitein-bank.png'},
  ]},
