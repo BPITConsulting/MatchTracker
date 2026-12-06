@@ -199,6 +199,14 @@ async function club(id, light){
     document.querySelector('[data-wb="2"]').click(); document.querySelector('[data-wf="5"]').click(); await new Promise(r => setTimeout(r, 700));`);
   // meerdere wissels tegelijk tijdens het spel (v176); Annuleer, zodat de rest van de uitsnedes hetzelfde blijft
   await crop('N-wissel-veld.png', ['#sheet'], { scroll: false, pad: 0 });
+  // van plaats ruilen door te slepen (v177): de invaller Bram halverwege naar de plek van Jules (gesimuleerde aanraking)
+  await evaluate(`const c = el => { const r = el.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; };
+    const a = document.querySelector('#wsp [data-wf="8"] .ws-ghost'), b = document.querySelector('#wsp [data-wf="4"] .ws-real'), A = c(a), B = c(b);
+    const pe = (t, el, p) => el.dispatchEvent(new PointerEvent(t, {bubbles: true, clientX: p.x, clientY: p.y, pointerId: 7, pointerType: 'touch'}));
+    pe('pointerdown', a, A); for (let i = 1; i <= 10; i++) pe('pointermove', a, {x: A.x + (B.x - A.x) * i / 10, y: A.y + (B.y - A.y) * i / 10});
+    window.__pe = () => pe('pointerup', a, B); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-wissel-ruilen.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`window.__pe(); await new Promise(r => setTimeout(r, 300));`);
   await evaluate(`document.querySelector('#ws-skip').click(); await new Promise(r => setTimeout(r, 300)); window.scrollTo(0, 0);`);
   await crop('N-geel-veld.png', ['#l-field']);
   await crop('N-kapitein.png', ['#l-field']);
