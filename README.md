@@ -52,6 +52,8 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `handleiding.html` | Korte handleiding voor gebruikers, te openen via het **?**-menu op het instellingenscherm en via *Menu → Handleiding*. Ook offline beschikbaar. |
 | `nieuw.html` | *Wat is er nieuw*: nieuwe functies, verbeteringen en opgeloste fouten per dag (nieuwste bovenaan), met uitsnedes in de clubkleuren. Te openen via het **?**-menu en *Menu → Wat is er nieuw*. Ook offline beschikbaar. |
 | `opslag.js` | Wordt als eerste geladen (app, handleiding, nieuws): kopieert de oude opslagsleutels `kwsc.…` naar `mt.…` (zie [Opslag op de telefoon](#opslag-op-de-telefoon)). |
+| `taal.js` | Taal van de app (Nederlands of Engels): `LANG`, `LOCALE`, de vertaalfunctie `tr()` en `taalDom()` voor de vaste tekst in de HTML. Zie *Vertaling*. |
+| `taal-en.js` | Engelse vertaling (Brits Engels), met de woordenlijst bovenaan. Enkel geladen als de taal Engels is. |
 | `versie.js` | Het versienummer van de app (`APP_VERSION`), op één plek; elke pagina toont het onderaan (`class="app-version"`). |
 | `nieuw.js` | De inhoud van *Wat is er nieuw* (`NEWS`) en de laatste nieuwsversie (`NEWS_LATEST`), gedeeld met de app voor het bolletje op het vraagteken. |
 | `tutorial.html` | Video-uitleg van ±1 minuut om te delen met trainers: **https://matchpuls.be/tutorial.html**. Speelt de stappen af met echte schermen uit de app; gelinkt vanuit het instellingenscherm en de handleiding. Met knop voor volledig scherm (op de iPhone vult de video het venster) en een sluitknop rechtsboven. |
@@ -96,6 +98,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
 | `tools/nieuw-shots.mjs` | Script dat per club de uitsnedes voor *Wat is er nieuw* maakt (`docs/nieuw/<club>/`), in de kleuren van die club. Werkt met meerdere rondes (club × thema) tegelijk (`--jobs`, standaard 4) en toont de voortgang; met `--nieuw` enkel de uitsnedes die nog niet bestaan. |
+| `tools/vertaling.mjs` | Controle van de vertaling: welke teksten nog geen Engelse vertaling hebben in `taal-en.js` (zie *Vertaling*). Zonder webserver. |
 | `docs/nieuw/<club>/` | Uitsnedes voor *Wat is er nieuw*, per club in de clubkleuren (enkel het stuk waar het nieuwtje over gaat); `licht/` bevat dezelfde in het lichte thema. |
 | `tools/brand.mjs` | Maakt de afbeeldingen in `brand/` opnieuw uit `brand/logo.svg` (Chrome/Edge op de achtergrond, geen webserver nodig). |
 | `tools/tutorial-video.mjs` | Neemt `tutorial.html` op als `tutorial.mp4`. |
@@ -266,6 +269,19 @@ Per club staat in Firebase `/clubs/<id>`: ofwel `{tot: <tijdstip in ms>, proef: 
 - `/reactions/<code>/<actie>/<id>`: een kijker mag alleen op die plek een emoji-code uit de vaste lijst schrijven of wissen (zie `RX` in `index.html`; nieuwe emoji = code toevoegen in `RX_EXTRA` én in de regels), en alleen bij een actie die in `/matches/<code>/react` staat (eigen doelpunt, redding, mooie actie). De eigenaar van de wedstrijd mag alle reacties wissen.
 
 Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app enkel voor KWSC Lauwe was; een project-ID kan niet hernoemd worden). In de Firebase-console moet **Authentication → Anoniem** aanstaan (zonder *auto clean-up*: een gewist account kan zijn lopende wedstrijd niet meer bijwerken).
+
+### Vertaling
+
+De app wordt vertaald naar het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** legt de basis zonder iets te veranderen voor wie Nederlands gebruikt.
+
+- **Nederlands is de brontaal én de sleutel.** In de code staat `tr('Wie scoorde?')`; in het Nederlands geeft dat gewoon die tekst terug, in het Engels de vertaling uit `taal-en.js` (`TAAL_EN`). Ontbreekt een vertaling, dan blijft het Nederlands staan. De functie heet `tr` en niet `t`: `t` is in `index.html` al vaak een lokale variabele.
+- Plaatshouders: `tr('Bijgewerkt {t}', {t: uur})`. Enkelvoud en meervoud: `tr.n(n, '1 kijker', '{n} kijkers')`. Rangtelwoord: `tr.e(2)` geeft `2e` of `2nd`. Datums en uren gebruiken `LOCALE` (`nl-BE` of `en-GB`), nooit een vaste `'nl-BE'`.
+- **Vaste tekst in de HTML** hoef je niet aan te passen: `taalDom(document.body)` vertaalt bij het opstarten elke tekst en de attributen `title`, `aria-label`, `placeholder` en `alt` die exact in `TAAL_EN` staan. Iets dat niet vertaald mag worden, krijgt `data-nt`.
+- **Taalkeuze**: `?lang=en` in de link (onthouden op dit toestel, `mt.lang`), `?lang=nl` zet het terug. Later komen de standaardtaal van de club en de taal van het toestel (`TAAL_AUTO` in `taal.js`); die staat uit tot de app volledig vertaald is, anders krijgt een Engelstalige telefoon een half vertaalde app.
+- In Firebase staan enkel codes (actietypes, status), geen zinnen: elke ouder ziet de live wedstrijd in zijn eigen taal. Wat de trainer zelf intypt (namen, notities), blijft zoals het is.
+- **Nakijken**: `node tools/vertaling.mjs` toont de `tr()`-teksten zonder vertaling (stopt met een fout als er zijn, of als een vertaling andere plaatshouders heeft); `--html` toont ook de vaste tekst in de HTML zonder vertaling, `--ongebruikt` de vertalingen die nergens meer gebruikt worden.
+- Nieuwe tekst in de app? Zet ze in `tr()` en voeg de Engelse vertaling toe in `taal-en.js`, met de termen uit de woordenlijst bovenaan dat bestand.
+- Testen: http://localhost:5173/index.html?volg=demo&club=voorbeeld&lang=en
 
 ### PDF
 Het PDF-verslag wordt in de browser zelf gemaakt door een kleine ingebouwde PDF-generator (Helvetica, A4, logo als JPEG). Daardoor werkt het ook offline.
