@@ -23,7 +23,6 @@
 <meta property="og:site_name" content="Matchpuls">
 <link rel="icon" id="h-icon" href="brand/icon-192.png" sizes="192x192" type="image/png">   <!-- vast in de HTML voor Google (die voert geen JS uit); hieronder krijgt het het clublogo -->
 <script src="opslag.js"></script>
-<script src="taal.js"></script>
 <script>
 /* Homepagina: zonder clublink (?club=), live link (?volg=) of onthouden club is er geen club om te openen: dan home.html.
    Kwam iemand vanuit de app (vanaf het beginscherm, of via een link met ?app zoals "Open de app" in de video-uitleg),
@@ -36,6 +35,7 @@
 })();
 </script>
 <script src="clubs.js"></script>
+<script src="taal.js"></script>   <!-- na clubs.js: de club bepaalt mee de taal -->
 <script src="versie.js"></script>
 <script src="nieuw.js"></script>
 <script>
@@ -123,6 +123,15 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .demo-note{display:flex;gap:10px;align-items:flex-start;background:rgba(var(--accent-rgb),.08);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
   .legal{text-align:center;font-size:12.5px;color:var(--muted);margin:18px 0 4px}
   .legal a{color:var(--muted)}
+  /* taalkeuze (fase 1 vertaling): knopje boven de voettekst, regel in het hulpmenu, keuzevenster */
+  .legal .langpill{display:inline-flex;align-items:center;gap:6px;min-height:38px;margin-bottom:8px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-weight:700;font-size:14px}
+  .legal .langpill .ico{width:17px;height:17px}
+  .helpmenu .langcode{margin-left:auto;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.04em}
+  .lopt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:8px;text-align:left}
+  .lopt b{display:block;font-size:17px}.lopt small{display:block;color:var(--muted);font-size:13.5px;font-weight:600;margin-top:2px}
+  .lopt .ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .lopt.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.10)}.lopt.on .ck{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .lnote{color:var(--muted);font-size:13.5px;margin:4px 2px 2px}
   .demo-note[hidden]{display:none}   /* anders wint display:flex van het hidden-attribuut */
   .demo-note b{color:var(--accent-text)}
   .demo-note a{color:var(--text);font-weight:700}
@@ -815,6 +824,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
     <symbol id="s-mb-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></g></symbol>   <!-- melding: info -->
     <symbol id="s-mb-onderhoud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>   <!-- melding: gepland onderhoud -->
     <symbol id="s-mb-storing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></g></symbol>   <!-- melding: storing -->
+    <symbol id="s-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></g></symbol>   <!-- taal -->
     <symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -833,6 +843,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
             <a href="tutorial.html"><svg class="ico" aria-hidden="true"><use href="#s-play"/></svg>Video-uitleg</a>
             <a href="nieuw.html"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg>Wat is er nieuw<span class="badge" id="s-newsbadge" hidden>Nieuw</span></a>
             <a href="#" id="s-melden"><svg class="ico" aria-hidden="true"><use href="#s-idea"/></svg>Idee of probleem melden</a>
+            <a href="#" id="s-lang"><svg class="ico" aria-hidden="true"><use href="#s-globe"/></svg>Taal · Language<span class="langcode" data-nt></span></a>
           </div></div>
       </div></div>
     <div class="lic" id="s-lic"></div>
@@ -3652,6 +3663,33 @@ function showNews(){ const u = newsUnseen(); $('#s-helpbtn .newsdot').hidden = !
 $('#w-news').addEventListener('click', () => { location.href = `nieuw.html?club=${CLUB.id}&volg=${encodeURIComponent(VOLG)}`; });
 function helpMenu(open){ $('#s-helpmenu').hidden = !open; $('#s-helpbtn').classList.toggle('open', open); $('#s-helpbtn').setAttribute('aria-expanded', open); }
 $('#s-helpbtn').addEventListener('click', e => { e.stopPropagation(); helpMenu($('#s-helpmenu').hidden); });
+/* ---------- taalkeuze (README, "Vertaling") ----------
+   Automatisch (geen eigen keuze): Engels op een toestel in het Engels, anders de taal van de club (taal.js).
+   Te openen via het hulpmenu van de trainer en het knopje boven elke voettekst (niet op het kantinescherm). */
+const TAAL_NAAM = {nl: 'Nederlands', en: 'English'};
+function openTaal(){
+  helpMenu(false);
+  const k = taalKeuze(), a = taalAuto();
+  const sub = a.door === 'toestel' ? tr('{taal}, zoals je toestel', {taal: TAAL_NAAM[a.lang]}) : tr('{taal}, de taal van de club', {taal: TAAL_NAAM[a.lang]});
+  const opt = (v, naam, uitleg) => `<button type="button" class="lopt${k === v ? ' on' : ''}" data-lang="${v}"${k === v ? ' aria-current="true"' : ''}><span><b${v ? ` lang="${v}"` : ''}>${naam}</b>${uitleg ? `<small>${esc(uitleg)}</small>` : ''}</span><span class="ck" aria-hidden="true">${k === v ? '✓' : ''}</span></button>`;
+  openSheet(`<h3>${sym('globe')}${tr('Taal · Language')}</h3><div class="sub">${tr('De taal van Matchpuls op dit toestel.')}</div>
+    ${opt('', tr('Automatisch'), sub)}${opt('nl', TAAL_NAAM.nl)}${opt('en', TAAL_NAAM.en)}
+    <div class="lnote">${tr('Namen, ploegen en notities blijven zoals de trainer ze typte.')}</div>`);
+  $('#sheetBody').onclick = e => {
+    const b = e.target.closest('[data-lang]'); if (b) zetTaal(b.dataset.lang);
+  };
+}
+/* keuze bewaren en de pagina opnieuw laden (zonder ?lang= in de link, die zou de keuze weer overschrijven) */
+function zetTaal(v){
+  try { if (v) localStorage.setItem(TAAL_KEY, v); else localStorage.removeItem(TAAL_KEY); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.delete('lang');
+  if ((v || taalAuto().lang) === LANG && u.href === location.href) return closeSheet();
+  if (u.href === location.href) location.reload(); else location.replace(u.href);
+}
+$('#s-lang .langcode').textContent = LANG.toUpperCase();
+$('#s-lang').addEventListener('click', e => { e.preventDefault(); openTaal(); });
+$$('.legal').forEach(el => el.insertAdjacentHTML('afterbegin', `<button type="button" class="langpill" aria-label="${tr('Taal · Language')}">${sym('globe')}<span lang="${LANG}">${TAAL_NAAM[LANG]}</span> ▾</button><br>`));
+document.addEventListener('click', e => { if (e.target.closest('.legal .langpill')) openTaal(); });
 /* ---------- idee of probleem melden ----------
    Formulier in de app; versturen via de Azure Function (privé-repo MatchTracker-admin, functie "melding"), die mailt naar
    hello@ en eventueel een GitHub-issue maakt. Lukt dat niet, dan opent een ingevulde mail. Niets wordt openbaar. */
@@ -3662,7 +3700,7 @@ function toestelInfo(){
   const os = /iPhone|iPod/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'ander toestel';
   const br = /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'browser';
   const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone ? ' · beginscherm' : '';
-  return `${os} · ${br}${app}`;
+  return `${os} · ${br}${app}${LANG === 'nl' ? '' : ' · taal ' + LANG}`;
 }
 function openMelden(){
   helpMenu(false);

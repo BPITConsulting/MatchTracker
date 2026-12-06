@@ -3,7 +3,9 @@
    name    clubnaam in de app          short  naam onder het icoon op het beginscherm (±12 tekens)
    team    standaard ploegnaam         logo   clublogo (vierkant)
    color   hoofdkleur (donker scherm)  on     tekstkleur op die hoofdkleur
-   pdf     accent in het PDF-verslag   pdfDark donkere tekstkleur in het PDF-verslag (op wit) */
+   pdf     accent in het PDF-verslag   pdfDark donkere tekstkleur in het PDF-verslag (op wit)
+   lang    taal van de club: 'nl' (standaard, mag weg) of 'en'. Geldt voor alle schermen van de club (trainer, ouders,
+           clubdashboard, kantinescherm), behalve op een toestel dat in het Engels staat of waar iemand zelf koos (taal.js). */
 var CLUBS = {
   kwsclauwe: {name:'KWSC Lauwe',   short:'KWSC Lauwe',   team:'KWSC Lauwe',   logo:'clubs/kwsclauwe/logo.png',    color:'#ffd400', on:'#111111', pdf:'#e0b400', pdfDark:'#7a6400'},
   kfcheist:  {name:'KFC Heist',    short:'KFC Heist',    team:'KFC Heist',    logo:'clubs/kfcheist/logo.png',     color:'#12a150', on:'#ffffff', pdf:'#12a150', pdfDark:'#0b5a2e'},

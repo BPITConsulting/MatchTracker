@@ -3,12 +3,12 @@
    in het Engels de vertaling op in taal-en.js (TAAL_EN). Ontbreekt een vertaling, dan blijft het Nederlands staan.
 
    Keuze van de taal, van sterk naar zwak:
-   1. ?lang=en of ?lang=nl in de link (wordt onthouden op dit toestel: mt.lang);
-   2. eerder onthouden keuze (mt.lang), later ook via de instellingen;
-   3. standaardtaal van de club (lang in clubs.js) — fase 1;
-   4. taal van het toestel (navigator.languages) — enkel als TAAL_AUTO aan staat.
-   TAAL_AUTO staat uit tot de app volledig vertaald is (fase 1): anders krijgt een Engelstalige telefoon een half
-   vertaalde app. Tot dan kan Engels enkel met ?lang=en (om te testen).
+   1. ?lang=en of ?lang=nl in de link (wordt onthouden op dit toestel: mt.lang); ?lang=auto wist die keuze;
+   2. eigen keuze in het venster Taal · Language (mt.lang; hulpmenu van de trainer, onderaan de pagina);
+   3. Automatisch: staat de telefoon of computer in het Engels, dan Engels;
+   4. anders de taal van de club (lang in clubs.js, standaard Nederlands).
+   Zo krijgt elke club haar eigen taal op alle schermen (trainer, ouders, clubdashboard, kantinescherm), behalve op een
+   toestel dat in het Engels staat. taal.js laadt daarom na clubs.js.
 
    De functie heet tr (niet t): in index.html is t al vaak een lokale variabele.
 
@@ -20,20 +20,26 @@
    - vaste tekst in de HTML hoeft niet aangepast: taalDom(document.body) vertaalt bij het opstarten de tekst en de
      attributen title, aria-label, placeholder en alt die exact in TAAL_EN staan. Iets dat niet vertaald mag worden
      (bv. een voorbeeldnaam): data-nt op dat element. */
-var TAAL_AUTO = false;
+var TAAL_AUTO = true;   // 3. hierboven; false: de taal van het toestel telt niet mee
 var TAAL_TALEN = ['nl', 'en'];
+var TAAL_KEY = 'mt.lang';
+/* Wat Automatisch nu kiest, en waarom: {lang, door: 'toestel' | 'club'} */
+function taalAuto(){
+  var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  if (TAAL_AUTO && /^en\b/i.test(l)) return {lang: 'en', door: 'toestel'};
+  var c = '';
+  try { c = (typeof CLUBS !== 'undefined' && CLUBS[clubId()] && CLUBS[clubId()].lang) || ''; } catch (e) {}
+  return {lang: TAAL_TALEN.indexOf(c) >= 0 ? c : 'nl', door: 'club'};
+}
+/* Eigen keuze op dit toestel ('nl', 'en' of '' voor Automatisch) */
+function taalKeuze(){ try { var k = localStorage.getItem(TAAL_KEY) || ''; return TAAL_TALEN.indexOf(k) >= 0 ? k : ''; } catch (e) { return ''; } }
 var LANG = (function(){
-  var q = /[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search), keuze = '';
+  var q = /[?&]lang=([a-z]{2,4})(?:&|$)/.exec(location.search);
   try {
-    if (q && TAAL_TALEN.indexOf(q[1]) >= 0){ if (q[1] === 'nl') localStorage.removeItem('mt.lang'); else localStorage.setItem('mt.lang', q[1]); return q[1]; }
-    keuze = localStorage.getItem('mt.lang') || '';
-  } catch (e) {}
-  if (TAAL_TALEN.indexOf(keuze) >= 0) return keuze;
-  if (TAAL_AUTO){
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    if (/^en\b/i.test(l)) return 'en';
-  }
-  return 'nl';
+    if (q && q[1] === 'auto') localStorage.removeItem(TAAL_KEY);
+    else if (q && TAAL_TALEN.indexOf(q[1]) >= 0){ localStorage.setItem(TAAL_KEY, q[1]); return q[1]; }
+  } catch (e) { if (q && TAAL_TALEN.indexOf(q[1]) >= 0) return q[1]; }
+  return taalKeuze() || taalAuto().lang;
 })();
 var LOCALE = LANG === 'en' ? 'en-GB' : 'nl-BE';
 document.documentElement.lang = LANG;

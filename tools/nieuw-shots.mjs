@@ -40,7 +40,7 @@ if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 let profile, browser;
 function startBrowser(){
   profile = mkdtempSync(join(tmpdir(), 'mt-nieuw-'));
-  browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+  browser = spawn(exe, ['--headless=new', '--lang=nl-BE', '--accept-lang=nl-BE', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -148,6 +148,9 @@ async function club(id, light){
   await crop('N-melden.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`$('#mld-tekst').value = 'Graag de speelminuten per speler in het verslag.'; $('#mld-email').value = 'trainer@voorbeeld.be';`);
   await crop('N-melden-mail.png', ['label[for="mld-tekst"]', '#mld-tekst', '#mld-mailhint'], { scroll: false, pad: 10 });
+  // taalkeuze (vraagteken → Taal · Language, of het knopje onderaan): Automatisch, Nederlands, English
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); openTaal(); await new Promise(r => setTimeout(r, 400));`);
+  await crop('N-taal.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); window.scrollTo(0, 0);`);
   await crop('N-datum.png', ['#s-date', '#s-kickoff'], { pad: 12 });
   await evaluate(`localStorage.setItem('mt.opponents', JSON.stringify([{name: ${JSON.stringify(OPP)}, color: ${JSON.stringify(OPPCOLOR)}, used: 3}, {name: 'SK Westrand', color: '#1e63d6', used: 2}, {name: 'VV Zuidhoek', color: '#2e9e4f', used: 1}]));
