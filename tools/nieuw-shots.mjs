@@ -295,6 +295,12 @@ async function club(id, light){
   await evaluate(`${LIGHT()} dashErr = false; dashData = dashDemo(); renderDash(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-clubdashboard.png', ['#dash .dhead', '#dash .dgrid'], { scroll: false, pad: 10 });
   await crop('N-dashboard-thema.png', ['#dash .dhead'], { scroll: false, pad: 10 });   // knop licht/donker rechtsboven
+  // kantinescherm (&tv, 960×540): kolom Laatste goals (roadmap #128)
+  await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 540, deviceScaleFactor: 2, mobile: false });
+  await go(`${BASE}/index.html?club=${id}&live&tv`);
+  await evaluate(`${LIGHT()} dashErr = false; dashData = dashDemo(); dashGoalSeen = null; renderDash(); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-kantine-goals.png', ['#dash .gcol'], { scroll: false, pad: 8 });
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
   // ---- ouderview ----
   await go(`${BASE}/index.html?volg=demo&club=${id}`);

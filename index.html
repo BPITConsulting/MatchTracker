@@ -297,6 +297,37 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .dash.tv .dlists{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(1.4 * var(--u))} .dash.tv .dlist{border-radius:calc(1.4 * var(--u))} .dash.tv .dlist.soon .dli{grid-template-columns:minmax(calc(4 * var(--u)),max-content) 1fr auto}
   .dash.tv .dli{grid-template-columns:minmax(calc(4 * var(--u)),max-content) 1fr auto auto;font-size:calc(1.3 * var(--u));padding:calc(.75 * var(--u)) 0} .dash.tv .res{font-size:calc(.9 * var(--u));width:calc(1.7 * var(--u))}
   .dash.tv .dempty{font-size:calc(1.3 * var(--u))} .dash.tv .dfoot{position:absolute;left:calc(2.8 * var(--u));right:calc(2.8 * var(--u));bottom:calc(1.2 * var(--u));margin:0;text-align:left;font-size:calc(.95 * var(--u))}
+  /* kantine: Laatste goals (roadmap #128, mockups/dashboard-goals-tv.html) */
+  .dash.tv .dsec .ico{width:calc(1.2 * var(--u));height:calc(1.2 * var(--u))} .dash.tv .dsec .pg{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:700}
+  .dash.tv .dbody{display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:calc(1.6 * var(--u))} .dash.tv .dbody.c{grid-template-columns:minmax(0,1fr) 27%}
+  .dash.tv .dgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))} .dash.tv .dbody.c .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .dash.tv .dbody .dlists .dsec{margin-top:calc(1.6 * var(--u))}
+  .dash.tv .dgrid.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(1.1 * var(--u))}
+  .dash.tv .dgrid.mid{gap:calc(1 * var(--u))} .dash.tv .dgrid.mid .dm{padding:calc(.7 * var(--u)) calc(1.1 * var(--u)) calc(.9 * var(--u))} .dash.tv .dgrid.mid .dmeta{font-size:calc(1.05 * var(--u));margin-bottom:0} .dash.tv .dgrid.mid .dmeta b{font-size:calc(1.25 * var(--u))}
+  .dash.tv .dgrid.mid .dt{padding:calc(.1 * var(--u)) 0} .dash.tv .dgrid.mid .dt .n{font-size:calc(1.3 * var(--u))} .dash.tv .dgrid.mid .dt .g{font-size:calc(2.1 * var(--u));line-height:1.15} .dash.tv .dgrid.mid .dbar{margin-top:calc(.4 * var(--u))}
+  .dash.tv .dc{background:var(--card);border:1px solid var(--line);border-radius:calc(1 * var(--u));padding:calc(.7 * var(--u)) calc(1 * var(--u));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 calc(.9 * var(--u));align-items:center;transition:background .5s}
+  .dash.tv .dc.goal{background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+  .dash.tv .dc .p{font-weight:900;font-size:calc(1.5 * var(--u));white-space:nowrap} .dash.tv .dc .s{font-size:calc(2.5 * var(--u));font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+  .dash.tv .dc .o{color:var(--muted);font-size:calc(1.35 * var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dash.tv .dc .o i{display:inline-block;width:calc(.8 * var(--u));height:calc(.8 * var(--u));border-radius:50%;margin-right:calc(.5 * var(--u))}
+  .dash.tv .dc .k{grid-column:1/4;color:var(--muted);font-size:calc(1.05 * var(--u))} .dash.tv .dc .k .st{display:flex;align-items:center;gap:calc(.5 * var(--u));font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dash.tv .dc .k .st i{width:calc(.5 * var(--u));height:calc(.5 * var(--u));border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite} .dash.tv .dc .k .st.brk{color:var(--accent-text)} .dash.tv .dc .k .st.brk i{background:var(--accent);animation:none}
+  .dash.tv .dc .dbar{grid-column:1/4;margin-top:calc(.4 * var(--u))}
+  .dash.tv .gtl{background:var(--card);border:1px solid var(--line);border-radius:calc(1.2 * var(--u));padding:0 calc(1.1 * var(--u));overflow:hidden}
+  .dash.tv .gev{display:grid;grid-template-columns:calc(3.4 * var(--u)) minmax(0,1fr) auto;gap:calc(.8 * var(--u));align-items:center;padding:calc(.75 * var(--u)) 0;border-top:1px solid var(--line)} .dash.tv .gev:first-child{border-top:0}
+  .dash.tv .gev .t{color:var(--muted);font-size:calc(1.05 * var(--u));text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dash.tv .gev .w b{display:block;font-weight:800;font-size:calc(1.25 * var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dash.tv .gev .w b,.dash.tv .git b{color:var(--text)} .dash.tv .gev.them .w b{color:var(--muted);font-weight:700}
+  .dash.tv .gev .w>span{display:block;color:var(--muted);font-size:calc(1 * var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash.tv .gev .s{display:flex;align-items:center;gap:calc(.7 * var(--u));font-weight:900;font-size:calc(1.6 * var(--u));font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dash.tv .gtag{display:inline-block;background:var(--card2);border-radius:calc(.4 * var(--u));padding:0 calc(.5 * var(--u));font-weight:800;font-size:.85em;color:var(--text);margin-right:calc(.5 * var(--u))}
+  .dash.tv .gdot{display:inline-block;width:calc(.8 * var(--u));height:calc(.8 * var(--u));border-radius:50%;margin-right:calc(.5 * var(--u));box-shadow:0 0 0 1px rgba(127,127,127,.3)}
+  .dash.tv .gic{width:calc(2.4 * var(--u));height:calc(2.4 * var(--u));border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--icon);flex:none}
+  .dash.tv .gic .ico{width:62%;height:62%} .dash.tv .us .gic,.dash.tv .us .gic .ico{background:var(--accent);color:var(--on-accent)}
+  .dash.tv .gtl.c .gev{grid-template-columns:auto minmax(0,1fr) auto;padding:calc(.55 * var(--u)) 0} .dash.tv .gtl.c .gev .t{text-align:left} .dash.tv .gtl.c .gev .w>span{display:none}
+  .dash.tv .gtl.c .gic{width:calc(1.9 * var(--u));height:calc(1.9 * var(--u))} .dash.tv .gtl.c .gev .s{font-size:calc(1.35 * var(--u))}
+  .dash.tv .gstrip{position:absolute;left:calc(2.8 * var(--u));right:calc(2.8 * var(--u));bottom:calc(3.6 * var(--u));display:flex;align-items:center;gap:calc(1 * var(--u));background:var(--card);border:1px solid var(--line);border-radius:calc(1 * var(--u));padding:calc(.6 * var(--u)) calc(1 * var(--u));overflow:hidden}
+  .dash.tv .gstrip .lbl{display:flex;align-items:center;gap:calc(.5 * var(--u));color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:calc(.9 * var(--u));flex:none} .dash.tv .gstrip .lbl .ico{width:calc(1.2 * var(--u));height:calc(1.2 * var(--u))}
+  .dash.tv .git{display:flex;align-items:center;gap:calc(.6 * var(--u));flex:none;padding-left:calc(1 * var(--u));border-left:1px solid var(--line);font-size:calc(1.15 * var(--u));white-space:nowrap}
+  .dash.tv .git .gtag,.dash.tv .git .gdot{margin-right:0} .dash.tv .git b{font-weight:900;font-size:calc(1.35 * var(--u));font-variant-numeric:tabular-nums} .dash.tv .git .t{color:var(--muted)} .dash.tv .git.them b{color:var(--muted)} .dash.tv .gstrip .gic{width:calc(1.8 * var(--u));height:calc(1.8 * var(--u))}
+  .dash.tv .gev.new,.dash.tv .git.new{animation:gflash 3s ease-out} @keyframes gflash{0%{background:color-mix(in srgb,var(--accent) 30%,transparent)}100%{background:transparent}}
   /* ouders die van het dashboard komen: terugknop bovenaan */
   .dashback{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 12px;font-weight:800;font-size:14px;color:var(--text);text-decoration:none}
   /* live pagina: knopje naar het clubdashboard onder de knoppen rechtsboven (niet als je al van het dashboard komt) */
@@ -4222,13 +4253,20 @@ function dashPloeg(t, team){
   return rest || String(team || '').trim();
 }
 const dashOn = () => S().liveDash !== false;
+/* doelpunten voor Laatste goals op het kantinescherm (roadmap #128): minuut, kant (us/them), soort, stand erna en het
+   tijdstip van ingeven. Geen namen. Hoogstens de laatste 12. */
+function dashGoals(){
+  const r = {us:0, them:0};
+  return sortedEvents().filter(e => scoringSide(e)).map(e => { const sd = scoringSide(e); r[sd]++;
+    return {m:matchMinute(e), s:sd, k:e.type, us:r.us, them:r.them, at:e.ts || 0}; }).slice(-12);
+}
 function dashBody(uidv, ended){
   const s = S(), sc = score(), t = loadTeams().find(x => x.id === st.teamId);
   const so = st.so && st.so.kicks && st.so.kicks.length ? soState().r : null;
   return {uid:uidv, srv:{'.sv':'timestamp'}, updated:Date.now(), date:st.date, kickoff:s.kickoff || '', ploeg:dashPloeg(t, s.team), team:s.team || '',
     opp:s.opponent || '', oppColor:oppColor(), home:!!s.weAreHome, us:sc.us, them:sc.them, status:st.status, period:st.period,
     periods:s.periods, periodMin:s.periodMin, etN:s.etN || 0, etMin:s.etMin || 0, acc:ended ? elapsed() : st.acc, runStart:ended ? null : st.runStart,
-    ended:!!ended, cup:!!s.cup, ...(so ? {so:{us:so.us.goals, them:so.them.goals}} : {}), ...(st.trn ? {trn:String(st.trn.name).slice(0, 60)} : {})};
+    ended:!!ended, cup:!!s.cup, ...(sc.us + sc.them ? {goals:dashGoals()} : {}), ...(so ? {so:{us:so.us.goals, them:so.them.goals}} : {}), ...(st.trn ? {trn:String(st.trn.name).slice(0, 60)} : {})};
 }
 async function publishDash(a, id, ended){
   if (dashDenied || !id || NO_LIVE_CLUBS.includes(CLUB.id)) return;
@@ -4800,7 +4838,7 @@ $('#w-close').addEventListener('click', () => {
    Leest /live/<club> (iedereen mag lezen) elke 20 s; geen open verbinding, dus het telt niet mee voor de limiet van
    100 gelijktijdige verbindingen. De klok loopt lokaal verder. Een tik op een wedstrijd opent de gewone live pagina met
    &van=dashboard (terugknop). Voorbeeldclubs tonen fictieve wedstrijden. */
-let dashData = null, dashErr = false, dashPrev = {};
+let dashData = null, dashErr = false, dashPrev = {}, dashPage = 0, dashPages = 1, dashGoalSeen = null;
 const dashPer = x => x.period > x.periods ? `${x.period - x.periods}e verlenging` : x.periods === 2 ? `${x.period}e helft` : x.periods === 4 ? `${x.period}e kwart` : x.periods === 1 ? '' : `periode ${x.period}`;
 const dashShort = x => x.period > x.periods ? 'V' + (x.period - x.periods) : (x.periods === 2 ? 'H' : x.periods === 4 ? 'K' : 'P') + x.period;
 const dashCup = x => x.cup ? '<svg class="ico dcup" role="img" aria-label="Bekerwedstrijd"><title>Bekerwedstrijd</title><use href="#s-cup"/></svg>' : '';   // zelfde bekericoon als bij de trainer en de ouders
@@ -4810,15 +4848,19 @@ const dashLen = x => (x.period > x.periods ? (x.etMin || 5) : x.periodMin) * 600
 function dashDemo(){   // voorbeeldclubs: drie live wedstrijden, twee straks, drie gespeeld (zoals de mockup)
   const now = Date.now(), d = today(), hm = m => { const t = new Date(now + m * 60000); return pad(t.getHours()) + ':' + pad(t.getMinutes()); };
   const b = (o) => ({date:d, periods:4, periodMin:15, etN:0, etMin:0, acc:0, runStart:null, ended:false, srv:now, home:true, ...o});
+  const gl = a => { let u = 0, t = 0; return a.map(([m, sd, ago, k]) => { sd === 'us' ? u++ : t++; return {m:m + "'", s:sd, k:k || 'goal', us:u, them:t, at:now - ago * 60000}; }); };
   return {
-    d1: b({ploeg:'U10', opp:'SK Beekveld', oppColor:'#1e63d6', us:2, them:1, status:'running', period:3, runStart:now - 9 * 60000}),
+    d1: b({ploeg:'U10', opp:'SK Beekveld', oppColor:'#1e63d6', us:2, them:1, status:'running', period:3, runStart:now - 9 * 60000, goals:gl([[8, 'us', 31], [22, 'them', 17], [37, 'us', 2, 'pen_goal']])}),
     d2: b({ploeg:'U12', opp:'KSV Heidebos', oppColor:'#2e9e4f', home:false, us:0, them:0, status:'break', period:1, periods:2, periodMin:25, acc:25 * 60000}),
-    d3: b({ploeg:'U14', opp:'FC Lindeveld', oppColor:'#8e44ad', us:3, them:3, status:'running', period:2, periods:2, periodMin:35, runStart:now - 31 * 60000}),
+    d3: b({ploeg:'U14', opp:'FC Lindeveld', oppColor:'#8e44ad', us:3, them:3, status:'running', period:2, periods:2, periodMin:35, runStart:now - 31 * 60000,
+      goals:gl([[5, 'them', 61], [18, 'us', 48], [29, 'us', 37], [41, 'them', 25], [52, 'them', 14, 'own_goal'], [63, 'us', 5]])}),
     d4: b({ploeg:'U15', opp:'Sporting Kastelbroek', oppColor:'#ff8a1f', status:'ready', period:1, kickoff:hm(120)}),
     d5: b({ploeg:'U17', opp:'FC Zonnedorp', oppColor:'#e53935', status:'ready', period:1, kickoff:hm(210)}),
-    d6: b({ploeg:'U8', opp:'RC Hoogmoer', oppColor:'#f2f2f2', us:5, them:2, status:'finished', srv:now - 3 * 3600000}),
-    d7: b({ploeg:'U9', opp:'VK Wilgendaal', oppColor:'#4fc3f7', home:false, us:1, them:1, status:'finished', srv:now - 2 * 3600000}),
-    d8: b({ploeg:'U11', opp:'KFC Eikenhof', oppColor:'#8b1e3f', us:2, them:4, status:'finished', srv:now - 3600000})};
+    d6: b({ploeg:'U8', opp:'RC Hoogmoer', oppColor:'#f2f2f2', us:5, them:2, status:'finished', srv:now - 3 * 3600000,
+      goals:gl([[4, 'us', 236], [11, 'us', 229], [19, 'them', 221], [33, 'us', 207], [40, 'us', 200, 'pen_goal'], [47, 'them', 193], [55, 'us', 185]])}),
+    d7: b({ploeg:'U9', opp:'VK Wilgendaal', oppColor:'#4fc3f7', home:false, us:1, them:1, status:'finished', srv:now - 2 * 3600000, goals:gl([[21, 'them', 150], [44, 'us', 127]])}),
+    d8: b({ploeg:'U11', opp:'KFC Eikenhof', oppColor:'#8b1e3f', us:2, them:4, status:'finished', srv:now - 3600000,
+      goals:gl([[6, 'them', 100], [14, 'us', 92], [25, 'them', 81], [31, 'them', 75], [38, 'us', 68], [50, 'them', 62]])})};
 }
 async function loadDash(){
   if (document.visibilityState !== 'visible' && dashData) return;
@@ -4846,14 +4888,51 @@ function renderDash(){
   const card = x => {
     const us = `<div class="dt us"><span class="d" style="background:var(--accent)"></span><span class="n">${esc(CLUB.name)}</span><span class="g">${x.us || 0}</span></div>`;
     const them = `<div class="dt"><span class="d" style="background:${esc(x.oppColor || '#888')}"></span><span class="n">${esc(x.opp || 'Tegenstander')}</span><span class="g">${x.them || 0}</span></div>`;
-    const brk = x.status === 'break', per = dashPer(x);
-    const st = brk ? `<span class="st brk"><i></i>${x.so ? 'Strafschoppen' : x.period >= x.periods + (x.etN || 0) ? 'Gelijkspel' : x.periods === 1 ? 'Rust' : 'Rust na ' + dashShort(x)}</span>`
-      : `<span class="st"><i></i>${per ? per + ' · ' : ''}<span data-clk="${esc(x.id)}">${mmss(dashEl(x) / 1000)}</span>${x.status === 'paused' ? ' · pauze' : ''}</span>`;
+    const brk = x.status === 'break', st = dstat(x);
     const extra = [x.so ? `${x.home ? x.so.us + '–' + x.so.them : x.so.them + '–' + x.so.us} na strafschoppen` : ''].filter(Boolean).join(' · ');
-    const goal = dashPrev[x.id] !== undefined && (x.us || 0) > dashPrev[x.id];
-    return `<${tag} class="dm${goal ? ' goal' : ''}" data-id="${esc(x.id)}"${tag === 'a' ? link(x) : ''}><div class="dmeta"><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span style="display:flex;align-items:center">${st}${DASH_TV ? '' : sym('chev')}</span></div>
-      ${x.home ? us + them : them + us}${extra ? `<div class="dx">${esc(extra)}</div>` : ''}${brk ? '' : `<div class="dbar"><b data-bar="${esc(x.id)}" style="width:${Math.min(100, dashEl(x) / dashLen(x) * 100)}%"></b></div>`}</${tag}>`;
+    return `<${tag} class="dm${isGoal(x) ? ' goal' : ''}" data-id="${esc(x.id)}"${tag === 'a' ? link(x) : ''}><div class="dmeta"><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span style="display:flex;align-items:center">${st}${DASH_TV ? '' : sym('chev')}</span></div>
+      ${x.home ? us + them : them + us}${extra ? `<div class="dx">${esc(extra)}</div>` : ''}${brk ? '' : dbar(x)}</${tag}>`;
   };
+  const isGoal = x => dashPrev[x.id] !== undefined && (x.us || 0) > dashPrev[x.id];
+  const dbar = x => `<div class="dbar"><b data-bar="${esc(x.id)}" style="width:${Math.min(100, dashEl(x) / dashLen(x) * 100)}%"></b></div>`;
+  const dstat = x => { const per = dashPer(x);
+    return x.status === 'break' ? `<span class="st brk"><i></i>${x.so ? 'Strafschoppen' : x.period >= x.periods + (x.etN || 0) ? 'Gelijkspel' : x.periods === 1 ? 'Rust' : 'Rust na ' + dashShort(x)}</span>`
+      : `<span class="st"><i></i>${per ? per + ' · ' : ''}<span data-clk="${esc(x.id)}">${mmss(dashEl(x) / 1000)}</span>${x.status === 'paused' ? ' · pauze' : ''}</span>`; };
+  /* kantinescherm op drukke dagen: compacte kaart van één rij (ploeg, tegenstander, stand, periode en klok) */
+  const ccard = x => `<div class="dc${isGoal(x) ? ' goal' : ''}" data-id="${esc(x.id)}"><b class="p">${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o"><i style="background:${esc(x.oppColor || '#888')}"></i>${x.home ? '' : '@ '}${esc(x.opp || 'Tegenstander')}</span><span class="s">${sc(x)}</span><span class="k">${dstat(x)}</span>${x.status === 'break' ? '' : dbar(x)}</div>`;
+  /* Laatste goals (roadmap #128, mockups/dashboard-goals-tv.html): enkel op het kantinescherm, van alle wedstrijden van vandaag */
+  const goals = DASH_TV ? [...live, ...done].flatMap(x => Object.values(x.goals || {}).filter(g => g && (g.s === 'us' || g.s === 'them')).map(g => ({...g, x})))
+    .sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
+  const gsc = g => g.x.home ? `${g.us}–${g.them}` : `${g.them}–${g.us}`;
+  const gico = g => `<span class="gic"><svg class="ico" aria-hidden="true"><use href="#i-${g.k === 'pen_goal' || g.k === 'own_goal' ? g.k : 'goal'}"/></svg></span>`;
+  const gnew = g => dashGoalSeen !== null && (g.at || 0) > dashGoalSeen ? ' new' : '';
+  const gdot = g => `<span class="gdot" style="background:${g.s === 'us' ? 'var(--accent)' : esc(g.x.oppColor || '#888')}"></span>`;
+  const gev = g => { const us = g.s === 'us', opp = esc(g.x.opp || 'Tegenstander'), kind = g.k === 'pen_goal' ? ' · strafschop' : g.k === 'own_goal' ? ' · eigen doelpunt' : '';
+    return `<div class="gev ${us ? 'us' : 'them'}${gnew(g)}"><span class="t">${esc(g.m || '')}</span><div class="w"><b><span class="gtag">${pl(g.x)}</span>${gdot(g)}${us ? esc(CLUB.name) : opp}</b><span>tegen ${us ? opp : esc(CLUB.name)}${kind}</span></div><span class="s">${gico(g)}${gsc(g)}</span></div>`; };
+  const git = g => `<span class="git ${g.s === 'us' ? 'us' : 'them'}${gnew(g)}">${gico(g)}<span class="gtag">${pl(g.x)}</span>${gdot(g)}<b>${gsc(g)}</b><span class="t">${esc(g.m || '')}</span></span>`;
+  const gsec = '<div class="dsec"><svg class="ico" aria-hidden="true"><use href="#i-goal"/></svg>Laatste goals</div>';
+  const n = live.length, busy = DASH_TV && n > 6;
+  dashPages = 1;
+  const lists = soon.length || done.length ? `<div class="dlists">
+      <div>${done.length ? `<div class="dsec">Vandaag gespeeld</div><div class="dlist">${done.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="s">${sc(x)}</span><span class="res ${res(x)}">${res(x)}</span></${tag}>`).join('')}</div>` : ''}</div>
+      <div>${soon.length ? `<div class="dsec">Straks</div><div class="dlist soon">${soon.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="t">${esc(x.kickoff || '')}</span></${tag}>`).join('')}</div>` : ''}</div>
+    </div>` : '';
+  const liveSec = pg => `<div class="dsec">${n ? '<i></i>' : ''}Nu live${n ? ' · ' + n : ''}${pg || ''}</div>`;
+  const empty = `<div class="dempty">${dashData ? 'Nu geen live wedstrijden.' : 'Wedstrijden ophalen…'}</div>`;
+  let main;
+  if (busy){
+    /* kantine, meer dan 6 live: 4 kolommen over de volle breedte; tot 12 de gewone kaarten (kleiner), daarboven compacte
+       kaarten, 16 per pagina (om de 15 s de volgende). De goals in een band onderaan; Straks en Gespeeld vallen weg. */
+    const mid = n <= 12, per = mid ? 12 : 16; dashPages = Math.ceil(n / per);
+    const p = dashPage % dashPages, shown = live.slice(p * per, p * per + per);
+    main = `${liveSec(dashPages > 1 ? `<span class="pg">${p + 1}/${dashPages}</span>` : '')}<div class="dgrid c4${mid ? ' mid' : ''}">${shown.map(mid ? card : ccard).join('')}</div>
+      ${goals.length ? `<div class="gstrip"><span class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-goal"/></svg>Laatste goals</span>${goals.slice(0, 5).map(git).join('')}</div>` : ''}`;
+  } else if (DASH_TV && goals.length){
+    /* kantine, tot 6 live: kaarten links (2 of 3 kolommen), de goals in een kolom rechts (bij 5–6 smaller, één regel per goal) */
+    const compact = n > 4;
+    main = `<div class="dbody${compact ? ' c' : ''}"><div>${liveSec()}${n ? `<div class="dgrid mid${compact ? '' : ' c2'}">${live.map(card).join('')}</div>` : empty}${compact ? '' : lists}</div>
+      <div class="gcol">${gsec}<div class="gtl${compact ? ' c' : ''}">${goals.slice(0, compact ? 9 : 7).map(gev).join('')}</div></div></div>`;
+  } else main = `${liveSec()}${n ? `<div class="dgrid">${live.map(card).join('')}</div>` : empty}${lists}`;
   const day = new Date().toLocaleDateString('nl-BE', DASH_TV ? {weekday:'long', day:'numeric', month:'long'} : {weekday:'short', day:'numeric', month:'short'});   // telefoon: kort, zodat de kop op één regel past
   const clock = new Date().toTimeString().slice(0, 5);
   box.className = 'dash' + (DASH_TV ? ' tv' : '');
@@ -4863,14 +4942,10 @@ function renderDash(){
     ${mbHtml()}
     ${NO_LIVE_CLUBS.includes(CLUB.id) ? `<div class="dnote"><b>Voorbeeld</b> · fictieve wedstrijden. Zo ziet het clubdashboard eruit als trainers live delen.</div>` : ''}
     ${dashErr ? `<div class="dnote">Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.</div>` : ''}
-    <div class="dsec">${live.length ? '<i></i>' : ''}Nu live${live.length ? ' · ' + live.length : ''}</div>
-    ${live.length ? `<div class="dgrid">${live.map(card).join('')}</div>` : `<div class="dempty">${dashData ? 'Nu geen live wedstrijden.' : 'Wedstrijden ophalen…'}</div>`}
-    ${soon.length || done.length ? `<div class="dlists">
-      <div>${done.length ? `<div class="dsec">Vandaag gespeeld</div><div class="dlist">${done.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="s">${sc(x)}</span><span class="res ${res(x)}">${res(x)}</span></${tag}>`).join('')}</div>` : ''}</div>
-      <div>${soon.length ? `<div class="dsec">Straks</div><div class="dlist soon">${soon.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="t">${esc(x.kickoff || '')}</span></${tag}>`).join('')}</div>` : ''}</div>
-    </div>` : ''}
+    ${main}
     <div class="dfoot">${DASH_TV ? `<span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=${esc(CLUB.id)}&amp;live</b></span><span>Matchpuls ${APP_VERSION}</span>` : `Tik op een wedstrijd om ze live te volgen · <a href="index.html?club=${esc(CLUB.id)}&amp;live&amp;tv">Kantinescherm</a>`}</div>`;
   dashPrev = Object.fromEntries(live.map(x => [x.id, x.us || 0]));
+  dashGoalSeen = Math.max(dashGoalSeen || 0, ...goals.map(g => g.at || 0));
   document.title = `Live – ${CLUB.name}`;
   applyTheme();   // icoon van de themaknop
 }
@@ -4885,6 +4960,7 @@ function dashTick(){
 function startDash(){
   document.body.classList.add('dashmode'); if (DASH_TV) document.body.classList.add('dashtv');
   render(); loadDash(); setInterval(loadDash, 20000); setInterval(dashTick, 1000);
+  if (DASH_TV) setInterval(() => { if (dashPages > 1){ dashPage++; renderDash(); } }, 15000);   // meer dan 16 live: volgende pagina
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadDash(); });
 }
 /* ouders die van het dashboard komen: terugknop bovenaan de live pagina */
