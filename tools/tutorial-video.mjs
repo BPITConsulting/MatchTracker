@@ -21,7 +21,7 @@ const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Progra
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find(existsSync);
 if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 const profile = mkdtempSync(join(tmpdir(), 'mt-video-'));
-const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run',
+const browser = spawn(exe, ['--headless=new', '--lang=nl-BE', '--accept-lang=nl-BE', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run',
   '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required', '--window-size=900,1600', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

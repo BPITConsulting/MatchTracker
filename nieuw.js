@@ -4,9 +4,13 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v179', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v172', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v183', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v183', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'6 december 2026', ver:'v183', items:[
+  {t:'new', o:1, h:'Matchpuls in het Engels', p:'De app spreekt nu ook Engels: alle schermen, de live pagina voor de ouders, het clubdashboard, de PDF, de afbeelding en de deelteksten. Staat je telefoon of computer in het Engels, dan krijg je Matchpuls vanzelf in het Engels; anders in de taal van je club. Zelf kiezen kan via het vraagteken → <i>Taal · Language</i>, of met het knopje <i>Nederlands</i> onderaan de pagina. Namen, ploegen en notities blijven zoals je ze typte. Zo kunnen ook Engelstalige ouders de wedstrijd live volgen.',
+   oh:'Live volgen in het Engels', op:'Staat je telefoon in het Engels, dan zie je de live pagina nu in het Engels. Liever Nederlands, of net Engels op een Nederlandstalige telefoon? Tik onderaan de pagina op het knopje met de taal. Handig om de live link door te sturen naar Engelstalige familie of vrienden.', img:'N-taal.png'},
+ ]},
  {day:'6 december 2026', ver:'v179', items:[
   {t:'new', h:'Laatste goals op het kantinescherm', p:'Het kantinescherm (de link van het clubdashboard met <b>&amp;tv</b> erachter) toont nu ook de laatste goals van alle ploegen van vandaag: minuut, ploeg, wie scoorde (ook de tegenstander), strafschop of eigen doelpunt en de stand. Zonder namen. Op drukke matchdagen schuiven de goals naar een band onderaan, zodat alle wedstrijden op het scherm passen; zijn er meer dan 16 live, dan wisselen ze om de 15 seconden van pagina. Trainers hoeven niets te doen.', img:'N-kantine-goals.png'},
  ]},

@@ -749,5 +749,13 @@ TAAL_EN = {
   'Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.': "Can't load the matches right now. We'll try again shortly.",
   '<span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club={id}&amp;live</b></span><span>Matchpuls {APP_VERSION}</span>': '<span>Follow every match live on your phone: <b>matchpuls.be/?club={id}&amp;live</b></span><span>Matchpuls {APP_VERSION}</span>',
   'Tik op een wedstrijd om ze live te volgen · <a href="index.html?club={id}&amp;live&amp;tv">Kantinescherm</a>': 'Tap a match to follow it live · <a href="index.html?club={id}&amp;live&amp;tv">Clubhouse screen</a>',
-  'Alle wedstrijden van {name}': 'All matches of {name}'
+  'Alle wedstrijden van {name}': 'All matches of {name}',
+
+  /* --- taalkeuze (fase 1) --- */
+  'Taal · Language': 'Language · Taal',
+  'De taal van Matchpuls op dit toestel.': 'The language of Matchpuls on this device.',
+  'Automatisch': 'Automatic',
+  '{taal}, zoals je toestel': '{taal}, same as your device',
+  '{taal}, de taal van de club': "{taal}, the club's language",
+  'Namen, ploegen en notities blijven zoals de trainer ze typte.': 'Names, teams and notes stay as the coach typed them.'
 };

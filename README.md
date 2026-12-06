@@ -272,20 +272,26 @@ Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app e
 
 ### Vertaling
 
-De app wordt vertaald naar het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** legt de basis zonder iets te veranderen voor wie Nederlands gebruikt.
+De app is er in het Nederlands en het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** maakte alle teksten vertaalbaar; **fase 1** (v183) zet de taalkeuze aan.
 
-Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. Volgende stap (fase 1): de taalkeuze in de app (`TAAL_AUTO`, taal per club); daarna (fase 2) de website en de handleiding onder `/en/`.
+Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. Nog niet vertaald (fase 2 en 3): de website, de handleiding (komen onder `/en/`), *Wat is er nieuw* en de mails.
 
 - **Nederlands is de brontaal én de sleutel.** In de code staat `tr('Wie scoorde?')`; in het Nederlands geeft dat gewoon die tekst terug, in het Engels de vertaling uit `taal-en.js` (`TAAL_EN`). Ontbreekt een vertaling, dan blijft het Nederlands staan. De functie heet `tr` en niet `t`: `t` is in `index.html` al vaak een lokale variabele.
 - Plaatshouders: `tr('Bijgewerkt {t}', {t: uur})`. Enkelvoud en meervoud: `tr.n(n, '1 kijker', '{n} kijkers')`. Rangtelwoord: `tr.e(2)` geeft `2e` of `2nd`. Datums en uren gebruiken `LOCALE` (`nl-BE` of `en-GB`), nooit een vaste `'nl-BE'`.
 - **Vaste tekst in de HTML** hoef je niet aan te passen: `taalDom(document.body)` vertaalt bij het opstarten elke tekst en de attributen `title`, `aria-label`, `placeholder` en `alt` die exact in `TAAL_EN` staan. Iets dat niet vertaald mag worden, krijgt `data-nt`.
-- **Taalkeuze**: `?lang=en` in de link (onthouden op dit toestel, `mt.lang`), `?lang=nl` zet het terug. Later komen de standaardtaal van de club en de taal van het toestel (`TAAL_AUTO` in `taal.js`); die staat uit tot de app volledig vertaald is, anders krijgt een Engelstalige telefoon een half vertaalde app.
+- **Taalkeuze** (`taal.js`, van sterk naar zwak):
+  1. `?lang=en` of `?lang=nl` in de link (onthouden op dit toestel, `mt.lang`); `?lang=auto` wist die keuze. Handig voor het kantinescherm.
+  2. Eigen keuze in het venster **Taal · Language** (ook `mt.lang`): via het vraagteken van de trainer, of het knopje met de taal boven de voettekst (instellingen, wedstrijd, live pagina, clubdashboard, *Mijn wedstrijden*, verslag; niet op het kantinescherm). Kiezen herlaadt de pagina.
+  3. **Automatisch**: staat het toestel in het Engels (`navigator.languages[0]` begint met `en`), dan Engels (`TAAL_AUTO`).
+  4. Anders de **taal van de club**: `lang` in `clubs.js` (`'nl'` standaard, of `'en'`). Die geldt zo voor alle schermen van de club. `taal.js` laadt daarom na `clubs.js`.
+- De taal komt ook mee in *Idee of probleem melden* (`· taal en`), zodat we weten wat de gebruiker zag.
+- De scripts in `tools/` starten Chrome met `--lang=nl-BE --accept-lang=nl-BE`: anders worden de schermafbeeldingen Engels op een computer in het Engels (of in de cloud).
 - In Firebase staan enkel codes (actietypes, status), geen zinnen: elke ouder ziet de live wedstrijd in zijn eigen taal. Wat de trainer zelf intypt (namen, notities), blijft zoals het is.
 - **Nakijken**: `node tools/vertaling.mjs` toont de `tr()`-teksten zonder vertaling (stopt met een fout als er zijn, of als een vertaling andere plaatshouders heeft); `--html` toont ook de vaste tekst in de HTML zonder vertaling, `--ongebruikt` de vertalingen die nergens meer gebruikt worden.
 - Tekst die in Firebase, in `localStorage` of in een mail naar ons terechtkomt, blijft Nederlands (geen `tr()`). Een vertaalde tekst die je ergens mee vergelijkt, vergelijk je ook via `tr()` (bv. `r.label === tr('Eigen doelpunt tegenstander')`).
 - Meervoud nooit met `${n === 1 ? '' : 'en'}` achter een woord, maar met `tr.n()`: in het Engels werkt dat niet.
 - Nieuwe tekst in de app? Zet ze in `tr()` en voeg de Engelse vertaling toe in `taal-en.js`, met de termen uit de woordenlijst bovenaan dat bestand.
-- Testen: http://localhost:5173/index.html?volg=demo&club=voorbeeld&lang=en
+- Testen: http://localhost:5173/index.html?volg=demo&club=voorbeeld&lang=en (terug: `&lang=auto`). Een Engelstalige club testen: tijdelijk `lang:'en'` bij `voorbeeld` in `clubs.js`.
 
 ### PDF
 Het PDF-verslag wordt in de browser zelf gemaakt door een kleine ingebouwde PDF-generator (Helvetica, A4, logo als JPEG). Daardoor werkt het ook offline.
@@ -359,7 +365,7 @@ Eén app voor meerdere clubs: de link kiest de huisstijl. Zonder clubcode in de 
 - Clubneutraal: de afbeeldingen in de handleiding en de README zijn gemaakt met de grijze fictieve club 'Onze club', zodat ze bij elke club passen. De video-uitleg, de voorbeeldafbeelding bij gedeelde links (WhatsApp) en de iconen van de video-uitleg en het overzicht gebruiken het generieke Matchpuls-logo en de nachtblauwe stijl (`brand/`).
 
 **Een club toevoegen**
-1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`. `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit). `pdfDark` is ook de tekstkleur in de clubkleur bij het lichte thema; kies dus een donkere variant die leesbaar is op wit.
+1. Voeg in `clubs.js` een regel toe aan `CLUBS`: `id: {name, short, team, logo, color, on, pdf, pdfDark}`, en `lang: 'en'` voor een Engelstalige club (zie [Vertaling](#vertaling)). `short` is de naam onder het icoon op het beginscherm (de clubnaam, max. ±12 tekens; zet dezelfde naam als `short_name` in het manifest van de club), `color` is de hoofdkleur op het donkere scherm, `on` de tekstkleur op die kleur, `pdf` en `pdfDark` de kleuren voor het PDF-verslag (op wit). `pdfDark` is ook de tekstkleur in de clubkleur bij het lichte thema; kies dus een donkere variant die leesbaar is op wit.
 2. Maak `clubs/<id>/logo.png` (vierkant, liefst 512 × 512, transparante achtergrond) en kopieer `clubs/voorbeeld/manifest.webmanifest` met de juiste naam en `start_url`.
 3. Verhoog de versie (`CACHE` en `APP_VERSION`), commit en push.
 4. Stuur de contactpersoon de **welkomstmail** met de link, in de clubstijl. Dat script en de Azure Function voor de aanmeldpagina staan in de privé-repo `MatchTracker-admin`.
