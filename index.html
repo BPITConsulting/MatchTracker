@@ -536,7 +536,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .ws-real{transition:opacity .3s,transform .3s} .f3-pl.ws-done .ws-real{opacity:.25;transform:translateY(-6px) scale(.9)}
   .ws-ghost{position:absolute;left:50%;top:0;transform:translateX(-50%)}
   .ws-bank{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
-  .ws-bank .pcard{flex:none;width:68px;min-height:64px}
+  .ws-bank .pcard{flex:none;width:76px;min-height:64px}
+  .ws-bank .capmark{top:4px;left:4px}
   .ws-bank .pcard b{font-size:22px}
   .ws-bank .pcard.ws-on{background:#2ecc71;border-color:#2ecc71} .ws-bank .pcard.ws-on b,.ws-bank .pcard.ws-on span{color:#06210f}
   .ws-bank .pcard.ws-gone{opacity:.35;border-style:dashed} .ws-bank .pcard.ws-gone b{color:var(--danger);text-decoration:line-through}
@@ -2242,7 +2243,7 @@ function renderField(box, editable){
     <div class="fchips">${on.map(([n, l]) => { const name = String(l).replace(/^#\d+\s*/, ''), gk = lu.keeper && pnum(lu.keeper) === n;
       const cp = lu.captain && pnum(lu.captain) === n;
       return `<span class="fchip">${gk ? `<i class="cap kp" title="Keeper">${sym('keeper')}</i>` : ''}${cp ? '<i class="cap" title="Kapitein">C</i>' : ''}<b>${n}</b>${esc(name)}${booked.has(n) ? `<span class="yc" title="Gele kaart">${ico('yellow')}</span>` : ''}</span>`; }).join('')}</div>
-    ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${p.num}${p.name ? ' ' + esc(p.name) : ''}`).join(' · ')}</div>` : ''}${offHtml}
+    ${bench.length ? `<div class="small muted" style="margin-top:8px">Bank: ${bench.map(p => `${lu.cap && pnum(lu.cap) === p.num ? '<i class="cap" title="Kapitein">C</i>' : ''}${p.num}${p.name ? ' ' + esc(p.name) : ''}`).join(' · ')}</div>` : ''}${offHtml}
     ${editable ? '' : `<button class="btn block" data-field3d style="margin-top:10px">${sym('lineup')}Bekijk op het veld</button>`}`;
   if (!editable && $('#f3p')) f3Draw(false);   // live bijwerken als het veld open staat (bv. een wissel)
 }
@@ -2604,7 +2605,7 @@ function openSubField(o){
     const order = [...(gk != null ? [gk] : []), ...[...lu.keys()].filter(n => n !== gk).sort((a, b) => a - b)];
     const xy = n => n === gk ? {x: 50, y: 93} : {x: P[n][0], y: P[n][1]};
     const shirt = (n, isGk, fill, ink, nieuw) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${fill || (isGk ? '#ff7a1a' : 'var(--accent)')}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
-      <b style="color:${ink || (isGk ? '#111' : 'var(--on-accent)')}">${n}</b>${n === cp && !nieuw ? '<span class="f3-c">C</span>' : ''}</div>`;
+      <b style="color:${ink || (isGk ? '#111' : 'var(--on-accent)')}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}</div>`;
     const q = out != null ? `<span class="o">${out} ${esc(name(out))}</span> gaat eruit · kies wie <span class="i">erin</span> komt`
       : inn != null ? `<span class="i">${inn} ${esc(bName(inn))}</span> komt erin · tik wie <span class="o">eruit</span> gaat`
       : pairs.length ? 'Nog een wissel? Tik de volgende speler aan' : 'Tik op het veld wie <span class="o">eruit</span> gaat';
@@ -2621,8 +2622,8 @@ function openSubField(o){
           <div class="ws-real">${shirt(k, k === gk)}</div>${pr ? `<div class="ws-ghost">${shirt(pr.i, k === gk, null, null, true)}</div>` : ''}
           <div class="f3-name">${esc(pr ? (bName(pr.i) || '#' + pr.i) + ' ← ' + (name(k) || '#' + k) : name(k) || '#' + k)}</div></div></div>`; }).join('')}</div></div>
       <div class="q" style="margin-top:8px">Bank · wie komt erin?</div>
-      <div class="ws-bank">${bank.filter(p => !usedIn.has(p.num)).map(p => `<button class="pcard${inn === p.num ? ' ws-on' : ''}" data-wb="${p.num}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')
-        + pairs.map(x => `<button class="pcard ws-gone" disabled><b>${x.o}</b>${name(x.o) ? `<span>${esc(name(x.o))}</span>` : ''}</button>`).join('')
+      <div class="ws-bank">${bank.filter(p => !usedIn.has(p.num)).map(p => `<button class="pcard${inn === p.num ? ' ws-on' : ''}" data-wb="${p.num}">${p.num === cp ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')
+        + pairs.map(x => `<button class="pcard ws-gone" disabled>${x.o === cp ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${x.o}</b>${name(x.o) ? `<span>${esc(name(x.o))}</span>` : ''}</button>`).join('')
         || '<div class="muted small">Niemand op de bank.</div>'}</div>
       <div class="ws-pairs">${pairs.map((x, k) => `<span class="ws-pair">${x.i} ${esc(bName(x.i))} voor ${x.o} ${esc(name(x.o))}<button data-wx="${k}" aria-label="Wissel schrappen">✕</button></span>`).join('')}</div>
       <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-list">${rust ? 'Volledige opstelling' : 'Lijst gebruiken'}</button></div>
@@ -2878,7 +2879,7 @@ function openPicker(type, side, when, fields){
       openSheet(`${head()}
         <div class="q">${q}${optional ? ' <span class="muted small">(optioneel)</span>' : ''}</div>
         ${optional ? `<button class="btn primary block" data-pick="" style="margin-bottom:10px">Geen assist – opslaan</button>` : ''}
-        <div class="pgrid">${list.map(p => `<button class="pcard${p.bench ? ' bench' : ''}" data-pick="${esc(plabel(p.num, p.name))}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
+        <div class="pgrid">${list.map(p => `<button class="pcard${p.bench ? ' bench' : ''}" data-pick="${esc(plabel(p.num, p.name))}">${lu && lu.cap && pnum(lu.cap) === p.num ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
         ${manual ? `<div class="row" style="margin-top:10px"><input type="number" inputmode="numeric" id="pk-num" placeholder="Rugnummer" class="grow"><button class="btn primary" id="pk-ok">OK</button></div>` : ''}
         <div class="row" style="margin-top:10px">
           ${step > 0 ? `<button class="btn grow" id="pk-back">← Terug</button>` : ''}

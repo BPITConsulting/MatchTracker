@@ -207,6 +207,13 @@ async function club(id, light){
     window.__pe = () => pe('pointerup', a, B); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-wissel-ruilen.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`window.__pe(); await new Promise(r => setTimeout(r, 300));`);
+  // kapitein op de bank (v178): Lucas even naar de bank, het C-teken staat bij de bankzitters; daarna terug zoals het was
+  await evaluate(`document.querySelector('#ws-skip').click(); await new Promise(r => setTimeout(r, 300));
+    st.events.push({id: 'capbank', type: 'sub', team: 'us', in: '#9 Bram', out: '#7 Lucas', ...capture(), ts: Date.now()}); save(); renderLive();
+    document.querySelector('#l-grid [data-type="sub"]').click(); await new Promise(r => setTimeout(r, 500));`);
+  await crop('N-kapitein-bank.png', ['#sheet .ws-bank'], { scroll: false, pad: 12 });
+  await evaluate(`closeSheet(); st.events = st.events.filter(e => e.id !== 'capbank'); save(); renderLive(); await new Promise(r => setTimeout(r, 300));
+    st.sel = 'us'; document.querySelector('#l-grid [data-type="sub"]').click(); await new Promise(r => setTimeout(r, 400));`);
   await evaluate(`document.querySelector('#ws-skip').click(); await new Promise(r => setTimeout(r, 300)); window.scrollTo(0, 0);`);
   await crop('N-geel-veld.png', ['#l-field']);
   await crop('N-kapitein.png', ['#l-field']);

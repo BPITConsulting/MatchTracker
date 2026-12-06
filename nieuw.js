@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v177', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v178', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v172', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'6 december 2026', ver:'v178', items:[
+  {t:'imp', h:'Kapitein ook zichtbaar op de bank', p:'Zit de kapitein even op de bank, dan staat het C-teken nu ook bij hem: bij de bank onder het veld bij een wissel, in de lijst van wie erin komt en onder <i>Op het veld</i>. Zo zie je meteen wie de band terugkrijgt als hij weer opkomt.', img:'N-kapitein-bank.png'},
+ ]},
  {day:'6 december 2026', ver:'v177', items:[
   {t:'imp', h:'Op het veld van plaats ruilen', p:'Bij een wissel op het veld, en bij <i>Wie start …?</i> na een kwart, sleep je nu een speler op een andere om van plaats te ruilen. Dat kan ook met een invaller: die neemt dan de nieuwe plek in. Alleen geruild, zonder wissel? Tik op <i>Opslaan</i>.', img:'N-wissel-ruilen.png'},
  ]},
