@@ -274,12 +274,16 @@ Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app e
 
 De app wordt vertaald naar het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** legt de basis zonder iets te veranderen voor wie Nederlands gebruikt.
 
+Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*). Nog niet: het clubdashboard, de PDF, de afbeelding en de deelteksten.
+
 - **Nederlands is de brontaal én de sleutel.** In de code staat `tr('Wie scoorde?')`; in het Nederlands geeft dat gewoon die tekst terug, in het Engels de vertaling uit `taal-en.js` (`TAAL_EN`). Ontbreekt een vertaling, dan blijft het Nederlands staan. De functie heet `tr` en niet `t`: `t` is in `index.html` al vaak een lokale variabele.
 - Plaatshouders: `tr('Bijgewerkt {t}', {t: uur})`. Enkelvoud en meervoud: `tr.n(n, '1 kijker', '{n} kijkers')`. Rangtelwoord: `tr.e(2)` geeft `2e` of `2nd`. Datums en uren gebruiken `LOCALE` (`nl-BE` of `en-GB`), nooit een vaste `'nl-BE'`.
 - **Vaste tekst in de HTML** hoef je niet aan te passen: `taalDom(document.body)` vertaalt bij het opstarten elke tekst en de attributen `title`, `aria-label`, `placeholder` en `alt` die exact in `TAAL_EN` staan. Iets dat niet vertaald mag worden, krijgt `data-nt`.
 - **Taalkeuze**: `?lang=en` in de link (onthouden op dit toestel, `mt.lang`), `?lang=nl` zet het terug. Later komen de standaardtaal van de club en de taal van het toestel (`TAAL_AUTO` in `taal.js`); die staat uit tot de app volledig vertaald is, anders krijgt een Engelstalige telefoon een half vertaalde app.
 - In Firebase staan enkel codes (actietypes, status), geen zinnen: elke ouder ziet de live wedstrijd in zijn eigen taal. Wat de trainer zelf intypt (namen, notities), blijft zoals het is.
 - **Nakijken**: `node tools/vertaling.mjs` toont de `tr()`-teksten zonder vertaling (stopt met een fout als er zijn, of als een vertaling andere plaatshouders heeft); `--html` toont ook de vaste tekst in de HTML zonder vertaling, `--ongebruikt` de vertalingen die nergens meer gebruikt worden.
+- Tekst die in Firebase, in `localStorage` of in een mail naar ons terechtkomt, blijft Nederlands (geen `tr()`). Een vertaalde tekst die je ergens mee vergelijkt, vergelijk je ook via `tr()` (bv. `r.label === tr('Eigen doelpunt tegenstander')`).
+- Meervoud nooit met `${n === 1 ? '' : 'en'}` achter een woord, maar met `tr.n()`: in het Engels werkt dat niet.
 - Nieuwe tekst in de app? Zet ze in `tr()` en voeg de Engelse vertaling toe in `taal-en.js`, met de termen uit de woordenlijst bovenaan dat bestand.
 - Testen: http://localhost:5173/index.html?volg=demo&club=voorbeeld&lang=en
 

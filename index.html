@@ -1112,7 +1112,7 @@ function applyTheme(){
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? '#f3f5f8' : '#0a0a0a';
   document.querySelectorAll('.themebtn').forEach(b => {
     b.querySelector('use').setAttribute('href', light ? '#s-moon' : '#s-sun');
-    b.title = b.ariaLabel = light ? 'Donker thema' : 'Licht thema';
+    b.title = b.ariaLabel = light ? tr('Donker thema') : tr('Licht thema');
   });
 }
 function toggleTheme(){
@@ -1290,15 +1290,15 @@ async function setRx(id, code){   // ouder: kiezen, vervangen of (zelfde nog een
   try {
     const url = `${LIVE.dbUrl}/reactions/${encodeURIComponent(VOLG)}/${encodeURIComponent(id)}/${myViewId()}.json`;
     const r = await fetch(url, m[id] ? {method:'PUT', body:JSON.stringify(m[id])} : {method:'DELETE'});
-    if (!r.ok) toast('Reageren lukt nu niet');
-  } catch { toast('Reageren lukt nu niet – is er internet?'); }
+    if (!r.ok) toast(tr('Reageren lukt nu niet'));
+  } catch { toast(tr('Reageren lukt nu niet – is er internet?')); }
 }
 let rxOpen = null;   // {id, i}: open emojibalk, zodat de markering een nieuwe weergave overleeft
 function openRxGrid(id){   // + : alle emoji in een venster (snel bovenaan, meer eronder)
   const me = myRx()[id], ev = st.events.find(x => x.id === id);
   const g = list => `<div class="rxgrid">${list.map(([k, emo]) => `<button type="button" data-rxc="${k}" class="${k === me ? 'me' : ''}" aria-label="${emo}">${emo}</button>`).join('')}</div>`;
-  openSheet(`<h3>Reageer${ev ? ' op ' + esc(matchMinute(ev) + ' ' + (ev.player || TYPES[ev.type].label)) : ''}</h3>
-    <div class="rxlbl">Snel</div>${g(RX_BASE)}<div class="rxlbl">Meer</div>${g(RX_EXTRA)}`);
+  openSheet(`<h3>${ev ? tr('Reageer op {actie}', {actie: esc(matchMinute(ev) + ' ' + (ev.player || TYPES[ev.type].label))}) : tr('Reageer')}</h3>
+    <div class="rxlbl">${tr('Snel')}</div>${g(RX_BASE)}<div class="rxlbl">${tr('Meer')}</div>${g(RX_EXTRA)}`);
   $('#sheetBody').onclick = e => { const b = e.target.closest('[data-rxc]'); if (!b) return; closeSheet(); setRx(id, b.dataset.rxc); };
 }
 function closeRxBar(){ rxOpen = null; $$('#rxlayer, #rxbar').forEach(x => x.remove()); $$('.rx-lift').forEach(x => x.classList.remove('rx-lift')); }
@@ -1311,7 +1311,7 @@ function openRxBar(el){
   const layer = document.createElement('div'); layer.id = 'rxlayer'; layer.onclick = closeRxBar;
   const bar = document.createElement('div'); bar.id = 'rxbar'; bar.setAttribute('role', 'menu');
   bar.innerHTML = RX_BASE.map(([k, emo]) => `<button type="button" data-rxc="${k}" class="${k === me ? 'me' : ''}" aria-label="${emo}">${emo}</button>`).join('')
-    + `<button type="button" class="plus${me && !RX_BASE.some(([k]) => k === me) ? ' me' : ''}" data-rxplus aria-label="Meer emoji">${me && !RX_BASE.some(([k]) => k === me) ? RX_EMO[me] : '+'}</button>`;
+    + `<button type="button" class="plus${me && !RX_BASE.some(([k]) => k === me) ? ' me' : ''}" data-rxplus aria-label="${tr('Meer emoji')}">${me && !RX_BASE.some(([k]) => k === me) ? RX_EMO[me] : '+'}</button>`;
   bar.onclick = e => {
     if (e.target.closest('[data-rxplus]')){ closeRxBar(); openRxGrid(id); return; }
     const b = e.target.closest('[data-rxc]'); if (!b) return; closeRxBar(); setRx(id, b.dataset.rxc);
@@ -1489,32 +1489,32 @@ function render(){
 /* ---------- INSTELLEN ---------- */
 function renderSetup(){
   { const t = teamById(st.teamId) || teamById(curTeamId()), p = S();
-    $('#s-teamcard').innerHTML = `<span class="tg ${teamLong(t, p.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, p.team)}<small>${squadList().length} spelers · ${p.periods} × ${p.periodMin} min</small></b><span class="tsw">Wissel ▾</span>`; }
+    $('#s-teamcard').innerHTML = `<span class="tg ${teamLong(t, p.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, p.team)}<small>${tr('{n} spelers · {periods} × {periodMin} min', {n: squadList().length, periods: p.periods, periodMin: p.periodMin})}</small></b><span class="tsw">${tr('Wissel ▾')}</span>`; }
   const s = S();
   ['team', 'opponent'].forEach(k => { const el = $('#s-' + k); if (document.activeElement !== el) el.value = s[k] || ''; });
   if (document.activeElement !== $('#s-date')) $('#s-date').value = st.date || today();
   if (document.activeElement !== $('#s-kickoff')) $('#s-kickoff').value = s.kickoff || '';
-  const cur = oppColor(), custom = !OPP_COLORS.some(([c]) => c === cur), naam = (OPP_COLORS.find(([c]) => c === cur) || [, 'eigen kleur'])[1];
+  const cur = oppColor(), custom = !OPP_COLORS.some(([c]) => c === cur), naam = (OPP_COLORS.find(([c]) => c === cur) || [, tr('eigen kleur')])[1];
   $('#s-oppDot').style.background = cur;
-  $('#s-oppKleur').setAttribute('aria-label', `Kleur tegenstander: ${naam}. Wijzigen`);
+  $('#s-oppKleur').setAttribute('aria-label', tr('Kleur tegenstander: {naam}. Wijzigen', {naam}));
   { let gezien = false; try { gezien = !!localStorage.getItem(OPPK_SEEN); } catch {} $('#s-oppKleur').classList.toggle('pulse', !gezien); }
   $('#s-oppColor').innerHTML = OPP_COLORS.map(([c, n]) =>
     `<button class="sw ${c === cur ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('')
-    + `<label class="sw custom ${custom ? 'on' : ''}" style="background:${custom ? cur : 'conic-gradient(#e53935,#ffd400,#2e9e4f,#4fc3f7,#1e63d6,#8e44ad,#e53935)'}" title="Andere kleur">
-         <input type="color" id="s-oppCustom" value="${custom ? cur : '#00a0a0'}" aria-label="Andere kleur kiezen"></label>`;
+    + `<label class="sw custom ${custom ? 'on' : ''}" style="background:${custom ? cur : 'conic-gradient(#e53935,#ffd400,#2e9e4f,#4fc3f7,#1e63d6,#8e44ad,#e53935)'}" title="${tr('Andere kleur')}">
+         <input type="color" id="s-oppCustom" value="${custom ? cur : '#00a0a0'}" aria-label="${tr('Andere kleur kiezen')}"></label>`;
   $$('#s-home button').forEach(b => b.classList.toggle('on', (b.dataset.home === '1') === s.weAreHome));
   $$('#s-comp button').forEach(b => b.classList.toggle('on', (b.dataset.cup === '1') === !!s.cup));
   $('#s-periods').textContent = s.periods;
   $('#s-periodMin').textContent = s.periodMin;
-  $('#s-total').textContent = `${s.periods} × ${s.periodMin} min = ${s.periods * s.periodMin} min speeltijd`;
+  $('#s-total').textContent = tr('{n} × {m} min = {t} min speeltijd', {n: s.periods, m: s.periodMin, t: s.periods * s.periodMin});
   $$('#s-count button').forEach(b => b.classList.toggle('on', (b.dataset.count === 'down') === s.countDown));
   const squad = squadList();
   $('#s-squadSize').textContent = squad.length;
   $('#s-fieldSize').textContent = s.fieldSize;
   $('#s-nums').innerHTML = squad.map(({num, name}) =>
-    `<button class="num ${name ? 'has' : ''}" data-num="${num}"><b>${num}</b>${name ? `<span>${esc(name)}</span>` : ''}</button>`).join('') + `<button class="num add" data-num="new"><b>${sym('plus')}</b><span>nummer</span></button>`;
+    `<button class="num ${name ? 'has' : ''}" data-num="${num}"><b>${num}</b>${name ? `<span>${esc(name)}</span>` : ''}</button>`).join('') + `<button class="num add" data-num="new"><b>${sym('plus')}</b><span>${tr('nummer')}</span></button>`;
   renderTrnSetup();
-  $('#s-go').innerHTML = (st.status === 'setup' ? (st.trnMode && !st.trn ? 'Naar wedstrijd 1' : 'Naar de wedstrijd') : 'Opslaan & terug naar wedstrijd') + sym('play');
+  $('#s-go').innerHTML = (st.status === 'setup' ? (st.trnMode && !st.trn ? tr('Naar wedstrijd 1') : tr('Naar de wedstrijd')) : tr('Opslaan & terug naar wedstrijd')) + sym('play');
   renderSetupHistory();
 }
 ['team', 'opponent'].forEach(k => $('#s-' + k).addEventListener('input', e => { S()[k] = e.target.value; save(); }));
@@ -1567,9 +1567,9 @@ function renderOppSug(){
   if (!list.length){ box.hidden = true; box.innerHTML = ''; return; }
   const mark = n => { const i = typed ? n.toLowerCase().indexOf(typed.toLowerCase()) : -1;
     return i < 0 ? esc(n) : esc(n.slice(0, i)) + '<b>' + esc(n.slice(i, i + typed.length)) + '</b>' + esc(n.slice(i + typed.length)); };
-  box.innerHTML = `<div class="hd">${q ? 'Eerdere tegenstanders' : 'Recente tegenstanders'}</div>` + list.map(x =>
+  box.innerHTML = `<div class="hd">${q ? tr('Eerdere tegenstanders') : tr('Recente tegenstanders')}</div>` + list.map(x =>
     `<div class="it"><button type="button" class="pick" data-opp="${esc(x.name)}"><span class="dot" style="background:${x.color}"></span><span>${mark(x.name)}</span></button>`
-    + `<button type="button" class="del" data-forget="${esc(x.name)}" aria-label="${esc(x.name)} vergeten" title="Uit de lijst halen">&times;</button></div>`).join('');
+    + `<button type="button" class="del" data-forget="${esc(x.name)}" aria-label="${esc(x.name)} vergeten" title="${tr('Uit de lijst halen')}">&times;</button></div>`).join('');
   box.hidden = false;
 }
 const oppInput = $('#s-opponent');
@@ -1612,7 +1612,7 @@ function stepSquad(d){
   } else {
     if (list.length <= 5) return;
     const free = list.filter(p => !p.name).pop();
-    if (!free){ toast('Alle spelers hebben een naam. Tik op een speler om hem te verwijderen.'); return; }
+    if (!free){ toast(tr('Alle spelers hebben een naam. Tik op een speler om hem te verwijderen.')); return; }
     list.splice(list.indexOf(free), 1);
   }
   setSquad(list);
@@ -1624,12 +1624,12 @@ function selectTeam(id){
   const t = teamById(id); if (!t) return;
   if (teamBusy()){   // een wedstrijd hoort bij één ploeg: eerst beëindigen
     const cur = teamById(st.teamId);
-    openSheet(`<h3>Ploeg wisselen?</h3><div class="sub">Er is een wedstrijd van <b style="color:var(--accent-text)">${esc(cur ? cur.short : 'deze ploeg')}</b> bezig. Een wedstrijd hoort bij één ploeg.</div>
-      <button class="btn block" id="tb-back">Terug naar de wedstrijd</button>
-      <button class="btn block" id="tb-end" style="margin-top:10px">Wedstrijd beëindigen en wisselen</button>`);
+    openSheet(`<h3>${tr('Ploeg wisselen?')}</h3><div class="sub">${tr('Er is een wedstrijd van <b style="color:var(--accent-text)">{tr}</b> bezig. Een wedstrijd hoort bij één ploeg.', {tr: esc(cur ? cur.short : tr('deze ploeg'))})}</div>
+      <button class="btn block" id="tb-back">${tr('Terug naar de wedstrijd')}</button>
+      <button class="btn block" id="tb-end" style="margin-top:10px">${tr('Wedstrijd beëindigen en wisselen')}</button>`);
     $('#sheetBody').onclick = e => {
       if (e.target.closest('#tb-back')){ closeSheet(); show('live'); }
-      if (e.target.closest('#tb-end') && confirm('De wedstrijd nu beëindigen?')){ closeSheet(); finish(); selectTeam(id); show('setup'); }
+      if (e.target.closest('#tb-end') && confirm(tr('De wedstrijd nu beëindigen?'))){ closeSheet(); finish(); selectTeam(id); show('setup'); }
     };
     return;
   }
@@ -1640,14 +1640,14 @@ function selectTeam(id){
     st.setup = Object.assign(defaultSetup(), keep);
     st.events = st.events.filter(e => e.type !== 'lineup'); st.absent = []; st.presenceAsked = false;
   }
-  st.teamId = id; save(); render(); toast(`Ploeg: ${t.short}`);
+  st.teamId = id; save(); render(); toast(`${tr('Ploeg: {short}', {short: t.short})}`);
 }
 function openTeamSheet(){
   const teams = loadTeams(), cur = st.teamId || curTeamId();
-  openSheet(`<h3>Kies een ploeg</h3><div class="sub">Elke ploeg heeft eigen spelers en speelwijze.</div>
-    ${teams.map(t => `<button class="topt ${t.id === cur ? 'on' : ''}" data-t="${t.id}"><span class="tg ${teamLong(t, t.prefs.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, t.prefs.team)}<small>${teamCount(t.prefs)} spelers · ${t.prefs.periods || 4} × ${t.prefs.periodMin || 15} min · ${t.prefs.fieldSize || 8} op het veld</small></b>${t.id === cur ? '<span class="ck">✓</span>' : ''}</button>`).join('')}
-    ${teams.length < TEAMS_MAX ? '<button class="topt add" id="tm-new">＋ Nieuwe ploeg</button>' : ''}
-    <button class="btn block" id="tm-manage">Ploegen beheren</button>`);
+  openSheet(`<h3>${tr('Kies een ploeg')}</h3><div class="sub">${tr('Elke ploeg heeft eigen spelers en speelwijze.')}</div>
+    ${teams.map(t => `<button class="topt ${t.id === cur ? 'on' : ''}" data-t="${t.id}"><span class="tg ${teamLong(t, t.prefs.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, t.prefs.team)}<small>${tr('{prefs} spelers · {periods} × {periodMin} min · {fieldSize} op het veld', {prefs: teamCount(t.prefs), periods: t.prefs.periods || 4, periodMin: t.prefs.periodMin || 15, fieldSize: t.prefs.fieldSize || 8})}</small></b>${t.id === cur ? '<span class="ck">✓</span>' : ''}</button>`).join('')}
+    ${teams.length < TEAMS_MAX ? `<button class="topt add" id="tm-new">＋ ${tr('Nieuwe ploeg')}</button>` : ''}
+    <button class="btn block" id="tm-manage">${tr('Ploegen beheren')}</button>`);
   $('#sheetBody').onclick = e => {
     const b = e.target.closest('[data-t]');
     if (b){ closeSheet(); if (b.dataset.t !== cur) setTimeout(() => selectTeam(b.dataset.t), 280); return; }
@@ -1659,21 +1659,21 @@ function openNewTeamSheet(){
   const src = teamById(st.teamId) || teamById(curTeamId()); let copy = false;
   const draw = () => {
     const keep = {s: $('#nt-short') ? $('#nt-short').value : '', n: $('#nt-name') ? $('#nt-name').value : ''};
-    openSheet(`<h3>Nieuwe ploeg</h3>
-      <label class="f" for="nt-short">Korte naam</label><input type="text" id="nt-short" maxlength="20" placeholder="bv. U7" value="${esc(keep.s)}">
-      <label class="f" for="nt-name">Ploegnaam (Ons team)</label><input type="text" id="nt-name" maxlength="60" placeholder="${esc(CLUB.team)} U7" value="${esc(keep.n)}">
-      <label class="f">Beginnen met</label>
-      <div class="mld-seg"><button type="button" data-copy="0" class="${copy ? '' : 'on'}">Lege spelerslijst</button><button type="button" data-copy="1" class="${copy ? 'on' : ''}">Kopie van ${esc(src.short)}</button></div>
-      <div class="hint" style="margin:-2px 0 10px">${copy ? `Neemt de speelwijze en het aantal spelers van ${esc(src.short)} over, zonder de spelers.` : 'Standaard speelwijze, nog geen spelers.'}</div>
-      <div class="row"><button class="btn grow" id="nt-cancel">Annuleer</button><button class="btn primary grow" id="nt-ok">Ploeg maken</button></div>`);
+    openSheet(`<h3>${tr('Nieuwe ploeg')}</h3>
+      <label class="f" for="nt-short">${tr('Korte naam')}</label><input type="text" id="nt-short" maxlength="20" placeholder="${tr('bv. U7')}" value="${esc(keep.s)}">
+      <label class="f" for="nt-name">${tr('Ploegnaam (Ons team)')}</label><input type="text" id="nt-name" maxlength="60" placeholder="${esc(CLUB.team)} U7" value="${esc(keep.n)}">
+      <label class="f">${tr('Beginnen met')}</label>
+      <div class="mld-seg"><button type="button" data-copy="0" class="${copy ? '' : 'on'}">${tr('Lege spelerslijst')}</button><button type="button" data-copy="1" class="${copy ? 'on' : ''}">${tr('Kopie van {short}', {short: esc(src.short)})}</button></div>
+      <div class="hint" style="margin:-2px 0 10px">${copy ? `${tr('Neemt de speelwijze en het aantal spelers van {short} over, zonder de spelers.', {short: esc(src.short)})}` : tr('Standaard speelwijze, nog geen spelers.')}</div>
+      <div class="row"><button class="btn grow" id="nt-cancel">${tr('Annuleer')}</button><button class="btn primary grow" id="nt-ok">${tr('Ploeg maken')}</button></div>`);
     $('#sheetBody').onclick = e => {
       const c = e.target.closest('[data-copy]'); if (c){ copy = c.dataset.copy === '1'; draw(); return; }
       if (e.target.closest('#nt-cancel')) openTeamSheet();
       if (e.target.closest('#nt-ok')){
         const short = $('#nt-short').value.trim(), name = $('#nt-name').value.trim() || `${CLUB.team} ${short}`;
-        if (!short){ toast('Geef de ploeg een korte naam'); $('#nt-short').focus(); return; }
+        if (!short){ toast(tr('Geef de ploeg een korte naam')); $('#nt-short').focus(); return; }
         const teams = loadTeams();
-        if (teams.some(t => t.short.toLowerCase() === short.toLowerCase())){ toast('Die korte naam bestaat al'); return; }
+        if (teams.some(t => t.short.toLowerCase() === short.toLowerCase())){ toast(tr('Die korte naam bestaat al')); return; }
         const sp = src.prefs || {}, base = copy ? {weAreHome:sp.weAreHome !== false, periods:sp.periods, periodMin:sp.periodMin, squadSize:sp.squadSize, fieldSize:sp.fieldSize, liveNumbersOnly:!!sp.liveNumbersOnly}
           : {weAreHome:true, periods:4, periodMin:15, squadSize:12, fieldSize:8, liveNumbersOnly:false};
         const t = {id:'t' + uid(), short, prefs:{...base, team:name, players:{}}};
@@ -1687,10 +1687,10 @@ function openNewTeamSheet(){
 function openManageTeams(){
   const teams = loadTeams(), hist = loadHist(), cur = st.teamId || curTeamId();
   const games = id => hist.filter(e => (e.teamId || teams[0].id) === id).length;
-  openSheet(`<h3>Ploegen beheren</h3><div class="sub">Tik op een ploeg om de naam te wijzigen of ze te verwijderen.</div>
-    ${teams.map(t => `<button class="topt ${t.id === cur ? 'on' : ''}" data-t="${t.id}"><span class="tg ${teamLong(t, t.prefs.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, t.prefs.team)}<small>${teamCount(t.prefs)} spelers · ${games(t.id)} wedstrijd${games(t.id) === 1 ? '' : 'en'}</small></b><span class="muted">›</span></button>`).join('')}
-    <div class="mld-warn">Een ploeg verwijderen wist haar spelers en instellingen. Haar wedstrijden blijven in Mijn wedstrijden staan.</div>
-    <button class="btn block" id="mt-done">Klaar</button>`);
+  openSheet(`<h3>${tr('Ploegen beheren')}</h3><div class="sub">${tr('Tik op een ploeg om de naam te wijzigen of ze te verwijderen.')}</div>
+    ${teams.map(t => `<button class="topt ${t.id === cur ? 'on' : ''}" data-t="${t.id}"><span class="tg ${teamLong(t, t.prefs.team) ? '' : 'solo'}">${esc(t.short)}</span><b>${teamLong(t, t.prefs.team)}<small>${tr('{n} spelers', {n: teamCount(t.prefs)})} · ${tr.n(games(t.id), '1 wedstrijd', '{n} wedstrijden')}</small></b><span class="muted">›</span></button>`).join('')}
+    <div class="mld-warn">${tr('Een ploeg verwijderen wist haar spelers en instellingen. Haar wedstrijden blijven in Mijn wedstrijden staan.')}</div>
+    <button class="btn block" id="mt-done">${tr('Klaar')}</button>`);
   $('#sheetBody').onclick = e => {
     const b = e.target.closest('[data-t]'); if (b) return openEditTeam(b.dataset.t);
     if (e.target.closest('#mt-done')) closeSheet();
@@ -1698,24 +1698,24 @@ function openManageTeams(){
 }
 function openEditTeam(id){
   const t = teamById(id), cur = st.teamId || curTeamId();
-  openSheet(`<h3>Ploeg ${esc(t.short)}</h3>
-    <label class="f" for="et-short">Korte naam</label><input type="text" id="et-short" maxlength="20" value="${esc(t.short)}">
-    <label class="f" for="et-name">Ploegnaam (Ons team)</label><input type="text" id="et-name" maxlength="60" value="${esc(t.prefs.team || '')}">
-    <div class="row" style="margin-top:14px"><button class="btn danger grow" id="et-del">Verwijderen</button><button class="btn primary grow" id="et-ok">Opslaan</button></div>`);
+  openSheet(`<h3>${tr('Ploeg {short}', {short: esc(t.short)})}</h3>
+    <label class="f" for="et-short">${tr('Korte naam')}</label><input type="text" id="et-short" maxlength="20" value="${esc(t.short)}">
+    <label class="f" for="et-name">${tr('Ploegnaam (Ons team)')}</label><input type="text" id="et-name" maxlength="60" value="${esc(t.prefs.team || '')}">
+    <div class="row" style="margin-top:14px"><button class="btn danger grow" id="et-del">${tr('Verwijderen')}</button><button class="btn primary grow" id="et-ok">${tr('Opslaan')}</button></div>`);
   $('#sheetBody').onclick = e => {
     if (e.target.closest('#et-ok')){
       const short = $('#et-short').value.trim(), name = $('#et-name').value.trim(), teams = loadTeams(), x = teams.find(y => y.id === id);
-      if (!short){ toast('Geef de ploeg een korte naam'); return; }
-      if (teams.some(y => y.id !== id && y.short.toLowerCase() === short.toLowerCase())){ toast('Die korte naam bestaat al'); return; }
+      if (!short){ toast(tr('Geef de ploeg een korte naam')); return; }
+      if (teams.some(y => y.id !== id && y.short.toLowerCase() === short.toLowerCase())){ toast(tr('Die korte naam bestaat al')); return; }
       x.short = short; if (name) x.prefs.team = name; saveTeams(teams);
       if (id === cur && name && st.status !== 'finished') S().team = name;   // ploegnaam ook in de huidige wedstrijd
       save(); renderSetup(); openManageTeams();
     }
     if (e.target.closest('#et-del')){
       const teams = loadTeams();
-      if (teams.length < 2){ toast('Er moet minstens één ploeg blijven'); return; }
-      if (id === cur){ toast('Kies eerst een andere ploeg'); return; }
-      if (!confirm(`Ploeg ${t.short} verwijderen? Haar spelers en instellingen worden gewist; haar wedstrijden blijven in Mijn wedstrijden.`)) return;
+      if (teams.length < 2){ toast(tr('Er moet minstens één ploeg blijven')); return; }
+      if (id === cur){ toast(tr('Kies eerst een andere ploeg')); return; }
+      if (!confirm(`${tr('Ploeg {short} verwijderen? Haar spelers en instellingen worden gewist; haar wedstrijden blijven in Mijn wedstrijden.', {short: t.short})}`)) return;
       saveTeams(teams.filter(y => y.id !== id)); openManageTeams();
     }
   };
@@ -1738,7 +1738,7 @@ function parseImport(code){
   // voorvoegsel = clubcode + "1:" (base64 bevat nooit ':', dus de eerste "<letters>1:" is het voorvoegsel)
   const clean = String(code).replace(/([a-z]+)1\s*:/i, (x, c) => c.toUpperCase() + '1:').replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=:]/g, '');
   const m = clean.match(/[A-Z]+1:([A-Za-z0-9+/]+=*)/);
-  if (!m) throw new Error('Geen geldige code');
+  if (!m) throw new Error(tr('Geen geldige code'));
   // staat er nog tekst achter de code (bv. "Groetjes"), dan die letters er stap voor stap afhalen tot het klopt
   const b64 = m[1];
   for (let len = b64.length; len >= Math.max(8, b64.length - 300); len--){
@@ -1747,50 +1747,50 @@ function parseImport(code){
       if (d && d.v === 1 && typeof d.players === 'object') return d;
     } catch {}
   }
-  throw new Error('Geen geldige code');
+  throw new Error(tr('Geen geldige code'));
 }
 $('#s-export').addEventListener('click', () => openExport(false));
 function openExport(allTeams){
   const code = exportCode(allTeams), n = squadList().length, nt = loadTeams().length;
-  openSheet(`<h3>${sym('share')} Exporteren</h3>
-    <div class="sub">${allTeams ? `Alle ${nt} ploegen` : `${n} speler${n === 1 ? '' : 's'}`}, ploegnaam, speelwijze en eerdere tegenstanders. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.</div>
-    ${nt > 1 ? `<label class="small" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="ex-all" ${allTeams ? 'checked' : ''} style="width:auto"> Alle ploegen (${nt})</label>` : ''}
+  openSheet(`<h3>${sym('share')} ${tr('Exporteren')}</h3>
+    <div class="sub">${allTeams ? `${tr('Alle {nt} ploegen', {nt: nt})}` : tr.n(n, '1 speler', '{n} spelers')}, ${tr('ploegnaam, speelwijze en eerdere tegenstanders. Kopieer deze code en plak ze op het andere toestel bij <b>Importeren</b>.')}</div>
+    ${nt > 1 ? `<label class="small" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="ex-all" ${allTeams ? 'checked' : ''} style="width:auto"> ${tr('Alle ploegen')} (${nt})</label>` : ''}
     <textarea id="ex-code" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:110px;word-break:break-all">${esc(code)}</textarea>
     <div class="row" style="margin-top:12px">
-      <button class="btn grow" id="ex-copy">${sym('copy')}Kopieer</button>
-      <button class="btn primary grow" id="ex-share">${sym('share')}Delen</button>
+      <button class="btn grow" id="ex-copy">${sym('copy')}${tr('Kopieer')}</button>
+      <button class="btn primary grow" id="ex-share">${sym('share')}${tr('Delen')}</button>
     </div>`);
   $('#sheetBody').onchange = e => { if (e.target.id === 'ex-all') openExport(e.target.checked); };
   $('#sheetBody').onclick = e => {
-    if (e.target.closest('#ex-copy')){ const t = $('#ex-code'); t.select(); navigator.clipboard.writeText(code).then(() => toast('Code gekopieerd'), () => { document.execCommand('copy'); toast('Code gekopieerd'); }); }
+    if (e.target.closest('#ex-copy')){ const t = $('#ex-code'); t.select(); navigator.clipboard.writeText(code).then(() => toast(tr('Code gekopieerd')), () => { document.execCommand('copy'); toast(tr('Code gekopieerd')); }); }
     if (e.target.closest('#ex-share')){
-      if (navigator.share) navigator.share({title:'Matchpuls – spelers', text:code}).catch(() => {});
-      else navigator.clipboard.writeText(code).then(() => toast('Code gekopieerd'));
+      if (navigator.share) navigator.share({title:tr('Matchpuls – spelers'), text:code}).catch(() => {});
+      else navigator.clipboard.writeText(code).then(() => toast(tr('Code gekopieerd')));
     }
   };
 }
 $('#s-import').addEventListener('click', () => {
-  openSheet(`<h3>${sym('download')} Importeren</h3>
-    <div class="sub">Plak hier de code die je op het andere toestel bij <b>Exporteren</b> kreeg. Je huidige spelers en instellingen worden vervangen.</div>
+  openSheet(`<h3>${sym('download')} ${tr('Importeren')}</h3>
+    <div class="sub">${tr('Plak hier de code die je op het andere toestel bij <b>Exporteren</b> kreeg. Je huidige spelers en instellingen worden vervangen.')}</div>
     <textarea id="im-code" placeholder="${CLUB.id.toUpperCase()}1:…" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:110px;word-break:break-all"></textarea>
     <div id="im-err" class="small" style="display:none;color:#ff8a8d;margin-top:8px;word-break:break-all"></div>
     <div class="row" style="margin-top:12px">
-      <button class="btn grow" id="im-paste">${sym('copy')}Plakken</button>
-      <button class="btn primary grow" id="im-ok">Importeren</button>
+      <button class="btn grow" id="im-paste">${sym('copy')}${tr('Plakken')}</button>
+      <button class="btn primary grow" id="im-ok">${tr('Importeren')}</button>
     </div>`);
   $('#sheetBody').onclick = async e => {
-    if (e.target.closest('#im-paste')){ try { $('#im-code').value = await navigator.clipboard.readText(); } catch { toast('Plak de code met lang drukken in het veld'); } }
+    if (e.target.closest('#im-paste')){ try { $('#im-code').value = await navigator.clipboard.readText(); } catch { toast(tr('Plak de code met lang drukken in het veld')); } }
     if (e.target.closest('#im-ok')){
       const raw = $('#im-code').value;
       let d; try { d = parseImport(raw); } catch {
         // tonen wat er echt binnenkwam, zodat duidelijk is wat er misgaat bij het plakken
-        const t = raw.trim(), info = t ? `${t.length} tekens, begint met "${t.slice(0, 12)}…", eindigt op "…${t.slice(-8)}"` : 'het veld is leeg';
-        $('#im-err').textContent = `Geen geldige code (${info}). App ${APP_VERSION}.`; $('#im-err').style.display = '';
+        const t = raw.trim(), info = t ? `${tr('{t} tekens, begint met "{t1}…", eindigt op "…{t2}"', {t: t.length, t1: t.slice(0, 12), t2: t.slice(-8)})}` : tr('het veld is leeg');
+        $('#im-err').textContent = `${tr('Geen geldige code ({info}). App {APP_VERSION}.', {info: info, APP_VERSION: APP_VERSION})}`; $('#im-err').style.display = '';
         return;
       }
       const n = Object.keys(d.players || {}).length;
-      const other = d.club && clubKey(d.club) && clubKey(d.club) !== CLUB.id ? ` (code van ${CLUBS[clubKey(d.club)].name})` : '';
-      if (!confirm(`${n} speler${n === 1 ? '' : 's'} en de instellingen importeren${other}? Je huidige spelers worden vervangen.`)) return;
+      const other = d.club && clubKey(d.club) && clubKey(d.club) !== CLUB.id ? ` ${tr('(code van {name})', {name: CLUBS[clubKey(d.club)].name})}` : '';
+      if (!confirm(`${tr.n(n, '1 speler en de instellingen importeren{other}? Je huidige spelers worden vervangen.', '{n} spelers en de instellingen importeren{other}? Je huidige spelers worden vervangen.', {other})}`)) return;
       if (Array.isArray(d.teams) && d.teams.length){   // code met alle ploegen: toevoegen, of vervangen bij dezelfde korte naam
         let teams = loadTeams();
         // nieuw toestel: de automatisch gemaakte ploeg zonder spelers en zonder wedstrijden maakt plaats
@@ -1806,15 +1806,15 @@ $('#s-import').addEventListener('click', () => {
       if (Array.isArray(d.opponents)){   // tegenstanders aanvullen, bestaande blijven staan
         const o = loadOpps(); d.opponents.forEach(([n, c], i) => { if (!o.some(x => oppKey(x.name) === oppKey(n))) mergeOpp(o, n, c, Date.now() - 1000 - i); }); saveOpps(o);
       }
-      save(); closeSheet(); renderSetup(); toast(`${n} speler${n === 1 ? '' : 's'} geïmporteerd`);
+      save(); closeSheet(); renderSetup(); toast(`${tr.n(n, '1 speler geïmporteerd', '{n} spelers geïmporteerd')}`);
     }
   };
 });
 
 $('#s-resetPlayers').addEventListener('click', () => {
-  if (!Object.keys(S().players).length){ toast('Er zijn nog geen namen ingevuld'); return; }
-  if (!confirm(`Alle spelersnamen wissen? De rugnummers worden terug 1 tot ${squadList().length}.`)) return;
-  S().squadSize = squadList().length; S().players = {}; save(); renderSetup(); toast('Alle namen gewist');
+  if (!Object.keys(S().players).length){ toast(tr('Er zijn nog geen namen ingevuld')); return; }
+  if (!confirm(`${tr('Alle spelersnamen wissen? De rugnummers worden terug 1 tot {squadList}.', {squadList: squadList().length})}`)) return;
+  S().squadSize = squadList().length; S().players = {}; save(); renderSetup(); toast(tr('Alle namen gewist'));
 });
 /* Ploeg verplicht: welke ploeg (U15, U10 B, Dames…) speelt er? Zonder staat er op het clubdashboard en in het verslag
    enkel de clubnaam. We vragen het één keer per ploeg, bij de start, zolang de korte naam de clubnaam of "Ploeg 1" is. */
@@ -1824,19 +1824,19 @@ const ploegOnbekend = t => { const k = String(t && t.short || '').trim().toLower
 function openPloegSheet(onDone){
   const id = st.teamId || curTeamId();
   let u = '', abc = '', ander = false;
-  openSheet(`<h3>${sym('shirt')} Welke ploeg is dit?</h3>
-    <div class="sub">Zo staat de wedstrijd juist op het clubdashboard en in het verslag. Je kiest dit één keer voor deze ploeg.</div>
-    <div class="pg-grid">${PLOEG_U.map(x => `<button type="button" class="chip" data-u="${x}">${x}</button>`).join('')}<button type="button" class="chip" data-u="">Andere</button></div>
-    <div id="pg-ander" hidden><label class="f" for="pg-naam">Naam van de ploeg</label><input type="text" id="pg-naam" maxlength="20" placeholder="bv. Dames, Veteranen, G-ploeg" autocomplete="off" autocapitalize="words"></div>
-    <div id="pg-abcw"><label class="f">Meerdere ploegen van dezelfde leeftijd? <span class="muted">(mag leeg)</span></label>
+  openSheet(`<h3>${sym('shirt')} ${tr('Welke ploeg is dit?')}</h3>
+    <div class="sub">${tr('Zo staat de wedstrijd juist op het clubdashboard en in het verslag. Je kiest dit één keer voor deze ploeg.')}</div>
+    <div class="pg-grid">${PLOEG_U.map(x => `<button type="button" class="chip" data-u="${x}">${x}</button>`).join('')}<button type="button" class="chip" data-u="">${tr('Andere')}</button></div>
+    <div id="pg-ander" hidden><label class="f" for="pg-naam">${tr('Naam van de ploeg')}</label><input type="text" id="pg-naam" maxlength="20" placeholder="${tr('bv. Dames, Veteranen, G-ploeg')}" autocomplete="off" autocapitalize="words"></div>
+    <div id="pg-abcw"><label class="f">${tr('Meerdere ploegen van dezelfde leeftijd? <span class="muted">(mag leeg)</span>')}</label>
     <div class="pg-grid pg-abc">${['A', 'B', 'C', 'D'].map(x => `<button type="button" class="chip" data-abc="${x}">${x}</button>`).join('')}</div></div>
-    <button class="btn primary block big" id="pg-ok" disabled style="margin-top:16px">Kies je ploeg</button>`);
+    <button class="btn primary block big" id="pg-ok" disabled style="margin-top:16px">${tr('Kies je ploeg')}</button>`);
   const keuze = () => ander ? ($('#pg-naam').value.trim().slice(0, 20)) : u ? u + (abc ? ' ' + abc : '') : '';
   const upd = () => {
     $('#sheetBody').querySelectorAll('[data-u]').forEach(b => b.classList.toggle('on', ander ? b.dataset.u === '' : b.dataset.u === u && !!u));
     $('#sheetBody').querySelectorAll('[data-abc]').forEach(b => b.classList.toggle('on', b.dataset.abc === abc));
     $('#pg-ander').hidden = !ander; $('#pg-abcw').hidden = ander;
-    const k = keuze(); $('#pg-ok').disabled = !k; $('#pg-ok').textContent = k ? `${k} · naar de wedstrijd` : 'Kies je ploeg';
+    const k = keuze(); $('#pg-ok').disabled = !k; $('#pg-ok').textContent = k ? `${k} · ${tr('naar de wedstrijd')}` : tr('Kies je ploeg');
   };
   $('#sheetBody').onclick = e => {
     const bu = e.target.closest('[data-u]'), ba = e.target.closest('[data-abc]');
@@ -1845,10 +1845,10 @@ function openPloegSheet(onDone){
     if (e.target.closest('#pg-ok')){
       const k = keuze(); if (!k) return;
       const teams = loadTeams(), t = teams.find(y => y.id === id);
-      if (teams.some(y => y.id !== id && y.short.toLowerCase() === k.toLowerCase())){ toast(`Ploeg ${k} bestaat al op deze telefoon`); return; }
-      if (ploegOnbekend({short:k})){ toast('Kies een leeftijd of geef de ploeg een eigen naam'); return; }
+      if (teams.some(y => y.id !== id && y.short.toLowerCase() === k.toLowerCase())){ toast(`${tr('Ploeg {k} bestaat al op deze telefoon', {k: k})}`); return; }
+      if (ploegOnbekend({short:k})){ toast(tr('Kies een leeftijd of geef de ploeg een eigen naam')); return; }
       if (t){ t.short = k; saveTeams(teams); }
-      closeSheet(); renderSetup(); toast(`Ploeg: ${k}`); onDone();
+      closeSheet(); renderSetup(); toast(`${tr('Ploeg: {k}', {k: k})}`); onDone();
     }
   };
   $('#sheetBody').oninput = e => { if (e.target.id === 'pg-naam') upd(); };
@@ -1869,26 +1869,26 @@ function openPlayerSheet(num){
   const cur = isNew ? null : list.find(p => p.num === Number(num));
   const name = cur ? cur.name : '';
   openSheet(`
-    <h3>${sym('shirt')} ${isNew ? 'Speler toevoegen' : 'Rugnummer ' + num}</h3>
+    <h3>${sym('shirt')} ${isNew ? tr('Speler toevoegen') : `${tr('Rugnummer')} ` + num}</h3>
     <div class="row" style="gap:10px;align-items:flex-end">
-      <div style="flex:0 0 96px"><label class="f" for="pl-num">Rugnummer</label>
-        <input type="number" inputmode="numeric" id="pl-num" min="1" max="99" value="${isNew ? '' : esc(num)}" placeholder="bv. 11"></div>
-      <div style="flex:1;min-width:0"><label class="f" for="pl-name">Naam <span class="muted">(optioneel)</span></label>
-        <input type="text" id="pl-name" value="${esc(name)}" placeholder="Voornaam" autocomplete="off" autocapitalize="words"></div>
+      <div style="flex:0 0 96px"><label class="f" for="pl-num">${tr('Rugnummer')}</label>
+        <input type="number" inputmode="numeric" id="pl-num" min="1" max="99" value="${isNew ? '' : esc(num)}" placeholder="${tr('bv. 11')}"></div>
+      <div style="flex:1;min-width:0"><label class="f" for="pl-name">${tr('Naam <span class="muted">(optioneel)</span>')}</label>
+        <input type="text" id="pl-name" value="${esc(name)}" placeholder="${tr('Voornaam')}" autocomplete="off" autocapitalize="words"></div>
     </div>
     <div class="msg" id="pl-msg" style="display:none;color:#ff8a8d;margin:10px 0 0"></div>
     <div class="row" style="margin-top:16px">
-      ${isNew ? `<button class="btn" id="pl-cancel">Annuleer</button>` : `<button class="btn danger" id="pl-del">Verwijderen</button>`}
-      <button class="btn primary grow" id="pl-ok">Opslaan</button>
+      ${isNew ? `<button class="btn" id="pl-cancel">${tr('Annuleer')}</button>` : `<button class="btn danger" id="pl-del">${tr('Verwijderen')}</button>`}
+      <button class="btn primary grow" id="pl-ok">${tr('Opslaan')}</button>
     </div>`);
   setTimeout(() => $(isNew ? '#pl-num' : '#pl-name').focus(), 280);
   const err = m => { const x = $('#pl-msg'); x.style.display = ''; x.textContent = m; };
   const submit = () => {
     const n = parseInt($('#pl-num').value), v = $('#pl-name').value.trim();
-    if (!n || n < 1 || n > 99){ err('Vul een rugnummer van 1 tot 99 in.'); $('#pl-num').focus(); return; }
+    if (!n || n < 1 || n > 99){ err(tr('Vul een rugnummer van 1 tot 99 in.')); $('#pl-num').focus(); return; }
     const other = list.find(p => p.num === n && p !== cur);
-    if (other){ err(`Rugnummer ${n} staat al in de selectie${other.name ? ' (' + other.name + ')' : ''}.`); $('#pl-num').focus(); return; }
-    if (isNew && list.length >= 30){ err('Maximaal 30 spelers in de selectie.'); return; }
+    if (other){ err(`${tr('Rugnummer {n} staat al in de selectie{name}.', {n: n, name: other.name ? ' (' + other.name + ')' : ''})}`); $('#pl-num').focus(); return; }
+    if (isNew && list.length >= 30){ err(tr('Maximaal 30 spelers in de selectie.')); return; }
     if (cur){ cur.num = n; cur.name = v; } else list.push({num:n, name:v});
     setSquad(list); closeSheet();
   };
@@ -1896,8 +1896,8 @@ function openPlayerSheet(num){
     if (e.target.closest('#pl-ok')) submit();
     if (e.target.closest('#pl-cancel')) closeSheet();
     if (e.target.closest('#pl-del')){
-      if (list.length <= 5){ err('Minstens 5 spelers in de selectie.'); return; }
-      if (cur.name && !confirm(`#${cur.num} ${cur.name} uit de selectie halen?`)) return;
+      if (list.length <= 5){ err(tr('Minstens 5 spelers in de selectie.')); return; }
+      if (cur.name && !confirm(tr('{p} uit de selectie halen?', {p: `#${cur.num} ${cur.name}`}))) return;
       list.splice(list.indexOf(cur), 1); setSquad(list); closeSheet();
     }
   };
@@ -1929,8 +1929,8 @@ function matchWinner(){ const sc = score(); if (sc.us !== sc.them) return sc.us 
 /* korte tekst achter de score: " n.v." en/of " (4–2 na strafschoppen)" (verslag, PDF, afbeelding, delen) */
 function scoreSuffix(){
   const [h, a] = order();
-  if (st.so && st.so.kicks && st.so.kicks.length){ const {r} = soState(); return (afterET() ? ' n.v.' : '') + ` (${r[h].goals}–${r[a].goals} na strafschoppen)`; }
-  return afterET() && st.status === 'finished' ? ' n.v.' : '';
+  if (st.so && st.so.kicks && st.so.kicks.length){ const {r} = soState(); return (afterET() ? ' ' + tr('n.v.') : '') + ` (${r[h].goals}–${tr('{goals} na strafschoppen)', {goals: r[a].goals})}`; }
+  return afterET() && st.status === 'finished' ? ' ' + tr('n.v.') : '';
 }
 /* regel onder de score op het scorebord */
 function xtraHtml(){
@@ -1953,12 +1953,12 @@ function soHtml(interactive){
   let html = `<h2><span class="soh">${sym('shootout')}${tr('Strafschoppen')}</span> <span>${winner || !interactive ? `${r[h].goals}–${r[a].goals}` : tr('{n} per ploeg', {n: so.n})}</span></h2>${row(h)}${row(a)}`;
   if (interactive && next){
     const nth = r[next].shots + 1, sd = r.us.shots >= so.n && r.them.shots >= so.n;
-    const rest = sd ? 'Beslissende reeks: één voor één tot er een verschil is' : `Nog ${so.n - r.us.shots} voor ${esc(sideName('us'))}, ${so.n - r.them.shots} voor ${esc(sideName('them'))}`;
+    const rest = sd ? tr('Beslissende reeks: één voor één tot er een verschil is') : `${tr('Nog {shots} voor {sideName}, {shots1} voor {sideName1}', {shots: so.n - r.us.shots, sideName: esc(sideName('us')), shots1: so.n - r.them.shots, sideName1: esc(sideName('them'))})}`;
     const lu = lineupNow(), opts = lu ? [...lu.entries()].sort((x, y) => x[0] - y[0]).map(([n, l]) => `<option value="${esc(l)}">${esc(String(l).replace(/^#/, ''))}</option>`).join('') : '';
-    html += `<div class="soturn">${esc(sideName(next))} – ${nth}e strafschop<small>${rest}</small></div>
-      ${next === 'us' && opts ? `<label class="f" style="margin-top:0">Nemer (optioneel)</label><select id="so-player" style="width:100%;min-height:44px;margin-bottom:8px"><option value="">–</option>${opts}</select>` : ''}
-      <div class="sobtns"><button class="btn ok" data-kick="goal">${ico('pen_goal')}Raak</button><button class="btn no" data-kick="miss">${ico('pen_miss')}Mis</button>${next === 'them' ? `<button class="btn" data-kick="save">${ico('save')}Gestopt</button>` : ''}</div>
-      ${so.kicks.length ? `<button class="btn block" data-sounto style="margin-top:8px">${sym('undo')}Laatste strafschop ongedaan</button>` : ''}`;
+    html += `<div class="soturn">${esc(sideName(next))} – ${tr('{e} strafschop', {e: tr.e(nth)})}<small>${rest}</small></div>
+      ${next === 'us' && opts ? `<label class="f" style="margin-top:0">${tr('Nemer (optioneel)')}</label><select id="so-player" style="width:100%;min-height:44px;margin-bottom:8px"><option value="">–</option>${opts}</select>` : ''}
+      <div class="sobtns"><button class="btn ok" data-kick="goal">${ico('pen_goal')}${tr('Raak')}</button><button class="btn no" data-kick="miss">${ico('pen_miss')}${tr('Mis')}</button>${next === 'them' ? `<button class="btn" data-kick="save">${ico('save')}${tr('Gestopt')}</button>` : ''}</div>
+      ${so.kicks.length ? `<button class="btn block" data-sounto style="margin-top:8px">${sym('undo')}${tr('Laatste strafschop ongedaan')}</button>` : ''}`;
   }
   return html;
 }
@@ -1968,14 +1968,14 @@ function openDrawSheet(){
   const choice = (k, icon, title, sub, extra) => `<div class="dchoice${pick === k ? ' on' : ''}" data-pick="${k}"><div class="dh">${sym(icon)}<div><b>${title}</b><small>${sub}</small></div></div>${pick === k ? extra : ''}</div>`;
   const step = (k, v) => `<div class="stepper"><button data-dr="${k}:-1">−</button><div class="val">${v}</div><button data-dr="${k}:1">+</button></div>`;
   const draw = () => {
-    openSheet(`<h3>${sym('cup')} ${canET ? 'Gelijkspel – en nu?' : 'Nog altijd gelijk'}</h3>
-      <div class="sub">Bekerwedstrijd · ${sc[h]}–${sc[a]} ${canET ? 'na de reguliere speeltijd' : 'na verlengingen'}</div>
-      ${canET ? choice('et', 'et', 'Verlengingen', 'Daarna eventueel nog strafschoppen.', `<div class="row"><div class="grow"><label class="f">Periodes</label>${step('etN', etN)}</div><div class="grow"><label class="f">Minuten per periode</label>${step('etMin', etMin)}</div></div>`) : ''}
-      ${choice('so', 'shootout', canET ? 'Meteen strafschoppen' : 'Strafschoppen', 'Om beurten; daarna één voor één tot er een winnaar is.',
-        `<label class="f">Aantal per ploeg</label><div class="seg"><button data-n="3" class="${n === 3 ? 'on' : ''}">3</button><button data-n="5" class="${n === 5 ? 'on' : ''}">5</button></div>
-         <label class="f">Wie begint?</label><div class="seg"><button data-first="us" class="${first === 'us' ? 'on' : ''}">${esc(sideName('us'))}</button><button data-first="them" class="${first === 'them' ? 'on' : ''}">${esc(sideName('them'))}</button></div>`)}
-      ${choice('draw', 'draw', 'Gelijkspel laten', `De wedstrijd eindigt op ${sc[h]}–${sc[a]}${canET ? '' : ' (n.v.)'}.`, '')}
-      <button class="btn primary block" id="dr-ok" style="margin-top:6px">${pick === 'et' ? sym('et') + `Verlengingen spelen (${etN} × ${etMin} min)` : pick === 'so' ? sym('shootout') + 'Start strafschoppen' : sym('finish') + 'Wedstrijd beëindigen'}</button>`);
+    openSheet(`<h3>${sym('cup')} ${canET ? tr('Gelijkspel – en nu?') : tr('Nog altijd gelijk')}</h3>
+      <div class="sub">${tr('Bekerwedstrijd')} · ${sc[h]}–${sc[a]} ${canET ? tr('na de reguliere speeltijd') : tr('na verlengingen')}</div>
+      ${canET ? choice('et', 'et', tr('Verlengingen'), tr('Daarna eventueel nog strafschoppen.'), `<div class="row"><div class="grow"><label class="f">${tr('Periodes')}</label>${step('etN', etN)}</div><div class="grow"><label class="f">${tr('Minuten per periode')}</label>${step('etMin', etMin)}</div></div>`) : ''}
+      ${choice('so', 'shootout', canET ? tr('Meteen strafschoppen') : tr('Strafschoppen'), tr('Om beurten; daarna één voor één tot er een winnaar is.'),
+        `<label class="f">${tr('Aantal per ploeg')}</label><div class="seg"><button data-n="3" class="${n === 3 ? 'on' : ''}">3</button><button data-n="5" class="${n === 5 ? 'on' : ''}">5</button></div>
+         <label class="f">${tr('Wie begint?')}</label><div class="seg"><button data-first="us" class="${first === 'us' ? 'on' : ''}">${esc(sideName('us'))}</button><button data-first="them" class="${first === 'them' ? 'on' : ''}">${esc(sideName('them'))}</button></div>`)}
+      ${choice('draw', 'draw', tr('Gelijkspel laten'), `${tr('De wedstrijd eindigt op {h1}', {h1: sc[h]})}–${sc[a]}${canET ? '' : ` (${tr('n.v.')})`}.`, '')}
+      <button class="btn primary block" id="dr-ok" style="margin-top:6px">${pick === 'et' ? sym('et') + `${tr('Verlengingen spelen ({etN} × {etMin} min)', {etN: etN, etMin: etMin})}` : pick === 'so' ? sym('shootout') + tr('Start strafschoppen') : sym('finish') + tr('Wedstrijd beëindigen')}</button>`);
     $('#sheetBody').onclick = e => {
       const redraw = () => { const sc0 = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc0; };
       const d = e.target.closest('[data-dr]');
@@ -1985,7 +1985,7 @@ function openDrawSheet(){
       if (e.target.closest('#dr-ok')){
         closeSheet();
         if (pick === 'et'){ S().etN = etN; S().etMin = etMin; save(); renderLive();
-          openNextLineup({title:`Wie start ${pShort(st.period + 1)}?`, period:st.period + 1, start:true, primary:'Opslaan', skip:'Later'}); }
+          openNextLineup({title:`${tr('Wie start {period}?', {period: pShort(st.period + 1)})}`, period:st.period + 1, start:true, primary:tr('Opslaan'), skip:tr('Later')}); }
         else if (pick === 'so'){ st.so = {n, first, kicks:[]}; save(); renderLive(); }
         else finish();
         return;
@@ -2004,7 +2004,7 @@ $('#l-so').addEventListener('click', e => {
   st.so.kicks.push({team:next, res:b.dataset.kick, player:pl, ts:Date.now()});
   if (navigator.vibrate) navigator.vibrate(30);
   const {winner} = soState();
-  if (winner){ st.so.done = true; finish(); toast(`${sym('cup')}${esc(sideName(winner))} wint na strafschoppen`); }
+  if (winner){ st.so.done = true; finish(); toast(`${sym('cup')}${tr('{winner} wint na strafschoppen', {winner: esc(sideName(winner))})}`); }
   else { save(); renderLive(); }
 });
 function renderLive(){
@@ -2032,14 +2032,14 @@ function renderLive(){
 
   const main = $('#l-main'), end = $('#l-end'), ctr = $('#l-controls'), status = $('#l-status');
   status.className = 'pill' + (st.status === 'running' ? ' live' : '');
-  const last = st.period >= n, endTxt = last ? sym('finish') + 'Einde match' : sym('next') + `Einde ${pShort(st.period)}`;
+  const last = st.period >= n, endTxt = last ? sym('finish') + tr('Einde match') : sym('next') + `${tr('Einde {period}', {period: pShort(st.period)})}`;
   ctr.classList.remove('single'); end.style.display = '';
   switch (st.status){
-    case 'ready':   main.innerHTML = sym('play') + 'Aftrap'; status.textContent = S().kickoff ? `Aftrap ${kickoffText()}` : `${cap(pLong(1))} · nog niet gestart`; ctr.classList.add('single'); end.style.display = 'none'; break;
-    case 'running': main.innerHTML = sym('pause') + 'Pauze'; status.textContent = cap(pLong(st.period)); end.innerHTML = endTxt; break;
-    case 'paused':  main.innerHTML = sym('play') + 'Hervat'; status.textContent = `${cap(pLong(st.period))} · gepauzeerd`; end.innerHTML = endTxt; break;
-    case 'break':   main.innerHTML = st.period >= n ? sym('cup') + 'Gelijkspel: kies' : sym('play') + `Start ${pShort(st.period + 1)}`; status.textContent = breakText(); end.innerHTML = sym('finish') + 'Einde match'; break;
-    case 'finished':main.innerHTML = sym('report') + 'Verslag & PDF'; status.textContent = 'Einde wedstrijd'; ctr.classList.add('single'); end.style.display = 'none'; break;
+    case 'ready':   main.innerHTML = sym('play') + tr('Aftrap'); status.textContent = S().kickoff ? `${tr('Aftrap {kickoffText}', {kickoffText: kickoffText()})}` : `${cap(pLong(1))} · ${tr('nog niet gestart')}`; ctr.classList.add('single'); end.style.display = 'none'; break;
+    case 'running': main.innerHTML = sym('pause') + tr('Pauze'); status.textContent = cap(pLong(st.period)); end.innerHTML = endTxt; break;
+    case 'paused':  main.innerHTML = sym('play') + tr('Hervat'); status.textContent = `${cap(pLong(st.period))} · ${tr('gepauzeerd')}`; end.innerHTML = endTxt; break;
+    case 'break':   main.innerHTML = st.period >= n ? sym('cup') + tr('Gelijkspel: kies') : sym('play') + `${tr('Start {period}', {period: pShort(st.period + 1)})}`; status.textContent = breakText(); end.innerHTML = sym('finish') + tr('Einde match'); break;
+    case 'finished':main.innerHTML = sym('report') + tr('Verslag & PDF'); status.textContent = tr('Einde wedstrijd'); ctr.classList.add('single'); end.style.display = 'none'; break;
   }
   const sIco = statusIcon(); if (sIco) status.innerHTML = sym(sIco) + esc(status.textContent);
   renderField($('#l-field'), true);
@@ -2087,19 +2087,19 @@ function tick(){
     $('#l-bar').style.background = over ? 'var(--warn)' : '';
     const fin = brk && st.period >= totalPeriods();   // beker: gelijkspel of strafschoppen na de laatste periode
     $('#l-bar').style.width = fin ? '100%' : $('#l-bar').style.width;
-    $('#l-sub').textContent = fin ? `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${S().etMin} min verlenging` : '')
-      : st.status === 'ready' ? `${S().periods} × ${S().periodMin} min · tik om aan te passen`
-      : `${pShort(st.period)} · ${S().countDown ? mmss(el / 1000) + ' gespeeld' : mmss(Math.max(0, L - el) / 1000) + ' resterend'} van ${periodMinOf(st.period)}:00 · tik om aan te passen`;
+    $('#l-sub').textContent = fin ? `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${tr('{etMin} min verlenging', {etMin: S().etMin})}` : '')
+      : st.status === 'ready' ? `${S().periods} × ${tr('{periodMin} min · tik om aan te passen', {periodMin: S().periodMin})}`
+      : `${pShort(st.period)} · ${tr(S().countDown ? '{t} gespeeld van {m}:00 · tik om aan te passen' : '{t} resterend van {m}:00 · tik om aan te passen', {t: S().countDown ? mmss(el / 1000) : mmss(Math.max(0, L - el) / 1000), m: periodMinOf(st.period)})}`;
     const showBan = st.status === 'running' && over;
     $('#l-banner').classList.toggle('on', showBan);
-    if (showBan){ $('#l-bannerTx').innerHTML = sym('bell') + `Tijd is om (${pShort(st.period)})`; $('#l-bannerBtn').textContent = st.period >= totalPeriods() ? 'Einde match' : `Einde ${pShort(st.period)}`; }
+    if (showBan){ $('#l-bannerTx').innerHTML = sym('bell') + `${tr('Tijd is om')} (${pShort(st.period)})`; $('#l-bannerBtn').textContent = st.period >= totalPeriods() ? tr('Einde match') : `${tr('Einde {period}', {period: pShort(st.period)})}`; }
   }
   if (st.view === 'watch'){
     const over = el > L, running = st.status === 'running' || st.status === 'paused';
     // voor de aftrap en tijdens de rust: geen tijd, maar dezelfde tekst als linksboven (bv. "Aftrap om 15:30", "Rust na K1")
     const brk = st.status === 'break' || st.status === 'ready';
     const txt = brk ? watchStatusText()
-      : !running ? 'Einde'
+      : !running ? tr('Einde')
       : S().countDown ? (over ? '+' + mmss((el - L) / 1000) : mmss(Math.ceil((L - el) / 1000))) : mmss(el / 1000);
     const t = $('#w-time'); t.textContent = txt; t.classList.toggle('over', over && running); t.classList.toggle('msg', brk);
     $('#w-bar').style.width = (st.status === 'ready' ? 0 : Math.min(100, el / L * 100)) + '%';
@@ -2217,16 +2217,16 @@ const minTxt = sec => `${Math.round(sec / 60)}'`;
 /* Uitleg onder de speelminuten: periodes zonder (of met een late) opstelling */
 function minutesNote(pm){
   const t = [];
-  if (pm.none.length) t.push(`Geen opstelling in ${pm.none.map(pShort).join(', ')}: die minuten ontbreken.`);
-  if (pm.late.length) t.push(`In ${pm.late.map(pShort).join(', ')} is de opstelling pas na de aftrap ingevuld: minuten vanaf dan.`);
+  if (pm.none.length) t.push(`${tr('Geen opstelling in {pShort}: die minuten ontbreken.', {pShort: pm.none.map(pShort).join(', ')})}`);
+  if (pm.late.length) t.push(`${tr('In {pShort} is de opstelling pas na de aftrap ingevuld: minuten vanaf dan.', {pShort: pm.late.map(pShort).join(', ')})}`);
   return t;
 }
 function minutesHtml(){
   const pm = playMinutes();
-  if (!pm.any) return `<div class="small muted">Nog geen speelminuten. Kies bij de aftrap wie op het veld staat (Opstelling kiezen), dan houdt de app de minuten per speler bij.</div>`;
+  if (!pm.any) return `<div class="small muted">${tr('Nog geen speelminuten. Kies bij de aftrap wie op het veld staat (Opstelling kiezen), dan houdt de app de minuten per speler bij.')}</div>`;
   const ps = pm.started.length ? Math.max(...pm.started) : 0, cols = Array.from({length:ps}, (_, i) => i + 1);
   const total = pm.len.reduce((a, b) => a + b, 0) || 1;
-  const head = `<tr><th>Speler</th>${cols.map(p => `<th>${pShort(p)}</th>`).join('')}<th>Totaal</th></tr>`;
+  const head = `<tr><th>${tr('Speler')}</th>${cols.map(p => `<th>${pShort(p)}</th>`).join('')}<th>${tr('Totaal')}</th></tr>`;
   const body = pm.rows.map(r => `<tr><td><b class="mnum">${r.num}</b>${esc(r.name)}${r.gk ? ` <i class="cap kp" title="${tr('Keeper')}">${sym('keeper')}</i>` : ''}
       <div class="mbar"><b style="width:${Math.min(100, Math.round(r.tot / total * 100))}%"></b></div></td>
     ${cols.map(p => `<td class="${r.p[p - 1] ? '' : 'muted'}">${pm.none.includes(p) ? '?' : r.p[p - 1] ? minTxt(r.p[p - 1]) : '–'}</td>`).join('')}<td>${minTxt(r.tot)}</td></tr>`).join('');
@@ -2318,7 +2318,7 @@ function f3Draw(intro){
   const pos = n => n === gk ? {x: 50, y: 95} : tp[n] ? {x: tp[n][0], y: tp[n][1]} : spots[keep[n]];
   const wl = $('#f3w'); if (wl) wl.textContent = f3When();
   const sb = $('#f3sb'); if (sb) sb.innerHTML = f3Score();   // stand live bijwerken   // kwart of rust volgen terwijl het veld open staat
-  const il = $('#f3i'); if (il) il.textContent = own ? 'Opstelling zoals de trainer ze koos.' : 'Opstelling ter illustratie, niet de echte posities.';
+  const il = $('#f3i'); if (il) il.textContent = own ? tr('Opstelling zoals de trainer ze koos.') : tr('Opstelling ter illustratie, niet de echte posities.');
   const shirt = (n, isGk) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${isGk ? '#ff7a1a' : 'var(--accent)'}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
     <b style="color:${isGk ? '#111' : 'var(--on-accent)'}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}${booked.has(n) ? '<span class="f3-y"></span>' : ''}</div>`;
   const order = [...(gk != null ? [gk] : []), ...outf];
@@ -2331,8 +2331,8 @@ function f3Draw(intro){
   if (fx.ball) f3SetBall(...fx.ball);
   if (intro){ box.classList.remove('anim'); box.classList.add('flat'); void box.offsetWidth; box.classList.add('anim'); requestAnimationFrame(() => box.classList.remove('flat')); }
 }
-const f3When = () => (st.status === 'running' || st.status === 'paused' ? pLong(st.period) : st.status === 'break' ? 'Rust' : 'Voor de aftrap')
-  + ' · ' + sideName('us') + ' speelt naar boven';
+const f3When = () => (st.status === 'running' || st.status === 'paused' ? pLong(st.period) : st.status === 'break' ? tr('Rust') : tr('Voor de aftrap'))
+  + ' · ' + sideName('us') + ` ${tr('speelt naar boven')}`;
 function f3Score(){
   const sc = {...score()}, [h, a] = order(), t = side => `<div class="t${side === 'us' ? ' us' : ''}">${crest(side)}<span>${esc(sideName(side))}</span></div>`;
   if (f3Fx && f3Fx.hold) sc.us = Math.max(0, sc.us - 1);   // goal-animatie: de stand verspringt pas als de bal in het net zit
@@ -2340,8 +2340,8 @@ function f3Score(){
 }
 function openField3d(){
   f3Slot = {}; f3Fx = null; f3Run++;
-  openSheet(`<h3>${sym('lineup')} Op het veld</h3><div class="sub" id="f3w">${esc(f3When())}</div>
-    <div class="f3-wrap"><div class="f3-sb" id="f3sb">${f3Score()}</div><div class="f3-ban" id="f3ban" aria-live="polite"><span class="i">⚽</span><div><b>Goal!</b><span id="f3banT"></span></div></div>
+  openSheet(`<h3>${sym('lineup')} ${tr('Op het veld')}</h3><div class="sub" id="f3w">${esc(f3When())}</div>
+    <div class="f3-wrap"><div class="f3-sb" id="f3sb">${f3Score()}</div><div class="f3-ban" id="f3ban" aria-live="polite"><span class="i">⚽</span><div><b>${tr('Goal!')}</b><span id="f3banT"></span></div></div>
     <div class="f3-stage"><div class="f3-pitch flat" id="f3p"></div></div></div>
     <div class="f3-illu" id="f3i"></div>`);
   setTimeout(() => f3Draw(true), 250);
@@ -2401,7 +2401,7 @@ function f3Goal(e){
   if (!$('#f3p')) return;
   const k = f3Kit('goal'); f3Fx.hold = !k.still; if (f3Fx.hold && $('#f3sb')) $('#f3sb').innerHTML = f3Score();
   const sc = pnum(e.player), as = e.assist ? pnum(e.assist) : NaN;
-  const banner = () => k.banner('⚽', 'Goal!', (e.player ? f3Name(e.player) : sideName('us')) + (e.type === 'pen_goal' ? ' (pen.)' : '')
+  const banner = () => k.banner('⚽', tr('Goal!'), (e.player ? f3Name(e.player) : sideName('us')) + (e.type === 'pen_goal' ? ` ${tr('(pen.)')}` : '')
     + (e.assist ? ` · assist ${f3Name(e.assist)}` : '') + ` · ${matchMinute(e)}`);
   // scoorder niet op het veld (onbekend) of minder beweging: enkel de labels en de banner
   if (!k.onField(sc) || k.still){ if (k.onField(as)) k.tag(as, 'a'); k.tag(sc, 'g'); banner(); k.finish(); return; }
@@ -2429,7 +2429,7 @@ function f3Save(e){
   if (!$('#f3p')) return;
   const k = f3Kit('save'), gk = Object.keys(f3Slot).map(Number).find(n => f3Slot[n] === -1);
   const kp = k.onField(pnum(e.player)) ? pnum(e.player) : gk;
-  const banner = () => k.banner('🧤', 'Redding!', (e.player ? f3Name(e.player) : 'Onze keeper') + ` · ${matchMinute(e)}`);
+  const banner = () => k.banner('🧤', tr('Redding!'), (e.player ? f3Name(e.player) : tr('Onze keeper')) + ` · ${matchMinute(e)}`);
   if (!k.onField(kp) || k.still){ k.tag(kp, 's'); banner(); k.finish(); return; }
   const P = f3Pos[kp], dir = [...String(e.id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 2 ? 1 : -1;   // vaste kant per actie
   const from = [P.x - dir * 16, 52], hit = [P.x + dir * 7, P.y + .5], out = [P.x + dir * 30, Math.min(99.5, P.y + 4)];
@@ -2455,10 +2455,10 @@ const presentList = () => { const a = absentSet(); return squadList().filter(p =
 function openPresenceSheet(onDone){
   const away = absentSet(), all = squadList();
   const draw = () => {
-    openSheet(`<h3>${sym('lineup')} Wie is er vandaag?</h3>
-      <div class="sub">Tik op wie er <b>niet</b> is · <b style="color:var(--accent-text)">${all.length - away.size} van ${all.length}</b> aanwezig</div>
+    openSheet(`<h3>${sym('lineup')} ${tr('Wie is er vandaag?')}</h3>
+      <div class="sub">${tr('Tik op wie er <b>niet</b> is · <b style="color:var(--accent-text)">{away} van {all}</b> aanwezig', {away: all.length - away.size, all: all.length})}</div>
       <div class="pgrid">${all.map(p => `<button class="pcard ${away.has(p.num) ? 'away' : 'here'}" data-n="${p.num}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
-      <div class="row" style="margin-top:14px"><button class="btn grow" id="pr-all">Iedereen is er</button><button class="btn primary grow" id="pr-ok">Verder naar opstelling</button></div>`);
+      <div class="row" style="margin-top:14px"><button class="btn grow" id="pr-all">${tr('Iedereen is er')}</button><button class="btn primary grow" id="pr-ok">${tr('Verder naar opstelling')}</button></div>`);
     $('#sheetBody').onclick = e => {
       const c = e.target.closest('[data-n]');
       if (c){ const n = Number(c.dataset.n); away.has(n) ? away.delete(n) : away.add(n); const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
@@ -2475,19 +2475,19 @@ function openPresenceSheet(onDone){
 function openLateSheet(){
   const away = squadList().filter(p => absentSet().has(p.num)), pick = new Set();
   const draw = () => {
-    openSheet(`<h3>${sym('lineup')} Laatkomer toevoegen</h3>
-      <div class="sub">Wie is er intussen toegekomen? Tik hem aan</div>
+    openSheet(`<h3>${sym('lineup')} ${tr('Laatkomer toevoegen')}</h3>
+      <div class="sub">${tr('Wie is er intussen toegekomen? Tik hem aan')}</div>
       <div class="pgrid">${away.map(p => `<button class="pcard ${pick.has(p.num) ? 'on' : 'away'}" data-n="${p.num}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
-      <div class="hint" style="margin-top:10px">Enkel wie bij de aftrap afwezig was, staat hier. Een laatkomer gaat naar de bank en kan erin bij een wissel.</div>
-      <button class="btn primary block" id="lt-ok" style="margin-top:12px">Toevoegen</button>`);
+      <div class="hint" style="margin-top:10px">${tr('Enkel wie bij de aftrap afwezig was, staat hier. Een laatkomer gaat naar de bank en kan erin bij een wissel.')}</div>
+      <button class="btn primary block" id="lt-ok" style="margin-top:12px">${tr('Toevoegen')}</button>`);
     $('#sheetBody').onclick = e => {
       const c = e.target.closest('[data-n]');
       if (c){ const n = Number(c.dataset.n); pick.has(n) ? pick.delete(n) : pick.add(n); draw(); return; }
       if (e.target.closest('#lt-ok')){
-        if (!pick.size){ toast('Tik eerst wie er toegekomen is'); return; }
+        if (!pick.size){ toast(tr('Tik eerst wie er toegekomen is')); return; }
         st.absent = (st.absent || []).filter(n => !pick.has(n)); save(); closeSheet(); renderLive();
         const who = away.filter(p => pick.has(p.num)).map(p => p.num + (p.name ? ' ' + p.name : ''));
-        toast(`${who.join(', ')} ${who.length === 1 ? 'staat' : 'staan'} op de bank`);
+        toast(`${tr.n(who.length, '{who} staat op de bank', '{who} staan op de bank', {who: who.join(', ')})}`);
       }
     };
   };
@@ -2527,14 +2527,14 @@ function openLineupSheet(opts){
   };
   const posHtml = chosen => {
     const of = outfield(), choices = F3_CHOICES[of.length] || [];
-    if (!usePos) return `<button class="btn block" data-posopen>${sym('lineup')}Posities kiezen</button><div class="small muted" style="margin-top:6px">Zonder posities zetten de ouders de spelers automatisch op het veld (ter illustratie).</div>`;
+    if (!usePos) return `<button class="btn block" data-posopen>${sym('lineup')}${tr('Posities kiezen')}</button><div class="small muted" style="margin-top:6px">${tr('Zonder posities zetten de ouders de spelers automatisch op het veld (ter illustratie).')}</div>`;
     fillPos();
     const tok = p => { const isGk = p.num === gk, xy = isGk ? {x: 50, y: 93} : pos[p.num];
       return `<div class="f2-tok${isGk ? ' gk' : ''}" data-pn="${p.num}" style="left:${xy.x}%;top:${xy.y}%"><i>${p.num}</i>${p.name ? `<span>${esc(p.name)}</span>` : ''}</div>`; };
     return `${choices.length ? `<div class="chips" style="margin-bottom:8px">${choices.map(f => `<button class="chip ${f === form ? 'on' : ''}" data-form="${f}">${f}</button>`).join('')}</div>` : ''}
       <div class="f2-board" id="f2b">${f3Grass()}${chosen.map(tok).join('')}</div>
-      <div class="small muted" style="margin-top:6px">Sleep een speler naar zijn plaats, of op een andere speler om te ruilen. ${gk ? 'De keeper staat in doel.' : 'Duid hierboven een keeper aan: die komt in doel.'} Onze ploeg speelt naar boven.</div>
-      <button class="btn block" data-posoff style="margin-top:8px">Geen posities</button>`;
+      <div class="small muted" style="margin-top:6px">${tr('Sleep een speler naar zijn plaats, of op een andere speler om te ruilen. {x1} Onze ploeg speelt naar boven.', {x1: gk ? tr('De keeper staat in doel.') : tr('Duid hierboven een keeper aan: die komt in doel.')})}</div>
+      <button class="btn block" data-posoff style="margin-top:8px">${tr('Geen posities')}</button>`;
   };
   // slepen op het veld; loslaten op een andere speler = van plaats ruilen
   const bindDrag = () => {
@@ -2560,18 +2560,18 @@ function openLineupSheet(opts){
     if (!cap && capTerug && sel.has(capTerug)) cap = capTerug;  // ... en weer kapitein
     const chosen = list.filter(p => sel.has(p.num));
     openSheet(`<h3>${sym('lineup')} ${title}</h3>
-      <div class="sub">Tik de spelers aan die op het veld staan · <b style="color:${sel.size === max ? 'var(--accent)' : 'var(--warn)'}">${sel.size} / ${max} gekozen</b>${off.size ? ` · ${off.size} uitgesloten, dus ${max} in plaats van ${S().fieldSize || 8}` : ''}</div>
+      <div class="sub">${tr('Tik de spelers aan die op het veld staan · <b style="color:{sel}">{sel1} / {x1} gekozen</b>{x2}', {sel: sel.size === max ? 'var(--accent)' : 'var(--warn)', sel1: sel.size, x1: max, x2: off.size ? ` · ${tr('{off} uitgesloten, dus {x1} in plaats van {fieldSize}', {off: off.size, x1: max, fieldSize: S().fieldSize || 8})}` : ''})}</div>
       <div class="pgrid">${list.map(p => off.has(p.num)
         ? `<button class="pcard off" data-off="${p.num}"><i class="gkmark">${ico('red')}</i><b>${p.num}</b><span>${p.name ? esc(p.name) : 'uitgesloten'}</span></button>`
         : `<button class="pcard ${sel.has(p.num) ? 'on' : ''}" data-n="${p.num}">${gk === p.num ? '<i class="gkmark">' + sym('keeper') + '</i>' : ''}${cap === p.num ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
       ${chosen.length ? (() => { const opts = sel => '<option value="">–</option>' + chosen.map(p => `<option value="${p.num}" ${sel === p.num ? 'selected' : ''}>${p.num}${p.name ? ' ' + esc(p.name) : ''}</option>`).join('');
-        return `<div class="lu-pick"><label><span class="q">${sym('keeper')} Keeper</span><select id="lu-gk">${opts(gk)}</select></label>
-          <label><span class="q"><i class="cap">C</i> Kapitein</span><select id="lu-cap">${opts(cap)}</select></label></div>
-          ${gkAuto && gk ? '<div class="small muted lu-hint" style="margin-top:6px">↺ Zelfde keeper als de vorige wedstrijd. Andere keeper? Kies hem hierboven.</div>' : ''}`; })()
-        : `<div class="q" style="margin-top:16px">${sym('keeper')} Keeper en <i class="cap">C</i> kapitein</div><div class="muted small">Kies eerst de spelers hierboven.</div>`}
-      <div class="q" style="margin-top:16px">${sym('lineup')} Posities op het veld <span class="muted small" style="font-weight:600">(optioneel)</span></div>
-      ${chosen.length ? posHtml(chosen) : '<div class="muted small">Kies eerst de spelers hierboven.</div>'}
-      ${st.status === 'ready' ? `<div class="small muted" style="margin-top:14px">${absent.size ? 'Afwezig: ' + squadList().filter(p => absent.has(p.num)).map(p => '#' + p.num + (p.name ? ' ' + esc(p.name) : '')).join(', ') : 'Iedereen is er'} · <a href="#" data-presence style="color:var(--accent-text);font-weight:700">wijzig</a></div>` : ''}
+        return `<div class="lu-pick"><label><span class="q">${sym('keeper')} ${tr('Keeper')}</span><select id="lu-gk">${opts(gk)}</select></label>
+          <label><span class="q">${tr('<i class="cap">C</i> Kapitein')}</span><select id="lu-cap">${opts(cap)}</select></label></div>
+          ${gkAuto && gk ? `<div class="small muted lu-hint" style="margin-top:6px">↺ ${tr('Zelfde keeper als de vorige wedstrijd. Andere keeper? Kies hem hierboven.')}</div>` : ''}`; })()
+        : `<div class="q" style="margin-top:16px">${sym('keeper')} ${tr('Keeper en <i class="cap">C</i> kapitein')}</div><div class="muted small">${tr('Kies eerst de spelers hierboven.')}</div>`}
+      <div class="q" style="margin-top:16px">${sym('lineup')} ${tr('Posities op het veld <span class="muted small" style="font-weight:600">(optioneel)</span>')}</div>
+      ${chosen.length ? posHtml(chosen) : `<div class="muted small">${tr('Kies eerst de spelers hierboven.')}</div>`}
+      ${st.status === 'ready' ? `<div class="small muted" style="margin-top:14px">${absent.size ? `${tr('Afwezig:')} ` + squadList().filter(p => absent.has(p.num)).map(p => '#' + p.num + (p.name ? ' ' + esc(p.name) : '')).join(', ') : tr('Iedereen is er')} · <a href="#" data-presence style="color:var(--accent-text);font-weight:700">${tr('wijzig')}</a></div>` : ''}
       <div class="row" style="margin-top:14px"><button class="btn grow" id="lu-skip">${skip}</button><button class="btn primary grow" id="lu-ok">${primary}</button></div>`);
     bindDrag();
     $('#sheetBody').onchange = e => {   // keuzelijsten keeper en kapitein
@@ -2584,15 +2584,15 @@ function openLineupSheet(opts){
       if (e.target.closest('[data-posoff]')){ usePos = false; redraw(); return; }
       const fb = e.target.closest('[data-form]'); if (fb){ applyForm(fb.dataset.form); redraw(); return; }
       if (e.target.closest('[data-presence]')){ e.preventDefault(); openPresenceSheet(() => openLineupSheet(opts)); return; }
-      if (e.target.closest('[data-off]')){ toast('Uitgesloten speler – mag niet meer spelen'); if (navigator.vibrate) navigator.vibrate(80); return; }
+      if (e.target.closest('[data-off]')){ toast(tr('Uitgesloten speler – mag niet meer spelen')); if (navigator.vibrate) navigator.vibrate(80); return; }
       const c = e.target.closest('[data-n]');
       if (c){
         const n = Number(c.dataset.n);
-        if (!sel.has(n) && sel.size >= max){ toast(`Maximum ${max} spelers – tik eerst iemand weg`); if (navigator.vibrate) navigator.vibrate(80); return; }
+        if (!sel.has(n) && sel.size >= max){ toast(`${tr('Maximum {x1} spelers – tik eerst iemand weg', {x1: max})}`); if (navigator.vibrate) navigator.vibrate(80); return; }
         sel.has(n) ? sel.delete(n) : sel.add(n); const sc = $('#sheet').scrollTop; draw(); $('#sheet').scrollTop = sc; return; }
       if (e.target.closest('#lu-skip')){ closeSheet(); onDone && onDone(false); }
       if (e.target.closest('#lu-ok')){
-        if (sel.size > max){ toast(`Te veel spelers: maximum ${max}`); return; }   // bv. na verlagen van het aantal
+        if (sel.size > max){ toast(`${tr('Te veel spelers: maximum {x1}', {x1: max})}`); return; }   // bv. na verlagen van het aantal
         const players = [...sel].sort((a, b) => a - b).map(n => plabel(n, (S().players[n] || '').trim()));
         if (start) st.events = st.events.filter(x => !(x.type === 'lineup' && x.start && x.period === period));
         const keeper = gk ? plabel(gk, (S().players[gk] || '').trim()) : null;
@@ -2609,9 +2609,9 @@ function openLineupSheet(opts){
   draw();
 }
 function editLineup(){
-  if (st.status === 'ready') openLineupSheet({title:'Wie begint de match?', period:1, start:true, primary:'Opslaan', skip:'Annuleer'});
-  else if (st.status === 'break') openNextLineup({title:`Wie start ${pShort(st.period + 1)}?`, period:st.period + 1, start:true, primary:'Opslaan', skip:'Annuleer'});
-  else if (st.status !== 'finished') openLineupSheet({title:'Opstelling aanpassen', period:st.period, start:false, primary:'Opslaan', skip:'Annuleer'});
+  if (st.status === 'ready') openLineupSheet({title:tr('Wie begint de match?'), period:1, start:true, primary:tr('Opslaan'), skip:tr('Annuleer')});
+  else if (st.status === 'break') openNextLineup({title:`${tr('Wie start {period}?', {period: pShort(st.period + 1)})}`, period:st.period + 1, start:true, primary:tr('Opslaan'), skip:tr('Annuleer')});
+  else if (st.status !== 'finished') openLineupSheet({title:tr('Opstelling aanpassen'), period:st.period, start:false, primary:tr('Opslaan'), skip:tr('Annuleer')});
 }
 $('#l-field').addEventListener('click', e => { if (e.target.closest('[data-lineup]')) editLineup(); });
 /* ---------- Wissels op het 3D-veld (mockups/wissel-3d.html) ----------
@@ -2639,28 +2639,28 @@ function openSubField(o){
     const xy = n => n === gk ? {x: 50, y: 93} : {x: P[n][0], y: P[n][1]};
     const shirt = (n, isGk, fill, ink, nieuw) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${fill || (isGk ? '#ff7a1a' : 'var(--accent)')}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
       <b style="color:${ink || (isGk ? '#111' : 'var(--on-accent)')}">${n}</b>${n === cp ? '<span class="f3-c">C</span>' : ''}</div>`;
-    const q = out != null ? `<span class="o">${out} ${esc(name(out))}</span> gaat eruit · kies wie <span class="i">erin</span> komt`
-      : inn != null ? `<span class="i">${inn} ${esc(bName(inn))}</span> komt erin · tik wie <span class="o">eruit</span> gaat`
-      : pairs.length ? 'Nog een wissel? Tik de volgende speler aan' : 'Tik op het veld wie <span class="o">eruit</span> gaat';
-    const tip = '<div class="small muted ws-tip">Sleep een speler op een andere om van plaats te ruilen.</div>';
-    const n = pairs.length, nW = `${n} wissel${n === 1 ? '' : 's'}`;
-    const ok = rust ? (n ? `${opts.primary} · ${nW}` : opts.primary) : (n ? `${nW} opslaan` : moved ? 'Opslaan' : 'Kies een wissel');
-    openSheet(`<h3>${rust ? sym('lineup') + ' ' + esc(opts.title) : ico('sub') + ' Wissel'}</h3>
-      <div class="sub">${rust ? `Opstelling van ${pShort(st.period)} · tik wie eruit gaat en wie erin komt`
+    const q = out != null ? `<span class="o">${out} ${esc(name(out))}</span> ${tr('gaat eruit · kies wie <span class="i">erin</span> komt')}`
+      : inn != null ? `<span class="i">${inn} ${esc(bName(inn))}</span> ${tr('komt erin · tik wie <span class="o">eruit</span> gaat')}`
+      : pairs.length ? tr('Nog een wissel? Tik de volgende speler aan') : tr('Tik op het veld wie <span class="o">eruit</span> gaat');
+    const tip = `<div class="small muted ws-tip">${tr('Sleep een speler op een andere om van plaats te ruilen.')}</div>`;
+    const n = pairs.length, nW = tr.n(n, '1 wissel', '{n} wissels');
+    const ok = rust ? (n ? `${opts.primary} · ${nW}` : opts.primary) : (n ? `${nW} opslaan` : moved ? tr('Opslaan') : tr('Kies een wissel'));
+    openSheet(`<h3>${rust ? sym('lineup') + ' ' + esc(opts.title) : ico('sub') + ` ${tr('Wissel')}`}</h3>
+      <div class="sub">${rust ? `${tr('Opstelling van {period} · tik wie eruit gaat en wie erin komt', {period: pShort(st.period)})}`
         : `<span style="color:${tc(sideColor('us'))};font-weight:800">● ${esc(sideName('us'))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})`}</div>
       <div class="ws-q">${q}</div>${tip}
       <div class="f3-stage ws-stage"><div class="f3-pitch" id="wsp">${f3Grass()}${order.map(k => { const pr = pairOf(k), sel = out === k, p = xy(k);
         return `<div class="f3-sh${sel ? ' ws-out' : pr ? ' ws-in' : ''}" style="left:${p.x}%;top:${p.y}%"></div><div class="f3-pl${sel ? ' ws-sel' : ''}${pr ? ' ws-done' : ''}" data-wf="${k}" style="left:${p.x}%;top:${p.y}%">
-          <div class="f3-fig${drop != null && pr && pr.i === drop ? ' drop' : ''}">${sel ? '<span class="ws-tag">eruit</span>' : ''}
+          <div class="f3-fig${drop != null && pr && pr.i === drop ? ' drop' : ''}">${sel ? `<span class="ws-tag">${tr('eruit')}</span>` : ''}
           <div class="ws-real">${shirt(k, k === gk)}</div>${pr ? `<div class="ws-ghost">${shirt(pr.i, k === gk, null, null, true)}</div>` : ''}
           <div class="f3-name">${esc(pr ? (bName(pr.i) || '#' + pr.i) + ' ← ' + (name(k) || '#' + k) : name(k) || '#' + k)}</div></div></div>`; }).join('')}</div></div>
-      <div class="q" style="margin-top:8px">Bank · wie komt erin?</div>
+      <div class="q" style="margin-top:8px">${tr('Bank · wie komt erin?')}</div>
       <div class="ws-bank">${bank.filter(p => !usedIn.has(p.num)).map(p => `<button class="pcard${inn === p.num ? ' ws-on' : ''}" data-wb="${p.num}">${p.num === cp ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')
         + pairs.map(x => `<button class="pcard ws-gone" disabled>${x.o === cp ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${x.o}</b>${name(x.o) ? `<span>${esc(name(x.o))}</span>` : ''}</button>`).join('')
-        || '<div class="muted small">Niemand op de bank.</div>'}</div>
-      <div class="ws-pairs">${pairs.map((x, k) => `<span class="ws-pair">${x.i} ${esc(bName(x.i))} voor ${x.o} ${esc(name(x.o))}<button data-wx="${k}" aria-label="Wissel schrappen">✕</button></span>`).join('')}</div>
-      <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-list">${rust ? 'Volledige opstelling' : 'Lijst gebruiken'}</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-skip">${rust ? esc(opts.skip) : 'Annuleer'}</button><button class="btn primary grow" id="ws-ok"${!rust && !n && !moved ? ' disabled' : ''}>${esc(ok)}</button></div>`);
+        || `<div class="muted small">${tr('Niemand op de bank.')}</div>`}</div>
+      <div class="ws-pairs">${pairs.map((x, k) => `<span class="ws-pair">${tr('{i} {i1} voor {o} {o1}', {i: x.i, i1: esc(bName(x.i)), o: x.o, o1: esc(name(x.o))})}<button data-wx="${k}" aria-label="${tr('Wissel schrappen')}">✕</button></span>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-list">${rust ? tr('Volledige opstelling') : tr('Lijst gebruiken')}</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-skip">${rust ? esc(opts.skip) : tr('Annuleer')}</button><button class="btn primary grow" id="ws-ok"${!rust && !n && !moved ? ' disabled' : ''}>${esc(ok)}</button></div>`);
     $('#sheetBody').onclick = onClick;
     bindDrag(gk);
   };
@@ -2722,7 +2722,7 @@ function openSubField(o){
     st.events.push(...evs); save(); closeSheet(); renderLive();
     if (navigator.vibrate) navigator.vibrate(30);
     const ids = new Set(evs.map(x => x.id)), subs = evs.filter(x => x.type === 'sub');
-    const msg = subs.length === 1 && !moved ? evMsg(subs[0]) : subs.length ? `${ico('sub')}${subs.length} wissel${subs.length === 1 ? '' : 's'}${moved ? ' · posities aangepast' : ''}` : `${sym('lineup')}Posities aangepast`;
+    const msg = subs.length === 1 && !moved ? evMsg(subs[0]) : subs.length ? `${ico('sub')}${tr.n(subs.length, '1 wissel', '{n} wissels')}${moved ? ` · ${tr('posities aangepast')}` : ''}` : `${sym('lineup')}${tr('Posities aangepast')}`;
     toast(msg, () => { st.events = st.events.filter(x => !ids.has(x.id)); save(); render(); });
   };
   const saveRust = () => {
@@ -2745,10 +2745,10 @@ function mainAction(){
   unlockAudio();
   if (st.status === 'break' && st.period >= totalPeriods()) return st.so ? null : openDrawSheet();   // beker: gelijkspel na de laatste periode
   if (st.status === 'ready' && !hasStartLineup(1))
-    return openLineupSheet({title:'Wie begint de match?', period:1, start:true, primary:'Opslaan & aftrap', skip:'Aftrap zonder opstelling', onDone:kickoffNow});
+    return openLineupSheet({title:tr('Wie begint de match?'), period:1, start:true, primary:tr('Opslaan & aftrap'), skip:tr('Aftrap zonder opstelling'), onDone:kickoffNow});
   if (st.status === 'break' && !hasStartLineup(st.period + 1))
-    return openNextLineup({title:`Wie start ${pShort(st.period + 1)}?`, period:st.period + 1, start:true,
-      primary:`Opslaan & start ${pShort(st.period + 1)}`, skip:'Zelfde spelers', onDone:kickoffNow});
+    return openNextLineup({title:`${tr('Wie start {period}?', {period: pShort(st.period + 1)})}`, period:st.period + 1, start:true,
+      primary:`${tr('Opslaan & start {period}', {period: pShort(st.period + 1)})}`, skip:tr('Zelfde spelers'), onDone:kickoffNow});
   kickoffNow();
 }
 function kickoffNow(){
@@ -2767,16 +2767,16 @@ function kickoffNow(){
   save(); renderLive();
 }
 function endPeriod(){
-  if (st.status === 'break'){ if (confirm('De wedstrijd nu beëindigen?')) finish(); return; }
+  if (st.status === 'break'){ if (confirm(tr('De wedstrijd nu beëindigen?'))) finish(); return; }
   const el = elapsed(), last = st.period >= totalPeriods();
-  if (el < lenMs() - 5000 && !confirm(`Pas ${mmss(el / 1000)} gespeeld. ${cap(pLong(st.period))} toch beëindigen?`)) return;
+  if (el < lenMs() - 5000 && !confirm(`${tr('Pas {el} gespeeld. {period} toch beëindigen?', {el: mmss(el / 1000), period: cap(pLong(st.period))})}`)) return;
   st.acc = el; st.runStart = null; addSys('period_end'); st.status = 'break';
   if (last && S().cup && isDraw() && !st.so){ keepAwake(false); save(); renderLive(); openDrawSheet(); }   // beker en gelijk: verlengingen of strafschoppen?
   else if (last) finish();
   else {
     keepAwake(false); save(); renderLive();
     // meteen de spelers voor de volgende periode laten aanduiden (kan ook later via ✏️ of bij de start)
-    openNextLineup({title:`Wie start ${pShort(st.period + 1)}?`, period:st.period + 1, start:true, primary:'Opslaan', skip:'Later'});
+    openNextLineup({title:`${tr('Wie start {period}?', {period: pShort(st.period + 1)})}`, period:st.period + 1, start:true, primary:tr('Opslaan'), skip:tr('Later')});
   }
 }
 function finish(){
@@ -2826,14 +2826,14 @@ function keeperOffer(e){
   if (e.type !== 'save' || e.team !== 'us' || !e.player) return null;
   const lu = lineupNow(), n = pnum(e.player);
   if (!lu || !lu.size || lu.keeper || !lu.has(n) || !['running', 'paused', 'break'].includes(st.status)) return null;
-  return {label: 'Keeper maken', fn: () => {
+  return {label: tr('Keeper maken'), fn: () => {
     const cur = lineupNow(); if (!cur || cur.keeper || !cur.has(n)) return;
     const pos = cur.pos ? Object.fromEntries(Object.entries(cur.pos).filter(([k]) => Number(k) !== n)) : null;
     const ev = {id:uid(), sys:true, type:'lineup', team:'us', start:false, players:[...cur.keys()].sort((a, b) => a - b).map(k => cur.get(k)),
       keeper:cur.get(n), captain:cur.cap || null, period:st.period, sec:capture().sec, ts:Date.now()};
     if (pos && Object.keys(pos).length) ev.pos = pos;
     st.events.push(ev); st.setup.keeperNr = n; save(); renderLive();
-    toast(`${sym('keeper')}${esc(String(cur.get(n)).replace(/^#/, ''))} is nu keeper`, () => { st.events = st.events.filter(x => x.id !== ev.id); save(); render(); });
+    toast(`${sym('keeper')}${tr('{n} is nu keeper', {n: esc(String(cur.get(n)).replace(/^#/, ''))})}`, () => { st.events = st.events.filter(x => x.id !== ev.id); save(); render(); });
   }};
 }
 function evMsg(e){
@@ -2890,14 +2890,14 @@ function openPicker(type, side, when, fields){
   const t = TYPES[type], data = {};
   let step = 0, manual = false;
   const head = () => `<h3>${ico(type)} ${t.label}</h3>
-    <div class="sub"><span style="color:${tc(sideColor(side))};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})${data.player ? ' · ' + esc(data.player) : ''}${data.in ? ' · erin: ' + esc(data.in) : ''}</div>`;
+    <div class="sub"><span style="color:${tc(sideColor(side))};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})${data.player ? ' · ' + esc(data.player) : ''}${data.in ? ` · ${tr('erin:')} ` + esc(data.in) : ''}</div>`;
   const draw = () => {
     const f = fields[step], q = (QUESTION_BY_TYPE[type] || {})[f] || QUESTION[f];
     const optional = f === 'assist';
     if (side === 'them'){
-      openSheet(`${head()}<div class="q">Rugnummer? <span class="muted small">(optioneel)</span></div>
+      openSheet(`${head()}<div class="q">${tr('Rugnummer? <span class="muted small">(optioneel)</span>')}</div>
         <input type="number" inputmode="numeric" id="pk-num" min="1" max="99" class="bignum" placeholder="#">
-        <div class="row" style="margin-top:14px"><button class="btn grow" data-pick="">Zonder nummer</button><button class="btn primary grow" id="pk-ok">Opslaan</button></div>`);
+        <div class="row" style="margin-top:14px"><button class="btn grow" data-pick="">${tr('Zonder nummer')}</button><button class="btn primary grow" id="pk-ok">${tr('Opslaan')}</button></div>`);
     } else {
       const taken = Object.values(data).map(pnum);
       let list = presentList().filter(p => !taken.includes(p.num));
@@ -2910,14 +2910,14 @@ function openPicker(type, side, when, fields){
         else list = [...list.filter(p => lu.has(p.num)), ...list.filter(p => !lu.has(p.num)).map(p => ({...p, bench:true}))];
       }
       openSheet(`${head()}
-        <div class="q">${q}${optional ? ' <span class="muted small">(optioneel)</span>' : ''}</div>
-        ${optional ? `<button class="btn primary block" data-pick="" style="margin-bottom:10px">Geen assist – opslaan</button>` : ''}
+        <div class="q">${q}${optional ? ` <span class="muted small">${tr('(optioneel)')}</span>` : ''}</div>
+        ${optional ? `<button class="btn primary block" data-pick="" style="margin-bottom:10px">${tr('Geen assist – opslaan')}</button>` : ''}
         <div class="pgrid">${list.map(p => `<button class="pcard${p.bench ? ' bench' : ''}" data-pick="${esc(plabel(p.num, p.name))}">${lu && lu.cap && pnum(lu.cap) === p.num ? '<i class="capmark"><i class="cap">C</i></i>' : ''}<b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')}</div>
-        ${manual ? `<div class="row" style="margin-top:10px"><input type="number" inputmode="numeric" id="pk-num" placeholder="Rugnummer" class="grow"><button class="btn primary" id="pk-ok">OK</button></div>` : ''}
+        ${manual ? `<div class="row" style="margin-top:10px"><input type="number" inputmode="numeric" id="pk-num" placeholder="${tr('Rugnummer')}" class="grow"><button class="btn primary" id="pk-ok">${tr('OK')}</button></div>` : ''}
         <div class="row" style="margin-top:10px">
-          ${step > 0 ? `<button class="btn grow" id="pk-back">← Terug</button>` : ''}
-          ${optional ? '' : `<button class="btn grow" data-pick="">Onbekend</button>`}
-          <button class="btn grow" id="pk-manual">Ander nr.</button>
+          ${step > 0 ? `<button class="btn grow" id="pk-back">← ${tr('Terug')}</button>` : ''}
+          ${optional ? '' : `<button class="btn grow" data-pick="">${tr('Onbekend')}</button>`}
+          <button class="btn grow" id="pk-manual">${tr('Ander nr.')}</button>
         </div>`);
       if (manual) setTimeout(() => $('#pk-num') && $('#pk-num').focus(), 50);
     }
@@ -2941,10 +2941,10 @@ function openPicker(type, side, when, fields){
 }
 
 function openNoteSheet(side, when){
-  openSheet(`<h3>📝 Notitie</h3>
+  openSheet(`<h3>📝 ${tr('Notitie')}</h3>
     <div class="sub"><span style="color:${tc(sideColor(side))};font-weight:800">● ${esc(sideName(side))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})</div>
-    <textarea id="nt-tx" placeholder="Wat gebeurde er?"></textarea>
-    <div class="row" style="margin-top:14px"><button class="btn" id="nt-cancel">Annuleer</button><button class="btn primary grow" id="nt-ok">Opslaan</button></div>`);
+    <textarea id="nt-tx" placeholder="${tr('Wat gebeurde er?')}"></textarea>
+    <div class="row" style="margin-top:14px"><button class="btn" id="nt-cancel">${tr('Annuleer')}</button><button class="btn primary grow" id="nt-ok">${tr('Opslaan')}</button></div>`);
   setTimeout(() => $('#nt-tx').focus(), 280);
   $('#sheetBody').onclick = e => {
     if (e.target.closest('#nt-cancel')) closeSheet();
@@ -2957,15 +2957,15 @@ function openEditSheet(ev){
   let side = ev.team;
   const fields = ev.type === 'note' ? [] : t.fields;
   openSheet(`
-    <h3>${ico(ev.type)} ${t.label} bewerken</h3>
+    <h3>${ico(ev.type)} ${tr('{label} bewerken', {label: t.label})}</h3>
     <div class="seg" id="ed-team" style="margin:8px 0 4px">${order().map(s => `<button data-team="${s}">${esc(sideName(s))}</button>`).join('')}</div>
-    <label class="f">Tijd</label>
+    <label class="f">${tr('Tijd')}</label>
     <div class="row"><select id="ed-period" style="width:100px">${Array.from({length:totalPeriods()}, (_, i) => `<option value="${i + 1}" ${i + 1 === ev.period ? 'selected' : ''}>${pShort(i + 1)}</option>`).join('')}</select>
       <div class="mmss grow"><input type="number" inputmode="numeric" id="ed-m" min="0" value="${Math.floor(ev.sec / 60)}"><b>:</b><input type="number" inputmode="numeric" id="ed-s" min="0" max="59" value="${ev.sec % 60}"></div></div>
-    ${fields.map(f => `<label class="f">${FIELD_LABEL[f]}</label><input type="text" data-field="${f}" value="${esc(ev[f])}" placeholder="bv. #7 Lucas" autocomplete="off">`).join('')}
-    <label class="f">Notitie</label>
+    ${fields.map(f => `<label class="f">${FIELD_LABEL[f]}</label><input type="text" data-field="${f}" value="${esc(ev[f])}" placeholder="${tr('bv. #7 Lucas')}" autocomplete="off">`).join('')}
+    <label class="f">${tr('Notitie')}</label>
     <input type="text" data-field="note" value="${esc(ev.note)}" placeholder="optioneel">
-    <div class="row" style="margin-top:16px"><button class="btn danger" id="ed-del">${sym('trash')}Verwijder</button><button class="btn primary grow" id="ed-ok">Opslaan</button></div>`);
+    <div class="row" style="margin-top:16px"><button class="btn danger" id="ed-del">${sym('trash')}${tr('Verwijder')}</button><button class="btn primary grow" id="ed-ok">${tr('Opslaan')}</button></div>`);
   const paint = () => $$('#ed-team button').forEach(b => b.classList.toggle('on', b.dataset.team === side));
   paint();
   $('#sheetBody').onclick = e => {
@@ -2976,31 +2976,31 @@ function openEditSheet(ev){
       ev.sec = Math.max(0, (parseInt($('#ed-m').value) || 0) * 60 + Math.min(59, parseInt($('#ed-s').value) || 0));
       save(); closeSheet(); render();
     }
-    if (e.target.closest('#ed-del') && confirm('Deze actie verwijderen?')){ st.events = st.events.filter(x => x !== ev); save(); closeSheet(); render(); }
+    if (e.target.closest('#ed-del') && confirm(tr('Deze actie verwijderen?'))){ st.events = st.events.filter(x => x !== ev); save(); closeSheet(); render(); }
   };
 }
 
 function openClockSheet(){
   const draw = () => openSheet(`
-    <h3>${sym('stopwatch')} Klok – ${pLong(st.period)}</h3>
-    <div class="sub">Gespeelde tijd in deze periode</div>
+    <h3>${sym('stopwatch')} ${tr('Klok')} – ${pLong(st.period)}</h3>
+    <div class="sub">${tr('Gespeelde tijd in deze periode')}</div>
     <div style="text-align:center;font-size:48px;font-weight:900;font-variant-numeric:tabular-nums" id="sheetClock">${mmss(elapsed() / 1000)}</div>
     <div class="adj">
       <button class="btn" data-adj="-60">−1m</button><button class="btn" data-adj="-10">−10s</button>
       <button class="btn" data-adj="10">+10s</button><button class="btn" data-adj="60">+1m</button>
     </div>
-    <label class="f">Gespeelde tijd instellen</label>
+    <label class="f">${tr('Gespeelde tijd instellen')}</label>
     <div class="row"><div class="mmss grow"><input type="number" inputmode="numeric" id="ck-m" min="0" placeholder="mm"><b>:</b><input type="number" inputmode="numeric" id="ck-s" min="0" max="59" placeholder="ss"></div>
-      <button class="btn" id="ck-set">Instellen</button></div>
+      <button class="btn" id="ck-set">${tr('Instellen')}</button></div>
     <div class="row" style="margin-top:6px">
-      <div class="grow"><label class="f">Minuten per periode</label>
+      <div class="grow"><label class="f">${tr('Minuten per periode')}</label>
         <div class="stepper"><button data-ck="periodMin:-1">−</button><div class="val">${S().periodMin}</div><button data-ck="periodMin:1">+</button></div></div>
-      <div class="grow"><label class="f">Periodes</label>
+      <div class="grow"><label class="f">${tr('Periodes')}</label>
         <div class="stepper"><button data-ck="periods:-1">−</button><div class="val">${S().periods}</div><button data-ck="periods:1">+</button></div></div>
     </div>
-    <label class="f">Klok toont</label>
-    <div class="seg"><button data-cnt="down" class="${S().countDown ? 'on' : ''}">${sym('hourglass')}Resterend</button><button data-cnt="up" class="${S().countDown ? '' : 'on'}">${sym('stopwatch')}Gespeeld</button></div>
-    <button class="btn primary block" style="margin-top:16px" id="ck-done">Klaar</button>`);
+    <label class="f">${tr('Klok toont')}</label>
+    <div class="seg"><button data-cnt="down" class="${S().countDown ? 'on' : ''}">${sym('hourglass')}${tr('Resterend')}</button><button data-cnt="up" class="${S().countDown ? '' : 'on'}">${sym('stopwatch')}${tr('Gespeeld')}</button></div>
+    <button class="btn primary block" style="margin-top:16px" id="ck-done">${tr('Klaar')}</button>`);
   const setEl = ms => { st.acc = Math.max(0, ms); if (st.runStart) st.runStart = Date.now(); if (st.acc < lenMs()) st.alarmed[st.period] = false; save(); tick(); };
   const bind = () => { $('#sheetBody').onclick = e => {
     const a = e.target.closest('[data-adj]'); if (a){ setEl(elapsed() + Number(a.dataset.adj) * 1000); return; }
@@ -3017,29 +3017,29 @@ function openClockSheet(){
 
 function openMenu(){
   const lastEv = [...st.events].reverse().find(e => !e.sys);
-  openSheet(`<h3>Menu</h3><div class="menu">
-    <button data-m="setup"><span class="e">${sym('settings')}</span>Teams, spelers & speelwijze</button>
-    ${lastEv ? `<button data-m="undo"><span class="e">${sym('undo')}</span>Laatste actie ongedaan maken <span class="muted small">(${esc(TYPES[lastEv.type].label)})</span></button>` : ''}
-    <button data-m="live"><span class="e">${sym('live')}</span>Live link voor ouders${st.live ? ' <span class="muted small">(actief)</span>' : ''}</button>
-    ${(st.absent || []).length && ['running', 'paused', 'break'].includes(st.status) ? `<button data-m="late"><span class="e">${sym('lineup')}</span>Laatkomer toevoegen <span class="muted small">(${st.absent.length} afwezig)</span></button>` : ''}
-    <button data-m="summary"><span class="e">${sym('report')}</span>Verslag & PDF</button>
-    ${st.status !== 'finished' ? `<button data-m="finish"><span class="e">${sym('finish')}</span>Wedstrijd nu beëindigen</button>` : ''}
-    ${st.trn ? `<button data-m="trn"><span class="e">${sym('trn')}</span>Tornooi <span class="muted small">(${esc(st.trn.name)})</span></button>` : ''}
-    ${st.trn && st.status === 'finished' && activeTrn() ? `<button data-m="next"><span class="e">${sym('next')}</span>Volgende wedstrijd</button>` : ''}
-    <button data-m="history"><span class="e">${sym('lineup')}</span>Mijn wedstrijden</button>
-    <button data-m="new"><span class="e">${sym('plus')}</span>Nieuwe wedstrijd</button>
-    <button data-m="help"><span class="e">${sym('help')}</span>Handleiding</button>
-    <button data-m="news"><span class="e">${sym('spark')}</span>Wat is er nieuw${newsUnseen() ? ' <span class="badge">Nieuw</span>' : ''}</button>
-    <button data-m="melden"><span class="e">${sym('idea')}</span>Idee of probleem melden</button>
+  openSheet(`<h3>${tr('Menu')}</h3><div class="menu">
+    <button data-m="setup"><span class="e">${sym('settings')}</span>${tr('Teams, spelers & speelwijze')}</button>
+    ${lastEv ? `<button data-m="undo"><span class="e">${sym('undo')}</span>${tr('Laatste actie ongedaan maken')} <span class="muted small">(${esc(TYPES[lastEv.type].label)})</span></button>` : ''}
+    <button data-m="live"><span class="e">${sym('live')}</span>${tr('Live link voor ouders')}${st.live ? ` <span class="muted small">${tr('(actief)')}</span>` : ''}</button>
+    ${(st.absent || []).length && ['running', 'paused', 'break'].includes(st.status) ? `<button data-m="late"><span class="e">${sym('lineup')}</span>${tr('Laatkomer toevoegen <span class="muted small">({absent} afwezig)</span>', {absent: st.absent.length})}</button>` : ''}
+    <button data-m="summary"><span class="e">${sym('report')}</span>${tr('Verslag & PDF')}</button>
+    ${st.status !== 'finished' ? `<button data-m="finish"><span class="e">${sym('finish')}</span>${tr('Wedstrijd nu beëindigen')}</button>` : ''}
+    ${st.trn ? `<button data-m="trn"><span class="e">${sym('trn')}</span>${tr('Tornooi')} <span class="muted small">(${esc(st.trn.name)})</span></button>` : ''}
+    ${st.trn && st.status === 'finished' && activeTrn() ? `<button data-m="next"><span class="e">${sym('next')}</span>${tr('Volgende wedstrijd')}</button>` : ''}
+    <button data-m="history"><span class="e">${sym('lineup')}</span>${tr('Mijn wedstrijden')}</button>
+    <button data-m="new"><span class="e">${sym('plus')}</span>${tr('Nieuwe wedstrijd')}</button>
+    <button data-m="help"><span class="e">${sym('help')}</span>${tr('Handleiding')}</button>
+    <button data-m="news"><span class="e">${sym('spark')}</span>${tr('Wat is er nieuw')}${newsUnseen() ? ` <span class="badge">${tr('Nieuw')}</span>` : ''}</button>
+    <button data-m="melden"><span class="e">${sym('idea')}</span>${tr('Idee of probleem melden')}</button>
   </div>`);
   $('#sheetBody').onclick = e => {
     const b = e.target.closest('[data-m]'); if (!b) return; const m = b.dataset.m; closeSheet();
     if (m === 'setup') show('setup');
-    if (m === 'undo'){ st.events = st.events.filter(x => x !== lastEv); save(); render(); toast('Laatste actie verwijderd'); }
+    if (m === 'undo'){ st.events = st.events.filter(x => x !== lastEv); save(); render(); toast(tr('Laatste actie verwijderd')); }
     if (m === 'summary') show('summary');
     if (m === 'live') setTimeout(openLiveSheet, 280);
     if (m === 'late') setTimeout(openLateSheet, 280);
-    if (m === 'finish' && confirm('De wedstrijd nu beëindigen?')) finish();
+    if (m === 'finish' && confirm(tr('De wedstrijd nu beëindigen?'))) finish();
     if (m === 'new') newMatchFlow();
     if (m === 'history') show('history');
     if (m === 'trn') setTimeout(() => openTrnSheet(st.trn.id), 280);
@@ -3052,11 +3052,11 @@ function openMenu(){
 async function newMatchFlow(){
   const trn = activeTrn();
   if (trn){
-    if (!confirm(`Een gewone wedstrijd starten? Het tornooi "${trn.name}" wordt dan afgesloten. Wil je verder met het tornooi, kies dan "Volgende wedstrijd".`)) return;
+    if (!confirm(`${tr('Een gewone wedstrijd starten? Het tornooi "{name}" wordt dan afgesloten. Wil je verder met het tornooi, kies dan "Volgende wedstrijd".', {name: trn.name})}`)) return;
     trn.closed = true; saveTrn(trn); schedulePublish();
   }
-  if (st.events.some(e => !e.sys) && !confirm('Nieuwe wedstrijd starten? De huidige wedstrijd wordt gewist (deel eerst de PDF als je die wil bewaren).' +
-      (st.live ? ' Live delen voor de ouders wordt gestopt.' : ''))) return;
+  if (st.events.some(e => !e.sys) && !confirm(tr('Nieuwe wedstrijd starten? De huidige wedstrijd wordt gewist (deel eerst de PDF als je die wil bewaren).') +
+      (st.live ? ` ${tr('Live delen voor de ouders wordt gestopt.')}` : ''))) return;
   keepAwake(false);
   recordHistory();                   // ook een niet-afgewerkte wedstrijd blijft in Mijn wedstrijden
   if (st.live) await endLive();      // ouders zien "Live gestopt" met de laatste stand
@@ -3082,7 +3082,7 @@ const saveTrn = t => t ? localStorage.setItem(TRN_KEY, JSON.stringify(t)) : loca
 /* het tornooi van deze wedstrijd, zolang het loopt (niet afgesloten en niet voorbij de datum) */
 function activeTrn(){ const t = loadTrn(); return t && st.trn && t.id === st.trn.id && !t.closed && t.date >= today() ? t : null; }
 function startTrn(){
-  const name = String(S().trnName || '').trim() || 'Tornooi';
+  const name = String(S().trnName || '').trim() || tr('Tornooi');
   const t = {id:'n' + uid(), name, date:st.date || today(), teamId:st.teamId || curTeamId(), plan:Object.fromEntries(TRN_PLAN.map(k => [k, S()[k]])), lives:[], closed:false};
   saveTrn(t); st.trn = {id:t.id, name, nr:1}; delete st.trnMode;
 }
@@ -3094,10 +3094,10 @@ function renderTrnSetup(){
   $$('#s-mode button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'trn') === on));
   $('#s-trnbox').hidden = !on; $('#s-trnPlan').hidden = !on;
   $('#s-comp').style.display = on ? 'none' : '';   // competitie of beker is niet van toepassing op een tornooi
-  $('#s-matchTitle').textContent = on ? `Wedstrijd ${st.trn ? st.trn.nr : 1}` : 'Wedstrijd';
+  $('#s-matchTitle').textContent = on ? `${tr('Wedstrijd {nr}', {nr: st.trn ? st.trn.nr : 1})}` : tr('Wedstrijd');
   if (on && document.activeElement !== $('#s-trnName')) $('#s-trnName').value = st.trn ? st.trn.name : (S().trnName || '');
-  $('#s-trnHint').textContent = st.trn ? `Wedstrijd ${st.trn.nr} van het tornooi. Na het eindsignaal start je de volgende wedstrijd met één tik.`
-    : 'Geef hier enkel de eerste tegenstander in. Na het eindsignaal start je de volgende wedstrijd met één tik, met dezelfde spelers en speelwijze. Deel je de live link, dan volgen de ouders de hele dag met die ene link.';
+  $('#s-trnHint').textContent = st.trn ? `${tr('Wedstrijd {nr} van het tornooi. Na het eindsignaal start je de volgende wedstrijd met één tik.', {nr: st.trn.nr})}`
+    : tr('Geef hier enkel de eerste tegenstander in. Na het eindsignaal start je de volgende wedstrijd met één tik, met dezelfde spelers en speelwijze. Deel je de live link, dan volgen de ouders de hele dag met die ene link.');
 }
 $('#s-mode').addEventListener('click', e => {
   const b = e.target.closest('[data-mode]'); if (!b || st.trn) return;
@@ -3108,7 +3108,7 @@ $('#s-mode').addEventListener('click', e => {
 });
 $('#s-trnName').addEventListener('input', e => {
   S().trnName = e.target.value;
-  if (st.trn){ st.trn.name = e.target.value.trim() || 'Tornooi'; const t = loadTrn(); if (t && t.id === st.trn.id){ t.name = st.trn.name; saveTrn(t); } }
+  if (st.trn){ st.trn.name = e.target.value.trim() || tr('Tornooi'); const t = loadTrn(); if (t && t.id === st.trn.id){ t.name = st.trn.name; saveTrn(t); } }
   save();
 });
 /* samenvatting van één wedstrijd (st = die wedstrijd): voor de lijst van uitslagen, de live link en het overzicht */
@@ -3116,14 +3116,14 @@ function trnSumNow(forLive){
   const sc = score(), w = matchWinner(), nm = l => forLive && S().liveNumbersOnly ? numOnly(l) : l;
   return {nr:st.trn ? st.trn.nr : 0, opp:sideName('them'), us:sc.us, them:sc.them, home:!!S().weAreHome, fin:st.status === 'finished',
     w:w === 'us' ? 'w' : w === 'them' ? 'l' : 'd', suf:scoreSuffix().trim(), kick:S().kickoff || '',
-    g:scorerTable('us').filter(r => r.label !== 'Eigen doelpunt tegenstander').map(r => ({n:nm(r.label), g:r.g, a:r.a}))};
+    g:scorerTable('us').filter(r => r.label !== tr('Eigen doelpunt tegenstander')).map(r => ({n:nm(r.label), g:r.g, a:r.a}))};
 }
 const trnEntries = id => loadHist().filter(e => e.match.trn && e.match.trn.id === id).sort((a, b) => a.match.trn.nr - b.match.trn.nr);
 /* alles van een tornooi: uitslagen, totalen, doelpunten en (enkel voor de trainer) speelminuten over de hele dag */
 function trnData(id){
   const list = trnEntries(id), rows = list.map(e => withMatch(e.match, () => ({...trnSumNow(false), hid:e.id})));
   const last = list[list.length - 1], first = list[0];
-  const name = last ? last.match.trn.name : 'Tornooi';
+  const name = last ? last.match.trn.name : tr('Tornooi');
   const goals = new Map(), mins = new Map(); let avail = 0;
   rows.forEach(r => r.g.forEach(x => { const o = goals.get(x.n) || {n:x.n, g:0, a:0}; o.g += x.g; o.a += x.a; goals.set(x.n, o); }));
   list.forEach(e => withMatch(e.match, () => {
@@ -3154,19 +3154,19 @@ const trnGoalsTxt = goals => goals.filter(x => x.g).map(x => `${x.n} ${x.g}`).jo
 /* het overzicht van een tornooi (trainer): uitslagen, totalen, doelpunten, speelminuten; delen als PDF, afbeelding of tekst */
 function openTrnSheet(id){
   const d = trnData(id), cur = activeTrn(), live = cur && cur.id === id;
-  if (!d.rows.length && !live){ toast('Nog geen wedstrijden in dit tornooi'); return; }
+  if (!d.rows.length && !live){ toast(tr('Nog geen wedstrijden in dit tornooi')); return; }
   const rows = d.rows.map(r => ({...r, now:!r.fin && st.trn && st.trn.id === id && r.nr === st.trn.nr}));
   const maxMin = Math.max(d.avail, ...d.mins.map(r => r.tot), 1);
   openSheet(`<h3>${sym('trn')} ${esc(d.name)}</h3>
-    <div class="sub">${esc(trnDate(d.date))} · ${esc(d.teamShort || d.team)} · ${d.rows.length} wedstrijd${d.rows.length === 1 ? '' : 'en'}${d.plan ? ' · ' + esc(d.plan) : ''}</div>
+    <div class="sub">${esc(trnDate(d.date))} · ${esc(d.teamShort || d.team)} · ${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')}${d.plan ? ' · ' + esc(d.plan) : ''}</div>
     ${trnTotHtml(d.tally, d.rows.filter(r => r.fin).length)}
     <div>${rows.map(r => trnRowHtml(r, {click:true})).join('')}</div>
-    <div class="small muted" style="margin:10px 0 4px">Doelpunten: ${d.tally.gf} voor, ${d.tally.ga} tegen${d.goals.some(x => x.g) ? ' · ' + esc(trnGoalsTxt(d.goals)) : ''}</div>
-    ${d.mins.length ? `<h2 style="margin-top:14px">Speelminuten vandaag</h2>${d.mins.map(r => `<div class="trn-pl"><span>${esc(r.label)}</span><span class="bar"><i style="width:${Math.round(r.tot / maxMin * 100)}%"></i></span><span class="v">${minTxt(r.tot)}</span></div>`).join('')}
-      <div class="small muted" style="margin-top:4px">Van ${minTxt(d.avail)} gespeeld · enkel voor de trainer</div>` : ''}
-    <div class="row" style="margin-top:14px"><button class="btn grow" id="tr-pdf">${sym('share')}PDF</button><button class="btn grow" id="tr-img">${sym('image')}Afbeelding</button><button class="btn grow" id="tr-txt">${sym('chat')}Tekst</button></div>
-    ${live && st.trn && st.trn.id === id && st.status === 'finished' ? `<button class="btn primary block" id="tr-next" style="margin-top:10px">${sym('next')}Volgende wedstrijd</button>` : ''}
-    ${live ? `<button class="btn block" id="tr-close" style="margin-top:8px">${sym('finish')}Tornooi afsluiten</button>` : ''}`);
+    <div class="small muted" style="margin:10px 0 4px">${tr('Doelpunten: {gf} voor, {ga} tegen{x1}', {gf: d.tally.gf, ga: d.tally.ga, x1: d.goals.some(x => x.g) ? ' · ' + esc(trnGoalsTxt(d.goals)) : ''})}</div>
+    ${d.mins.length ? `<h2 style="margin-top:14px">${tr('Speelminuten vandaag')}</h2>${d.mins.map(r => `<div class="trn-pl"><span>${esc(r.label)}</span><span class="bar"><i style="width:${Math.round(r.tot / maxMin * 100)}%"></i></span><span class="v">${minTxt(r.tot)}</span></div>`).join('')}
+      <div class="small muted" style="margin-top:4px">${tr('Van {avail} gespeeld · enkel voor de trainer', {avail: minTxt(d.avail)})}</div>` : ''}
+    <div class="row" style="margin-top:14px"><button class="btn grow" id="tr-pdf">${sym('share')}${tr('PDF')}</button><button class="btn grow" id="tr-img">${sym('image')}${tr('Afbeelding')}</button><button class="btn grow" id="tr-txt">${sym('chat')}${tr('Tekst')}</button></div>
+    ${live && st.trn && st.trn.id === id && st.status === 'finished' ? `<button class="btn primary block" id="tr-next" style="margin-top:10px">${sym('next')}${tr('Volgende wedstrijd')}</button>` : ''}
+    ${live ? `<button class="btn block" id="tr-close" style="margin-top:8px">${sym('finish')}${tr('Tornooi afsluiten')}</button>` : ''}`);
   $('#sheetBody').onclick = ev => {
     const h = ev.target.closest('[data-th]'); if (h){ closeSheet(); const e = loadHist().find(x => x.id === h.dataset.th); if (e) setTimeout(() => openHistoryEntry(e.id), 280); return; }
     if (ev.target.closest('#tr-pdf')) exportTrnPdf(id);
@@ -3178,22 +3178,22 @@ function openTrnSheet(id){
 }
 function closeTrn(){
   const t = loadTrn(); if (!t) return;
-  if (!confirm(`Het tornooi "${t.name}" afsluiten? De ouders zien dan het overzicht van de dag.`)) return;
-  t.closed = true; saveTrn(t); closeSheet(); save(); render(); toast('Tornooi afgesloten');
+  if (!confirm(`${tr('Het tornooi "{name}" afsluiten? De ouders zien dan het overzicht van de dag.', {name: t.name})}`)) return;
+  t.closed = true; saveTrn(t); closeSheet(); save(); render(); toast(tr('Tornooi afgesloten'));
 }
 /* na het eindsignaal: de volgende wedstrijd (enkel tegenstander en aanvangsuur) */
 function openNextSheet(){
-  const t = activeTrn(); if (!t){ toast('Dit tornooi is afgelopen'); return; }
+  const t = activeTrn(); if (!t){ toast(tr('Dit tornooi is afgelopen')); return; }
   const nr = st.trn.nr + 1, ko = nextHalfHour();
-  openSheet(`<h3>${sym('trn')} Wedstrijd ${nr}</h3>
+  openSheet(`<h3>${sym('trn')} ${tr('Wedstrijd {nr}', {nr: nr})}</h3>
     <div class="sub">${esc(t.name)} · ${t.plan.periods} × ${t.plan.periodMin} min</div>
-    <label class="f">Tegenstander</label>
-    <div class="opp-wrap"><input type="text" id="nx-opp" placeholder="bv. SV Wevelgem" autocomplete="off" autocapitalize="words"></div>
+    <label class="f">${tr('Tegenstander')}</label>
+    <div class="opp-wrap"><input type="text" id="nx-opp" placeholder="${tr('bv. SV Wevelgem')}" autocomplete="off" autocapitalize="words"></div>
     <div class="chips" id="nx-sug" style="margin:8px 0 0;flex-wrap:wrap"></div>
-    <label class="f">Aanvangsuur</label><input type="time" id="nx-ko" step="300" value="${ko}">
-    <label class="chk" style="display:flex;gap:10px;align-items:center;margin:12px 0 0"><input type="checkbox" id="nx-lu" checked style="width:20px;height:20px"> Opstelling van wedstrijd ${st.trn.nr} als voorstel</label>
-    ${st.live ? `<div class="hint" style="margin-top:10px">${sym('live')} De live link blijft dezelfde: de ouders gaan vanzelf mee naar wedstrijd ${nr}.</div>` : ''}
-    <button class="btn primary big block" id="nx-go" style="margin-top:12px">${sym('play')}Naar wedstrijd ${nr}</button>`);
+    <label class="f">${tr('Aanvangsuur')}</label><input type="time" id="nx-ko" step="300" value="${ko}">
+    <label class="chk" style="display:flex;gap:10px;align-items:center;margin:12px 0 0"><input type="checkbox" id="nx-lu" checked style="width:20px;height:20px"> ${tr('Opstelling van wedstrijd {nr} als voorstel', {nr: st.trn.nr})}</label>
+    ${st.live ? `<div class="hint" style="margin-top:10px">${sym('live')} ${tr('De live link blijft dezelfde: de ouders gaan vanzelf mee naar wedstrijd {nr}.', {nr: nr})}</div>` : ''}
+    <button class="btn primary big block" id="nx-go" style="margin-top:12px">${sym('play')}${tr('Naar wedstrijd {nr}', {nr: nr})}</button>`);
   const played = new Set(trnEntries(t.id).map(e => oppKey(e.match.setup.opponent)));
   const sug = () => { const q = oppKey($('#nx-opp').value);
     $('#nx-sug').innerHTML = loadOpps().filter(x => !played.has(oppKey(x.name)) && (!q || (oppKey(x.name).includes(q) && oppKey(x.name) !== q))).sort((a, b) => b.used - a.used).slice(0, 4)
@@ -3225,7 +3225,7 @@ async function nextTrnMatch(opp, kickoff, keepLineup){
   if (prev.live && liveReady() && !NO_LIVE_CLUBS.includes(CLUB.id)){ const id = await newLiveId(); st.live = st.lastLive = id; setPub('busy'); }
   else setPub('off');
   save(); show('live');
-  toast(`Wedstrijd ${st.trn.nr}${opp ? ' tegen ' + esc(opp) : ''}`);
+  toast(`${tr('Wedstrijd {nr}{opp}', {nr: st.trn.nr, opp: opp ? ' ' + tr('tegen {o}', {o: esc(opp)}) : ''})}`);
 }
 /* live: na de eerste geslaagde publicatie van een tornooiwedstrijd de vorige wedstrijden naar deze laten verwijzen */
 async function trnLink(a){
@@ -3251,7 +3251,7 @@ function trnLive(){
 function renderTrnLive(){
   const b = $('#l-trn'); b.hidden = !st.trn; if (!st.trn) return;
   const d = trnData(st.trn.id);
-  b.innerHTML = `${sym('trn')}<span class="t"><b>${esc(st.trn.name)}</b> · wedstrijd ${st.trn.nr}</span><span class="r">${wgvTxt(d.tally)}</span>`;
+  b.innerHTML = `${sym('trn')}<span class="t"><b>${esc(st.trn.name)}</b> · ${tr('wedstrijd {nr}', {nr: st.trn.nr})}</span><span class="r">${wgvTxt(d.tally)}</span>`;
 }
 $('#l-trn').addEventListener('click', () => st.trn && openTrnSheet(st.trn.id));
 /* verslag na het eindsignaal: volgende wedstrijd, overzicht, afsluiten */
@@ -3261,9 +3261,9 @@ function renderTrnSummary(){
   const t = activeTrn(), d = trnData(st.trn.id);
   box.innerHTML = `<h2>${sym('trn')}${esc(st.trn.name)}</h2>
     <div>${d.rows.map(r => trnRowHtml({...r, now:!r.fin})).join('')}</div>
-    ${t && st.status === 'finished' ? `<button class="btn primary big block" id="rt-next" style="margin-top:12px">${sym('next')}Volgende wedstrijd</button>` : ''}
-    <div class="row" style="margin-top:8px"><button class="btn grow" id="rt-ov">${sym('report')}Overzicht</button>${t ? `<button class="btn grow" id="rt-close">${sym('finish')}Afsluiten</button>` : ''}</div>
-    ${t ? '' : '<div class="hint">Het tornooi is afgesloten.</div>'}`;
+    ${t && st.status === 'finished' ? `<button class="btn primary big block" id="rt-next" style="margin-top:12px">${sym('next')}${tr('Volgende wedstrijd')}</button>` : ''}
+    <div class="row" style="margin-top:8px"><button class="btn grow" id="rt-ov">${sym('report')}${tr('Overzicht')}</button>${t ? `<button class="btn grow" id="rt-close">${sym('finish')}${tr('Afsluiten')}</button>` : ''}</div>
+    ${t ? '' : `<div class="hint">${tr('Het tornooi is afgesloten.')}</div>`}`;
 }
 $('#r-trn').addEventListener('click', e => {
   if (e.target.closest('#rt-next')) openNextSheet();
@@ -3479,12 +3479,12 @@ function histInfo(e){
 }
 function liveLabel(e){
   const cur = (realSt || st).live;
-  if (!e.live) return ['', 'Niet gedeeld'];
-  if (e.live === cur) return ['live', viewerCount ? `Live · ${viewerCount} kijker${viewerCount === 1 ? '' : 's'}` : 'Live'];
+  if (!e.live) return ['', tr('Niet gedeeld')];
+  if (e.live === cur) return ['live', viewerCount ? `Live · ${tr.n(viewerCount, '1 kijker', '{n} kijkers')}` : tr('Live')];
   // afgelopen wedstrijd waarvan de link nog werkt: niet meer "live", maar ouders kunnen het verslag nog bekijken
-  if (liveState[e.live] === true) return ['busy', e.match.status === 'finished' ? 'Link beschikbaar' : 'Live link actief'];
-  if (liveState[e.live] === false) return ['', 'Niet meer live'];
-  return ['', 'Live link…'];
+  if (liveState[e.live] === true) return ['busy', e.match.status === 'finished' ? tr('Link beschikbaar') : tr('Live link actief')];
+  if (liveState[e.live] === false) return ['', tr('Niet meer live')];
+  return ['', tr('Live link…')];
 }
 let histFilter = 'all', histTeam = null;   // histTeam: null = de gekozen ploeg, 'all' = alle ploegen
 function renderHistory(){
@@ -3493,10 +3493,10 @@ function renderHistory(){
   const shortOf = e => { const t = teams.find(x => x.id === tOf(e)); return t ? t.short : (e.teamShort || ''); };
   const pickTeam = histTeam || st.teamId || curTeamId();
   $('#h-teams').hidden = !multi;
-  if (multi) $('#h-teams').innerHTML = [['all', 'Alle'], ...teams.map(t => [t.id, t.short])].map(([id, l]) => `<button class="chip ${pickTeam === id ? 'on' : ''}" data-ht="${id}">${esc(l)}</button>`).join('');
+  if (multi) $('#h-teams').innerHTML = [['all', tr('Alle')], ...teams.map(t => [t.id, t.short])].map(([id, l]) => `<button class="chip ${pickTeam === id ? 'on' : ''}" data-ht="${id}">${esc(l)}</button>`).join('');
   const all = loadHist().filter(e => !multi || pickTeam === 'all' || tOf(e) === pickTeam);
   $$('#h-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === histFilter));
-  $('#h-count').textContent = `${all.length} wedstrijd${all.length === 1 ? '' : 'en'} op deze telefoon`;
+  $('#h-count').textContent = `${tr.n(all.length, '1 wedstrijd op deze telefoon', '{n} wedstrijden op deze telefoon')}`;
   const list = all.filter(e => {
     if (histFilter === 'live') return e.live && (liveState[e.live] || e.live === (realSt || st).live);
     if (histFilter === 'won'){ const i = histInfo(e); return i.us > i.them; }
@@ -3508,16 +3508,16 @@ function renderHistory(){
   $('#h-list').innerHTML = list.length ? cards.map(e => {
     if (e.trn){
       const d = trnData(e.trn), first = e.items[e.items.length - 1];
-      return `<button class="hm trn" data-trn="${esc(e.trn)}"><div class="hm-t"><span>${multi && shortOf(first) ? `<span class="hm-team">${esc(shortOf(first))}</span>` : ''}${esc(trnDate(d.date))}</span><span class="hm-chip ${d.closed ? '' : 'busy'}">${d.closed ? 'Tornooi' : 'Tornooi bezig'}</span></div>
-        <div class="hm-r"><div class="hm-teams"><div>${sym('trn')}${esc(d.name)}</div><div class="small muted" style="font-weight:600">${d.rows.length} wedstrijd${d.rows.length === 1 ? '' : 'en'} · ${wgvTxt(d.tally)}</div></div>
-        <div class="hm-sc">${d.tally.gf}–${d.tally.ga}<small class="d">doelpunten</small></div></div></button>`;
+      return `<button class="hm trn" data-trn="${esc(e.trn)}"><div class="hm-t"><span>${multi && shortOf(first) ? `<span class="hm-team">${esc(shortOf(first))}</span>` : ''}${esc(trnDate(d.date))}</span><span class="hm-chip ${d.closed ? '' : 'busy'}">${d.closed ? tr('Tornooi') : tr('Tornooi bezig')}</span></div>
+        <div class="hm-r"><div class="hm-teams"><div>${sym('trn')}${esc(d.name)}</div><div class="small muted" style="font-weight:600">${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')} · ${wgvTxt(d.tally)}</div></div>
+        <div class="hm-sc">${d.tally.gf}–${d.tally.ga}<small class="d">${tr('doelpunten')}</small></div></div></button>`;
     }
     const i = histInfo(e), [cls, txt] = liveLabel(e);
-    const res = !i.finished ? ['Niet afgewerkt', 'd'] : i.win === 'us' ? ['Gewonnen', 'w'] : i.win === 'them' ? ['Verloren', 'l'] : ['Gelijk', 'd'];
+    const res = !i.finished ? [tr('Niet afgewerkt'), 'd'] : i.win === 'us' ? [tr('Gewonnen'), 'w'] : i.win === 'them' ? [tr('Verloren'), 'l'] : [tr('Gelijk'), 'd'];
     return `<button class="hm" data-h="${e.id}"><div class="hm-t"><span>${multi && shortOf(e) ? `<span class="hm-team">${esc(shortOf(e))}</span>` : ''}${esc(i.when)}</span><span class="hm-chip ${cls}">${esc(txt)}</span></div>
       <div class="hm-r"><div class="hm-teams"><div><i style="background:${i.hc}"></i>${esc(i.hn)}</div><div><i style="background:${i.ac}"></i>${esc(i.an)}</div></div>
       <div class="hm-sc">${i.sh}–${i.sa}${i.suf ? `<small class="d" style="font-weight:700">${esc(i.suf.trim())}</small>` : ''}<small class="${res[1]}">${res[0]}</small></div></div></button>`;
-  }).join('') : `<div class="empty">${all.length ? 'Geen wedstrijden voor deze filter.' : 'Nog geen wedstrijden. Na "Einde match" verschijnt de wedstrijd hier.'}</div>`;
+  }).join('') : `<div class="empty">${all.length ? tr('Geen wedstrijden voor deze filter.') : tr('Nog geen wedstrijden. Na "Einde match" verschijnt de wedstrijd hier.')}</div>`;
   // live-status ophalen voor wat nog niet gekend is, daarna opnieuw tekenen
   const todo = [...new Set(all.map(e => e.live).filter(id => id && liveState[id] === undefined))];
   if (todo.length) checkLive(todo).then(() => { if (st.view === 'history') renderHistory(); });
@@ -3552,23 +3552,22 @@ async function deleteLive(lid){
 const removeFromHist = e => { saveHist(loadHist().filter(x => x.id !== e.id)); closeSheet(); render(); };
 /* Uit de lijst verwijderen terwijl de live link nog kan bestaan: aanbieden om hem ook uit de database te halen */
 function askRemoveWithLive(e, i){
-  openSheet(`<h3>${sym('trash')} Wedstrijd verwijderen</h3>
-    <div class="sub">${esc(i.hn)} – ${esc(i.an)} staat nog live in de database: ouders met de link kunnen hem nog bekijken.
-      Verwijder je hem enkel uit je lijst, dan kan je de live wedstrijd later niet meer vanuit de app verwijderen.</div>
-    <button class="btn danger block" id="hr-both">${sym('trash')}Ook live verwijderen</button>
-    <button class="btn block" id="hr-list" style="margin-top:8px">Enkel uit mijn lijst</button>
-    <button class="btn block" id="hr-cancel" style="margin-top:8px;color:var(--muted)">Annuleren</button>
-    <div class="hint">Beide kunnen niet ongedaan gemaakt worden.</div>`);
+  openSheet(`<h3>${sym('trash')} ${tr('Wedstrijd verwijderen')}</h3>
+    <div class="sub">${esc(i.hn)} – ${tr('{an} staat nog live in de database: ouders met de link kunnen hem nog bekijken. Verwijder je hem enkel uit je lijst, dan kan je de live wedstrijd later niet meer vanuit de app verwijderen.', {an: esc(i.an)})}</div>
+    <button class="btn danger block" id="hr-both">${sym('trash')}${tr('Ook live verwijderen')}</button>
+    <button class="btn block" id="hr-list" style="margin-top:8px">${tr('Enkel uit mijn lijst')}</button>
+    <button class="btn block" id="hr-cancel" style="margin-top:8px;color:var(--muted)">${tr('Annuleren')}</button>
+    <div class="hint">${tr('Beide kunnen niet ongedaan gemaakt worden.')}</div>`);
   $('#sheetBody').onclick = async ev => {
     if (ev.target.closest('#hr-cancel')) openHistoryEntry(e.id);
-    if (ev.target.closest('#hr-list')){ removeFromHist(e); toast('Uit je lijst verwijderd; de live link werkt nog'); }
+    if (ev.target.closest('#hr-list')){ removeFromHist(e); toast(tr('Uit je lijst verwijderd; de live link werkt nog')); }
     const both = ev.target.closest('#hr-both');
     if (both){
-      both.disabled = true; both.innerHTML = `${sym('busy')}Bezig…`;
+      both.disabled = true; both.innerHTML = `${sym('busy')}${tr('Bezig…')}`;
       const r = await deleteLive(e.live);
-      if (r === 'err'){ both.disabled = false; both.innerHTML = `${sym('trash')}Ook live verwijderen`; toast('Verwijderen mislukt – is er internet?'); return; }
+      if (r === 'err'){ both.disabled = false; both.innerHTML = `${sym('trash')}${tr('Ook live verwijderen')}`; toast(tr('Verwijderen mislukt – is er internet?')); return; }
       removeFromHist(e);
-      toast(r === 'ok' ? 'Wedstrijd en live link verwijderd' : 'Uit je lijst verwijderd; de live wedstrijd is niet van dit toestel en blijft bestaan');
+      toast(r === 'ok' ? tr('Wedstrijd en live link verwijderd') : tr('Uit je lijst verwijderd; de live wedstrijd is niet van dit toestel en blijft bestaan'));
     }
   };
 }
@@ -3578,74 +3577,74 @@ function openHistoryEntry(id){
   openSheet(`<h3>${esc(i.hn)} – ${esc(i.an)}</h3>
     <div class="sub">${esc(i.meta)}</div>
     <div class="hm-big"><span style="color:${tc(i.hc)}">${esc(i.hn)}</span><b>${i.sh}–${i.sa}</b><span style="color:${tc(i.ac)}">${esc(i.an)}</span></div>
-    <button class="btn primary block" id="hd-report">${sym('report')}Verslag bekijken</button>
+    <button class="btn primary block" id="hd-report">${sym('report')}${tr('Verslag bekijken')}</button>
     <div class="row" style="margin-top:8px">
-      <button class="btn grow" id="hd-pdf">${sym('share')}PDF delen</button>
-      ${active ? `<button class="btn grow" id="hd-link">${sym('live')}Live link delen</button>` : ''}
+      <button class="btn grow" id="hd-pdf">${sym('share')}${tr('PDF delen')}</button>
+      ${active ? `<button class="btn grow" id="hd-link">${sym('live')}${tr('Live link delen')}</button>` : ''}
     </div>
-    ${active && e.live !== cur ? `<button class="btn danger block" id="hd-dellive" style="margin-top:8px">${sym('trash')}Live wedstrijd verwijderen</button>` : ''}
-    <button class="btn block" id="hd-remove" style="margin-top:8px;color:var(--muted)">${sym('close')}Uit mijn lijst verwijderen</button>
-    <div class="hint">${!e.live ? 'Deze wedstrijd werd niet live gedeeld.'
-      : e.live === cur ? 'Dit is de wedstrijd die je nu live deelt. Stop het delen via het 📡-venster.'
-      : active ? `${e.match.status === 'finished' ? 'De wedstrijd is afgelopen, maar de link werkt nog: ouders kunnen de uitslag en het verloop nog bekijken. ' : 'De live link staat nog in de database. '}`
-        + 'De link blijft bestaan tot je hem hier verwijdert.'
-      : liveState[e.live] === false ? 'De live link is niet meer beschikbaar.' : 'Live-status wordt gecontroleerd…'}</div>`);
+    ${active && e.live !== cur ? `<button class="btn danger block" id="hd-dellive" style="margin-top:8px">${sym('trash')}${tr('Live wedstrijd verwijderen')}</button>` : ''}
+    <button class="btn block" id="hd-remove" style="margin-top:8px;color:var(--muted)">${sym('close')}${tr('Uit mijn lijst verwijderen')}</button>
+    <div class="hint">${!e.live ? tr('Deze wedstrijd werd niet live gedeeld.')
+      : e.live === cur ? tr('Dit is de wedstrijd die je nu live deelt. Stop het delen via het 📡-venster.')
+      : active ? `${e.match.status === 'finished' ? `${tr('De wedstrijd is afgelopen, maar de link werkt nog: ouders kunnen de uitslag en het verloop nog bekijken.')} ` : `${tr('De live link staat nog in de database.')} `}`
+        + tr('De link blijft bestaan tot je hem hier verwijdert.')
+      : liveState[e.live] === false ? tr('De live link is niet meer beschikbaar.') : tr('Live-status wordt gecontroleerd…')}</div>`);
   const liveUrlOf = lid => `${location.origin}${location.pathname}?volg=${lid}&club=${CLUB.id}`;
   $('#sheetBody').onclick = async ev => {
     if (ev.target.closest('#hd-report')) openHistoryReport(e);
     if (ev.target.closest('#hd-pdf')){ openHistoryReport(e); exportPdf(true); }
     if (ev.target.closest('#hd-link')){
       const url = liveUrlOf(e.live);
-      if (navigator.share) navigator.share({title:'Live wedstrijd', text:`Volg ${i.hn} – ${i.an}:`, url}).catch(() => {});
-      else navigator.clipboard.writeText(url).then(() => toast('Link gekopieerd'));
+      if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text:`${tr('Volg {hn}', {hn: i.hn})} – ${i.an}:`, url}).catch(() => {});
+      else navigator.clipboard.writeText(url).then(() => toast(tr('Link gekopieerd')));
     }
     if (ev.target.closest('#hd-dellive')){
-      if (!confirm('Deze live wedstrijd uit de database verwijderen? De ouderlink werkt daarna niet meer. Dit kan niet ongedaan gemaakt worden; de wedstrijd blijft wel in je lijst.')) return;
+      if (!confirm(tr('Deze live wedstrijd uit de database verwijderen? De ouderlink werkt daarna niet meer. Dit kan niet ongedaan gemaakt worden; de wedstrijd blijft wel in je lijst.'))) return;
       const r = await deleteLive(e.live);
-      if (r === 'notmine') toast('Deze live wedstrijd is niet van dit toestel');
-      else if (r === 'err') toast('Verwijderen mislukt – is er internet?');
-      else { toast('Live wedstrijd verwijderd'); closeSheet(); renderHistory(); }
+      if (r === 'notmine') toast(tr('Deze live wedstrijd is niet van dit toestel'));
+      else if (r === 'err') toast(tr('Verwijderen mislukt – is er internet?'));
+      else { toast(tr('Live wedstrijd verwijderd')); closeSheet(); renderHistory(); }
     }
     if (ev.target.closest('#hd-remove')){
       // live link kan nog bestaan (en is niet de wedstrijd die je nu deelt): ook verwijderen aanbieden
       if (e.live && e.live !== cur && liveState[e.live] !== false && liveReady()) return askRemoveWithLive(e, i);
-      if (confirm('Deze wedstrijd uit je lijst verwijderen? Het verslag is daarna niet meer op te vragen.')){ removeFromHist(e); toast('Uit je lijst verwijderd'); }
+      if (confirm(tr('Deze wedstrijd uit je lijst verwijderen? Het verslag is daarna niet meer op te vragen.'))){ removeFromHist(e); toast(tr('Uit je lijst verwijderd')); }
     }
   };
 }
 /* Een (oudere) live wedstrijd aan de lijst toevoegen via de live link of de code */
 function openHistoryAdd(){
-  openSheet(`<h3>${sym('plus')} Wedstrijd toevoegen</h3>
-    <div class="sub">Plak de live link (of de code erin) van een wedstrijd die nog in de database staat. Zo komt ook een wedstrijd van vóór deze functie in je lijst.</div>
+  openSheet(`<h3>${sym('plus')} ${tr('Wedstrijd toevoegen')}</h3>
+    <div class="sub">${tr('Plak de live link (of de code erin) van een wedstrijd die nog in de database staat. Zo komt ook een wedstrijd van vóór deze functie in je lijst.')}</div>
     <input type="text" id="ha-link" placeholder="https://…?volg=…" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <div class="row" style="margin-top:12px"><button class="btn grow" id="ha-paste">${sym('copy')}Plakken</button><button class="btn primary grow" id="ha-ok">Toevoegen</button></div>`);
+    <div class="row" style="margin-top:12px"><button class="btn grow" id="ha-paste">${sym('copy')}${tr('Plakken')}</button><button class="btn primary grow" id="ha-ok">${tr('Toevoegen')}</button></div>`);
   $('#sheetBody').onclick = async ev => {
-    if (ev.target.closest('#ha-paste')){ try { $('#ha-link').value = await navigator.clipboard.readText(); } catch { toast('Plak de link met lang drukken in het veld'); } }
+    if (ev.target.closest('#ha-paste')){ try { $('#ha-link').value = await navigator.clipboard.readText(); } catch { toast(tr('Plak de link met lang drukken in het veld')); } }
     if (!ev.target.closest('#ha-ok')) return;
     const txt = $('#ha-link').value.trim(), m = txt.match(/volg=([a-z0-9]+)/i) || txt.match(/^([a-z0-9]{10,24})$/i);
-    if (!m){ toast('Geen geldige live link'); return; }
+    if (!m){ toast(tr('Geen geldige live link')); return; }
     const lid = m[1];
-    if (loadHist().some(x => x.live === lid)){ toast('Deze wedstrijd staat al in je lijst'); return; }
+    if (loadHist().some(x => x.live === lid)){ toast(tr('Deze wedstrijd staat al in je lijst')); return; }
     try {
       const d = await (await fetch(`${LIVE.dbUrl}/matches/${encodeURIComponent(lid)}.json`)).json();
-      if (!d || !d.setup){ toast('Wedstrijd niet gevonden (al verwijderd?)'); return; }
+      if (!d || !d.setup){ toast(tr('Wedstrijd niet gevonden (al verwijderd?)')); return; }
       const events = Array.isArray(d.events) ? d.events.filter(Boolean) : Object.values(d.events || {});
       const h = loadHist(), players = playersFromEvents(events);   // de spelerslijst staat niet in Firebase: namen uit de opstellingen en acties
       h.push({id:uid() + uid(), live:lid, savedAt:Date.now(), imported:true,
         match:{setup:{...defaultSetup(), ...d.setup, players, squadSize:Object.keys(players).length || defaultSetup().squadSize}, date:d.date, status:d.status, period:d.period, acc:d.acc || 0, events}});
       h.sort((a, b) => histTime(b) - histTime(a)); saveHist(h);
-      liveState[lid] = true; closeSheet(); renderHistory(); toast('Wedstrijd toegevoegd');
-    } catch { toast('Ophalen mislukt – is er internet?'); }
+      liveState[lid] = true; closeSheet(); renderHistory(); toast(tr('Wedstrijd toegevoegd'));
+    } catch { toast(tr('Ophalen mislukt – is er internet?')); }
   };
 }
 /* laatste drie op het instellingenscherm */
 function renderSetupHistory(){
   const h = loadHist().slice(0, 3);
-  $('#s-history').innerHTML = `<h2>Mijn wedstrijden</h2>` + (h.length ? h.map(e => { const i = histInfo(e);
+  $('#s-history').innerHTML = `<h2>${tr('Mijn wedstrijden')}</h2>` + (h.length ? h.map(e => { const i = histInfo(e);
       const cls = !i.finished ? 'd' : i.us > i.them ? 'w' : i.us < i.them ? 'l' : 'd';
       return `<button class="hs-row" data-h="${e.id}"><span>${esc(i.when.split(' · ')[0])} · ${esc(i.h === 'us' ? i.an : i.hn)}</span><b class="${cls}">${i.sh}–${i.sa}</b></button>`; }).join('')
-    : '<div class="hint" style="margin:0">Afgelopen wedstrijden verschijnen hier.</div>')
-    + `<button class="btn block" id="s-allhist" style="margin-top:10px">${sym('lineup')}Alle wedstrijden</button>`;
+    : `<div class="hint" style="margin:0">${tr('Afgelopen wedstrijden verschijnen hier.')}</div>`)
+    + `<button class="btn block" id="s-allhist" style="margin-top:10px">${sym('lineup')}${tr('Alle wedstrijden')}</button>`;
 }
 $('#s-histbtn').addEventListener('click', () => show('history'));
 /* vraagteken: klein menu; bolletje en "Nieuw" zolang de pagina Wat is er nieuw niet bekeken is (zie nieuw.js) */
@@ -3670,20 +3669,20 @@ function openMelden(){
   let type = 'idee';
   const opened = Date.now(), meta = `Matchpuls ${APP_VERSION} · ${CLUB.name} · ${toestelInfo()}`;
   const draw = () => {
-    openSheet(`<h3>${sym('idea')} Idee of probleem melden</h3>
-      <div class="sub">Een idee voor de app, of loopt er iets mis? Laat het ons weten.</div>
-      <div class="mld-seg"><button type="button" data-t="idee" class="${type === 'idee' ? 'on' : ''}">${sym('idea')}Idee</button><button type="button" data-t="probleem" class="${type === 'probleem' ? 'on' : ''}">Probleem</button></div>
-      <label class="f" for="mld-tekst">${type === 'idee' ? 'Wat wil je kunnen doen?' : 'Wat ging er mis? Wat deed je en wat gebeurde er?'}</label>
-      <textarea id="mld-tekst" maxlength="2000" placeholder="${type === 'idee' ? 'bv. Graag de speelminuten per speler in het verslag.' : 'bv. Na de rust bleef de klok bij de ouders staan.'}"></textarea>
-      <label class="f" for="mld-email">E-mail <span class="muted">(optioneel)</span></label>
+    openSheet(`<h3>${sym('idea')} ${tr('Idee of probleem melden')}</h3>
+      <div class="sub">${tr('Een idee voor de app, of loopt er iets mis? Laat het ons weten.')}</div>
+      <div class="mld-seg"><button type="button" data-t="idee" class="${type === 'idee' ? 'on' : ''}">${sym('idea')}${tr('Idee')}</button><button type="button" data-t="probleem" class="${type === 'probleem' ? 'on' : ''}">${tr('Probleem')}</button></div>
+      <label class="f" for="mld-tekst">${type === 'idee' ? tr('Wat wil je kunnen doen?') : tr('Wat ging er mis? Wat deed je en wat gebeurde er?')}</label>
+      <textarea id="mld-tekst" maxlength="2000" placeholder="${type === 'idee' ? tr('bv. Graag de speelminuten per speler in het verslag.') : tr('bv. Na de rust bleef de klok bij de ouders staan.')}"></textarea>
+      <label class="f" for="mld-email">${tr('E-mail <span class="muted">(optioneel)</span>')}</label>
       <input type="email" id="mld-email" autocomplete="email" maxlength="200" placeholder="jij@voorbeeld.be" aria-describedby="mld-mailhint">
-      <div class="hint" id="mld-mailhint" style="margin-top:6px">${type === 'idee' ? 'Dan laten we je weten wanneer je idee in de app zit.' : 'Dan laten we je weten wanneer het opgelost is.'}</div>
+      <div class="hint" id="mld-mailhint" style="margin-top:6px">${type === 'idee' ? tr('Dan laten we je weten wanneer je idee in de app zit.') : tr('Dan laten we je weten wanneer het opgelost is.')}</div>
       <input type="text" id="mld-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
-      <div class="mld-warn">Vermeld geen namen van spelers.</div>
-      <div class="mld-meta">Wordt meegestuurd: ${esc(meta)}</div>
+      <div class="mld-warn">${tr('Vermeld geen namen van spelers.')}</div>
+      <div class="mld-meta">${tr('Wordt meegestuurd: {meta}', {meta: esc(meta)})}</div>
       <div class="msg" id="mld-msg" style="display:none;color:#ff8a8d;margin:0 0 10px"></div>
-      <button class="btn primary block" id="mld-send">Versturen</button>
-      <div class="hint" style="text-align:center;margin-top:10px">Liever openbaar op GitHub? <a href="${GH_NEW}" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:700">Open een issue</a></div>`);
+      <button class="btn primary block" id="mld-send">${tr('Versturen')}</button>
+      <div class="hint" style="text-align:center;margin-top:10px">${tr('Liever openbaar op GitHub? <a href="{GH_NEW}" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:700">Open een issue</a>', {GH_NEW: GH_NEW})}</div>`);
     $('#sheetBody').onclick = onClick;   // openSheet wist de klikafhandeling: telkens opnieuw koppelen
   };
   const keep = () => ({ tekst: $('#mld-tekst').value, email: $('#mld-email').value });
@@ -3693,25 +3692,25 @@ function openMelden(){
     if (!e.target.closest('#mld-send')) return;
     const d = { type, tekst: $('#mld-tekst').value.trim(), email: $('#mld-email').value.trim(), versie: APP_VERSION, club: CLUB.id, toestel: toestelInfo(), opened, website2: $('#mld-hp').value };
     const err = m => { const x = $('#mld-msg'); x.style.display = ''; x.innerHTML = m; };
-    if (d.tekst.length < 5) return err('Schrijf iets meer.');
-    if (d.email && !/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return err('Vul een geldig e-mailadres in, of laat het leeg.');
-    const btn = $('#mld-send'); btn.disabled = true; btn.textContent = 'Bezig met versturen…';
+    if (d.tekst.length < 5) return err(tr('Schrijf iets meer.'));
+    if (d.email && !/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return err(tr('Vul een geldig e-mailadres in, of laat het leeg.'));
+    const btn = $('#mld-send'); btn.disabled = true; btn.textContent = tr('Bezig met versturen…');
     const mailto = `mailto:${MELD_MAIL}?subject=${encodeURIComponent(`[${type === 'idee' ? 'Idee' : 'Probleem'}] Matchpuls – ${CLUB.id} – ${APP_VERSION}`)}&body=${encodeURIComponent(d.tekst + '\n\n---\n' + meta)}`;
     try {
       const r = await fetch(MELD_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)});
       if (r.ok){
-        openSheet(`<div class="mld-done"><div class="ok">✓</div><h3 style="justify-content:center">Bedankt!</h3>
-          <div class="sub">Je ${type === 'idee' ? 'idee' : 'melding'} is verstuurd.${d.email ? ` We laten het je weten op ${esc(d.email)}${type === 'idee' ? ' zodra je idee in de app zit' : ' zodra het opgelost is'}.` : ''}</div>
-          <button class="btn block" id="mld-close" style="margin-top:12px">Sluiten</button></div>`);
+        openSheet(`<div class="mld-done"><div class="ok">✓</div><h3 style="justify-content:center">${tr('Bedankt!')}</h3>
+          <div class="sub">${tr(type === 'idee' ? 'Je idee is verstuurd.{x1}' : 'Je melding is verstuurd.{x1}', {x1: d.email ? ` ${tr('We laten het je weten op {email}{x1}.', {email: esc(d.email), x1: type === 'idee' ? ` ${tr('zodra je idee in de app zit')}` : ` ${tr('zodra het opgelost is')}`})}` : ''})}</div>
+          <button class="btn block" id="mld-close" style="margin-top:12px">${tr('Sluiten')}</button></div>`);
         $('#sheetBody').onclick = ev => { if (ev.target.closest('#mld-close')) closeSheet(); };
         return;
       }
       let m = ''; try { m = (await r.json()).error || ''; } catch {}
-      if (r.status === 400 && m){ btn.disabled = false; btn.textContent = 'Versturen'; return err(esc(m) + '.'); }
+      if (r.status === 400 && m){ btn.disabled = false; btn.textContent = tr('Versturen'); return err(esc(m) + '.'); }
       throw new Error('status ' + r.status);
     } catch {
-      btn.disabled = false; btn.textContent = 'Versturen';
-      err(`Versturen lukte niet. <a href="${mailto}" style="color:inherit;font-weight:800">Verstuur via je mail-app</a> of mail naar <b>${MELD_MAIL}</b>.`);
+      btn.disabled = false; btn.textContent = tr('Versturen');
+      err(`${tr('Versturen lukte niet. <a href="{mailto}" style="color:inherit;font-weight:800">Verstuur via je mail-app</a> of mail naar', {mailto: mailto})} <b>${MELD_MAIL}</b>.`);
     }
   };
   draw();
@@ -3763,8 +3762,8 @@ function watchAwake(){ if (VIEWER && document.visibilityState === 'visible') kee
 document.addEventListener('pointerdown', () => { if (watchWantsAwake() && !wakeLock) watchAwake(); });
 
 /* ---------- VERSLAG ---------- */
-const STAT_ROWS = [['goals','Doelpunten'],['shot','Schoten op doel'],['chance','Grote kansen'],['save','Reddingen'],['corner','Hoekschoppen'],['freekick','Vrije trappen'],
-  ['offside','Buitenspel'],['pen_miss','Gemiste strafschoppen'],['yellow','Gele kaarten'],['red','Rode kaarten'],['sub','Wissels'],['injury','Blessures']];
+const STAT_ROWS = [['goals',tr('Doelpunten')],['shot',tr('Schoten op doel')],['chance',tr('Grote kansen')],['save',tr('Reddingen')],['corner',tr('Hoekschoppen')],['freekick',tr('Vrije trappen')],
+  ['offside',tr('Buitenspel')],['pen_miss',tr('Gemiste strafschoppen')],['yellow',tr('Gele kaarten')],['red',tr('Rode kaarten')],['sub',tr('Wissels')],['injury',tr('Blessures')]];
 function stats(){
   const r = {}; STAT_ROWS.forEach(([k]) => r[k] = {us:0, them:0});
   r.goals = score();
@@ -3780,20 +3779,20 @@ function scorerTable(side){
       row(e.player || tr('Onbekend')).g++;
       if (e.type === 'goal' && e.assist) row(e.assist).a++;
     }
-    if (e.type === 'own_goal' && e.team === other(side)) row('Eigen doelpunt tegenstander').g++;
+    if (e.type === 'own_goal' && e.team === other(side)) row(tr('Eigen doelpunt tegenstander')).g++;
   }
   const n = l => isNaN(pnum(l)) ? 999 : pnum(l);
-  const own = r => r.label === 'Eigen doelpunt tegenstander' ? 1 : 0;   // eigen doelpunten altijd onderaan
+  const own = r => r.label === tr('Eigen doelpunt tegenstander') ? 1 : 0;   // eigen doelpunten altijd onderaan
   return [...rows.values()].sort((x, y) => own(x) - own(y) || y.g - x.g || y.a - x.a || n(x.label) - n(y.label));
 }
 function scorers(side){
   return sortedEvents().filter(e => scoringSide(e) === side)
-    .map(e => `${matchMinute(e)} ${e.type === 'own_goal' ? 'Eigen doelpunt' + (e.player ? ' (' + e.player + ')' : '') : (e.player || tr('Onbekend'))}${e.type === 'pen_goal' ? ' (pen.)' : ''}${e.assist ? ' – assist ' + e.assist : ''}`);
+    .map(e => `${matchMinute(e)} ${e.type === 'own_goal' ? tr('Eigen doelpunt') + (e.player ? ' (' + e.player + ')' : '') : (e.player || tr('Onbekend'))}${e.type === 'pen_goal' ? ` ${tr('(pen.)')}` : ''}${e.assist ? ' – assist ' + e.assist : ''}`);
 }
 function metaLine(){
   const d = new Date((st.date || today()) + 'T12:00');
   return [d.toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (S().kickoff ? ` · aftrap ${S().kickoff}` : ''),
-    `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${S().etMin} min verlenging` : ''), ...(S().cup ? ['Beker'] : [])];
+    `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${tr('{etMin} min verlenging', {etMin: S().etMin})}` : ''), ...(S().cup ? ['Beker'] : [])];
 }
 /* "om 10:30", of "za 29 nov om 10:30" als de match niet vandaag is */
 function kickoffText(){
@@ -3809,11 +3808,11 @@ function renderSummary(){
   $('#r-hs').textContent = sc[h]; $('#r-as').textContent = sc[a];
   $('#r-xtra').innerHTML = xtraHtml(); $('#r-so').hidden = !st.so; if (st.so) $('#r-so').innerHTML = soHtml(false);
   $('#r-meta').textContent = metaLine().join(' · ');
-  $('#r-pill').textContent = st._history ? 'Mijn wedstrijden' : st.status === 'finished' ? 'Einde wedstrijd' : 'Tussenstand';
+  $('#r-pill').textContent = st._history ? tr('Mijn wedstrijden') : st.status === 'finished' ? tr('Einde wedstrijd') : tr('Tussenstand');
   $('#r-new').style.display = st._history ? 'none' : '';
   renderTrnSummary();
   const n = totalPeriods(), ps = Array.from({length:n}, (_, i) => score(i + 1));
-  $('#r-ptable').innerHTML = `<tr><th></th>${ps.map((_, i) => `<th>${pShort(i + 1)}</th>`).join('')}<th>Totaal</th></tr>` +
+  $('#r-ptable').innerHTML = `<tr><th></th>${ps.map((_, i) => `<th>${pShort(i + 1)}</th>`).join('')}<th>${tr('Totaal')}</th></tr>` +
     order().map(s => `<tr><td>${esc(sideName(s))}</td>${ps.map(p => `<td>${p[s]}</td>`).join('')}<td>${sc[s]}</td></tr>`).join('');
   $('#r-stats').innerHTML = stats().map(r => { const tot = r[h] + r[a] || 1; return `<div class="stat"><div class="v">${r[h]}</div>
     <div><div class="m">${r.label}</div><div class="bars"><b style="flex:${r[h] / tot || .0001};background:${sideColor(h)}"></b><b style="flex:${r[a] / tot || .0001};background:${sideColor(a)}"></b></div></div>
@@ -3826,9 +3825,9 @@ function renderSummary(){
   ['#r-pdf', '#r-dl', '#r-txt', '#r-img'].forEach(q => $(q).classList.toggle('locked', off));
   $('#r-img').style.display = st.status === 'finished' ? '' : 'none';   // enkel de eindstand
   $$('#v-summary > .card').forEach(c => c.style.display = off && !st._history ? 'none' : '');
-  $('#r-lock').innerHTML = off ? `<div class="lock"><div class="pad">🔒</div><b>${st._history ? 'PDF en tekst niet beschikbaar' : 'Verslag en PDF niet beschikbaar'}</b>
-    <span>${L.proef ? 'De proefperiode' : 'De licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}. Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF's.</span>
-    <a class="btn primary block" href="${licMail()}" style="text-decoration:none;margin-top:4px">Licentie verlengen</a></div>` : '';
+  $('#r-lock').innerHTML = off ? `<div class="lock"><div class="pad">🔒</div><b>${st._history ? tr('PDF en tekst niet beschikbaar') : tr('Verslag en PDF niet beschikbaar')}</b>
+    <span>${tr('{tr} van {name} is afgelopen{tot}. Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF\'s.', {tr: L.proef ? tr('De proefperiode') : tr('De licentie'), name: esc(CLUB.name), tot: L.tot > 1 ? ' ' + tr('op {d}', {d: licDate(L.tot)}) : ''})}</span>
+    <a class="btn primary block" href="${licMail()}" style="text-decoration:none;margin-top:4px">${tr('Licentie verlengen')}</a></div>` : '';
 }
 $('#r-back').addEventListener('click', () => st._history ? closeHistoryReport() : show('live'));
 $('#r-new').addEventListener('click', newMatchFlow);
@@ -4390,16 +4389,16 @@ async function fetchLic(){
 }
 const licDate = t => new Date(t).toLocaleDateString(LOCALE, {day: 'numeric', month: 'long'});
 const licMail = () => `mailto:${LIC_MAIL}?subject=${encodeURIComponent('Licentie verlengen – ' + CLUB.name)}&body=${encodeURIComponent(`Hallo,\n\nWe willen de licentie van Matchpuls verlengen voor ${CLUB.name} (${CLUB.id}).\n\nNaam:\nFunctie in de club:\nFacturatie (naam vzw, adres, ondernemingsnummer):\n\nGroeten,`)}`;
-const licLink = () => `<a href="${licMail()}">Licentie verlengen</a>`;
-const daysBox = n => `<div class="days">${n}<small>${n === 1 ? 'DAG' : 'DAGEN'}</small></div>`;
+const licLink = () => `<a href="${licMail()}">${tr('Licentie verlengen')}</a>`;
+const daysBox = n => `<div class="days">${n}<small>${n === 1 ? tr('DAG') : tr('DAGEN')}</small></div>`;
 function licHtml(where){
-  const L = lic(), kind = L.proef ? 'Proefperiode' : 'Licentie';
-  if (L.state === 'expired') return `<div class="t"><b>${L.proef ? 'Proefperiode afgelopen' : L.tot ? 'Licentie verlopen' : 'Geen geldige licentie'}</b>Wedstrijden bijhouden, live delen en verslagen zijn uitgeschakeld. Oude verslagen in Mijn wedstrijden blijven leesbaar. ${licLink()}</div>`;
+  const L = lic(), kind = L.proef ? tr('Proefperiode') : tr('Licentie');
+  if (L.state === 'expired') return `<div class="t"><b>${L.proef ? tr('Proefperiode afgelopen') : L.tot ? tr('Licentie verlopen') : tr('Geen geldige licentie')}</b>${tr('Wedstrijden bijhouden, live delen en verslagen zijn uitgeschakeld. Oude verslagen in Mijn wedstrijden blijven leesbaar. {licLink}', {licLink: licLink()})}</div>`;
   if (L.state !== 'active') return '';
-  if (L.days <= 5) return daysBox(L.days) + `<div class="t"><b>${L.days <= 1 ? `Nog ${L.days === 0 ? 'vandaag' : '1 dag'} ${L.proef ? 'proef' : 'licentie'}` : `${kind === 'Proefperiode' ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`}</b>Daarna stoppen het bijhouden van wedstrijden, live delen en verslagen.${where === 'setup' ? ' Vraag je bestuur om de licentie te verlengen.' : ''} ${licLink()}</div>`;
+  if (L.days <= 5) return daysBox(L.days) + `<div class="t"><b>${L.days <= 1 ? `${tr(L.days === 0 ? (L.proef ? 'Nog vandaag proef' : 'Nog vandaag licentie') : (L.proef ? 'Nog 1 dag proef' : 'Nog 1 dag licentie'))}` : `${tr('{tr} loopt af op {tot}', {tr: L.proef ? tr('Proef') : tr('Licentie'), tot: licDate(L.tot)})}`}</b>${tr('Daarna stoppen het bijhouden van wedstrijden, live delen en verslagen.{x1} {licLink}', {x1: where === 'setup' ? ` ${tr('Vraag je bestuur om de licentie te verlengen.')}` : '', licLink: licLink()})}</div>`;
   if (where !== 'setup') return '';
-  if (L.proef) return daysBox(L.days) + `<div class="t"><b>Proefperiode tot ${licDate(L.tot)}</b>Alles werkt, voor alle ploegen. Daarna: € 99 per seizoen (excl. btw). <a href="aanmelden.html">Meer info</a></div>`;
-  if (L.days <= 14) return daysBox(L.days) + `<div class="t"><b>Licentie loopt tot ${licDate(L.tot)}</b>Verlengen voor het nieuwe seizoen? ${licLink()}</div>`;
+  if (L.proef) return daysBox(L.days) + `<div class="t">${tr('<b>Proefperiode tot {tot}</b>Alles werkt, voor alle ploegen. Daarna: € 99 per seizoen (excl. btw). <a href="aanmelden.html">Meer info</a>', {tot: licDate(L.tot)})}</div>`;
+  if (L.days <= 14) return daysBox(L.days) + `<div class="t">${tr('<b>Licentie loopt tot {tot}</b>Verlengen voor het nieuwe seizoen? {licLink}', {tot: licDate(L.tot), licLink: licLink()})}</div>`;
   return '';
 }
 function renderLic(where){
@@ -4410,17 +4409,17 @@ function renderLic(where){
   // de laatste dagen: één keer per dag ook als melding onderaan
   if (L.state === 'active' && L.days <= 5){
     const k = 'mt.licToast', today = new Date().toDateString();
-    try { if (localStorage.getItem(k) !== today){ localStorage.setItem(k, today); setTimeout(() => toast(`${L.proef ? 'Proef' : 'Licentie'} loopt af op ${licDate(L.tot)}`), 600); } } catch {}
+    try { if (localStorage.getItem(k) !== today){ localStorage.setItem(k, today); setTimeout(() => toast(`${tr('{tr} loopt af op {tot}', {tr: L.proef ? tr('Proef') : tr('Licentie'), tot: licDate(L.tot)})}`), 600); } } catch {}
   }
 }
 function openLicSheet(what){
-  const L = lic(), T = {live: ['live', 'Live link voor ouders', 'Live delen', 'Met een licentie kunnen de ouders weer live meevolgen.'],
-    report: ['report', 'Verslag en PDF', 'Verslagen en PDF\'s maken', 'Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF\'s.'],
-    match: ['play', 'Wedstrijd starten', 'Een wedstrijd bijhouden', 'Met een licentie (€ 99 per seizoen, excl. btw) hou je weer wedstrijden bij, deel je ze live en maak je verslagen.']}[what] || [];
+  const L = lic(), T = {live: ['live', tr('Live link voor ouders'), tr('Live delen'), tr('Met een licentie kunnen de ouders weer live meevolgen.')],
+    report: ['report', tr('Verslag en PDF'), tr('Verslagen en PDF\'s maken'), tr('Met een licentie (€ 99 per seizoen, excl. btw) maak je weer verslagen en PDF\'s.')],
+    match: ['play', tr('Wedstrijd starten'), tr('Een wedstrijd bijhouden'), tr('Met een licentie (€ 99 per seizoen, excl. btw) hou je weer wedstrijden bij, deel je ze live en maak je verslagen.')]}[what] || [];
   openSheet(`<h3>${sym(T[0])} ${T[1]}</h3>
-    <div class="sub">${T[2]} is uitgeschakeld: ${L.proef ? 'de proefperiode' : 'de licentie'} van ${esc(CLUB.name)} is afgelopen${L.tot > 1 ? ' op ' + licDate(L.tot) : ''}.
+    <div class="sub">${tr('{T} is uitgeschakeld: {tr} van {name} is afgelopen{tot}.', {T: T[2], tr: L.proef ? tr('de proefperiode') : tr('de licentie'), name: esc(CLUB.name), tot: L.tot > 1 ? ' ' + tr('op {d}', {d: licDate(L.tot)}) : ''})}
     ${T[3]}</div>
-    <div class="row" style="margin-top:12px"><button class="btn grow" id="lic-close">Sluiten</button><a class="btn primary grow" href="${licMail()}" style="text-decoration:none">Licentie verlengen</a></div>`);
+    <div class="row" style="margin-top:12px"><button class="btn grow" id="lic-close">${tr('Sluiten')}</button><a class="btn primary grow" href="${licMail()}" style="text-decoration:none">${tr('Licentie verlengen')}</a></div>`);
   $('#sheetBody').onclick = e => { if (e.target.closest('#lic-close')) closeSheet(); };
 }
 
@@ -4461,84 +4460,84 @@ const wUpdText = () => [viewerText(viewerCount), lastUpdate ? tr('Bijgewerkt {t}
   .filter(Boolean).join(' · ');
 
 const liveUrl = () => `${location.origin}${location.pathname}?volg=${st.live}&club=${CLUB.id}`;
-const liveStateHtml = () => pubState === 'ok' ? sym('ok') + 'Verbonden – ouders zien elke actie meteen'
-  : pubState === 'err' ? sym('warn') + 'Geen verbinding – nieuwe acties worden doorgestuurd zodra er weer internet is'
-  : pubState === 'denied' ? sym('denied') + 'Deze link kan niet meer bijgewerkt worden. Tik op "Nieuwe link" en deel die opnieuw.'
-  : sym('busy', 'spin') + 'Verbinden…';
+const liveStateHtml = () => pubState === 'ok' ? sym('ok') + tr('Verbonden – ouders zien elke actie meteen')
+  : pubState === 'err' ? sym('warn') + tr('Geen verbinding – nieuwe acties worden doorgestuurd zodra er weer internet is')
+  : pubState === 'denied' ? sym('denied') + tr('Deze link kan niet meer bijgewerkt worden. Tik op "Nieuwe link" en deel die opnieuw.')
+  : sym('busy', 'spin') + tr('Verbinden…');
 /* Keuze "Namen in de live link" (standaard voornamen). Wisselen publiceert meteen opnieuw. */
 function liveNamesHtml(){
   const nr = !!S().liveNumbersOnly;
-  return `<label class="f" style="margin-top:4px">Namen in de live link</label>
-    <div class="mld-seg" id="lv-names"><button type="button" data-names="0" class="${nr ? '' : 'on'}">Voornamen</button><button type="button" data-names="1" class="${nr ? 'on' : ''}">Enkel rugnummers</button></div>
-    <div class="hint" style="margin:-4px 0 12px">${nr ? 'Ouders zien enkel rugnummers; de namen gaan niet mee naar de server. Zet ook geen namen in notities: die gaan wel mee.' : 'Ouders met de link zien de namen die je bij Onze spelers invulde.'}</div>`;
+  return `<label class="f" style="margin-top:4px">${tr('Namen in de live link')}</label>
+    <div class="mld-seg" id="lv-names"><button type="button" data-names="0" class="${nr ? '' : 'on'}">${tr('Voornamen')}</button><button type="button" data-names="1" class="${nr ? 'on' : ''}">${tr('Enkel rugnummers')}</button></div>
+    <div class="hint" style="margin:-4px 0 12px">${nr ? tr('Ouders zien enkel rugnummers; de namen gaan niet mee naar de server. Zet ook geen namen in notities: die gaan wel mee.') : tr('Ouders met de link zien de namen die je bij Onze spelers invulde.')}</div>`;
 }
 function liveDashHtml(){
   const on = dashOn();
-  return `<label class="f">Clubdashboard</label>
-    <div class="mld-seg" id="lv-dash"><button type="button" data-dash="1" class="${on ? 'on' : ''}">Tonen</button><button type="button" data-dash="0" class="${on ? '' : 'on'}">Niet tonen</button></div>
-    <div class="hint" style="margin:-4px 0 12px">${on ? `Ploeg, tegenstander en stand verschijnen op <a href="index.html?club=${CLUB.id}&amp;live" target="_blank" style="color:var(--accent-text);font-weight:700">het clubdashboard</a> van ${esc(CLUB.name)}. Geen namen.` : 'Deze wedstrijd staat niet op het clubdashboard.'}</div>`;
+  return `<label class="f">${tr('Clubdashboard')}</label>
+    <div class="mld-seg" id="lv-dash"><button type="button" data-dash="1" class="${on ? 'on' : ''}">${tr('Tonen')}</button><button type="button" data-dash="0" class="${on ? '' : 'on'}">${tr('Niet tonen')}</button></div>
+    <div class="hint" style="margin:-4px 0 12px">${on ? `${tr('Ploeg, tegenstander en stand verschijnen op <a href="index.html?club={id}&amp;live" target="_blank" style="color:var(--accent-text);font-weight:700">het clubdashboard</a> van {name}. Geen namen.', {id: CLUB.id, name: esc(CLUB.name)})}` : tr('Deze wedstrijd staat niet op het clubdashboard.')}</div>`;
 }
 function liveNamesClick(e){
   const d = e.target.closest('[data-dash]');
   if (d){ S().liveDash = d.dataset.dash === '1'; save(); if (!dashOn() && st.live) removeDash(st.live); else schedulePublish(); openLiveSheet();
-    toast(dashOn() ? 'Op het clubdashboard' : 'Niet op het clubdashboard'); return true; }
+    toast(dashOn() ? tr('Op het clubdashboard') : tr('Niet op het clubdashboard')); return true; }
   const b = e.target.closest('[data-names]'); if (!b) return false;
   S().liveNumbersOnly = b.dataset.names === '1'; save(); schedulePublish(); openLiveSheet();
-  toast(S().liveNumbersOnly ? 'Live link: enkel rugnummers' : 'Live link: voornamen');
+  toast(S().liveNumbersOnly ? tr('Live link: enkel rugnummers') : tr('Live link: voornamen'));
   return true;
 }
 function openLiveSheet(){
   if (!liveReady()){
-    openSheet(`<h3>${sym('live')} Live link voor ouders</h3><div class="sub">Live delen is nog niet ingesteld (Firebase-gegevens ontbreken).</div>
-      <button class="btn block" id="lv-close">Sluiten</button>`);
+    openSheet(`<h3>${sym('live')} ${tr('Live link voor ouders')}</h3><div class="sub">${tr('Live delen is nog niet ingesteld (Firebase-gegevens ontbreken).')}</div>
+      <button class="btn block" id="lv-close">${tr('Sluiten')}</button>`);
     $('#sheetBody').onclick = e => { if (e.target.closest('#lv-close')) closeSheet(); };
     return;
   }
   if (!st.live && !NO_LIVE_CLUBS.includes(CLUB.id) && !licOk()){ openLicSheet('live'); return; }   // licentie afgelopen
   if (!st.live && NO_LIVE_CLUBS.includes(CLUB.id)){   // voorbeeldclub: geen live delen (zie clubs.js en de regels)
-    openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
-      <div class="sub">Live delen kan niet met een voorbeeldclub. Open de app via de link van je eigen club, of meld je club aan en probeer 1 maand gratis.</div>
-      <div class="row" style="margin-top:12px"><button class="btn grow" id="lv-close">Sluiten</button><a class="btn primary grow" href="aanmelden.html" style="text-decoration:none">Club aanmelden</a></div>
-      <div class="hint" style="margin-top:12px">Benieuwd hoe het eruitziet voor de ouders? <a href="index.html?volg=demo&amp;club=${CLUB.id}" style="color:var(--accent-text);font-weight:700">Bekijk het live voorbeeld</a>.</div>`);
+    openSheet(`<h3>${sym('live')} ${tr('Live link voor ouders')}</h3>
+      <div class="sub">${tr('Live delen kan niet met een voorbeeldclub. Open de app via de link van je eigen club, of meld je club aan en probeer 1 maand gratis.')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn grow" id="lv-close">${tr('Sluiten')}</button><a class="btn primary grow" href="aanmelden.html" style="text-decoration:none">${tr('Club aanmelden')}</a></div>
+      <div class="hint" style="margin-top:12px">${tr('Benieuwd hoe het eruitziet voor de ouders? <a href="index.html?volg=demo&amp;club={id}" style="color:var(--accent-text);font-weight:700">Bekijk het live voorbeeld</a>.', {id: CLUB.id})}</div>`);
     $('#sheetBody').onclick = e => { if (e.target.closest('#lv-close')) closeSheet(); };
     return;
   }
   if (!st.live){
-    openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
-      <div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.${st.trn ? ' <b>Eén link voor het hele tornooi:</b> de ouders gaan vanzelf mee naar de volgende wedstrijd.' : ''}</div>
+    openSheet(`<h3>${sym('live')} ${tr('Live link voor ouders')}</h3>
+      <div class="sub">${tr('Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.')}${st.trn ? ` ${tr('<b>Eén link voor het hele tornooi:</b> de ouders gaan vanzelf mee naar de volgende wedstrijd.')}` : ''}</div>
       ${liveNamesHtml()}${liveDashHtml()}
-      <button class="btn primary big block" id="lv-start">${sym('live')}Start live delen</button>`);
+      <button class="btn primary big block" id="lv-start">${sym('live')}${tr('Start live delen')}</button>`);
     $('#sheetBody').onclick = e => {
       if (liveNamesClick(e)) return;
       if (e.target.closest('#lv-start')){ const b = e.target.closest('#lv-start'); b.disabled = true; newLiveId().then(id => { st.live = st.lastLive = id; setPub('busy'); save(); openLiveSheet(); renderLive(); }); }
     };
     return;
   }
-  openSheet(`<h3>${sym('live')} Live link voor ouders</h3>
+  openSheet(`<h3>${sym('live')} ${tr('Live link voor ouders')}</h3>
     <div class="sub" id="lv-state">${liveStateHtml()}</div>
     <div class="sub" id="lv-viewers" style="margin-top:-6px">${viewerText(viewerCount)}</div>
     <div class="linkbox">${esc(liveUrl())}</div>
-    <button class="btn primary big block" id="lv-share">${sym('share')}Link delen</button>
+    <button class="btn primary big block" id="lv-share">${sym('share')}${tr('Link delen')}</button>
     <div class="row" style="margin-top:10px">
-      <button class="btn grow" id="lv-copy">${sym('copy')}Kopieer</button>
-      <button class="btn grow" id="lv-new">${sym('refresh')}Nieuwe link</button>
+      <button class="btn grow" id="lv-copy">${sym('copy')}${tr('Kopieer')}</button>
+      <button class="btn grow" id="lv-new">${sym('refresh')}${tr('Nieuwe link')}</button>
     </div>
-    <button class="btn danger block" id="lv-stop" style="margin-top:10px">Stop live delen</button>
+    <button class="btn danger block" id="lv-stop" style="margin-top:10px">${tr('Stop live delen')}</button>
     <div style="margin-top:16px">${liveNamesHtml()}${liveDashHtml()}</div>`);
   $('#sheetBody').onclick = async e => {
     if (liveNamesClick(e)) return;
     const [h, a] = order();
     if (e.target.closest('#lv-share')){
-      const text = `Volg ${sideName(h)} – ${sideName(a)} live:`;
-      if (navigator.share) navigator.share({title:'Live wedstrijd', text, url:liveUrl()}).catch(() => {});
-      else navigator.clipboard.writeText(liveUrl()).then(() => toast('Link gekopieerd'));
+      const text = `${tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)})}`;
+      if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text, url:liveUrl()}).catch(() => {});
+      else navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')));
     }
-    if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast('Link gekopieerd'), () => toast('Kopiëren mislukt'));
-    if (e.target.closest('#lv-new') && confirm('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.')){
+    if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')), () => toast(tr('Kopiëren mislukt')));
+    if (e.target.closest('#lv-new') && confirm(tr('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.'))){
       removeDash(st.live);   // de oude link verdwijnt van het clubdashboard
       newLiveId().then(id => { st.live = st.lastLive = id; setPub('busy'); save(); openLiveSheet(); }); return;
     }
-    if (e.target.closest('#lv-stop') && confirm('Live delen stoppen? Ouders zien dan geen nieuwe acties meer.')){
+    if (e.target.closest('#lv-stop') && confirm(tr('Live delen stoppen? Ouders zien dan geen nieuwe acties meer.'))){
       closeSheet(); endLive().then(renderLive); renderLive();
     }
   };
@@ -4713,7 +4712,7 @@ function manageWatch(){
   }
 }
 function startWatch(){
-  if (!liveReady()){ $('#w-status').textContent = 'Live volgen is niet beschikbaar'; return; }
+  if (!liveReady()){ $('#w-status').textContent = tr('Live volgen is niet beschikbaar'); return; }
   fetchOnce().then(manageWatch);
   setInterval(manageWatch, 3000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchOnce().then(manageWatch); else closeStream(); });
@@ -4995,7 +4994,7 @@ function mbHtml(){
   const s = mbNow(); if (!s) return '';
   const x = s.niveau !== 'storing' && !DASH_TV;
   return `<div class="mb ${s.niveau}" role="${s.niveau === 'storing' ? 'alert' : 'status'}"><svg class="ico" aria-hidden="true"><use href="#s-mb-${s.niveau}"/></svg>`
-    + `<div class="t"><b>${esc(s.titel)}</b>${esc(s.tekst || '')}</div>${x ? `<button class="x" data-mbx="${esc(s.id)}" aria-label="Melding sluiten">✕</button>` : ''}</div>`;
+    + `<div class="t"><b>${esc(s.titel)}</b>${esc(s.tekst || '')}</div>${x ? `<button class="x" data-mbx="${esc(s.id)}" aria-label="${tr('Melding sluiten')}">✕</button>` : ''}</div>`;
 }
 function renderMb(){
   if (DASH){ if (st.view === 'dash' && dashData) renderDash(); return; }
