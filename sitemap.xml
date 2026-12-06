@@ -1,10 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://matchpuls.be/home.html</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://matchpuls.be/aanmelden.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://matchpuls.be/handleiding.html?club=matchtracker</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://matchpuls.be/rondleiding.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://matchpuls.be/tutorial.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://matchpuls.be/nieuw.html?club=matchtracker</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://matchpuls.be/privacy.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://matchpuls.be/home.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/home.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/home.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/en/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/home.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/home.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/aanmelden.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/aanmelden.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/signup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/aanmelden.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/en/signup.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/aanmelden.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/signup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/aanmelden.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/handleiding.html?club=matchtracker</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/handleiding.html?club=matchtracker"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/guide.html?club=matchtracker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/handleiding.html?club=matchtracker"/>
+  </url>
+  <url><loc>https://matchpuls.be/en/guide.html?club=matchtracker</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/handleiding.html?club=matchtracker"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/guide.html?club=matchtracker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/handleiding.html?club=matchtracker"/>
+  </url>
+  <url><loc>https://matchpuls.be/privacy.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/privacy.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/en/privacy.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/privacy.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/rondleiding.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://matchpuls.be/tutorial.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://matchpuls.be/nieuw.html?club=matchtracker</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>

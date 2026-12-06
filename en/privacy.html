@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10213a">
+<title>Privacy – Matchpuls</title>
+<meta name="description" content="What data Matchpuls stores, where, for how long and who can see it.">
+<meta property="og:title" content="Privacy – Matchpuls">
+<meta property="og:description" content="What data Matchpuls stores, where, for how long and who can see it.">
+<meta property="og:image" content="https://matchpuls.be/brand/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matchpuls.be/en/privacy.html">
+<link rel="canonical" href="https://matchpuls.be/en/privacy.html">
+<link rel="alternate" hreflang="nl" href="https://matchpuls.be/privacy.html">
+<link rel="alternate" hreflang="en" href="https://matchpuls.be/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://matchpuls.be/privacy.html">   <!-- Engelse versie in en/ (README, "Vertaling") -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matchpuls">
+<meta name="application-name" content="Matchpuls">
+<meta property="og:image:alt" content="Matchpuls logo: a football above a blue heartbeat line, with a red live dot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../brand/icon-192.png" sizes="192x192" type="image/png">   <!-- Google zoekresultaten: vierkant, veelvoud van 48 px -->
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<style>
+  /* zelfde stijl als de homepagina (home.html) */
+  :root{--navy:#10213a;--navy2:#16304f;--steel:#2c4f7a;--blue:#4fa3ff;--on-blue:#0b1a2e;--soft:#a9c1e0;--live:#ff3b30;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--navy);color:#f6f8fb;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(16,33,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);padding-top:var(--safe-t)}
+  .nav .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff;white-space:nowrap}
+  .logo img{width:36px;height:36px;border-radius:50%}
+  .sp{flex:1}
+  .lnk{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:10px}
+  .lnk:hover{background:rgba(255,255,255,.06);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap;background:var(--blue);color:var(--on-blue)}
+  .btn:focus-visible,.lnk:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  main{max-width:760px;margin:0 auto;padding:30px 0 40px}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14.5px;margin-bottom:14px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  h1{font-size:40px;line-height:1.1;margin:8px 0 6px;letter-spacing:-.5px}
+  .upd{color:var(--soft);font-size:14px;margin:0 0 20px}
+  .lead{font-size:17px;color:#e6edf6;margin:0 0 14px}
+  .sum{display:grid;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .sum li{display:flex;gap:12px;align-items:flex-start;background:var(--navy2);border:1px solid var(--steel);border-radius:14px;padding:12px 14px;margin:0}
+  .sum li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:9px}
+  .card{background:var(--navy2);border:1px solid var(--steel);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  h2{margin:0 0 8px;font-size:19px}
+  p{margin:8px 0} ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+  .card p,.card li{color:#dbe5f1}
+  code{font:13.5px ui-monospace,Consolas,monospace;background:#0b1626;border:1px solid var(--steel);border-radius:6px;padding:1px 5px}
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:20px 0 calc(24px + var(--safe-b))}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--soft);font-size:14px}
+  footer a{color:var(--soft)}
+  @media (max-width:760px){ h1{font-size:32px} .logo-name{display:none} }
+  @media (max-width:440px){ .nav .wrap{gap:4px} .lnk{padding:8px 6px;font-size:14px} .btn{padding:0 10px;font-size:13.5px;min-height:38px} }
+  .logo-name .puls{color:var(--blue)}   /* woordmerk: "puls" in het blauw van het logo */
+  footer .co{flex-basis:100%;text-align:center;font-size:12.5px;opacity:.8}   /* wettelijke vermelding (WER boek XII): naam en ondernemingsnummer */
+</style>
+<script src="../versie.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./" aria-label="Matchpuls"><img src="../brand/icon-192.png" alt=""><span class="logo-name">Match<span class="puls">puls</span></span></a><span class="sp"></span>
+  <a class="lnk" href="guide.html?club=matchtracker">User guide</a>
+  <a class="lnk taal" href="../privacy.html" data-taal hreflang="nl" lang="nl" title="Nederlands">NL</a>
+  <a class="btn" href="signup.html">Sign up your club</a>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="./" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Back</a>
+  <div class="eyebrow">Privacy</div>
+  <h1>How we handle your data</h1>
+  <p class="upd">Last updated: 4 December 2026</p>
+
+  <p class="upd">This is a translation of the <a href="../privacy.html">Dutch privacy statement</a>; if the two differ, the Dutch version prevails.</p>
+  <p class="lead">Matchpuls is a web app for keeping track of youth matches from the touchline and sharing them live with the parents. We store as little as possible. In short:</p>
+  <ul class="sum">
+    <li><span>No account, no email address, no password.</span></li>
+    <li><span>Matches and players are stored on the coach's phone, not with us.</span></li>
+    <li><span>Only when you <b>share live</b> does the match data go to an online database, so that parents can follow along.</span></li>
+    <li><span>No cookies, no tracking, no ads, no selling of data.</span></li>
+  </ul>
+
+<div class="card">
+    <h2>Who is responsible?</h2>
+    <p>Matchpuls is run by <b>BP IT Consulting</b>, company number BE 0731.635.861 (<a href="https://bpitconsulting.be">bpitconsulting.be</a>). Questions about privacy: <a href="mailto:hello@matchpuls.be">hello@matchpuls.be</a>.</p>
+    <p>The coach or the club decides which players and names go into the app. For the data of a live match (the names of players chosen for an action or in the line-up), the <b>club</b> is the controller and BP IT Consulting processes the data on the club's behalf, as <b>processor</b>. At the club's request, we conclude a <b>data processing agreement</b>. If your question concerns a player's data, please contact the coach or the club first.</p>
+    <p>BP IT Consulting is itself responsible for the sign-ups, the licences and invoicing, and the technical monitoring.</p>
+  </div>
+
+  <div class="card">
+    <h2>What is stored on the coach's phone?</h2>
+    <p>In the browser storage (localStorage) on the device itself:</p>
+    <ul>
+      <li>the match: teams, date, kick-off time, clock and all actions;</li>
+      <li>the players: shirt number and the name the coach enters (e.g. just a first name);</li>
+      <li>settings, the club, previous opponents and <i>My matches</i> (the last 30 matches);</li>
+      <li>an anonymous key for sharing live (see below).</li>
+    </ul>
+    <p>None of this leaves the phone, except what you share yourself: a PDF report, a text report or an export code, through your own apps (WhatsApp, email…).</p>
+    <p>Deleting: delete a match in <i>My matches</i>, use <i>Clear all names</i>, or clear the site data for <code>matchpuls.be</code> in your browser.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sharing live</h2>
+    <p>When the coach starts <b>sharing live</b>, the match goes to a database at Firebase (Google), in the EU (region europe-west1):</p>
+    <ul>
+      <li>team names, colour, kick-off time, score, clock and the actions;</li>
+      <li>the <b>names</b> chosen for an action or in the line-up (the full player list is not sent);</li>
+      <li>a random, anonymous user code for the coach's device (no name or email), so that only that device can change or delete the match.</li>
+    </ul>
+    <p><b>Who can follow along?</b> Anyone who has the link. The link contains a random code and cannot be guessed, but whoever forwards it shares it further. Tip: enter only first names for the players, or choose <b>shirt numbers only</b> under <i>Live link for parents</i>: then the names are not sent to the server and parents see only the numbers (notes are sent as the coach types them).</p>
+    <p><b>Club dashboard.</b> If the coach leaves the match on the <b>club dashboard</b> (on by default, can be turned off under <i>Live link for parents</i>), a short summary also appears on the public page with all of the club's live matches: team, opponent, colour, kick-off time, score, period and clock. <b>No names</b> of players. That summary disappears together with the live match, or otherwise overnight: the dashboard shows only today's matches.</p>
+    <p><b>For how long?</b> At most <b>3 months</b>: the administrator deletes live matches older than 3 months, together with their viewers and reactions. The coach can also delete a live match earlier via <i>My matches</i> (when removing it from the list, the app asks whether it should also be deleted live). The report on the coach's phone remains.</p>
+    <p><b>Usage per club.</b> To see how much a club uses Matchpuls (and to inform the club about it, e.g. in a reminder), we keep only a count for each match shared live: the date, the team (e.g. U11), whether the match was finished, the number of viewers and reactions, and the app version. <b>No names</b>, opponent, score or other content. That count is stored in the restricted part of the database (Firebase, in the EU); only the administrator can read it. It is kept for the <b>current and the previous season</b> (a season runs from 1 July to 30 June) and is then deleted automatically; if the club stops, it is deleted immediately.</p>
+  </div>
+
+  <div class="card">
+    <h2>Viewers</h2>
+    <p>To show the number of viewers, each viewer gets a random code that is stored on their device. As long as the live page is open, only that code with a timestamp is stored with the match every 30 seconds. No name, IP address or device information is kept. When the page is closed, the timestamp is deleted; the rest disappears together with the live match.</p>
+    <p><b>Reactions.</b> If a viewer reacts with an emoji to a goal, save or highlight, only that emoji is stored with the same random code, without a name. The coach and the other viewers see only the counters. The reactions disappear together with the live match.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sign up your club</h2>
+    <p>On the <a href="signup.html">Sign up your club</a> page you request the app for your club. We ask for your name, email address, (optionally) phone number, the club's name and website, and a comment.</p>
+    <p>This data is used only to handle your request and to contact you; you immediately receive a confirmation by email. It is sent as an email through BP IT Consulting's own Microsoft 365 environment (a small Azure Function, in the EU) and stored in the hello@matchpuls.be mailbox for as long as needed for the follow-up.</p>
+    <p>To follow up the requests, the same data is also stored in a restricted part of the database (Firebase, in the EU), separate from the live matches. Only the administrator can read it; the app, the coaches and the viewers cannot see it. There it is deleted automatically <b>after 12 months at the latest</b>, or earlier once the request has been dealt with.</p>
+    <p><b>Backup.</b> We make a backup of this restricted part and of the licences every night, so that they are not lost in case of an error. It is stored encrypted in BP IT Consulting's own Azure environment (in the EU) and deleted automatically after <b>35 days</b>. Deleted data may therefore remain in a backup for up to 35 days. The live matches are not included in the backup.</p>
+  </div>
+
+  <div class="card">
+    <h2>Report an idea or problem</h2>
+    <p>Through <i>Report an idea or problem</i> in the app you send us your message, together with the app version, the club and the type of device and browser (e.g. "iPhone · Safari"). You only include your email address if you want a reply, for example when your idea is in the app or the problem has been solved. The message arrives as an email in the hello@matchpuls.be mailbox (via the same Azure Function and Microsoft 365 environment as the sign-ups) and is used only to improve the app and to reply to you.</p>
+    <p>To follow up the reports, the same data is also stored in the restricted part of the database (Firebase, in the EU), just like the sign-ups. Only the administrator can read it. There it is deleted automatically <b>after 12 months at the latest</b>, or earlier once the report has been dealt with (with the same nightly backup as the sign-ups).</p>
+    <p>If we add an idea to the public list of ideas on GitHub, we do so without your email address. If you report something on GitHub yourself, it is public; do not mention any players' names there. We keep the email with your report until it has been dealt with, and for at most 2 years. If we reply to you by email and you respond, that conversation remains in the hello@matchpuls.be mailbox, with the same retention period.</p>
+  </div>
+
+  <div class="card">
+    <h2>Licence and invoicing</h2>
+    <p>After the trial month, the club works with a licence per season. For this we store the club's name and the end date of the trial or licence (without personal data), and for the invoice the details of the non-profit association (vzw) and the contact person (name, email address, address and company number of the vzw).</p>
+    <p><b>Club contacts.</b> For each club we keep at most three contacts (name, email address, phone number and their role: main contact, invoicing or other), the invoicing details of the vzw (name, address, company number, email address for invoices) and a short note. This is stored in the restricted part of the database (Firebase, in the EU), just like the sign-ups; only the administrator can read it, the app, the coaches and the viewers cannot see it.</p>
+    <p><b>Reminders.</b> We use this data to let the club know that the trial or the licence is about to end: automatically 14, 7 and 1 day before the end date, and sometimes manually. The email goes to the main contact, with the person handling invoicing in copy, and is sent from hello@matchpuls.be (Microsoft 365). We record when such a reminder was sent and with which subject, not the text. If the club does not want automatic reminders, let us know and we will turn them off.</p>
+    <p>The contact details are kept <b>for as long as the club uses Matchpuls</b>. If the club stops, we delete them together with the club (they may then remain in the nightly backup for up to 35 days). We keep invoice data for as long as accounting legislation requires, in the accounts, separate from the app. If a club asks to renew the licence with the button in the app, that email arrives in the hello@matchpuls.be mailbox.</p>
+  </div>
+
+  <div class="card">
+    <h2>Hosting and other parties</h2>
+    <ul>
+      <li><b>GitHub Pages</b> (GitHub, Microsoft) serves the app's files. Like any web server, GitHub sees technical data such as your IP address; we do not receive it.</li>
+      <li><b>Firebase</b> (Google) stores the live matches in the EU, only for sharing live, and in a restricted part the club sign-ups and the reports from the app (at most 12 months), the club contacts (as long as the club is a customer), and the usage counts per club (without names, two seasons).</li>
+      <li><b>Microsoft 365 and Azure</b> (Microsoft) send and store the club sign-ups, the reports from the app and the reminders to the clubs, and store the nightly backup (35 days), in BP IT Consulting's own environment in the EU.</li>
+      <li><b>Firebase Authentication</b> (Google) creates the anonymous code for the coach's device. That service does not run only in the EU.</li>
+      <li><b>Our own monitoring server</b> checks whether the app is working and counts the number of live matches and viewers. To do so it reads the recent live matches, but stores only counts per club, no names or match content.</li>
+    </ul>
+    <p>Google, Microsoft and GitHub are American companies. Data that is (also) processed outside the EU, as with Firebase Authentication and GitHub Pages, is protected by the EU-US Data Privacy Framework and the European Commission's standard contractual clauses.</p>
+    <p>We use no analytics services, no advertising networks and no social media buttons.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why are we allowed to do this? (legal bases)</h2>
+    <ul>
+      <li><b>Sharing live</b> (matches, names, viewers, reactions): on behalf of the club, which uses the app for its teams.</li>
+      <li><b>Report an idea or problem</b>: our legitimate interest in improving the app and replying to you.</li>
+      <li><b>Club sign-up, licence, invoicing and reminders to the contacts</b>: the agreement with the club (and the steps towards it), and the legal obligation to keep invoices.</li>
+      <li><b>Technical monitoring</b>: our legitimate interest in keeping the app working properly and securely.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Cookies</h2>
+    <p>Matchpuls does not use cookies. Only your browser's storage (localStorage), to make the app work, also offline. That is why there is no cookie banner.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your rights</h2>
+    <p>You have the right to access your data, to have it corrected or deleted, to have its processing restricted, to object and to have your data transferred. We reply within one month. Most data is stored on your own device and you can delete it yourself. For a live match: ask the coach, or email <a href="mailto:hello@matchpuls.be">hello@matchpuls.be</a> with the link to the match.</p>
+    <p>If you disagree with how we handle data, you can lodge a complaint with the <a href="https://www.gegevensbeschermingsautoriteit.be">Belgian Data Protection Authority</a>.</p>
+  </div>
+
+</main>
+
+<footer><div class="wrap">
+  <a href="./">Home page</a><a href="guide.html?club=matchtracker">User guide</a><a href="../tutorial.html">Video tutorial (in Dutch)</a>
+  <a href="privacy.html">Privacy</a><a href="mailto:hello@matchpuls.be">Contact</a><a href="signup.html">Sign up your club</a><span class="app-version"></span>
+  <span class="co">© 2026 BP IT Consulting · <a href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?nummer=0731635861" rel="noopener">BE 0731.635.861</a></span>
+</div></footer>
+<script src="../site-taal.js"></script>
+</body>
+</html>

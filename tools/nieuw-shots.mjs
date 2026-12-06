@@ -286,6 +286,10 @@ async function club(id, light){
   await crop('N-tornooi.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`closeSheet(); localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
 
+  // Engelse handleiding (en/guide.html): bovenaan met het knopje NL en de clubstijl
+  await go(`${BASE}/en/guide.html?club=${id}`);
+  await evaluate(`document.querySelector('.taalbalk')?.remove(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-handleiding-en.png', ['.top', '.brand', '.card'], { scroll: false, maxH: 520 });
   // ---- nieuw logo ----
   await go(`${BASE}/home.html`);
   await evaluate(`document.body.innerHTML = '<div id="lg" style="display:flex;align-items:center;gap:18px;padding:22px 24px;background:#10213a;width:max-content">'
