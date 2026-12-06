@@ -523,9 +523,14 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .ws-stage{height:min(390px,50dvh);margin-top:-64px;padding-top:0;perspective-origin:50% 0%;pointer-events:none}
   .ws-stage .f3-pl{pointer-events:auto}
   .ws-stage .f3-pitch{max-width:340px}
-  .ws-stage .f3-pl{cursor:pointer}
+  .ws-stage .f3-pl{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+  .f3-pl.ws-drag{opacity:.35}
+  .f3-pl.ws-tgt .f3-shirt{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 2px #fff)} .f3-pl.ws-tgt .f3-name{background:#fff;color:#111}
+  .ws-float{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-75%) scale(1.2)}
+  .ws-tip{margin-top:2px}
   .ws-tag{font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px;margin-bottom:2px;white-space:nowrap;color:#fff;background:var(--danger)}
   .f3-sh.ws-out{background:rgba(255,90,95,.55);box-shadow:0 0 0 3px var(--danger)}
+  .f3-sh.ws-in{background:rgba(46,204,113,.5);box-shadow:0 0 0 3px #2ecc71}
   .f3-pl.ws-sel .f3-name{background:var(--danger)}
   .f3-pl.ws-done .f3-name{background:#2ecc71;color:#06210f}
   .ws-real{transition:opacity .3s,transform .3s} .f3-pl.ws-done .ws-real{opacity:.25;transform:translateY(-6px) scale(.9)}
@@ -2587,31 +2592,33 @@ function ownPosLineup(){
 }
 function openSubField(o){
   const {mode, when, opts} = o, rust = mode === 'rust';
-  let pairs = [], out = null, inn = null;
+  let pairs = [], out = null, inn = null, P = null, moved = false, dragged = false;   // P: posities (rugnummer op het veld → [x, y]), versleepbaar
   const draw = drop => {
     const lu = ownPosLineup(); if (!lu){ closeSheet(); return; }
+    if (!P) P = Object.fromEntries(Object.entries(lu.pos).map(([k, v]) => [k, [...v]]));
     const gk = lu.keeper ? pnum(lu.keeper) : null, off = sentOffNow(), cp = lu.cap ? pnum(lu.cap) : null;
     const name = n => String((lu.get(n) || '')).replace(/^#\d+\s*/, '') || (S().players[n] || '').trim();
     const bank = presentList().filter(p => !lu.has(p.num) && !off.has(p.num));
     const bName = n => (bank.find(p => p.num === n) || {}).name || '';
     const pairOf = n => pairs.find(x => x.o === n), usedIn = new Set(pairs.map(x => x.i));
     const order = [...(gk != null ? [gk] : []), ...[...lu.keys()].filter(n => n !== gk).sort((a, b) => a - b)];
-    const xy = n => n === gk ? {x: 50, y: 93} : {x: lu.pos[n][0], y: lu.pos[n][1]};
-    const shirt = (n, isGk, fill, ink) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${fill || (isGk ? '#ff7a1a' : 'var(--accent)')}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
-      <b style="color:${ink || (isGk ? '#111' : 'var(--on-accent)')}">${n}</b>${n === cp && !fill ? '<span class="f3-c">C</span>' : ''}</div>`;
+    const xy = n => n === gk ? {x: 50, y: 93} : {x: P[n][0], y: P[n][1]};
+    const shirt = (n, isGk, fill, ink, nieuw) => `<div class="f3-shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${fill || (isGk ? '#ff7a1a' : 'var(--accent)')}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg>
+      <b style="color:${ink || (isGk ? '#111' : 'var(--on-accent)')}">${n}</b>${n === cp && !nieuw ? '<span class="f3-c">C</span>' : ''}</div>`;
     const q = out != null ? `<span class="o">${out} ${esc(name(out))}</span> gaat eruit · kies wie <span class="i">erin</span> komt`
       : inn != null ? `<span class="i">${inn} ${esc(bName(inn))}</span> komt erin · tik wie <span class="o">eruit</span> gaat`
       : pairs.length ? 'Nog een wissel? Tik de volgende speler aan' : 'Tik op het veld wie <span class="o">eruit</span> gaat';
+    const tip = '<div class="small muted ws-tip">Sleep een speler op een andere om van plaats te ruilen.</div>';
     const n = pairs.length, nW = `${n} wissel${n === 1 ? '' : 's'}`;
-    const ok = rust ? (n ? `${opts.primary} · ${nW}` : opts.primary) : (n ? `${nW} opslaan` : 'Kies een wissel');
+    const ok = rust ? (n ? `${opts.primary} · ${nW}` : opts.primary) : (n ? `${nW} opslaan` : moved ? 'Opslaan' : 'Kies een wissel');
     openSheet(`<h3>${rust ? sym('lineup') + ' ' + esc(opts.title) : ico('sub') + ' Wissel'}</h3>
       <div class="sub">${rust ? `Opstelling van ${pShort(st.period)} · tik wie eruit gaat en wie erin komt`
         : `<span style="color:${tc(sideColor('us'))};font-weight:800">● ${esc(sideName('us'))}</span> · ${pShort(when.period)} ${mmss(when.sec)} (${matchMinute(when)})`}</div>
-      <div class="ws-q">${q}</div>
+      <div class="ws-q">${q}</div>${tip}
       <div class="f3-stage ws-stage"><div class="f3-pitch" id="wsp">${f3Grass()}${order.map(k => { const pr = pairOf(k), sel = out === k, p = xy(k);
-        return `<div class="f3-sh${sel ? ' ws-out' : ''}" style="left:${p.x}%;top:${p.y}%"></div><div class="f3-pl${sel ? ' ws-sel' : ''}${pr ? ' ws-done' : ''}" data-wf="${k}" style="left:${p.x}%;top:${p.y}%">
+        return `<div class="f3-sh${sel ? ' ws-out' : pr ? ' ws-in' : ''}" style="left:${p.x}%;top:${p.y}%"></div><div class="f3-pl${sel ? ' ws-sel' : ''}${pr ? ' ws-done' : ''}" data-wf="${k}" style="left:${p.x}%;top:${p.y}%">
           <div class="f3-fig${drop != null && pr && pr.i === drop ? ' drop' : ''}">${sel ? '<span class="ws-tag">eruit</span>' : ''}
-          <div class="ws-real">${shirt(k, k === gk)}</div>${pr ? `<div class="ws-ghost">${shirt(pr.i, k === gk, k === gk ? '#ff7a1a' : '#2ecc71', '#06210f')}</div>` : ''}
+          <div class="ws-real">${shirt(k, k === gk)}</div>${pr ? `<div class="ws-ghost">${shirt(pr.i, k === gk, null, null, true)}</div>` : ''}
           <div class="f3-name">${esc(pr ? (bName(pr.i) || '#' + pr.i) + ' ← ' + (name(k) || '#' + k) : name(k) || '#' + k)}</div></div></div>`; }).join('')}</div></div>
       <div class="q" style="margin-top:8px">Bank · wie komt erin?</div>
       <div class="ws-bank">${bank.filter(p => !usedIn.has(p.num)).map(p => `<button class="pcard${inn === p.num ? ' ws-on' : ''}" data-wb="${p.num}"><b>${p.num}</b>${p.name ? `<span>${esc(p.name)}</span>` : ''}</button>`).join('')
@@ -2619,12 +2626,36 @@ function openSubField(o){
         || '<div class="muted small">Niemand op de bank.</div>'}</div>
       <div class="ws-pairs">${pairs.map((x, k) => `<span class="ws-pair">${x.i} ${esc(bName(x.i))} voor ${x.o} ${esc(name(x.o))}<button data-wx="${k}" aria-label="Wissel schrappen">✕</button></span>`).join('')}</div>
       <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-list">${rust ? 'Volledige opstelling' : 'Lijst gebruiken'}</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-skip">${rust ? esc(opts.skip) : 'Annuleer'}</button><button class="btn primary grow" id="ws-ok"${!rust && !n ? ' disabled' : ''}>${esc(ok)}</button></div>`);
+      <div class="row" style="margin-top:10px"><button class="btn grow" id="ws-skip">${rust ? esc(opts.skip) : 'Annuleer'}</button><button class="btn primary grow" id="ws-ok"${!rust && !n && !moved ? ' disabled' : ''}>${esc(ok)}</button></div>`);
     $('#sheetBody').onclick = onClick;
+    bindDrag(gk);
+  };
+  /* Slepen op het veld: loslaten op een andere veldspeler = van plaats ruilen (ook een invaller, die de plek van wie
+     eruit gaat inneemt). De keeper blijft in doel. Het veld is gekanteld, dus we zoeken het doel met elementFromPoint. */
+  const bindDrag = gk => {
+    const pitch = $('#wsp'); if (!pitch) return; let d = null;
+    const tgtAt = (x, y) => { const el = document.elementFromPoint(x, y), t = el && el.closest('#wsp [data-wf]');
+      return t && Number(t.dataset.wf) !== gk && t !== d.el ? t : null; };
+    pitch.addEventListener('pointerdown', e => { const el = e.target.closest('[data-wf]'); if (!el || Number(el.dataset.wf) === gk) return;
+      d = {el, k: Number(el.dataset.wf), x: e.clientX, y: e.clientY, on: false, tgt: null}; });
+    pitch.addEventListener('pointermove', e => {
+      if (!d) return;
+      if (!d.on){ if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) return;
+        d.on = true; try { d.el.setPointerCapture(e.pointerId); } catch {} d.el.classList.add('ws-drag');
+        d.fl = document.createElement('div'); d.fl.className = 'ws-float'; d.fl.innerHTML = (d.el.querySelector('.ws-ghost .f3-shirt') || d.el.querySelector('.ws-real .f3-shirt')).outerHTML; document.body.appendChild(d.fl); }
+      e.preventDefault(); d.fl.style.left = e.clientX + 'px'; d.fl.style.top = e.clientY + 'px';
+      const t = tgtAt(e.clientX, e.clientY); if (t !== d.tgt){ d.tgt && d.tgt.classList.remove('ws-tgt'); d.tgt = t; t && t.classList.add('ws-tgt'); }
+    });
+    const end = () => { if (!d) return; const x = d; d = null; if (!x.on) return;
+      x.fl.remove(); dragged = true; setTimeout(() => { dragged = false; }, 60);
+      if (x.tgt){ const o = Number(x.tgt.dataset.wf); [P[x.k], P[o]] = [P[o], P[x.k]]; moved = true; if (navigator.vibrate) navigator.vibrate(20); }
+      keep(); };
+    pitch.addEventListener('pointerup', end); pitch.addEventListener('pointercancel', end);
   };
   const pair = () => { if (out == null || inn == null) return false; pairs.push({o: out, i: inn}); const d = inn; out = inn = null; keep(d); return true; };
   const keep = d => { const sc = $('#sheet').scrollTop; draw(d); $('#sheet').scrollTop = sc; };
   const onClick = e => {
+    if (dragged) return;
     const f = e.target.closest('[data-wf]');
     if (f){ const k = Number(f.dataset.wf), i = pairs.findIndex(x => x.o === k); if (i >= 0) pairs.splice(i, 1); else out = out === k ? null : k; if (!pair()) keep(); return; }
     const b = e.target.closest('[data-wb]');
@@ -2635,27 +2666,37 @@ function openSubField(o){
     if (e.target.closest('#ws-ok')) rust ? saveRust() : saveSpel();
   };
   const lab = n => plabel(n, (S().players[n] || '').trim());
-  const saveSpel = () => {
-    if (!pairs.length) return;
-    const evs = pairs.map(x => ({id:uid(), ts:Date.now(), player:'', assist:'', note:'', type:'sub', team:'us', ...when, in:lab(x.i), out:lab(x.o)}));
-    st.events.push(...evs); save(); closeSheet(); renderLive();
-    if (navigator.vibrate) navigator.vibrate(30);
-    const ids = new Set(evs.map(x => x.id));
-    toast(evs.length === 1 ? evMsg(evs[0]) : `${ico('sub')}${evs.length} wissels`, () => { st.events = st.events.filter(x => !ids.has(x.id)); save(); render(); });
-  };
-  const saveRust = () => {
-    const lu = ownPosLineup(); if (!lu) return closeSheet();
-    const gk = lu.keeper ? pnum(lu.keeper) : null, nums = new Set(lu.keys()), pos = {...lu.pos};
+  // posities na de wissels: de invaller neemt de (eventueel versleepte) plek over van wie eruit gaat
+  const finalLineup = lu => {
+    const gk = lu.keeper ? pnum(lu.keeper) : null, nums = new Set(lu.keys()), pos = {...P};
     let keeper = gk;
     for (const x of pairs){ nums.delete(x.o); nums.add(x.i); if (pos[x.o]){ pos[x.i] = pos[x.o]; delete pos[x.o]; } if (x.o === gk) keeper = x.i; }
     for (const k of Object.keys(pos)) if (!nums.has(Number(k)) || Number(k) === keeper) delete pos[k];
-    const period = opts.period;
-    st.events = st.events.filter(x => !(x.type === 'lineup' && x.start && x.period === period));
     const capN = lu.cap ? pnum(lu.cap) : null;
-    const ev = {id:uid(), sys:true, type:'lineup', team:'us', start:true, players:[...nums].sort((a, b) => a - b).map(lab),
-      keeper:keeper != null ? lab(keeper) : null, captain:capN != null ? lab(capN) : null, period, sec:0, ts:Date.now(),
-      pos:Object.fromEntries(Object.entries(pos).map(([k, v]) => [k, [Math.round(v[0]), Math.round(v[1])]]))};
-    st.setup.fieldPos = {...(S().fieldPos || {}), ...ev.pos}; if (keeper != null) st.setup.keeperNr = keeper;
+    return {players:[...nums].sort((a, b) => a - b).map(lab), keeper:keeper != null ? lab(keeper) : null, captain:capN != null ? lab(capN) : null,
+      pos:Object.fromEntries(Object.entries(pos).map(([k, v]) => [k, [Math.round(v[0]), Math.round(v[1])]])), keeperN:keeper};
+  };
+  const saveSpel = () => {
+    if (!pairs.length && !moved) return;
+    const lu = ownPosLineup(); if (!lu) return closeSheet();
+    const t0 = Date.now(), evs = pairs.map((x, i) => ({id:uid(), ts:t0 + i, player:'', assist:'', note:'', type:'sub', team:'us', ...when, in:lab(x.i), out:lab(x.o)}));
+    if (moved){   // van plaats geruild: een opstellingswijziging met dezelfde spelers na de wissels, met de nieuwe posities
+      const f = finalLineup(lu);
+      evs.push({id:uid(), sys:true, type:'lineup', team:'us', start:false, players:f.players, keeper:f.keeper, captain:f.captain, pos:f.pos, ...when, ts:t0 + evs.length});
+      st.setup.fieldPos = {...(S().fieldPos || {}), ...f.pos};
+    }
+    st.events.push(...evs); save(); closeSheet(); renderLive();
+    if (navigator.vibrate) navigator.vibrate(30);
+    const ids = new Set(evs.map(x => x.id)), subs = evs.filter(x => x.type === 'sub');
+    const msg = subs.length === 1 && !moved ? evMsg(subs[0]) : subs.length ? `${ico('sub')}${subs.length} wissel${subs.length === 1 ? '' : 's'}${moved ? ' · posities aangepast' : ''}` : `${sym('lineup')}Posities aangepast`;
+    toast(msg, () => { st.events = st.events.filter(x => !ids.has(x.id)); save(); render(); });
+  };
+  const saveRust = () => {
+    const lu = ownPosLineup(); if (!lu) return closeSheet();
+    const f = finalLineup(lu), period = opts.period;
+    st.events = st.events.filter(x => !(x.type === 'lineup' && x.start && x.period === period));
+    const ev = {id:uid(), sys:true, type:'lineup', team:'us', start:true, players:f.players, keeper:f.keeper, captain:f.captain, period, sec:0, ts:Date.now(), pos:f.pos};
+    st.setup.fieldPos = {...(S().fieldPos || {}), ...ev.pos}; if (f.keeperN != null) st.setup.keeperNr = f.keeperN;
     st.events.push(ev); save(); closeSheet(); renderLive(); opts.onDone && opts.onDone(true);
   };
   draw();
@@ -2795,7 +2836,7 @@ $('#sheetX').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('on')) closeSheet(); });
 (() => {
   const sh = $('#sheet'); let y0 = null, dy = 0;
-  sh.addEventListener('touchstart', e => { if (sh.scrollTop > 0 || e.target.closest('input,textarea,select,.f2-board')){ y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive:true});
+  sh.addEventListener('touchstart', e => { if (sh.scrollTop > 0 || e.target.closest('input,textarea,select,.f2-board,.ws-stage')){ y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive:true});
   sh.addEventListener('touchmove', e => {
     if (y0 === null) return;
     dy = e.touches[0].clientY - y0;

@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v176', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v177', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v172', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'6 december 2026', ver:'v177', items:[
+  {t:'imp', h:'Op het veld van plaats ruilen', p:'Bij een wissel op het veld, en bij <i>Wie start …?</i> na een kwart, sleep je nu een speler op een andere om van plaats te ruilen. Dat kan ook met een invaller: die neemt dan de nieuwe plek in. Alleen geruild, zonder wissel? Tik op <i>Opslaan</i>.', img:'N-wissel-ruilen.png'},
+ ]},
  {day:'6 december 2026', ver:'v176', items:[
   {t:'new', h:'Wissels op het veld', p:'Zette je de spelers zelf op hun plaats (<i>Posities kiezen</i>), dan kies je een wissel nu op het veld: tik op de speler die eruit gaat en op de bankspeler die erin komt. De invaller staat meteen op die plek. Het veld blijft open, zodat je meerdere wissels na elkaar aanduidt; <i>Opslaan</i> zet ze samen in het verloop. Liever de lijst? Tik op <i>Lijst gebruiken</i>.', img:'N-wissel-veld.png'},
   {t:'new', h:'Wie start het volgende kwart? Ook op het veld', p:'Na het einde van een kwart opent <i>Wie start …?</i> nu ook het veld met de opstelling van het vorige kwart, als je posities koos. Duid zoveel wissels aan als nodig en tik op <i>Opslaan</i>. Een andere opstelling, keeper of kapitein kiezen kan via <i>Volledige opstelling</i>.', img:'N-wissel-rust.png'},
