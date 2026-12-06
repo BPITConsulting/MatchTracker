@@ -3306,14 +3306,14 @@ function switchVolg(code){
 /* delen: tekst, afbeelding en PDF van het hele tornooi */
 function shareTrnText(d){
   if (!licOk()){ openLicSheet('report'); return; }
-  const lines = [`🏆 ${d.name}`, `${trnDate(d.date)} · ${d.team} · ${d.rows.length} wedstrijden · ${wgvTxt(d.tally)}`, ''];
-  d.rows.forEach(r => lines.push(`W${r.nr} ${r.home ? `${d.team} ${r.us}–${r.them} ${r.opp}` : `${r.opp} ${r.them}–${r.us} ${d.team}`}${r.suf ? ' ' + r.suf : ''}${r.fin ? '' : ' (bezig)'}`));
-  lines.push('', `⚽ Doelpunten: ${d.tally.gf} voor, ${d.tally.ga} tegen`);
-  d.goals.filter(x => x.g || x.a).forEach(x => lines.push(`${x.n}: ` + [x.g ? `${x.g} doelpunt${x.g === 1 ? '' : 'en'}` : '', x.a ? `${x.a} assist${x.a === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ')));
-  if (d.mins.length){ lines.push('', `⏱️ Speelminuten (van ${minTxt(d.avail)})`); d.mins.forEach(r => lines.push(`${r.label}: ${minTxt(r.tot)}`)); }
+  const lines = [`🏆 ${d.name}`, `${trnDate(d.date)} · ${d.team} · ${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')} · ${wgvTxt(d.tally)}`, ''];
+  d.rows.forEach(r => lines.push(`${tr('W{n}', {n: r.nr})} ${r.home ? `${d.team} ${r.us}–${r.them} ${r.opp}` : `${r.opp} ${r.them}–${r.us} ${d.team}`}${r.suf ? ' ' + r.suf : ''}${r.fin ? '' : ` ${tr('(bezig)')}`}`));
+  lines.push('', `⚽ ${tr('Doelpunten: {gf} voor, {ga} tegen', {gf: d.tally.gf, ga: d.tally.ga})}`);
+  d.goals.filter(x => x.g || x.a).forEach(x => lines.push(`${x.n}: ` + [x.g ? tr.n(x.g, '1 doelpunt', '{n} doelpunten') : '', x.a ? tr.n(x.a, '1 assist', '{n} assists') : ''].filter(Boolean).join(', ')));
+  if (d.mins.length){ lines.push('', `⏱️ ${tr('Speelminuten (van {avail})', {avail: minTxt(d.avail)})}`); d.mins.forEach(r => lines.push(`${r.label}: ${minTxt(r.tot)}`)); }
   const text = lines.join('\n');
   if (navigator.share) navigator.share({text}).catch(() => {});
-  else navigator.clipboard.writeText(text).then(() => toast('Gekopieerd naar klembord'), () => toast('Kopiëren mislukt'));
+  else navigator.clipboard.writeText(text).then(() => toast(tr('Gekopieerd naar klembord')), () => toast(tr('Kopiëren mislukt')));
 }
 const trnImgData = d => ({name:d.name, date:d.date, team:d.team, rows:d.rows, tally:d.tally, goals:d.goals.map(x => ({n:S().liveNumbersOnly ? numOnly(x.n) : x.n, g:x.g}))});
 async function buildTrnImage(d){
@@ -3329,27 +3329,27 @@ async function buildTrnImage(d){
   const round = (img, x, y, w, h) => { c.save(); c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 2 * Math.PI); c.clip(); c.drawImage(img, x, y, w, h); c.restore(); };
   if (logo){ const lw = logo.naturalWidth || 120, lh = logo.naturalHeight || 120, s = Math.min(120 / lw, 120 / lh);
     (CLUB.logo.startsWith('brand/') ? round : (...a) => c.drawImage(...a))(logo, P + (120 - lw * s) / 2, 84 + (120 - lh * s) / 2, lw * s, lh * s); }
-  txt('TORNOOI', P + 150, 120, F(900, 30), ac);
+  txt(tr('TORNOOI'), P + 150, 120, F(900, 30), ac);
   txt(fit(d.name, F(900, 44), W - 2 * P - 150), P + 150, 172, F(900, 44), '#ffffff');
   txt(fit(`${d.team} · ${new Date((d.date || today()) + 'T12:00').toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long'})}`, F(400, 30), W - 2 * P - 150), P + 150, 214, F(400, 30), '#bdbdbd');
   // totalen
-  const tots = [[d.tally.w, 'WINST'], [d.tally.d, 'GELIJK'], [d.tally.l, 'VERLIES'], [`${d.tally.gf}–${d.tally.ga}`, 'DOELPUNTEN']], cw = (W - 2 * P) / 4;
+  const tots = [[d.tally.w, tr('WINST')], [d.tally.d, tr('GELIJK')], [d.tally.l, tr('VERLIES')], [`${d.tally.gf}–${d.tally.ga}`, tr('DOELPUNTEN')]], cw = (W - 2 * P) / 4;
   tots.forEach(([v, l], i) => { const cx = P + cw * i + cw / 2; txt(String(v), cx, 320, F(900, 74), '#ffffff', 'center'); txt(l, cx, 360, F(800, 24), '#9a9a9a', 'center'); });
   c.fillStyle = '#333333'; c.fillRect(P, TOP - 40, W - 2 * P, 3);
   // uitslagen
   rows.forEach((r, i) => {
     const y = TOP + i * ROW + 20;
     c.fillStyle = i % 2 ? '#141414' : '#1b1b1b'; c.fillRect(P - 16, y - 46, W - 2 * P + 32, ROW - 8);
-    txt(`W${r.nr}`, P, y, F(900, 32), ac);
+    txt(tr('W{n}', {n: r.nr}), P, y, F(900, 32), ac);
     txt(fit(r.opp, F(600, 34), W - 2 * P - 330), P + 90, y, F(600, 34), '#ffffff');
     txt(`${r.us}–${r.them}`, W - P - 70, y, F(900, 38), '#ffffff', 'right');
     const col = r.now ? '#555555' : {w:'#2fa863', d:'#7d7d7d', l:'#d9493f'}[r.w];
     c.fillStyle = col; c.fillRect(W - P - 46, y - 32, 46, 42);
-    txt(r.now ? '·' : {w:'W', d:'G', l:'V'}[r.w], W - P - 23, y - 1, F(900, 28), '#ffffff', 'center');
+    txt(r.now ? '·' : {w:tr('W'), d:tr('G'), l:tr('V')}[r.w], W - P - 23, y - 1, F(900, 28), '#ffffff', 'center');
   });
   let y = TOP + rows.length * ROW + 60;
   if (gl.length){
-    txt('DOELPUNTEN', P, y, F(900, 26), ac); y += 54;
+    txt(tr('DOELPUNTEN'), P, y, F(900, 26), ac); y += 54;
     gl.forEach((x, i) => { const cx = P + (i % 2) * (W - 2 * P) / 2, yy = y + Math.floor(i / 2) * 54;
       txt(fit(x.n, F(600, 32), (W - 2 * P) / 2 - 90), cx, yy, F(600, 32), '#ffffff'); txt(`${x.g}×`, cx + (W - 2 * P) / 2 - 40, yy, F(900, 32), ac, 'right'); });
   }
@@ -3361,12 +3361,12 @@ async function buildTrnImage(d){
 async function shareTrnImage(d){
   if (!VIEWER && !licOk()){ openLicSheet('report'); return; }
   const blob = await buildTrnImage(d).catch(() => null);
-  if (!blob){ toast('De afbeelding maken lukte niet'); return; }
-  const text = `${d.name}: ${d.tally.w}W ${d.tally.d}G ${d.tally.l}V`, name = `${d.name}.png`.replace(/[\\/:*?"<>|]+/g, ''), file = new File([blob], name, {type:'image/png'});
+  if (!blob){ toast(tr('De afbeelding maken lukte niet')); return; }
+  const text = `${d.name}: ${wgvTxt(d.tally)}`, name = `${d.name}.png`.replace(/[\\/:*?"<>|]+/g, ''), file = new File([blob], name, {type:'image/png'});
   if (navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const url = URL.createObjectURL(blob), el = document.createElement('a');
   el.href = url; el.download = name; document.body.appendChild(el); el.click(); el.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000); toast('Afbeelding gedownload');
+  setTimeout(() => URL.revokeObjectURL(url), 10000); toast(tr('Afbeelding gedownload'));
 }
 async function buildTrnPdf(d){
   const W = 595, H = 842, M = 40, CW = W - 2 * M, HEAD_BG = '#111111';
@@ -3382,43 +3382,43 @@ async function buildTrnPdf(d){
   newPage();
   R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color);
   if (logo) ops.push(`q 64 0 0 64 ${M} ${H - 22 - 64} cm /Im1 Do Q`);
-  T(M + 78, 44, 'TORNOOI', 9, true, CLUB.color);
+  T(M + 78, 44, tr('TORNOOI'), 9, true, CLUB.color);
   T(M + 78, 64, fit(d.name, 15, true, CW - 80), 15, true, '#ffffff');
   T(M + 78, 80, fit(`${d.team}  ·  ${new Date(d.date + 'T12:00').toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'})}  ·  ${d.plan}`, 9.5, false, CW - 80), 9.5, false, '#bdbdbd');
-  [[d.tally.w, 'gewonnen'], [d.tally.d, 'gelijk'], [d.tally.l, 'verloren'], [`${d.tally.gf} - ${d.tally.ga}`, 'doelpunten']].forEach(([v, l], i) => {
+  [[d.tally.w, tr('gewonnen')], [d.tally.d, tr('gelijk')], [d.tally.l, tr('verloren')], [`${d.tally.gf} - ${d.tally.ga}`, tr('doelpunten')]].forEach(([v, l], i) => {
     const cx = M + CW / 8 + i * CW / 4; TC(cx, 126, String(v), 22, true, '#ffffff'); TC(cx, 142, l, 8.5, false, '#bdbdbd'); });
   y = 170;
-  section('Uitslagen');
+  section(tr('Uitslagen'));
   d.rows.forEach((r, i) => {
     need(18); if (i % 2 === 0) R(M, y - 11, CW, 16, '#f6f6f6');
-    T(M + 4, y, `W${r.nr}`, 10, true, CLUB.pdfDark);
+    T(M + 4, y, tr('W{n}', {n: r.nr}), 10, true, CLUB.pdfDark);
     T(M + 40, y, fit(r.home ? `${d.team} - ${r.opp}` : `${r.opp} - ${d.team}`, 10, false, CW - 190), 10, false);
     TR(W - M - 60, y, r.home ? `${r.us} - ${r.them}` : `${r.them} - ${r.us}`, 10.5, true);
-    T(W - M - 52, y, r.fin ? {w:'winst', d:'gelijk', l:'verlies'}[r.w] + (r.suf ? ' ' + r.suf : '') : 'bezig', 8.5, false, '#666666'); y += 16;
+    T(W - M - 52, y, r.fin ? {w:tr('winst'), d:tr('gelijk'), l:tr('verlies')}[r.w] + (r.suf ? ' ' + r.suf : '') : tr('bezig'), 8.5, false, '#666666'); y += 16;
   });
-  section('Doelpuntenmakers & assists');
+  section(tr('Doelpuntenmakers & assists'));
   const gl = d.goals.filter(x => x.g || x.a);
-  if (!gl.length){ T(M, y, 'Geen doelpunten', 9.5, false, '#888888'); y += 14; }
-  else { TR(W - M - 60, y, 'Goals', 8.5, true, '#666666'); TR(W - M, y, 'Assists', 8.5, true, '#666666'); y += 14;
+  if (!gl.length){ T(M, y, tr('Geen doelpunten'), 9.5, false, '#888888'); y += 14; }
+  else { TR(W - M - 60, y, tr('Goals'), 8.5, true, '#666666'); TR(W - M, y, tr('Assists'), 8.5, true, '#666666'); y += 14;
     gl.forEach((x, i) => { need(15); if (i % 2 === 0) R(M, y - 10, CW, 14, '#fafafa'); T(M + 4, y, fit(x.n, 9.5, false, CW - 140), 9.5, false);
       TR(W - M - 66, y, x.g ? String(x.g) : '-', 10, !!x.g); TR(W - M - 12, y, x.a ? String(x.a) : '-', 10, !!x.a); y += 14; }); }
   if (d.mins.length){
-    section(`Speelminuten (van ${minTxt(d.avail)})`);
+    section(`${tr('Speelminuten (van {avail})', {avail: minTxt(d.avail)})}`);
     const mx = Math.max(d.avail, ...d.mins.map(r => r.tot), 1);
     d.mins.forEach(r => { need(15); T(M + 4, y, fit(r.label, 9.5, false, 150), 9.5, false); R(M + 160, y - 8, (CW - 220) * r.tot / mx, 8, CLUB.color); TR(W - M, y, minTxt(r.tot), 10, true); y += 15; });
   }
   const gen = new Date().toLocaleString(LOCALE);
-  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Matchpuls · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `Pagina ${i + 1} / ${pages.length}`, 8, false, '#999999'); });
+  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Matchpuls · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `${tr('Pagina {i}', {i: i + 1})} / ${pages.length}`, 8, false, '#999999'); });
   return pdfAssemble(pages, d.name, logo);
 }
 async function exportTrnPdf(id){
   if (!licOk()){ openLicSheet('report'); return; }
   const d = trnData(id), blob = await buildTrnPdf(d);
   const name = `${d.date}_${d.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '')}.pdf`, file = new File([blob], name, {type:'application/pdf'});
-  if (navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:'Tornooi'}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:tr('Tornooi')}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000); toast('PDF gedownload');
+  setTimeout(() => URL.revokeObjectURL(url), 10000); toast(tr('PDF gedownload'));
 }
 
 /* =====================================================================
@@ -3480,7 +3480,7 @@ function histInfo(e){
 function liveLabel(e){
   const cur = (realSt || st).live;
   if (!e.live) return ['', tr('Niet gedeeld')];
-  if (e.live === cur) return ['live', viewerCount ? `Live · ${tr.n(viewerCount, '1 kijker', '{n} kijkers')}` : tr('Live')];
+  if (e.live === cur) return ['live', viewerCount ? `${tr('Live')} · ${tr.n(viewerCount, '1 kijker', '{n} kijkers')}` : tr('Live')];
   // afgelopen wedstrijd waarvan de link nog werkt: niet meer "live", maar ouders kunnen het verslag nog bekijken
   if (liveState[e.live] === true) return ['busy', e.match.status === 'finished' ? tr('Link beschikbaar') : tr('Live link actief')];
   if (liveState[e.live] === false) return ['', tr('Niet meer live')];
@@ -3787,12 +3787,12 @@ function scorerTable(side){
 }
 function scorers(side){
   return sortedEvents().filter(e => scoringSide(e) === side)
-    .map(e => `${matchMinute(e)} ${e.type === 'own_goal' ? tr('Eigen doelpunt') + (e.player ? ' (' + e.player + ')' : '') : (e.player || tr('Onbekend'))}${e.type === 'pen_goal' ? ` ${tr('(pen.)')}` : ''}${e.assist ? ' – assist ' + e.assist : ''}`);
+    .map(e => `${matchMinute(e)} ${e.type === 'own_goal' ? tr('Eigen doelpunt') + (e.player ? ' (' + e.player + ')' : '') : (e.player || tr('Onbekend'))}${e.type === 'pen_goal' ? ` ${tr('(pen.)')}` : ''}${e.assist ? ' – ' + tr('assist {p}', {p: e.assist}) : ''}`);
 }
 function metaLine(){
   const d = new Date((st.date || today()) + 'T12:00');
-  return [d.toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (S().kickoff ? ` · aftrap ${S().kickoff}` : ''),
-    `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${tr('{etMin} min verlenging', {etMin: S().etMin})}` : ''), ...(S().cup ? ['Beker'] : [])];
+  return [d.toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (S().kickoff ? ' · ' + tr('aftrap {t}', {t: S().kickoff}) : ''),
+    `${S().periods} × ${S().periodMin} min` + (S().etN ? ` + ${S().etN} × ${tr('{etMin} min verlenging', {etMin: S().etMin})}` : ''), ...(S().cup ? [tr('Beker')] : [])];
 }
 /* "om 10:30", of "za 29 nov om 10:30" als de match niet vandaag is */
 function kickoffText(){
@@ -3843,13 +3843,13 @@ function shareText(){
   sortedEvents().forEach(e => { if (e.sys) return; lines.push(`${matchMinute(e)} ${TYPES[e.type].icon} ${sideName(e.team)}: ${describe(e)}${run[e.id] ? ' (' + run[e.id] + ')' : ''}`); });
   const pm = playMinutes();
   if (pm.any){
-    lines.push('', '⏱️ Speelminuten');
+    lines.push('', `⏱️ ${tr('Speelminuten')}`);
     pm.rows.forEach(r => lines.push(`${r.label}: ${minTxt(r.tot)}`));
     minutesNote(pm).forEach(x => lines.push(x));
   }
   const text = lines.join('\n');
   if (navigator.share) navigator.share({text}).catch(() => {});
-  else navigator.clipboard.writeText(text).then(() => toast('Gekopieerd naar klembord'), () => toast('Kopiëren mislukt'));
+  else navigator.clipboard.writeText(text).then(() => toast(tr('Gekopieerd naar klembord')), () => toast(tr('Kopiëren mislukt')));
 }
 
 /* =====================================================================
@@ -3910,7 +3910,7 @@ async function buildPdf(){
   // kop
   R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color);
   if (logo) ops.push(`q 64 0 0 64 ${M} ${H - 22 - 64} cm /Im1 Do Q`);
-  T(M + 78, 44, 'WEDSTRIJDVERSLAG', 9, true, CLUB.color);
+  T(M + 78, 44, tr('WEDSTRIJDVERSLAG'), 9, true, CLUB.color);
   T(M + 78, 64, fit(`${hn} - ${an}`, 15, true, CW - 80), 15, true, '#ffffff');
   T(M + 78, 80, fit(metaLine().join('  ·  '), 9.5, false, CW - 80), 9.5, false, '#bdbdbd');
   const nameW = CW / 2 - 64;
@@ -3921,11 +3921,11 @@ async function buildPdf(){
   if (scoreSuffix()) TC(mid, 146, scoreSuffix().trim(), 8.5, true, '#bdbdbd');
   y = 170;
 
-  section('Score per periode');
+  section(tr('Score per periode'));
   const n = totalPeriods(), ps = Array.from({length:n}, (_, i) => score(i + 1));
   const colW = Math.min(60, (CW - 170) / (n + 1)), x0 = W - M - colW * (n + 1);
   ps.forEach((_, i) => TC(x0 + colW * i + colW / 2, y + 4, pShort(i + 1), 9, true, '#666666'));
-  TC(x0 + colW * n + colW / 2, y + 4, 'Totaal', 9, true, '#666666'); y += 18;
+  TC(x0 + colW * n + colW / 2, y + 4, tr('Totaal'), 9, true, '#666666'); y += 18;
   order().forEach(s => {
     R(M, y - 8, 8, 8, pdfColor(s)); T(M + 14, y, fit(sideName(s), 10.5, true, x0 - M - 20), 10.5, true);
     ps.forEach((p, i) => TC(x0 + colW * i + colW / 2, y, String(p[s]), 10.5, false));
@@ -3933,21 +3933,21 @@ async function buildPdf(){
   });
 
   // snel overzicht: wie scoorde en wie gaf assists (per ploeg naast elkaar)
-  section('Doelpuntenmakers & assists');
+  section(tr('Doelpuntenmakers & assists'));
   {
     const colW = CW / 2 - 12, cols = [[M, scorerTable('us'), sideName('us')], [mid + 12, scorerTable('them'), sideName('them')]];   // onze ploeg altijd links
     const nRows = Math.max(1, ...cols.map(c => c[1].length));
     need(18);
     cols.forEach(([x, , name]) => {
       T(x, y, fit(name, 10, true, colW - 110), 10, true);
-      TR(x + colW - 52, y, 'Goals', 8.5, true, '#666666'); TR(x + colW, y, 'Assists', 8.5, true, '#666666');
+      TR(x + colW - 52, y, tr('Goals'), 8.5, true, '#666666'); TR(x + colW, y, tr('Assists'), 8.5, true, '#666666');
     });
     y += 6; R(M, y, colW, .6, '#dddddd'); R(mid + 12, y, colW, .6, '#dddddd'); y += 13;
     for (let i = 0; i < nRows; i++){
       need(15);
       cols.forEach(([x, list]) => {
         const r = list[i];
-        if (!r){ if (i === 0) T(x, y, 'Geen doelpunten', 9.5, false, '#888888'); return; }
+        if (!r){ if (i === 0) T(x, y, tr('Geen doelpunten'), 9.5, false, '#888888'); return; }
         if (i % 2 === 0) R(x - 4, y - 10, colW + 8, 14, '#fafafa');
         T(x, y, fit(r.label, 9.5, false, colW - 110), 9.5, false);
         TR(x + colW - 58, y, r.g ? String(r.g) : '-', 10, !!r.g, r.g ? '#1b1b1b' : '#aaaaaa');
@@ -3960,17 +3960,17 @@ async function buildPdf(){
   // speelminuten per speler (per periode en totaal)
   const pm = playMinutes();
   if (pm.any){
-    section('Speelminuten');
+    section(tr('Speelminuten'));
     const ps = Math.max(...pm.started), cw = Math.min(46, (CW - 220) / (ps + 1)), cx0 = W - M - cw * (ps + 1), total = pm.len.reduce((a, b) => a + b, 0) || 1;
     need(16);
     for (let i = 0; i < ps; i++) TC(cx0 + cw * i + cw / 2, y, pShort(i + 1), 8.5, true, '#666666');
-    TC(cx0 + cw * ps + cw / 2, y, 'Totaal', 8.5, true, '#666666');
+    TC(cx0 + cw * ps + cw / 2, y, tr('Totaal'), 8.5, true, '#666666');
     y += 6; R(M, y, CW, .6, '#dddddd'); y += 13;
     pm.rows.forEach((r, j) => {
       need(15);
       if (j % 2 === 0) R(M - 4, y - 10, CW + 8, 14, '#fafafa');
       T(M, y, String(r.num), 9.5, true, CLUB.pdfDark);
-      T(M + 24, y, fit(r.name + (r.gk ? ' (keeper)' : ''), 9.5, false, cx0 - M - 110), 9.5, false);
+      T(M + 24, y, fit(r.name + (r.gk ? ` ${tr('(keeper)')}` : ''), 9.5, false, cx0 - M - 110), 9.5, false);
       const bw = 60, bx = cx0 - bw - 14;
       R(bx, y - 5, bw, 3, '#eeeeee'); if (r.tot) R(bx, y - 5, bw * Math.min(1, r.tot / total), 3, CLUB.pdf || CLUB.color);
       for (let i = 0; i < ps; i++){
@@ -3983,7 +3983,7 @@ async function buildPdf(){
     minutesNote(pm).forEach(x => { need(13); T(M, y + 2, fit(x, 8.5, false, CW), 8.5, false, '#777777'); y += 13; });
   }
 
-  section('Statistieken');
+  section(tr('Statistieken'));
   need(16); TC(M + 30, y, fit(hn, 9, true, 110), 9, true, '#666666'); TC(W - M - 30, y, fit(an, 9, true, 110), 9, true, '#666666'); y += 16;
   stats().forEach(r => {
     need(20); const tot = r[h] + r[a] || 1, bw = CW - 160, bx = M + 80;
@@ -3995,15 +3995,15 @@ async function buildPdf(){
     y += 22;
   });
 
-  section('Doelpunten (chronologisch)');
+  section(tr('Doelpunten (chronologisch)'));
   const gh = scorers(h), ga = scorers(a), rows = Math.max(gh.length, ga.length, 1);
   need(16); T(M, y, fit(hn, 10, true, CW / 2 - 10), 10, true); T(mid + 10, y, fit(an, 10, true, CW / 2 - 10), 10, true); y += 15;
   for (let i = 0; i < rows; i++){ need(14); T(M, y, fit(gh[i] || (i === 0 ? '-' : ''), 9.5, false, CW / 2 - 14), 9.5); T(mid + 10, y, fit(ga[i] || (i === 0 ? '-' : ''), 9.5, false, CW / 2 - 14), 9.5); y += 14; }
 
-  section('Wedstrijdverloop');
+  section(tr('Wedstrijdverloop'));
   const run = runningScores(), dx = M + 200, dW = W - M - dx;
   const evs = sortedEvents();
-  if (!evs.length){ T(M, y, 'Geen acties genoteerd.', 10, false, '#777777'); y += 14; }
+  if (!evs.length){ T(M, y, tr('Geen acties genoteerd.'), 10, false, '#777777'); y += 14; }
   let zebra = false;
   evs.forEach(e => {
     if (e.type === 'lineup'){
@@ -4030,7 +4030,7 @@ async function buildPdf(){
   });
 
   const gen = new Date().toLocaleString(LOCALE);
-  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Matchpuls · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `Pagina ${i + 1} / ${pages.length}`, 8, false, '#999999'); });
+  pages.forEach((p, i) => { ops = p; T(M, H - 22, `${CLUB.name} Matchpuls · ${gen}`, 8, false, '#999999'); TR(W - M, H - 22, `${tr('Pagina {i}', {i: i + 1})} / ${pages.length}`, 8, false, '#999999'); });
   return pdfAssemble(pages, `${hn} - ${an}`, logo);
 }
 function pdfAssemble(pageOps, title, logo){
@@ -4038,7 +4038,7 @@ function pdfAssemble(pageOps, title, logo){
   add('<< /Type /Catalog /Pages 2 0 R >>'); add(null);
   const f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   const f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  const info = add(`<< /Title (${pdfStr('Wedstrijdverslag ' + title)}) /Producer (Matchpuls) >>`);
+  const info = add(`<< /Title (${pdfStr(`${tr('Wedstrijdverslag')} ` + title)}) /Producer (Matchpuls) >>`);
   const im = logo ? add(`<< /Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.data.length} >>\nstream\n${logo.data}\nendstream`) : 0;
   const kids = [];
   pageOps.forEach(ops => {
@@ -4065,12 +4065,12 @@ async function exportPdf(share){
   const blob = await buildPdf(), name = pdfName();
   const file = new File([blob], name, {type:'application/pdf'});
   if (share && navigator.canShare && navigator.canShare({files:[file]})){
-    try { await navigator.share({files:[file], title:'Wedstrijdverslag'}); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({files:[file], title:tr('Wedstrijdverslag')}); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  if (share) toast('Delen niet mogelijk – PDF gedownload');
+  if (share) toast(tr('Delen niet mogelijk – PDF gedownload'));
 }
 
 /* =====================================================================
@@ -4085,9 +4085,9 @@ const loadImg = src => new Promise(res => { const i = new Image(); i.onload = ()
 /* regels voor de doelpunten: {m: minuut of "3×", who, sub, them}; meer dan 8 doelpunten: per speler samengevat */
 function resultRows(){
   const nm = l => !l ? '' : (S().liveNumbersOnly ? numOnly(l) : l);
-  const row = e => scoringSide(e) === 'them' ? {m:matchMinute(e), who:'Tegenstander', sub:'', them:1}
-    : e.type === 'own_goal' ? {m:matchMinute(e), who:'Eigen doelpunt tegenstander', sub:'', them:0}
-    : {m:matchMinute(e), who:(nm(e.player) || 'Onbekend') + (e.type === 'pen_goal' ? ' (pen.)' : ''), sub:e.assist ? 'assist ' + nm(e.assist) : '', them:0};
+  const row = e => scoringSide(e) === 'them' ? {m:matchMinute(e), who:tr('Tegenstander'), sub:'', them:1}
+    : e.type === 'own_goal' ? {m:matchMinute(e), who:tr('Eigen doelpunt tegenstander'), sub:'', them:0}
+    : {m:matchMinute(e), who:(nm(e.player) || tr('Onbekend')) + (e.type === 'pen_goal' ? ` ${tr('(pen.)')}` : ''), sub:e.assist ? tr('assist {p}', {p: nm(e.assist)}) : '', them:0};
   const goals = sortedEvents().filter(e => scoringSide(e)).map(row);
   if (goals.length <= 8) return goals;
   const per = new Map();
@@ -4107,9 +4107,9 @@ async function buildResultImage(){
   const round = (img, x, y, w, h) => { c.save(); c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 2 * Math.PI); c.clip(); c.drawImage(img, x, y, w, h); c.restore(); };
   if (logo){ const lw = logo.naturalWidth || 120, lh = logo.naturalHeight || 120, s = Math.min(120 / lw, 120 / lh);
     (CLUB.logo.startsWith('brand/') ? round : (...a) => c.drawImage(...a))(logo, P + (120 - lw * s) / 2, 84 + (120 - lh * s) / 2, lw * s, lh * s); }
-  txt('EINDSTAND', P + 150, 138, F(900, 30), ac);
+  txt(tr('EINDSTAND'), P + 150, 138, F(900, 30), ac);
   const d = new Date((st.date || today()) + 'T12:00').toLocaleDateString(LOCALE, {weekday:'short', day:'numeric', month:'long', year:'numeric'});
-  txt(fit(d + (S().kickoff ? ` · aftrap ${S().kickoff}` : ''), F(400, 30), W - 2 * P - 150), P + 150, 182, F(400, 30), '#bdbdbd');
+  txt(fit(d + (S().kickoff ? ' · ' + tr('aftrap {t}', {t: S().kickoff}) : ''), F(400, 30), W - 2 * P - 150), P + 150, 182, F(400, 30), '#bdbdbd');
   // ploegen en score
   const scoreTxt = `${sc[h]}–${sc[a]}`; c.font = F(900, 190); const sw = c.measureText(scoreTxt).width;
   txt(scoreTxt, W / 2, 404, F(900, 190), '#ffffff', 'center');
@@ -4135,7 +4135,7 @@ async function buildResultImage(){
   ps.forEach(([l, v], i) => { txt(l, x, 486, F(400, 30), '#cfcfcf'); txt(v, x + lw[i], 486, F(800, 30), '#ffffff'); x += lw[i] + vw[i] + gap; });
   c.fillStyle = '#333333'; c.fillRect(P, 540, W - 2 * P, 3);
   // doelpunten
-  if (!rows.length) txt('Geen doelpunten', P, TOP, F(400, 36), '#8a8a8a');
+  if (!rows.length) txt(tr('Geen doelpunten'), P, TOP, F(400, 36), '#8a8a8a');
   rows.forEach((r, i) => {
     const y = TOP + i * ROW, x0 = P + 120;
     txt(r.m, P, y, F(900, 36), ac);
@@ -4153,7 +4153,7 @@ async function shareResultImage(trainer){
   if (trainer && !licOk()){ openLicSheet('report'); return; }   // bij de ouders altijd
   const sc = score(), [h, a] = order(), text = `${sideName(h)} ${sc[h]} – ${sc[a]} ${sideName(a)}${scoreSuffix()}`;
   const blob = await buildResultImage().catch(() => null);
-  if (!blob){ toast('De afbeelding maken lukte niet'); return; }
+  if (!blob){ toast(tr('De afbeelding maken lukte niet')); return; }
   const name = text.replace(/[\\/:*?"<>|]+/g, '').trim() + '.png', file = new File([blob], name, {type:'image/png'});
   if (navigator.canShare && navigator.canShare({files:[file]})){
     try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -4161,7 +4161,7 @@ async function shareResultImage(trainer){
   const url = URL.createObjectURL(blob), el = document.createElement('a');
   el.href = url; el.download = name; document.body.appendChild(el); el.click(); el.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  toast('Afbeelding gedownload');
+  toast(tr('Afbeelding gedownload'));
 }
 
 /* =====================================================================
@@ -4840,10 +4840,10 @@ $('#w-close').addEventListener('click', () => {
    100 gelijktijdige verbindingen. De klok loopt lokaal verder. Een tik op een wedstrijd opent de gewone live pagina met
    &van=dashboard (terugknop). Voorbeeldclubs tonen fictieve wedstrijden. */
 let dashData = null, dashErr = false, dashPrev = {}, dashPage = 0, dashPages = 1, dashGoalSeen = null;
-const dashPer = x => x.period > x.periods ? `${x.period - x.periods}e verlenging` : x.periods === 2 ? `${x.period}e helft` : x.periods === 4 ? `${x.period}e kwart` : x.periods === 1 ? '' : `periode ${x.period}`;
-const dashShort = x => x.period > x.periods ? 'V' + (x.period - x.periods) : (x.periods === 2 ? 'H' : x.periods === 4 ? 'K' : 'P') + x.period;
-const dashCup = x => x.cup ? '<svg class="ico dcup" role="img" aria-label="Bekerwedstrijd"><title>Bekerwedstrijd</title><use href="#s-cup"/></svg>' : '';   // zelfde bekericoon als bij de trainer en de ouders
-const dashTrn = x => x.trn ? `<svg class="ico dcup" role="img" aria-label="Tornooi: ${esc(x.trn)}"><title>Tornooi: ${esc(x.trn)}</title><use href="#s-trn"/></svg>` : '';   // tornooi (roadmap #26)
+const dashPer = x => x.period > x.periods ? tr('{e} verlenging', {e: tr.e(x.period - x.periods)}) : x.periods === 2 ? tr('{e} helft', {e: tr.e(x.period)}) : x.periods === 4 ? tr('{e} kwart', {e: tr.e(x.period)}) : x.periods === 1 ? '' : tr('periode {n}', {n: x.period});
+const dashShort = x => x.period > x.periods ? tr('V{n}', {n: x.period - x.periods}) : tr(x.periods === 2 ? 'H{n}' : x.periods === 4 ? 'K{n}' : 'P{n}', {n: x.period});
+const dashCup = x => x.cup ? `<svg class="ico dcup" role="img" aria-label="${tr('Bekerwedstrijd')}"><title>${tr('Bekerwedstrijd')}</title><use href="#s-cup"/></svg>` : '';   // zelfde bekericoon als bij de trainer en de ouders
+const dashTrn = x => x.trn ? `<svg class="ico dcup" role="img" aria-label="${tr('Tornooi: {trn}', {trn: esc(x.trn)})}"><title>${tr('Tornooi: {trn}', {trn: esc(x.trn)})}</title><use href="#s-trn"/></svg>` : '';   // tornooi (roadmap #26)
 const dashEl = x => (x.acc || 0) + (x.runStart ? Math.max(0, Date.now() - x.runStart) : 0);
 const dashLen = x => (x.period > x.periods ? (x.etMin || 5) : x.periodMin) * 60000;
 function dashDemo(){   // voorbeeldclubs: drie live wedstrijden, twee straks, drie gespeeld (zoals de mockup)
@@ -4888,19 +4888,19 @@ function renderDash(){
   const res = x => x.us > x.them || (x.us === x.them && x.so && x.so.us > x.so.them) ? 'W' : x.us === x.them && !(x.so && x.so.us !== x.so.them) ? 'G' : 'V';
   const card = x => {
     const us = `<div class="dt us"><span class="d" style="background:var(--accent)"></span><span class="n">${esc(CLUB.name)}</span><span class="g">${x.us || 0}</span></div>`;
-    const them = `<div class="dt"><span class="d" style="background:${esc(x.oppColor || '#888')}"></span><span class="n">${esc(x.opp || 'Tegenstander')}</span><span class="g">${x.them || 0}</span></div>`;
+    const them = `<div class="dt"><span class="d" style="background:${esc(x.oppColor || '#888')}"></span><span class="n">${esc(x.opp || tr('Tegenstander'))}</span><span class="g">${x.them || 0}</span></div>`;
     const brk = x.status === 'break', st = dstat(x);
-    const extra = [x.so ? `${x.home ? x.so.us + '–' + x.so.them : x.so.them + '–' + x.so.us} na strafschoppen` : ''].filter(Boolean).join(' · ');
+    const extra = [x.so ? `${tr('{x1} na strafschoppen', {x1: x.home ? x.so.us + '–' + x.so.them : x.so.them + '–' + x.so.us})}` : ''].filter(Boolean).join(' · ');
     return `<${tag} class="dm${isGoal(x) ? ' goal' : ''}" data-id="${esc(x.id)}"${tag === 'a' ? link(x) : ''}><div class="dmeta"><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span style="display:flex;align-items:center">${st}${DASH_TV ? '' : sym('chev')}</span></div>
       ${x.home ? us + them : them + us}${extra ? `<div class="dx">${esc(extra)}</div>` : ''}${brk ? '' : dbar(x)}</${tag}>`;
   };
   const isGoal = x => dashPrev[x.id] !== undefined && (x.us || 0) > dashPrev[x.id];
   const dbar = x => `<div class="dbar"><b data-bar="${esc(x.id)}" style="width:${Math.min(100, dashEl(x) / dashLen(x) * 100)}%"></b></div>`;
   const dstat = x => { const per = dashPer(x);
-    return x.status === 'break' ? `<span class="st brk"><i></i>${x.so ? 'Strafschoppen' : x.period >= x.periods + (x.etN || 0) ? 'Gelijkspel' : x.periods === 1 ? 'Rust' : 'Rust na ' + dashShort(x)}</span>`
-      : `<span class="st"><i></i>${per ? per + ' · ' : ''}<span data-clk="${esc(x.id)}">${mmss(dashEl(x) / 1000)}</span>${x.status === 'paused' ? ' · pauze' : ''}</span>`; };
+    return x.status === 'break' ? `<span class="st brk"><i></i>${x.so ? tr('Strafschoppen') : x.period >= x.periods + (x.etN || 0) ? tr('Gelijkspel') : x.periods === 1 ? tr('Rust') : tr('Rust na {p}', {p: dashShort(x)})}</span>`
+      : `<span class="st"><i></i>${per ? per + ' · ' : ''}<span data-clk="${esc(x.id)}">${mmss(dashEl(x) / 1000)}</span>${x.status === 'paused' ? ' · ' + tr('pauze') : ''}</span>`; };
   /* kantinescherm op drukke dagen: compacte kaart van één rij (ploeg, tegenstander, stand, periode en klok) */
-  const ccard = x => `<div class="dc${isGoal(x) ? ' goal' : ''}" data-id="${esc(x.id)}"><b class="p">${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o"><i style="background:${esc(x.oppColor || '#888')}"></i>${x.home ? '' : '@ '}${esc(x.opp || 'Tegenstander')}</span><span class="s">${sc(x)}</span><span class="k">${dstat(x)}</span>${x.status === 'break' ? '' : dbar(x)}</div>`;
+  const ccard = x => `<div class="dc${isGoal(x) ? ' goal' : ''}" data-id="${esc(x.id)}"><b class="p">${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o"><i style="background:${esc(x.oppColor || '#888')}"></i>${x.home ? '' : '@ '}${esc(x.opp || tr('Tegenstander'))}</span><span class="s">${sc(x)}</span><span class="k">${dstat(x)}</span>${x.status === 'break' ? '' : dbar(x)}</div>`;
   /* Laatste goals (roadmap #128, mockups/dashboard-goals-tv.html): enkel op het kantinescherm, van alle wedstrijden van vandaag */
   const goals = DASH_TV ? [...live, ...done].flatMap(x => Object.values(x.goals || {}).filter(g => g && (g.s === 'us' || g.s === 'them')).map(g => ({...g, x})))
     .sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
@@ -4908,18 +4908,18 @@ function renderDash(){
   const gico = g => `<span class="gic"><svg class="ico" aria-hidden="true"><use href="#i-${g.k === 'pen_goal' || g.k === 'own_goal' ? g.k : 'goal'}"/></svg></span>`;
   const gnew = g => dashGoalSeen !== null && (g.at || 0) > dashGoalSeen ? ' new' : '';
   const gdot = g => `<span class="gdot" style="background:${g.s === 'us' ? 'var(--accent)' : esc(g.x.oppColor || '#888')}"></span>`;
-  const gev = g => { const us = g.s === 'us', opp = esc(g.x.opp || 'Tegenstander'), kind = g.k === 'pen_goal' ? ' · strafschop' : g.k === 'own_goal' ? ' · eigen doelpunt' : '';
-    return `<div class="gev ${us ? 'us' : 'them'}${gnew(g)}"><span class="t">${esc(g.m || '')}</span><div class="w"><b><span class="gtag">${pl(g.x)}</span>${gdot(g)}${us ? esc(CLUB.name) : opp}</b><span>tegen ${us ? opp : esc(CLUB.name)}${kind}</span></div><span class="s">${gico(g)}${gsc(g)}</span></div>`; };
+  const gev = g => { const us = g.s === 'us', opp = esc(g.x.opp || tr('Tegenstander')), kind = g.k === 'pen_goal' ? ` · ${tr('strafschop')}` : g.k === 'own_goal' ? ` · ${tr('eigen doelpunt')}` : '';
+    return `<div class="gev ${us ? 'us' : 'them'}${gnew(g)}"><span class="t">${esc(g.m || '')}</span><div class="w"><b><span class="gtag">${pl(g.x)}</span>${gdot(g)}${us ? esc(CLUB.name) : opp}</b><span>${tr('tegen {name}{kind}', {name: us ? opp : esc(CLUB.name), kind: kind})}</span></div><span class="s">${gico(g)}${gsc(g)}</span></div>`; };
   const git = g => `<span class="git ${g.s === 'us' ? 'us' : 'them'}${gnew(g)}">${gico(g)}<span class="gtag">${pl(g.x)}</span>${gdot(g)}<b>${gsc(g)}</b><span class="t">${esc(g.m || '')}</span></span>`;
-  const gsec = '<div class="dsec"><svg class="ico" aria-hidden="true"><use href="#i-goal"/></svg>Laatste goals</div>';
+  const gsec = `<div class="dsec"><svg class="ico" aria-hidden="true"><use href="#i-goal"/></svg>${tr('Laatste goals')}</div>`;
   const n = live.length, busy = DASH_TV && n > 6;
   dashPages = 1;
   const lists = soon.length || done.length ? `<div class="dlists">
-      <div>${done.length ? `<div class="dsec">Vandaag gespeeld</div><div class="dlist">${done.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="s">${sc(x)}</span><span class="res ${res(x)}">${res(x)}</span></${tag}>`).join('')}</div>` : ''}</div>
-      <div>${soon.length ? `<div class="dsec">Straks</div><div class="dlist soon">${soon.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="t">${esc(x.kickoff || '')}</span></${tag}>`).join('')}</div>` : ''}</div>
+      <div>${done.length ? `<div class="dsec">${tr('Vandaag gespeeld')}</div><div class="dlist">${done.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="s">${sc(x)}</span><span class="res ${res(x)}">${tr(res(x))}</span></${tag}>`).join('')}</div>` : ''}</div>
+      <div>${soon.length ? `<div class="dsec">${tr('Straks')}</div><div class="dlist soon">${soon.map(x => `<${tag} class="dli"${tag === 'a' ? link(x) : ''}><b>${pl(x)}${dashCup(x)}${dashTrn(x)}</b><span class="o">${esc(x.opp || '')}</span><span class="t">${esc(x.kickoff || '')}</span></${tag}>`).join('')}</div>` : ''}</div>
     </div>` : '';
-  const liveSec = pg => `<div class="dsec">${n ? '<i></i>' : ''}Nu live${n ? ' · ' + n : ''}${pg || ''}</div>`;
-  const empty = `<div class="dempty">${dashData ? 'Nu geen live wedstrijden.' : 'Wedstrijden ophalen…'}</div>`;
+  const liveSec = pg => `<div class="dsec">${n ? '<i></i>' : ''}${tr('Nu live{n}{pg}', {n: n ? ' · ' + n : '', pg: pg || ''})}</div>`;
+  const empty = `<div class="dempty">${dashData ? tr('Nu geen live wedstrijden.') : tr('Wedstrijden ophalen…')}</div>`;
   let main;
   if (busy){
     /* kantine, meer dan 6 live: 4 kolommen over de volle breedte; tot 12 de gewone kaarten (kleiner), daarboven compacte
@@ -4927,7 +4927,7 @@ function renderDash(){
     const mid = n <= 12, per = mid ? 12 : 16; dashPages = Math.ceil(n / per);
     const p = dashPage % dashPages, shown = live.slice(p * per, p * per + per);
     main = `${liveSec(dashPages > 1 ? `<span class="pg">${p + 1}/${dashPages}</span>` : '')}<div class="dgrid c4${mid ? ' mid' : ''}">${shown.map(mid ? card : ccard).join('')}</div>
-      ${goals.length ? `<div class="gstrip"><span class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-goal"/></svg>Laatste goals</span>${goals.slice(0, 5).map(git).join('')}</div>` : ''}`;
+      ${goals.length ? `<div class="gstrip"><span class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-goal"/></svg>${tr('Laatste goals')}</span>${goals.slice(0, 5).map(git).join('')}</div>` : ''}`;
   } else if (DASH_TV && goals.length){
     /* kantine, tot 6 live: kaarten links (2 of 3 kolommen), de goals in een kolom rechts (bij 5–6 smaller, één regel per goal) */
     const compact = n > 4;
@@ -4937,17 +4937,17 @@ function renderDash(){
   const day = new Date().toLocaleDateString(LOCALE, DASH_TV ? {weekday:'long', day:'numeric', month:'long'} : {weekday:'short', day:'numeric', month:'short'});   // telefoon: kort, zodat de kop op één regel past
   const clock = new Date().toTimeString().slice(0, 5);
   box.className = 'dash' + (DASH_TV ? ' tv' : '');
-  box.innerHTML = `<div class="dhead"><img src="${CLUB.logo}" alt=""><div><span>Live bij de club</span><b>${esc(CLUB.name)}</b></div>
+  box.innerHTML = `<div class="dhead"><img src="${CLUB.logo}" alt=""><div><span>${tr('Live bij de club')}</span><b>${esc(CLUB.name)}</b></div>
       <div class="right">${DASH_TV ? `<b id="dclock">${clock}</b>${day}` : `${day}<br><span id="dclock">${clock}</span>`}</div>
-      <button class="iconbtn themebtn" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button></div>
+      <button class="iconbtn themebtn" aria-label="${tr('Licht of donker thema')}" title="${tr('Licht of donker thema')}"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button></div>
     ${mbHtml()}
-    ${NO_LIVE_CLUBS.includes(CLUB.id) ? `<div class="dnote"><b>Voorbeeld</b> · fictieve wedstrijden. Zo ziet het clubdashboard eruit als trainers live delen.</div>` : ''}
-    ${dashErr ? `<div class="dnote">Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.</div>` : ''}
+    ${NO_LIVE_CLUBS.includes(CLUB.id) ? `<div class="dnote">${tr('<b>Voorbeeld</b> · fictieve wedstrijden. Zo ziet het clubdashboard eruit als trainers live delen.')}</div>` : ''}
+    ${dashErr ? `<div class="dnote">${tr('Kan de wedstrijden nu niet ophalen. We proberen het zo opnieuw.')}</div>` : ''}
     ${main}
-    <div class="dfoot">${DASH_TV ? `<span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club=${esc(CLUB.id)}&amp;live</b></span><span>Matchpuls ${APP_VERSION}</span>` : `Tik op een wedstrijd om ze live te volgen · <a href="index.html?club=${esc(CLUB.id)}&amp;live&amp;tv">Kantinescherm</a>`}</div>`;
+    <div class="dfoot">${DASH_TV ? `${tr('<span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club={id}&amp;live</b></span><span>Matchpuls {APP_VERSION}</span>', {id: esc(CLUB.id), APP_VERSION: APP_VERSION})}` : `${tr('Tik op een wedstrijd om ze live te volgen · <a href="index.html?club={id}&amp;live&amp;tv">Kantinescherm</a>', {id: esc(CLUB.id)})}`}</div>`;
   dashPrev = Object.fromEntries(live.map(x => [x.id, x.us || 0]));
   dashGoalSeen = Math.max(dashGoalSeen || 0, ...goals.map(g => g.at || 0));
-  document.title = `Live – ${CLUB.name}`;
+  document.title = `${tr('Live')} – ${CLUB.name}`;
   applyTheme();   // icoon van de themaknop
 }
 function dashTick(){
@@ -4965,8 +4965,8 @@ function startDash(){
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadDash(); });
 }
 /* ouders die van het dashboard komen: terugknop bovenaan de live pagina */
-if (VOLG && !FROM_DASH && CLUB.id){ const a = $('#w-dashlink'); a.hidden = false; a.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; a.title = `Alle wedstrijden van ${CLUB.name}`; }
-if (FROM_DASH){ const b = $('#w-dashback'); b.hidden = false; b.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; $('#w-dashback-t').textContent = `Alle wedstrijden van ${CLUB.name}`; }
+if (VOLG && !FROM_DASH && CLUB.id){ const a = $('#w-dashlink'); a.hidden = false; a.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; a.title = `${tr('Alle wedstrijden van {name}', {name: CLUB.name})}`; }
+if (FROM_DASH){ const b = $('#w-dashback'); b.hidden = false; b.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; $('#w-dashback-t').textContent = `${tr('Alle wedstrijden van {name}', {name: CLUB.name})}`; }
 
 /* ---------- start ---------- */
 /* =====================================================================
