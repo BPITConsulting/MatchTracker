@@ -182,11 +182,24 @@ async function club(id, light){
     log(470, {type:'save', team:'us', player:'#1 Noah'});
     log(570, {type:'goal', team:'them', player:'#9'});
     log(700, {type:'yellow', team:'us', player:'#5 Mila'});
-    ${at(900)} endPeriod(); document.querySelector('#lu-ok').click();
+    ${at(900)} endPeriod(); await new Promise(r => setTimeout(r, 500));`);
+  // wissels op het 3D-veld na het einde van een kwart (v176): Bram voor Mats, daarna geschrapt zodat de rest hetzelfde blijft
+  await evaluate(`document.getElementById('toast').classList.remove('on');
+    document.querySelector('[data-wf="8"]').click(); document.querySelector('[data-wb="9"]').click(); await new Promise(r => setTimeout(r, 700));`);
+  await crop('N-wissel-rust.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`document.querySelector('[data-wx="0"]').click(); await new Promise(r => setTimeout(r, 200));
+    document.querySelector('#ws-ok, #lu-ok').click();
     mainAction();
+    const log = (sec, ev) => { ${at('sec')} logEvent({...ev, ...capture()}); };
     log(200, {type:'goal', team:'us', player:'#10 Emma', assist:'#7 Lucas'});
     ${at(504)}
-    document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);`);
+    document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);
+    st.sel = 'us'; document.querySelector('#l-grid [data-type="sub"]').click(); await new Promise(r => setTimeout(r, 500));
+    document.querySelector('[data-wf="8"]').click(); document.querySelector('[data-wb="9"]').click();
+    document.querySelector('[data-wb="2"]').click(); document.querySelector('[data-wf="5"]').click(); await new Promise(r => setTimeout(r, 700));`);
+  // meerdere wissels tegelijk tijdens het spel (v176); Annuleer, zodat de rest van de uitsnedes hetzelfde blijft
+  await crop('N-wissel-veld.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`document.querySelector('#ws-skip').click(); await new Promise(r => setTimeout(r, 300)); window.scrollTo(0, 0);`);
   await crop('N-geel-veld.png', ['#l-field']);
   await crop('N-kapitein.png', ['#l-field']);
   await evaluate(`window.scrollTo(0, 0); logEvent({type:'shot', team:'us', player:'#9', ...capture()}); await new Promise(r => setTimeout(r, 400));`);

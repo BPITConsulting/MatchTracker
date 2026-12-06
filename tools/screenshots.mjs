@@ -179,7 +179,7 @@ try {
     log(570, {type:'goal', team:'them', player:'#9'});
     log(640, {type:'yellow', team:'them', player:'#4'});
     log(700, {type:'yellow', team:'us', player:'#5 Mila'});
-    ${at(900)} endPeriod(); document.querySelector('#lu-ok').click();
+    ${at(900)} endPeriod(); document.querySelector('#ws-ok, #lu-ok').click();
     mainAction();
     log(60, {type:'sub', team:'us', in:'#9 Bram', out:'#8 Mats'});
     log(200, {type:'goal', team:'us', player:'#10 Emma', assist:'#7 Lucas'});

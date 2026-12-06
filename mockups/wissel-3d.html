@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wissel op het veld</title>
+<style>
+/* Mockup: wissel kiezen op het 3D-veld als de trainer de posities zelf koos (lu.pos).
+   Eén scherm: tik de speler op het veld die eruit gaat en de bankspeler die erin komt, in eender welke volgorde.
+   Zelfde 3D-techniek als "Op het veld" (CSS perspective + rotateX, spelers rechtop), geen bibliotheek. */
+:root{color-scheme:light dark;--pg:light-dark(#f3f4f6,#0d0f12);--pink:light-dark(#111827,#eef0f3);--pmuted:light-dark(#5b6472,#9aa3af);
+--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--acc:#3b8bff;--on:#fff;--out:#ff5a5f;--in:#2ecc71}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--pink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:20px;margin:0 0 6px}
+.lead{color:var(--pmuted);max-width:72ch;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;margin-top:32px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ph{max-width:400px;margin:0 auto}}
+.steps{display:flex;flex-direction:column;gap:22px}
+.st{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.st .n{width:32px;height:32px;border-radius:50%;background:var(--pink);color:var(--pg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.st.now .n{background:var(--acc);color:#fff}
+.st p{margin:0;color:var(--pmuted);font-size:15px}
+.notes{margin-top:8px;padding-left:18px;color:var(--pmuted);font-size:15px}.notes li{margin-bottom:6px}.notes b{color:var(--pink)}
+.reset{margin-top:6px;font:inherit;font-weight:700;background:none;border:1.5px solid var(--pmuted);color:var(--pink);border-radius:999px;padding:6px 16px;cursor:pointer}
+/* telefoon */
+.ph{background:var(--bg);color:var(--text);border-radius:34px;border:8px solid #2a2d33;height:780px;overflow:hidden;position:relative;font-size:14px;line-height:1.35}
+.app{padding:14px 12px;opacity:.5}
+.sc{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}.sc b{font-size:30px}
+.clock{text-align:center;font-size:40px;font-weight:900;margin:8px 0}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.btns div{background:var(--card);border:1px solid var(--line);border-radius:12px;height:58px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.btns .w{border-color:var(--acc);color:#fff;font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:46px;background:#1c1c1c;border-radius:20px 20px 0 0;padding:10px 12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.grab{width:40px;height:4px;background:#444;border-radius:2px;margin:0 auto 8px}
+.sheet h3{margin:0;font-size:18px}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 4px}
+.q{font-weight:700;font-size:14px;margin:4px 0 2px;min-height:20px}
+.q .o{color:var(--out)}.q .i{color:var(--in)}
+/* 3D-veld */
+.stage{perspective:620px;perspective-origin:50% 0%;height:370px;padding-top:10px;display:flex;align-items:flex-end;overflow:hidden}
+.pitch{--tilt:42deg;position:relative;width:80%;margin:0 auto;aspect-ratio:.66;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(var(--tilt))}
+.pitch>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:8px}
+.pl{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateX(calc(-1*var(--tilt)));transform-origin:50% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh{position:absolute;width:40px;height:13px;border-radius:50%;background:rgba(0,0,0,.35);transform:translate(-50%,-50%);transition:background .2s,box-shadow .2s}
+.sh.out{background:rgba(255,90,95,.55);box-shadow:0 0 0 3px var(--out)}
+.fig{position:relative;display:flex;flex-direction:column;align-items:center;transition:opacity .35s,transform .35s}
+.shirt{position:relative;width:42px;height:40px}
+.shirt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.shirt b{position:absolute;inset:8px 0 0;text-align:center;font-weight:900;font-size:16px}
+.nm{margin-top:1px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.pl.sel .nm{background:var(--out)}
+.tag{margin-bottom:2px;font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px;white-space:nowrap;color:#fff}
+.tag.o{background:var(--out)}.tag.i{background:var(--in);color:#06210f}
+.ghost{position:absolute;left:50%;top:var(--gt,0);transform:translateX(-50%);opacity:.0;transition:opacity .3s}
+.pl.sel .fig{--gt:22px}.pl.sel.has .ghost{opacity:1}.pl.sel.has .real{opacity:.25;transform:translateY(-6px) scale(.9)}
+.pl.drop .fig{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+/* bank */
+.bank{margin-top:6px}
+.bank .lbl{color:var(--muted);font-size:12px;font-weight:700;margin-bottom:4px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.bc{flex:none;width:64px;height:62px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--text);font:inherit}
+.bc b{font-size:22px;line-height:1;color:#8cbcff;font-weight:900}.bc span{font-size:11.5px;font-weight:700;margin-top:3px}
+.bc.on{background:var(--in);border-color:var(--in)}.bc.on b,.bc.on span{color:#06210f}
+.links{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}.links u{cursor:pointer}
+.go{margin-top:auto;background:#2a2a2a;color:#777;border-radius:14px;padding:13px;text-align:center;font-weight:800;border:0;font:inherit;font-weight:800;width:100%}
+.go.ok{background:var(--acc);color:#fff;cursor:pointer}
+.toast{position:absolute;left:12px;right:12px;bottom:16px;background:#1f3b23;border:1px solid var(--in);color:#d9ffe5;border-radius:14px;padding:10px 12px;font-weight:700;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.tabs{display:inline-flex;gap:4px;background:light-dark(#e5e7eb,#1b1f25);border-radius:999px;padding:4px;margin-top:22px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--pink);padding:7px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff}
+.pairs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:28px}
+.pair{display:inline-flex;align-items:center;gap:6px;background:#1f3b23;border:1px solid var(--in);color:#d9ffe5;border-radius:999px;padding:3px 6px 3px 10px;font-size:12.5px;font-weight:700}
+.pair button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:20px;height:20px;font-size:12px;line-height:20px;padding:0;cursor:pointer}
+.pairs .none{color:var(--muted);font-size:12.5px}
+.bc.gone{opacity:.35;cursor:default;border-style:dashed}.bc.gone b{color:var(--out);text-decoration:line-through}
+.bc.sel{outline:3px solid var(--in);outline-offset:-3px}
+.pl.done .nm{background:var(--in);color:#06210f}
+.bar2{display:flex;gap:8px;margin-top:auto}.bar2 .go{margin-top:0}
+.go.sec{background:#2a2a2a;color:#ddd;cursor:pointer;flex:0 0 34%}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Wissels op het veld</h1>
+<p class="lead">Heeft de trainer alle veldspelers zelf op het veld gezet, dan kiest hij wissels op het 3D-veld in plaats van in een lijst. Het veld blijft open, zodat hij <b>meerdere wissels na elkaar</b> kan aanduiden. Dat geldt tijdens het spel (knop <b>Wissel</b>) én na het einde van een kwart (<b>Wie start K3?</b>). Probeer beide in de telefoon.</p>
+<div class="tabs" role="tablist"><button class="on" data-mode="spel">Tijdens het spel</button><button data-mode="rust">Na het einde van een kwart</button></div>
+<div class="grid">
+<div class="ph" id="ph">
+  <div class="app" id="app"></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="ttl"></h3>
+    <div class="sub" id="sub"></div>
+    <div class="q" id="q"></div>
+    <div class="stage"><div class="pitch" id="pitch"></div></div>
+    <div class="bank"><div class="lbl">Bank · wie komt erin?</div><div class="row" id="bank"></div></div>
+    <div class="pairs" id="pairs"></div>
+    <div class="links"><u>Ander nr.</u><u id="lijst">Lijst gebruiken</u></div>
+    <div style="flex:1;min-height:8px"></div>
+    <div class="bar2"><button class="go sec" id="sec"></button><button class="go" id="go"></button></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<div>
+  <div class="steps" id="steps"></div>
+  <button class="reset" id="reset">Opnieuw</button>
+  <h2 style="margin-top:28px">Zo werkt het</h2>
+  <ul class="notes">
+    <li><b>Wissel = een paar.</b> Tik op het veld wie eruit gaat (rode ring) en op de bank wie erin komt, of omgekeerd. Het paar staat meteen op het veld: groen shirt op de plek, en als chip onder de bank. Tik op ✕ in de chip of nog eens op de speler om een wissel te schrappen.</li>
+    <li><b>Meerdere wissels.</b> Na een paar blijft het veld open; de volgende wissel kan meteen. Wie eruit ging, staat doorstreept op de bank.</li>
+    <li><b>Tijdens het spel</b> krijgen alle wissels het tijdstip van de tik op Wissel. <i>Opslaan</i> zet ze in één keer in het verloop, met speelminuten zoals nu.</li>
+    <li><b>Na het einde van een kwart</b> start het veld met de opstelling van het vorige kwart. De wissels worden de opstelling voor het volgende kwart (geen wisselmoment in het verloop, zoals nu). <i>Later</i> sluit zonder iets te bewaren.</li>
+    <li><b>Keeper of kapitein</b> wisselen: tik op de keeper, de invaller wordt keeper. Een andere opstelling (bv. 3-3-1 naar 2-3-2), keeper of kapitein kiezen of iemand verzetten: <i>Volledige opstelling</i> opent het huidige venster.</li>
+    <li><b>Voorwaarde:</b> alle veldspelers hebben een eigen plek. Anders blijft de huidige lijst. <i>Lijst gebruiken</i> schakelt altijd terug.</li>
+  </ul>
+</div>
+</div>
+</div></div>
+<script>
+const F0=[{n:1,nm:'Wout',x:50,y:93,gk:1},{n:3,nm:'Mats',x:20,y:72},{n:4,nm:'Jules',x:50,y:76},{n:5,nm:'Noor',x:80,y:72},
+{n:7,nm:'Senne',x:26,y:50},{n:8,nm:'Lotte',x:74,y:50},{n:9,nm:'Lucas',x:38,y:28},{n:10,nm:'Ferre',x:62,y:28}];
+const B0=[{n:11,nm:'Lander'},{n:14,nm:'Emma'},{n:16,nm:'Vic'},{n:6,nm:'Bas'}];
+let mode='spel',field,bank,pairs,out,inn;
+const $=id=>document.getElementById(id);
+function reset(){field=F0.map(p=>({...p}));bank=B0.map(b=>({...b}));pairs=[];out=inn=null;}
+const grass=()=>{const s=[...Array(8)].map((_,i)=>`<rect x="0" y="${i*12.5}" width="100" height="12.5" fill="${i%2?'#2f8f3a':'#2a8234'}"/>`).join(''),l='fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".7"';
+return `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${s}<rect x="3" y="2" width="94" height="96" ${l}/><line x1="3" y1="50" x2="97" y2="50" ${l}/><ellipse cx="50" cy="50" rx="12" ry="8" ${l}/><rect x="28" y="2" width="44" height="13" ${l}/><rect x="28" y="85" width="44" height="13" ${l}/><rect x="40" y="93" width="20" height="5" ${l}/></svg>`};
+const shirt=(n,c,t)=>`<div class="shirt"><svg viewBox="0 0 40 38"><path d="M13 2 L5 6 L1 15 L8 18 L9 36 L31 36 L32 18 L39 15 L35 6 L27 2 Q20 8 13 2Z" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/></svg><b style="color:${t}">${n}</b></div>`;
+const pairOf=n=>pairs.find(p=>p.o===n), byB=n=>bank.find(b=>b.n===n), byF=n=>field.find(p=>p.n===n);
+function tryPair(drop){ if(out!=null&&inn!=null){pairs.push({o:out,i:inn});const dn=inn;out=inn=null;draw(dn);return true;} return false; }
+function draw(drop){
+  const spel=mode==='spel';
+  $('app').innerHTML=spel?`<div class="sc"><span>Onze club U10</span><b>2 – 1</b><span>FC De Kampioenen</span></div><div class="clock">12:40</div><div class="btns"><div>Goal</div><div>Schot</div><div>Redding</div><div class="w">Wissel</div><div>Geel</div><div>Rood</div><div>Kans</div><div>Notitie</div></div>`
+    :`<div class="sc"><span>Onze club U10</span><b>2 – 1</b><span>FC De Kampioenen</span></div><div class="clock" style="font-size:26px">Einde K2</div><div class="btns"><div class="w" style="grid-column:span 4">▶ Start K3</div></div>`;
+  $('ttl').textContent=spel?'🔁 Wissel':'👕 Wie start K3?';
+  $('sub').innerHTML=spel?'<span style="color:#8cbcff;font-weight:800">● Onze club U10</span> · K2 12:40 (28\')':'Opstelling van K2 · tik wie eruit gaat en wie erin komt';
+  $('pitch').innerHTML=grass()+field.map(p=>{const pr=pairOf(p.n),b=pr?byB(pr.i):null,sel=out===p.n;
+    return `<div class="sh${sel?' out':''}" style="left:${p.x}%;top:${p.y}%"></div><div class="pl${sel?' sel':''}${b?' sel has done':''}${drop&&b&&b.n===drop?' drop':''}" data-n="${p.n}" style="left:${p.x}%;top:${p.y}%"><div class="fig">
+    ${sel?'<span class="tag o">eruit</span>':b?'<span class="tag i">wissel</span>':''}
+    <div class="real">${shirt(p.n,p.gk?'#ff7a1a':'#3b8bff',p.gk?'#111':'#fff')}</div>
+    ${b?`<div class="ghost">${shirt(b.n,p.gk?'#ff7a1a':'#2ecc71','#06210f')}</div>`:''}
+    <div class="nm">${b?b.nm+' ← '+p.nm:p.nm}</div></div></div>`}).join('');
+  const usedIn=new Set(pairs.map(p=>p.i)), gone=pairs.map(p=>byF(p.o));
+  $('bank').innerHTML=bank.filter(b=>!usedIn.has(b.n)).map(b=>`<button class="bc${inn===b.n?' sel on':''}" data-b="${b.n}"><b>${b.n}</b><span>${b.nm}</span></button>`).join('')
+    +gone.map(g=>`<button class="bc gone" disabled><b>${g.n}</b><span>${g.nm}</span></button>`).join('');
+  $('pairs').innerHTML=pairs.length?pairs.map((p,k)=>`<span class="pair">${p.i} ${byB(p.i).nm} voor ${p.o} ${byF(p.o).nm}<button data-x="${k}" aria-label="Schrappen">✕</button></span>`).join(''):'<span class="none">Nog geen wissels</span>';
+  const o=out!=null?byF(out):null,i=inn!=null?byB(inn):null;
+  $('q').innerHTML=o?`<span class="o">${o.n} ${o.nm}</span> gaat eruit · kies wie <span class="i">erin</span> komt`:i?`<span class="i">${i.n} ${i.nm}</span> komt erin · tik wie <span class="o">eruit</span> gaat`:pairs.length?'Nog een wissel? Tik de volgende speler aan':'Tik op het veld wie <span class="o">eruit</span> gaat';
+  const n=pairs.length,g=$('go');g.disabled=spel&&!n;g.classList.toggle('ok',!spel||n>0);
+  g.textContent=spel?(n?`${n} wissel${n>1?'s':''} opslaan`:'Kies een wissel'):(n?`Opslaan · ${n} wissel${n>1?'s':''}`:'Opslaan zonder wissels');
+  $('sec').textContent=spel?'Annuleer':'Later';
+  $('lijst').textContent=spel?'Lijst gebruiken':'Volledige opstelling';
+  const cur=!n&&out==null&&inn==null?2:out!=null||inn!=null?3:4;
+  const S=spel?[['Tik op Wissel','Het veld opent met de spelers op hun plek, in dezelfde 3D-stijl als bij de ouders.'],['Tik wie eruit gaat','Rode ring en label eruit.'],['Tik wie erin komt','Het groene shirt staat meteen op de plek; het paar komt als chip onder de bank.'],['Nog een wissel, of opslaan','Het veld blijft open. Opslaan zet alle wissels in één keer in het verloop.']]
+    :[['Einde K2','Het venster Wie start K3? opent vanzelf, nu met het veld als alle spelers een plek hebben.'],['Tik wie eruit gaat','Het veld toont de opstelling van K2.'],['Tik wie erin komt','Zoveel wissels als nodig; het veld blijft open.'],['Opslaan','De nieuwe opstelling geldt vanaf K3. Later sluit zonder te bewaren.']];
+  $('steps').innerHTML=S.map((s,k)=>`<div class="st${k+1===cur?' now':''}"><div class="n">${k+1}</div><div><h2>${s[0]}</h2><p>${s[1]}</p></div></div>`).join('');
+}
+$('pitch').addEventListener('click',e=>{const p=e.target.closest('.pl');if(!p)return;const n=+p.dataset.n,k=pairs.findIndex(x=>x.o===n);
+  if(k>=0){pairs.splice(k,1);draw();return}out=out===n?null:n;if(!tryPair())draw()});
+$('bank').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const n=+b.dataset.b;inn=inn===n?null:n;if(!tryPair())draw()});
+$('pairs').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;pairs.splice(+x.dataset.x,1);draw()});
+function save(){const n=pairs.length;if(mode==='spel'&&!n)return;
+  pairs.forEach(p=>{const fi=field.findIndex(f=>f.n===p.o),bi=bank.findIndex(b=>b.n===p.i),o=field[fi],i=bank[bi];field[fi]={...o,n:i.n,nm:i.nm};bank.splice(bi,1,{n:o.n,nm:o.nm});});
+  const t=$('toast');t.textContent=mode==='spel'?`🔁 ${n} wissel${n>1?'s':''} opgeslagen · 28'`:`👕 Opstelling K3 opgeslagen${n?` · ${n} wissel${n>1?'s':''}`:''}`;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600);
+  pairs=[];out=inn=null;draw();}
+$('go').onclick=save;
+$('sec').onclick=()=>{pairs=[];out=inn=null;draw()};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));reset();draw()});
+$('reset').onclick=()=>{reset();draw()};
+reset();draw();
+</script>
+</body>
+</html>
