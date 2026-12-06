@@ -14,6 +14,9 @@
 <meta property="og:url" content="https://matchpuls.be/handleiding.html">
 <meta name="description" content="Handleiding van Matchpuls: een jeugdwedstrijd bijhouden langs de lijn, de opstelling, wissels en kaarten, live delen met de ouders en het PDF-verslag.">
 <link rel="canonical" href="https://matchpuls.be/handleiding.html?club=matchtracker">
+<link rel="alternate" hreflang="nl" href="https://matchpuls.be/handleiding.html?club=matchtracker">
+<link rel="alternate" hreflang="en" href="https://matchpuls.be/en/guide.html?club=matchtracker">
+<link rel="alternate" hreflang="x-default" href="https://matchpuls.be/handleiding.html?club=matchtracker">   <!-- Engelse versie in en/ (README, "Vertaling") -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matchpuls">
 <meta name="application-name" content="Matchpuls">
@@ -128,7 +131,7 @@
   </defs>
 </svg>
 <div class="wrap">
-  <div class="top"><a class="back" href="index.html"><svg class="ico" style="color:inherit"><use href="#s-undo"/></svg>Terug naar de app</a></div>
+  <div class="top"><a class="back" href="index.html"><svg class="ico" style="color:inherit"><use href="#s-undo"/></svg>Terug naar de app</a><a class="back taal" href="en/guide.html" data-taal hreflang="en" lang="en" title="English">EN</a></div>
   <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div><span>Handleiding</span><b>Matchpuls</b></div></div>
 
   <a class="video" href="tutorial.html"><span class="play">&#9654;</span><span><b>Bekijk de video-uitleg</b><small>Alles in 1 minuut, stap voor stap</small></span></a>
@@ -327,7 +330,7 @@
   // (behalve de voorbeeldclubs van de homepagina en de schermafbeeldingen)
   if (new URLSearchParams(location.search).get('club') && id !== 'neutraal' && id !== 'matchtracker'){ try { localStorage.setItem(CLUB_KEY, id); } catch (e) {} }
   // vanaf de homepagina: "Terug" gaat terug naar de homepagina, niet naar een app in de voorbeeldclub
-  if (homeStyle) document.querySelectorAll('a.back').forEach(function(a){
+  if (homeStyle) document.querySelectorAll('a.back:not(.taal)').forEach(function(a){
     a.href = 'home.html'; var t = a.lastChild; if (t && t.nodeType === 3) t.textContent = 'Terug naar de homepagina';
   });
   // club altijd meegeven in de links naar de app
@@ -336,5 +339,6 @@
   });
 })();
 </script>
+<script src="site-taal.js"></script>
 </body>
 </html>

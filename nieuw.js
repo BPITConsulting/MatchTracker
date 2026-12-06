@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v183', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v184', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v183', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'6 december 2026', ver:'v184', items:[
+  {t:'new', h:'Handleiding en website in het Engels', p:'Staat de app in het Engels, dan opent <i>Handleiding</i> nu de Engelse handleiding, in je clubstijl. Ook de homepagina, het aanmeldformulier en de privacyverklaring bestaan in het Engels: rechtsboven wissel je met <b>EN</b> of <b>NL</b>. Handig om door te sturen naar een Engelstalige trainer of club. De video-uitleg en de rondleiding volgen later.', img:'N-handleiding-en.png'},
+ ]},
  {day:'6 december 2026', ver:'v183', items:[
   {t:'new', o:1, h:'Matchpuls in het Engels', p:'De app spreekt nu ook Engels: alle schermen, de live pagina voor de ouders, het clubdashboard, de PDF, de afbeelding en de deelteksten. Staat je telefoon of computer in het Engels, dan krijg je Matchpuls vanzelf in het Engels; anders in de taal van je club. Zelf kiezen kan via het vraagteken → <i>Taal · Language</i>, of met het knopje <i>Nederlands</i> onderaan de pagina. Namen, ploegen en notities blijven zoals je ze typte. Zo kunnen ook Engelstalige ouders de wedstrijd live volgen.',
    oh:'Live volgen in het Engels', op:'Staat je telefoon in het Engels, dan zie je de live pagina nu in het Engels. Liever Nederlands, of net Engels op een Nederlandstalige telefoon? Tik onderaan de pagina op het knopje met de taal. Handig om de live link door te sturen naar Engelstalige familie of vrienden.', img:'N-taal.png'},

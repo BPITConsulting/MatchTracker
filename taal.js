@@ -3,7 +3,8 @@
    in het Engels de vertaling op in taal-en.js (TAAL_EN). Ontbreekt een vertaling, dan blijft het Nederlands staan.
 
    Keuze van de taal, van sterk naar zwak:
-   1. ?lang=en of ?lang=nl in de link (wordt onthouden op dit toestel: mt.lang); ?lang=auto wist die keuze;
+   1. ?lang=en of ?lang=nl in de link (wordt onthouden op dit toestel: mt.lang, behalve in de ingebedde demo met &embed);
+      ?lang=auto wist die keuze;
    2. eigen keuze in het venster Taal · Language (mt.lang; hulpmenu van de trainer, onderaan de pagina);
    3. Automatisch: staat de telefoon of computer in het Engels, dan Engels;
    4. anders de taal van de club (lang in clubs.js, standaard Nederlands).
@@ -37,7 +38,10 @@ var LANG = (function(){
   var q = /[?&]lang=([a-z]{2,4})(?:&|$)/.exec(location.search);
   try {
     if (q && q[1] === 'auto') localStorage.removeItem(TAAL_KEY);
-    else if (q && TAAL_TALEN.indexOf(q[1]) >= 0){ localStorage.setItem(TAAL_KEY, q[1]); return q[1]; }
+    else if (q && TAAL_TALEN.indexOf(q[1]) >= 0){
+      if (!/[?&]embed(=|&|$)/.test(location.search)) localStorage.setItem(TAAL_KEY, q[1]);   // ingebedde demo (homepagina): niet onthouden
+      return q[1];
+    }
   } catch (e) { if (q && TAAL_TALEN.indexOf(q[1]) >= 0) return q[1]; }
   return taalKeuze() || taalAuto().lang;
 })();

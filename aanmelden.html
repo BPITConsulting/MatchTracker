@@ -13,6 +13,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://matchpuls.be/aanmelden.html">
 <link rel="canonical" href="https://matchpuls.be/aanmelden.html">
+<link rel="alternate" hreflang="nl" href="https://matchpuls.be/aanmelden.html">
+<link rel="alternate" hreflang="en" href="https://matchpuls.be/en/signup.html">
+<link rel="alternate" hreflang="x-default" href="https://matchpuls.be/aanmelden.html">   <!-- Engelse versie in en/ (README, "Vertaling") -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matchpuls">
 <meta name="application-name" content="Matchpuls">
@@ -174,6 +177,7 @@
   <a class="logo" href="home.html" aria-label="Matchpuls"><img src="brand/icon-192.png" alt=""><span class="logo-name">Match<span class="puls">puls</span></span></a><span class="sp"></span>
   <a class="lnk" href="handleiding.html?club=matchtracker">Handleiding</a>
   <a class="lnk" href="tutorial.html">▶ Video</a>
+  <a class="lnk taal" href="en/signup.html" data-taal hreflang="en" lang="en" title="English">EN</a>
   <a class="navcta" href="#f">Club aanmelden</a>
 </div></header>
 
@@ -340,5 +344,6 @@ $('#f').addEventListener('submit', async e => {
   finally { btn.disabled = false; btn.textContent = 'Club aanmelden'; }
 });
 </script>
+<script src="site-taal.js"></script>
 </body>
 </html>

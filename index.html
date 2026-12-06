@@ -30,8 +30,9 @@
    en ouders met een live link komen gewoon in de app. Oude telefoons van vóór de clublinks onthouden KWSC Lauwe (opslag.js). */
 (function(){
   var q = location.search, standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  var club = ''; try { club = localStorage.getItem('mt.club') || ''; } catch (e) {}
-  if (!/[?&](club|volg)(=|&|$)/.test(q) && !club) location.replace('home.html' + (standalone || /[?&]app(=|&|$)/.test(q) ? '?geenclub' : ''));
+  var club = '', en = false; try { club = localStorage.getItem('mt.club') || ''; en = localStorage.getItem('mt.lang') === 'en'; } catch (e) {}
+  // wie zelf Engels koos: de Engelse homepagina (en/). Niet op de taal van het toestel: dan zag Google (Engelstalig) enkel en/.
+  if (!/[?&](club|volg)(=|&|$)/.test(q) && !club) location.replace((en ? 'en/' : 'home.html') + (standalone || /[?&]app(=|&|$)/.test(q) ? '?geenclub' : ''));
 })();
 </script>
 <script src="clubs.js"></script>
@@ -1144,7 +1145,15 @@ const tc = c => `color-mix(in srgb,${c} var(--tk),#000)`;
   useClub(id || DEFAULT_CLUB);
 }
 /* logo, namen en iconen in de pagina (na het laden van de HTML) */
-const withClub = u => `${u}?club=${CLUB.id}`;   // club altijd meegeven (ook de standaardclub: zo blijven links juist als die ooit wijzigt)
+/* Engelse website (en/, README "Vertaling"): in het Engels gaan links naar de homepagina, aanmelden, privacy en de handleiding
+   naar de Engelse versie. Vaste links (ook in vensters) worden omgezet bij het aantikken; de rest gaat via withClub. */
+const SITE_EN = {'home.html': 'en/', 'aanmelden.html': 'en/signup.html', 'privacy.html': 'en/privacy.html', 'handleiding.html': 'en/guide.html'};
+const sitePad = u => LANG === 'en' && SITE_EN[u] || u;
+if (LANG === 'en') document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'), m = a && /^([a-z]+\.html)([?#].*)?$/.exec(a.getAttribute('href'));
+  if (m && SITE_EN[m[1]]) a.setAttribute('href', SITE_EN[m[1]] + (m[2] || ''));
+}, true);
+const withClub = u => `${sitePad(u)}?club=${CLUB.id}`;   // club altijd meegeven (ook de standaardclub: zo blijven links juist als die ooit wijzigt)
 function brandPage(){
   $$('a[href="handleiding.html"]').forEach(a => a.href = withClub('handleiding.html'));
   $$('a[href="nieuw.html"]').forEach(a => a.href = withClub('nieuw.html'));
