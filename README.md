@@ -277,7 +277,7 @@ Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app e
 
 De app is er in het Nederlands en het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** maakte alle teksten vertaalbaar; **fase 1** (v183) zet de taalkeuze aan.
 
-Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. **Fase 2** (v184): de website en de handleiding in het Engels onder `en/`. **Fase 3**: *Wat is er nieuw* (v185), de mails (privé-repo) en (v186) de beelden: Engelse schermen voor de handleiding en de homepagina (`docs/en/`), de video-uitleg (`en/video.html`, `en/tutorial.mp4`), de rondleiding (`en/tour.html`, `docs/en/rondleiding/`) en de uitsnedes van *Wat is er nieuw* voor `matchtracker` (`docs/nieuw/matchtracker/en/`; andere clubs tonen in het Engels de Nederlandse uitsnede).
+Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. **Fase 2** (v184): de website en de handleiding in het Engels onder `en/`. **Fase 3**: *Wat is er nieuw* (v185), de mails (privé-repo) en (v186) de beelden: Engelse schermen voor de handleiding en de homepagina (`docs/en/`), de video-uitleg (`en/video.html`, `en/tutorial.mp4`), de rondleiding (`en/tour.html`, `docs/en/rondleiding/`) en de uitsnedes van *Wat is er nieuw* voor elke club (`docs/nieuw/<club>/en/` en `licht/en/`; ontbreekt er een, dan toont `nieuw.html` de Nederlandse).
 
 - **Nederlands is de brontaal én de sleutel.** In de code staat `tr('Wie scoorde?')`; in het Nederlands geeft dat gewoon die tekst terug, in het Engels de vertaling uit `taal-en.js` (`TAAL_EN`). Ontbreekt een vertaling, dan blijft het Nederlands staan. De functie heet `tr` en niet `t`: `t` is in `index.html` al vaak een lokale variabele.
 - Plaatshouders: `tr('Bijgewerkt {t}', {t: uur})`. Enkelvoud en meervoud: `tr.n(n, '1 kijker', '{n} kijkers')`. Rangtelwoord: `tr.e(2)` geeft `2e` of `2nd`. Datums en uren gebruiken `LOCALE` (`nl-BE` of `en-GB`), nooit een vaste `'nl-BE'`.
@@ -411,10 +411,10 @@ node tools/screenshots.mjs --lang en                       # docs/en/handleiding
 node tools/tutorial-video.mjs --lang en                    # en/tutorial.mp4
 node tools/screenshots.mjs --lang en --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>
 node tools/rondleiding.mjs --lang en <map>/tutorial        # docs/en/rondleiding en matchpuls-tour.html
-node tools/nieuw-shots.mjs --lang en --clubs matchtracker --nieuw   # docs/nieuw/matchtracker/en en licht/en
+node tools/nieuw-shots.mjs --lang en --nieuw                       # docs/nieuw/<club>/en en licht/en, alle clubs
 ```
 
-De homepagina (`docs/en/home/`) gebruikt uit `<map>`: `02-wedstrijd.png` → `trainer.png`, `10-ouderview-verloop.png` → `ouders.png`, `06-verslag.png` → `club.png` en `tutorial/T14-clubdashboard.png` → `clubdashboard.png`. Bij een nieuwtje volstaat de Engelse uitsnede voor `matchtracker` (de Engelse homepagina en *What's new* op matchpuls.be); `nieuw.html` toont anders de Nederlandse.
+De homepagina (`docs/en/home/`) gebruikt uit `<map>`: `02-wedstrijd.png` → `trainer.png`, `10-ouderview-verloop.png` → `ouders.png`, `06-verslag.png` → `club.png` en `tutorial/T14-clubdashboard.png` → `clubdashboard.png`. Maak bij een nieuwtje ook de Engelse uitsnede (laatste regel hierboven, na de Nederlandse); ontbreekt ze, dan toont `nieuw.html` in het Engels de Nederlandse.
 
 ---
 
