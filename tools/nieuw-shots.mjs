@@ -6,6 +6,7 @@
 //   node tools/nieuw-shots.mjs [http://localhost:5173] [--clubs kwsclauwe,kfcheist] [--nieuw] [--jobs 4]
 //
 //   --nieuw    enkel uitsnedes die nog niet bestaan (bij een nieuwtje: de rest blijft zoals hij is)
+//   --lang en  Engelse uitsnedes in docs/nieuw/<club>/en/ (en licht/en/); nieuw.html valt terug op de Nederlandse als er geen Engelse is
 //   --jobs N   aantal rondes (club × thema) tegelijk, elk in een eigen Chrome (standaard: aantal processorkernen, max. 4)
 //
 // Vereist Node 22+ (ingebouwde WebSocket) en Google Chrome of Microsoft Edge. Er gaat niets naar Firebase.
@@ -24,7 +25,8 @@ const CLUBS = opt('--clubs') ? opt('--clubs').split(',') : ALL;
 const OPP = 'FC De Kampioenen', OPPCOLOR = '#fad800';
 const PORT = Number(opt('--port')) || 9334;
 // --worker: één ronde voor het hoofdproces (zie onderaan); --theme dark|light kiest het thema van die ronde
-const WORKER = ARGS.includes('--worker'), NIEUW = ARGS.includes('--nieuw');
+const WORKER = ARGS.includes('--worker'), NIEUW = ARGS.includes('--nieuw'), EN = opt('--lang') === 'en';
+const T = (nl, en) => EN ? en : nl;   // demotekst in de taal van de uitsnedes
 const THEMES = opt('--theme') ? [opt('--theme') === 'light'] : [false, true];
 const JOBS = Math.max(1, Number(opt('--jobs')) || Math.min(4, availableParallelism()));
 const PARALLEL = !WORKER && JOBS > 1 && CLUBS.length * THEMES.length > 1;
@@ -40,8 +42,8 @@ if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 let profile, browser;
 function startBrowser(){
   profile = mkdtempSync(join(tmpdir(), 'mt-nieuw-'));
-  browser = spawn(exe, ['--headless=new', '--lang=nl-BE', '--accept-lang=nl-BE', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+  browser = spawn(exe, ['--headless=new', ...(EN ? ['--lang=en-GB', '--accept-lang=en-GB'] : ['--lang=nl-BE', '--accept-lang=nl-BE']), `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+    '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore', env: EN ? {...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB'} : process.env });
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -81,7 +83,7 @@ function progress(){
   return `[${bar}] ${String(pct).padStart(3)}% ${done}/${TOTAL} · ${eta} ·`;
 }
 // een regel per uitsnede; een worker geeft enkel de regel door, het hoofdproces zet de voortgang ervoor
-const report = (sym, name) => { const line = `${sym} ${OUT.split(/[\\/]/).slice(OUT.endsWith('licht') ? -2 : -1).join('/')}/${name}`;
+const report = (sym, name) => { const line = `${sym} ${OUT.split(/[\\/]nieuw[\\/]/).pop().replace(/\\/g, '/')}/${name}`;
   console.log(WORKER ? line : `${progress()} ${line}`); };
 async function crop(name, selectors, { pad = 10, maxH = 0, scroll = true } = {}){
   if (NIEUW && existsSync(join(OUT, name))) return report('·', name);   // bestaat al
@@ -106,10 +108,10 @@ const LIGHT = on => `${on || THEME_LIGHT ? "document.documentElement.dataset.the
 
 async function club(id, light){
   THEME_LIGHT = light;
-  OUT = light ? join(ROOT, 'docs', 'nieuw', id, 'licht') : join(ROOT, 'docs', 'nieuw', id); mkdirSync(OUT, { recursive: true });
+  OUT = join(ROOT, 'docs', 'nieuw', id, ...(light ? ['licht'] : []), ...(EN ? ['en'] : [])); mkdirSync(OUT, { recursive: true });
   // ---- trainer ----
   await go(`${BASE}/index.html`);
-  await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
+  await evaluate(`localStorage.clear(); ${EN ? "localStorage.setItem('mt.lang', 'en');" : ''} ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
   await go(`${BASE}/index.html?club=${id}${id === 'voorbeeld' ? '&proef=30' : ''}`);   // voorbeeld is altijd verlopen; ?proef=30 laat de wedstrijd toe
   await evaluate(`window.confirm = () => true;
     Object.assign(st.setup, {team: CLUB.team + ' U10', opponent: ${JSON.stringify(OPP)}, oppColor: ${JSON.stringify(OPPCOLOR)}, weAreHome: true, periods: 4, periodMin: 15, fieldSize: 8, squadSize: 12,
@@ -119,7 +121,7 @@ async function club(id, light){
   await crop('N-naam.png', ['#v-setup .brand']);
   // banner vanuit de beheersite (fictief gepland onderhoud; even wachten zodat het echte /status-antwoord ze niet overschrijft)
   await evaluate(`await new Promise(r => setTimeout(r, 1500));
-    mbData = {id: 'nieuw-shot', niveau: 'onderhoud', titel: 'Gepland onderhoud zondag 7/12, 8:00–8:30', tekst: 'Live delen kan dan even niet. Het bijhouden van de wedstrijd werkt gewoon.',
+    mbData = {id: 'nieuw-shot', niveau: 'onderhoud', titel: ${JSON.stringify(T('Gepland onderhoud zondag 7/12, 8:00–8:30', 'Planned maintenance Sunday 7/12, 8:00–8:30'))}, tekst: ${JSON.stringify(T('Live delen kan dan even niet. Het bijhouden van de wedstrijd werkt gewoon.', "Sharing live won't be possible for a moment. Keeping track of the match works as usual."))},
       voor: 'trainer,ouders,dashboard', clubs: '*', van: 0, tot: Date.now() + 36e5}; localStorage.removeItem('mt.statusSeen'); renderMb(); window.scrollTo(0, 0);`);
   await crop('N-banner.png', ['#mb']);
   await evaluate(`mbData = null; renderMb();`);
@@ -141,12 +143,12 @@ async function club(id, light){
   await crop('N-rugnummer.png', ['#sheet'], { scroll: false, pad: 0 });
   // enkel het venster tonen (geen klik op Start live delen: er gaat niets naar Firebase)
   await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300));
-    openSheet('<h3>' + sym('live') + ' Live link voor ouders</h3><div class="sub">Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.</div>' + liveNamesHtml());
+    openSheet('<h3>' + sym('live') + ' ' + tr('Live link voor ouders') + '</h3><div class="sub">' + tr('Deel een link zodat andere ouders de score, de klok en alle acties live kunnen volgen. Ze kunnen niets aanpassen.') + '</div>' + liveNamesHtml());
     await new Promise(r => setTimeout(r, 400));`);
   await crop('N-live-namen.png', ['#sheet'], { scroll: false, pad: 0 });
   await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); openMelden(); await new Promise(r => setTimeout(r, 400));`);
   await crop('N-melden.png', ['#sheet'], { scroll: false, pad: 0 });
-  await evaluate(`$('#mld-tekst').value = 'Graag de speelminuten per speler in het verslag.'; $('#mld-email').value = 'trainer@voorbeeld.be';`);
+  await evaluate(`$('#mld-tekst').value = ${JSON.stringify(T('Graag de speelminuten per speler in het verslag.', 'Please add playing time per player to the match report.'))}; $('#mld-email').value = ${JSON.stringify(T('trainer@voorbeeld.be', 'coach@example.com'))};`);
   await crop('N-melden-mail.png', ['label[for="mld-tekst"]', '#mld-tekst', '#mld-mailhint'], { scroll: false, pad: 10 });
   // taalkeuze (vraagteken → Taal · Language, of het knopje onderaan): Automatisch, Nederlands, English
   await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); openTaal(); await new Promise(r => setTimeout(r, 400));`);
@@ -255,14 +257,14 @@ async function club(id, light){
 
   // tornooi: drie korte wedstrijden na elkaar (Volgende wedstrijd), daarna het overzicht van de dag
   await go(`${BASE}/index.html`);
-  await evaluate(`localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
+  await evaluate(`localStorage.clear(); ${EN ? "localStorage.setItem('mt.lang', 'en');" : ''} ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
   await go(`${BASE}/index.html?club=${id}${id === 'voorbeeld' ? '&proef=30' : ''}`);
   await evaluate(`window.confirm = () => true;
     Object.assign(st.setup, {team: CLUB.team + ' U9', weAreHome: true, periods: 4, periodMin: 15, fieldSize: 5, squadSize: 8, whenTouched: true, keeperNr: 1,
       players: {1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',10:'Emma'}});
     save(); render();
     document.querySelector('#s-mode [data-mode=trn]').click(); await new Promise(r => setTimeout(r, 200));
-    const nm = document.querySelector('#s-trnName'); nm.value = 'Kersttornooi'; nm.dispatchEvent(new Event('input', {bubbles: true}));
+    const nm = document.querySelector('#s-trnName'); nm.value = ${JSON.stringify(T('Kersttornooi', 'Christmas tournament'))}; nm.dispatchEvent(new Event('input', {bubbles: true}));
     const op = document.querySelector('#s-opponent'); op.value = ${JSON.stringify(OPP)}; op.dispatchEvent(new Event('input', {bubbles: true}));
     document.querySelector('#s-go').click(); await new Promise(r => setTimeout(r, 300));
     if (document.querySelector('#pg-ok')){ document.querySelector('[data-u="U9"]').click(); document.querySelector('#pg-ok').click(); await new Promise(r => setTimeout(r, 300)); }   // ploeg verplicht (v175)
@@ -284,7 +286,7 @@ async function club(id, light){
   await evaluate(`st.events.pop(); st.status = 'ready'; st.runStart = null; save(); __sim(2, 0); document.getElementById('toast').classList.remove('on');
     await new Promise(r => setTimeout(r, 300)); document.querySelector('#rt-ov').click(); await new Promise(r => setTimeout(r, 450));`);
   await crop('N-tornooi.png', ['#sheet'], { scroll: false, pad: 0 });
-  await evaluate(`closeSheet(); localStorage.clear(); ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
+  await evaluate(`closeSheet(); localStorage.clear(); ${EN ? "localStorage.setItem('mt.lang', 'en');" : ''} ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
 
   // Engelse handleiding (en/guide.html): bovenaan met het knopje NL en de clubstijl
   await go(`${BASE}/en/guide.html?club=${id}`);
@@ -382,7 +384,7 @@ async function parallel(){
   console.log(`${queue.length} rondes, ${Math.min(JOBS, queue.length)} tegelijk${NIEUW ? ', enkel nieuwe uitsnedes' : ''}`);
   const runOne = ([id, light], slot) => new Promise(res => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), BASE, '--worker', '--clubs', id, '--theme', light ? 'light' : 'dark',
-      '--port', String(9340 + slot), ...(NIEUW ? ['--nieuw'] : [])], { stdio: ['ignore', 'pipe', 'inherit'] });
+      '--port', String(9340 + slot), ...(NIEUW ? ['--nieuw'] : []), ...(EN ? ['--lang', 'en'] : [])], { stdio: ['ignore', 'pipe', 'inherit'] });
     let buf = '';
     child.stdout.on('data', d => { buf += d; const lines = buf.split('\n'); buf = lines.pop();
       lines.filter(Boolean).forEach(l => console.log(/^[✔✘·]/.test(l) ? `${progress()} ${l}` : l)); });

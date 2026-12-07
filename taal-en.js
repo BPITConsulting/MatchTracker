@@ -455,6 +455,9 @@ TAAL_EN = {
   'Kies eerst de spelers hierboven.': 'First choose the players above.',
   'Posities op het veld <span class="muted small" style="font-weight:600">(optioneel)</span>': 'Positions on the pitch <span class="muted small" style="font-weight:600">(optional)</span>',
   'Afwezig:': 'Absent:',
+  'afwezig': 'absent',
+  'jij@voorbeeld.be': 'you@example.com',
+  'redding': 'save',   // label op het veld in 3D (assist en goal blijven gelijk)
   'wijzig': 'change',
   'Uitgesloten speler – mag niet meer spelen': 'Sent-off player – can no longer play',
   'Maximum {x1} spelers – tik eerst iemand weg': 'Maximum {x1} players – deselect someone first',

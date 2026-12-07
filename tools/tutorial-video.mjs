@@ -3,7 +3,8 @@
 // Gebruik (vanuit de projectmap, met een lokale webserver op poort 5173):
 //   python -m http.server 5173
 //   node tools/screenshots.mjs        (eerst, als de app zichtbaar veranderd is)
-//   node tools/tutorial-video.mjs [http://localhost:5173]
+//   node tools/tutorial-video.mjs [http://localhost:5173] [--lang en]
+//   --lang en: de Engelse video (en/video.html, met docs/en/tutorial van node tools/screenshots.mjs --lang en) → en/tutorial.mp4
 //
 // De tutorial wordt in Chrome/Edge (onzichtbaar) in realtime afgespeeld en met MediaRecorder opgenomen (±1 minuut).
 
@@ -14,14 +15,15 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { faststart } from './mp4-faststart.mjs';
 
-const BASE = (process.argv[2] || 'http://localhost:5173').replace(/\/$/, '');
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ARGS = process.argv.slice(2), EN = ARGS.includes('--lang') && ARGS[ARGS.indexOf('--lang') + 1] === 'en';
+const BASE = (ARGS.find(a => /^https?:/.test(a)) || 'http://localhost:5173').replace(/\/$/, '');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', ...(EN ? ['en'] : []));   // map van het videobestand
 const PORT = 9334;
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find(existsSync);
 if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 const profile = mkdtempSync(join(tmpdir(), 'mt-video-'));
-const browser = spawn(exe, ['--headless=new', '--lang=nl-BE', '--accept-lang=nl-BE', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run',
+const browser = spawn(exe, ['--headless=new', ...(EN ? ['--lang=en-GB', '--accept-lang=en-GB'] : ['--lang=nl-BE', '--accept-lang=nl-BE']), `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run',
   '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required', '--window-size=900,1600', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -41,7 +43,7 @@ try {
   await new Promise(r => ws.addEventListener('open', r, { once: true }));
   ws.addEventListener('message', ev => { const m = JSON.parse(ev.data); if (m.id && pending.has(m.id)){ const { res, rej } = pending.get(m.id); pending.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); } });
   await send('Page.enable');
-  await send('Page.navigate', { url: `${BASE}/tutorial.html?record=1` });
+  await send('Page.navigate', { url: `${BASE}/${EN ? 'en/video.html' : 'tutorial.html'}?record=1` });
   console.log('Opnemen… (±1 minuut)');
   let info;
   for (let i = 0; i < 240; i++){
@@ -60,7 +62,7 @@ try {
   // Chrome schrijft een gefragmenteerde MP4 zonder beeldduur: omzetten naar een gewone MP4 (juiste lengte, spoelen werkt)
   if (ext === 'mp4'){ const r = faststart(data); data = r.buf; console.log(`  omgezet: ${r.samples} beelden, ${r.seconds.toFixed(1)} s`); }
   writeFileSync(join(ROOT, `tutorial.${ext}`), data);
-  console.log(`✔ tutorial.${ext} (${info.type}, ${Math.round(data.length / 1024)} kB)`);
+  console.log(`✔ ${EN ? 'en/' : ''}tutorial.${ext} (${info.type}, ${Math.round(data.length / 1024)} kB)`);
 } catch (e) {
   console.error('Fout:', e.message); process.exitCode = 1;
 } finally {

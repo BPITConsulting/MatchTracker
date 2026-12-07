@@ -114,10 +114,12 @@ if (OUDERS){
   document.querySelectorAll('a.back').forEach(a => { a.href = 'index.html?volg=' + encodeURIComponent(VOLG) + '&club=' + id; a.lastChild.textContent = tr('Terug naar de wedstrijd'); });
 } else document.querySelectorAll('a.back').forEach(a => a.href = 'index.html?club=' + id);
 if (OUDERS || demoClub) document.getElementById('idee').remove(); else document.querySelector('#idee a').href = 'index.html?club=' + id + '&melden';
+/* uitsnedes: docs/nieuw/<club>/(licht/); in het Engels eerst en/ (tools/nieuw-shots.mjs --lang en), anders de Nederlandse */
+const dir = `docs/nieuw/${id}/${LIGHT ? 'licht/' : ''}`;
 const days = NEWS.map(d => ({...d, items: OUDERS ? d.items.filter(x => x.o) : d.items})).filter(d => d.items.length);
 document.getElementById('list').innerHTML = days.map(d => `<div class="day"><h2>${dag(d.day)}</h2>${OUDERS ? '' : `<small>${d.ver}</small>`}</div>` +
   d.items.map(x => { const h = OUDERS && T(x, 'oh') || T(x, 'h'), t = OUDERS && T(x, 'op') || T(x, 'p'), img = OUDERS && x.oimg || x.img;
-    return `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${h}</h3><p>${t}</p>${img ? `<img class="${x.narrow ? 'narrow' : ''}" src="docs/nieuw/${id}/${LIGHT ? 'licht/' : ''}${img}" alt="" loading="lazy">` : ''}</div>`; }).join('')).join('');
+    return `<div class="it"><h3><span class="tag ${x.t}">${TAG[x.t]}</span>${h}</h3><p>${t}</p>${img ? `<img class="${x.narrow ? 'narrow' : ''}" src="${dir}${EN ? 'en/' : ''}${img}"${EN ? ` onerror="this.onerror=null;this.src='${dir}${img}'"` : ''} alt="" loading="lazy">` : ''}</div>`; }).join('')).join('');
 newsSeen(OUDERS);   // gelezen: het bolletje op het vraagteken (trainer) of het nieuws-icoon (ouders) verdwijnt
 </script>
 </body>

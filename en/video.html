@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10213a">
+<title>Video guide – Matchpuls</title>
+<meta name="description" content="In one minute: how to keep track of a youth football match with Matchpuls.">
+<link rel="canonical" href="https://matchpuls.be/en/video.html">
+<link rel="alternate" hreflang="nl" href="https://matchpuls.be/tutorial.html">
+<link rel="alternate" hreflang="en" href="https://matchpuls.be/en/video.html">
+<link rel="alternate" hreflang="x-default" href="https://matchpuls.be/tutorial.html">   <!-- Engelse versie in en/ (README, "Vertaling") -->
+
+<meta property="og:title" content="Matchpuls – how it works">
+<meta property="og:description" content="Short video tutorial: set up a match, record actions, share live with the parents and the match report as a PDF.">
+<meta property="og:image" content="https://matchpuls.be/brand/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matchpuls logo: a football above a blue heartbeat line, with a red live dot">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matchpuls">
+<meta name="application-name" content="Matchpuls">
+<meta property="og:url" content="https://matchpuls.be/en/video.html">
+<link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../brand/icon-192.png" sizes="192x192" type="image/png">   <!-- Google zoekresultaten: vierkant, veelvoud van 48 px -->
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<style>
+  :root{--bg:#0b1626;--card:#16304f;--line:#2c4f7a;--text:#f6f6f6;--muted:#a9c1e0;--accent:#4fa3ff;--on-accent:#0b1a2e}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}
+  .stage{position:relative;width:min(100%, calc((100dvh - 260px) * 9 / 16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+  canvas{display:block;width:100%;height:100%}
+  .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22%;box-sizing:border-box;background:rgba(0,0,0,.25);border:0;cursor:pointer}
+  .play span{width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .play svg{width:36px;height:36px;margin-left:6px}
+  .play.hide{display:none}
+  .bar{display:flex;gap:8px;width:min(100%, 420px)}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .hint{color:var(--muted);font-size:13px;text-align:center}
+  .top{display:flex;justify-content:flex-end;width:100%;max-width:420px}
+  .close{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .close svg{width:22px;height:22px}
+  /* volledig scherm: echte fullscreen waar de browser het toelaat, anders (iPhone) het hele venster vullen */
+  .stage:fullscreen{width:100% !important;height:100%;border:0;border-radius:0;aspect-ratio:auto}
+  .stage:-webkit-full-screen{width:100% !important;height:100%;border:0;border-radius:0;aspect-ratio:auto}
+  .stage.fill{position:fixed;inset:0;z-index:50;width:auto !important;height:auto;border:0;border-radius:0;aspect-ratio:auto}
+  .stage:fullscreen canvas,.stage.fill canvas{object-fit:contain}
+  .stage:-webkit-full-screen canvas{object-fit:contain}
+  .fsx{position:absolute;top:max(12px, env(safe-area-inset-top));right:max(12px, env(safe-area-inset-right));z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer}
+  .fsx svg{width:22px;height:22px}
+  .stage.fill .fsx,.stage:fullscreen .fsx{display:flex}
+  .stage:-webkit-full-screen .fsx{display:flex}
+  body.noscroll{overflow:hidden}
+</style>
+<script src="../versie.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="close" id="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="stage">
+    <canvas id="cv" width="720" height="1280"></canvas>
+    <button class="fsx" id="fsExit" aria-label="Exit full screen" title="Exit full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="play" id="playOverlay" aria-label="Play"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0b1a2e"/></svg></span></button>
+  </div>
+  <div class="bar">
+    <button class="btn" id="prev" aria-label="Previous step">‹</button>
+    <button class="btn primary" id="toggle">Play</button>
+    <button class="btn" id="next" aria-label="Next step">›</button>
+    <button class="btn" id="fs" aria-label="Full screen" title="Full screen" style="flex:0 0 52px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="bar">
+    <a class="btn" href="../?app&amp;lang=en">Open the app</a>
+    <a class="btn" id="dl" href="#" style="display:none" download>Download video</a>
+  </div>
+  <div class="hint">Tip: share this page with the link <b>matchpuls.be/en/video.html</b></div>
+  <div class="hint"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@matchpuls.be" style="color:inherit">Contact</a> · <a href="signup.html" style="color:inherit">Sign up your club</a> · <span class="app-version"></span><br><span style="font-size:12px;opacity:.8">© 2026 BP IT Consulting · <a style="color:inherit" href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?nummer=0731635861" rel="noopener">BE 0731.635.861</a></span></div>
+</div>
+
+<script>
+'use strict';
+/* Engelse versie van tutorial.html (pas beide aan). Video-tutorial: een "film" op een canvas (720×1280, staand), opgebouwd uit echte screenshots
+   (docs/en/tutorial/, gemaakt met node tools/screenshots.mjs --lang en) met ondertitels en tikmarkeringen.
+   ?record=1 neemt de film op als videobestand (gebruikt door tools/tutorial-video.mjs). */
+const W = 720, H = 1280, SHOT_W = 780, SHOT_H = 1688;
+const SCENES = [
+  {title: true, dur: 3.6},
+  {img: 'T01-instellen', step: 1, text: 'League or cup? Enter the opponent, the date and the kick-off time.', dur: 5},
+  {img: 'T02-spelers', step: 2, text: 'Tap a shirt number and enter the name. The app remembers your players.', dur: 4.6},
+  {img: 'T03a-aanwezig', step: 3, text: "Tap Kick-off. First: who's here today? Tap who isn't.", dur: 4.8},
+  {img: 'T03-opstelling', step: 3, text: 'Choose who starts – and who is in goal.', dur: 4.6},
+  {img: 'T03b-posities', step: 3, text: 'Optional: put the players in their positions on the pitch.', dur: 4.4},
+  {img: 'T04-wedstrijd', step: 4, text: "The clock is running. Pause, or end the quarter when time's up.", dur: 4.4},
+  {img: 'T05-goal', step: 5, text: 'A goal? Choose the team and tap Goal…', dur: 3.6},
+  {img: 'T06-wie-scoorde', step: 5, text: '…tap who scored…', dur: 3.2},
+  {img: 'T07-assist', step: 5, text: '…and who gave the assist (or: no assist).', dur: 3.6},
+  {img: 'T08-veld', step: 5, text: 'Line-up, goals and timeline update themselves – with substitutions and cards too.', dur: 4.8},
+  {img: 'T09-live-delen', step: 6, text: 'Share the live link with the parents, e.g. in the WhatsApp group.', dur: 4.6},
+  {img: 'T10-ouderview', step: 6, text: 'Parents follow live – no app or account needed.', dur: 4},
+  {img: 'T11-goal', step: 6, text: 'With a GOAL! for every goal by our team.', dur: 3.6},
+  {img: 'T10b-veld3d', step: 6, text: 'And they see the line-up on the pitch – in 3D.', dur: 4.4},
+  {img: 'T14-clubdashboard', step: 6, text: "The club dashboard: all the club's live matches together. Tap to follow – or put it on the big screen in the clubhouse.", dur: 5.4},
+  {img: 'T12-verslag', step: 7, text: 'After the match: share the match report as a PDF…', dur: 4},
+  {img: 'T12a-speelminuten', step: 7, text: "…with every player's playing time.", dur: 4},
+  {img: 'T12b-uitslag', step: 7, text: "Or share the result as an image in the club's colours.", dur: 4.4},
+  {img: 'T13-mijn-wedstrijden', step: 7, text: 'All your matches are kept in My matches.', dur: 4.2},
+  {end: true, dur: 5},
+];
+let start = 0; SCENES.forEach(s => { s.start = start; start += s.dur; });
+const TOTAL = start, FADE = 0.45;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const RECORD = new URLSearchParams(location.search).has('record');
+const ACC = '#4fa3ff', ON_ACC = '#0b1a2e', BG = '#10213a';   // Matchpuls-stijl (brand/logo.svg)
+const imgs = {}, load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+let taps = {};
+
+async function preload(){
+  const [logo, t] = await Promise.all([load('../brand/icon-512.png'), fetch('../docs/en/tutorial/taps.json').then(r => r.json()).catch(() => ({}))]);
+  imgs.logo = logo; taps = t;
+  await Promise.all(SCENES.filter(s => s.img).map(async s => { imgs[s.img] = await load(`../docs/en/tutorial/${s.img}.png`); }));
+}
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function wrap(text, maxW){
+  const words = text.split(' '), lines = []; let cur = '';
+  for (const w of words){ const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+function drawTitle(a){
+  ctx.globalAlpha = a;
+  const lg = imgs.logo; if (lg) ctx.drawImage(lg, W / 2 - 130, 300, 260, 260);
+  ctx.textAlign = 'center'; ctx.fillStyle = ACC; ctx.font = '800 30px system-ui, "Segoe UI", sans-serif';
+  ctx.fillText('YOUTH FOOTBALL · LIVE', W / 2, 620);
+  ctx.fillStyle = '#fff'; ctx.font = '900 64px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Matchpuls', W / 2, 700);
+  ctx.fillStyle = '#a9c1e0'; ctx.font = '500 32px system-ui, "Segoe UI", sans-serif'; ctx.fillText('How it works – in one minute', W / 2, 760);
+  ctx.globalAlpha = 1;
+}
+function drawEnd(a){
+  ctx.globalAlpha = a; ctx.textAlign = 'center';
+  const lg = imgs.logo; if (lg) ctx.drawImage(lg, W / 2 - 85, 240, 170, 170);
+  ctx.fillStyle = '#fff'; ctx.font = '900 50px system-ui, "Segoe UI", sans-serif'; ctx.fillText('Ready to start?', W / 2, 500);
+  ctx.fillStyle = ACC; rr(60, 560, W - 120, 110, 24); ctx.fill();
+  ctx.fillStyle = ON_ACC; ctx.font = '800 38px system-ui, "Segoe UI", sans-serif'; ctx.fillText('matchpuls.be', W / 2, 628);
+  ctx.fillStyle = '#c9d6e8'; ctx.font = '500 31px system-ui, "Segoe UI", sans-serif';
+  ['Open the link on your phone and add', 'the app to your home screen.', '', 'Questions? Tap the question mark', 'in the app for the user guide.'].forEach((l, i) => ctx.fillText(l, W / 2, 760 + i * 44));
+  ctx.globalAlpha = 1;
+}
+function drawShot(s, t, a){
+  const img = imgs[s.img]; if (!img) return;
+  // ondertitel bovenaan
+  ctx.globalAlpha = a;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = ACC; ctx.beginPath(); ctx.arc(70, 92, 30, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = ON_ACC; ctx.font = '900 32px system-ui, "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(s.step), 70, 104);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '800 34px system-ui, "Segoe UI", sans-serif';
+  wrap(s.text, W - 160).slice(0, 3).forEach((l, i) => ctx.fillText(l, 118, 92 + 10 + i * 44 - 0));
+  // telefoon met screenshot, licht inzoomend
+  const ph = 1000, scale = ph / SHOT_H, pw = SHOT_W * scale, px = (W - pw) / 2, py = 230;
+  const z = 1 + 0.025 * (t / s.dur);
+  ctx.save();
+  rr(px - 8, py - 8, pw + 16, ph + 16, 46); ctx.fillStyle = '#2c4f7a'; ctx.fill();
+  rr(px, py, pw, ph, 38); ctx.clip();
+  ctx.translate(px + pw / 2, py + ph / 2); ctx.scale(z, z); ctx.translate(-(px + pw / 2), -(py + ph / 2));
+  ctx.drawImage(img, px, py, pw, ph);
+  // tikmarkeringen
+  (taps[s.img + '.png'] || []).forEach((p, i) => {
+    const tt = t - 0.9 - i * 1.4; if (tt < 0 || tt > 1.6) return;
+    const x = px + p.x * scale, y = py + p.y * scale, k = tt / 1.6;
+    ctx.globalAlpha = a * (1 - k) * 0.9; ctx.strokeStyle = ACC; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(x, y, 16 + 46 * ease(k), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = a * (tt < 1 ? 0.85 : 0.85 * (1 - (tt - 1) / 0.6));
+    ctx.fillStyle = 'rgba(79,163,255,.85)'; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function frame(t){
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = ACC; ctx.fillRect(0, 0, W, 6);
+  // huidige en eventueel vorige scène (overvloeien)
+  for (const s of SCENES){
+    const lt = t - s.start; if (lt < -0.001 || lt > s.dur + FADE) continue;
+    const a = Math.min(ease(lt / FADE), lt > s.dur ? 1 - ease((lt - s.dur) / FADE) : 1);
+    if (s.title) drawTitle(a); else if (s.end) drawEnd(a); else drawShot(s, lt, a);
+  }
+  // voortgang onderaan
+  ctx.fillStyle = '#16304f'; rr(40, H - 34, W - 80, 8, 4); ctx.fill();
+  ctx.fillStyle = ACC; rr(40, H - 34, (W - 80) * Math.min(1, t / TOTAL), 8, 4); ctx.fill();
+}
+
+/* ---------- afspelen ---------- */
+let playing = false, pos = 0, last = 0;
+function loop(now){
+  if (!playing) return;
+  pos += (now - last) / 1000; last = now;
+  if (pos >= TOTAL){ pos = TOTAL; frame(pos); setPlaying(false); if (RECORD) finishRecording(); return; }
+  frame(pos); requestAnimationFrame(loop);
+}
+function setPlaying(p){
+  playing = p; document.getElementById('playOverlay').classList.toggle('hide', p);
+  document.getElementById('toggle').textContent = p ? 'Pause' : pos >= TOTAL ? 'Replay' : 'Play';
+  if (p){ if (pos >= TOTAL) pos = 0; last = performance.now(); requestAnimationFrame(loop); }
+}
+const sceneAt = t => SCENES.findIndex(s => t >= s.start && t < s.start + s.dur);
+function jump(d){ const i = Math.max(0, Math.min(SCENES.length - 1, sceneAt(Math.min(pos, TOTAL - 0.01)) + d)); pos = SCENES[i].start + 0.01; frame(pos); if (!playing) setPlaying(true); }
+document.getElementById('toggle').onclick = () => setPlaying(!playing);
+// volledig scherm
+const stageEl = document.querySelector('.stage');
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function enterFs(){
+  const req = stageEl.requestFullscreen || stageEl.webkitRequestFullscreen;
+  if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)){
+    Promise.resolve(req.call(stageEl)).catch(() => fillOn());
+  } else fillOn();
+  if (!playing) setPlaying(true);
+}
+function fillOn(){ stageEl.classList.add('fill'); document.body.classList.add('noscroll'); }
+function exitFs(){
+  if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  stageEl.classList.remove('fill'); document.body.classList.remove('noscroll');
+}
+document.getElementById('fs').onclick = enterFs;
+document.getElementById('fsExit').onclick = e => { e.stopPropagation(); exitFs(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && stageEl.classList.contains('fill')) exitFs(); });
+// sluiten: terug naar waar je vandaan kwam (bv. de handleiding), anders venster sluiten, anders naar de handleiding
+document.getElementById('close').onclick = () => {
+  setPlaying(false);
+  const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (sameSite && history.length > 1){ history.back(); return; }
+  try { window.close(); } catch {}
+  setTimeout(() => { location.href = 'guide.html'; }, 300);
+};
+document.getElementById('playOverlay').onclick = () => setPlaying(true);
+document.getElementById('prev').onclick = () => jump(-1);
+document.getElementById('next').onclick = () => jump(1);
+cv.onclick = () => setPlaying(!playing);
+
+/* ---------- opnemen als videobestand (?record=1) ---------- */
+let rec, chunks = [];
+function startRecording(){
+  const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const type = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  rec = new MediaRecorder(cv.captureStream(30), {mimeType: type, videoBitsPerSecond: 1200000});
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  window.__video = {type, done: false};
+  rec.start();   // in één stuk: dan klopt de lengte in het videobestand
+}
+function finishRecording(){
+  rec.onstop = async () => {
+    const blob = new Blob(chunks, {type: rec.mimeType});
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    window.__video = {type: rec.mimeType, size: buf.length, b64: btoa(s), done: true};
+  };
+  setTimeout(() => rec.stop(), 300);
+}
+
+/* video zo groot mogelijk, maar knoppen en tip altijd volledig in beeld (ook met de werkbalken van Safari) */
+function fitStage(){
+  const wrap = document.querySelector('.wrap'), stage = document.querySelector('.stage');
+  const cs = getComputedStyle(wrap), gap = parseFloat(cs.rowGap) || 0;
+  const others = [...wrap.children].filter(el => el !== stage);
+  const used = others.reduce((a, el) => a + el.offsetHeight, 0) + gap * others.length + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const h = Math.max(240, window.innerHeight - used);
+  const w = Math.min(wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h * 9 / 16);
+  stage.style.width = w + 'px';
+  document.querySelector('.top').style.maxWidth = w + 'px';   // sluitknop boven de rechterhoek van de video
+}
+fitStage(); addEventListener('resize', fitStage); addEventListener('orientationchange', () => setTimeout(fitStage, 300));
+(async () => {
+  await preload(); frame(RECORD ? 0 : 1.5);   // stilstaand: titelbeeld als voorvertoning (bij 0 is het nog zwart door de fade-in)
+  // is er een videobestand? dan downloadknop tonen
+  for (const f of ['tutorial.mp4', 'tutorial.webm']){
+    try { const r = await fetch(f, {method: 'HEAD'}); if (r.ok){ const a = document.getElementById('dl'); a.href = f; a.style.display = ''; break; } } catch {}
+  }
+  if (RECORD){ startRecording(); setPlaying(true); }
+})();
+</script>
+</body>
+</html>

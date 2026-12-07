@@ -54,7 +54,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `opslag.js` | Wordt als eerste geladen (app, handleiding, nieuws): kopieert de oude opslagsleutels `kwsc.…` naar `mt.…` (zie [Opslag op de telefoon](#opslag-op-de-telefoon)). |
 | `taal.js` | Taal van de app (Nederlands of Engels): `LANG`, `LOCALE`, de vertaalfunctie `tr()` en `taalDom()` voor de vaste tekst in de HTML. Zie *Vertaling*. |
 | `taal-en.js` | Engelse vertaling (Brits Engels), met de woordenlijst bovenaan. Enkel geladen als de taal Engels is. |
-| `en/` | **Engelse website**: `index.html` (homepagina, matchpuls.be/en/), `signup.html` (aanmelden), `privacy.html`, `guide.html` (handleiding). Vertalingen van de Nederlandse pagina's, met `../` voor alles in de hoofdmap. Zie [Vertaling](#vertaling). |
+| `en/` | **Engelse website**: `index.html` (homepagina, matchpuls.be/en/), `signup.html` (aanmelden), `privacy.html`, `guide.html` (handleiding), `video.html` en `tutorial.mp4` (video-uitleg), `tour.html` (rondleiding). Vertalingen van de Nederlandse pagina's, met `../` voor alles in de hoofdmap. Zie [Vertaling](#vertaling). |
 | `site-taal.js` | Taal van de website: het knopje NL/EN neemt `?club=` en `#anker` mee, en een balkje stelt de andere taal voor als de browser in die taal staat. |
 | `versie.js` | Het versienummer van de app (`APP_VERSION`), op één plek; elke pagina toont het onderaan (`class="app-version"`). |
 | `nieuw.js` | De inhoud van *Wat is er nieuw* (`NEWS`) en de laatste nieuwsversie (`NEWS_LATEST`), gedeeld met de app voor het bolletje op het vraagteken. |
@@ -98,6 +98,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
+| `docs/en/` | Engelse beelden (`node tools/screenshots.mjs --lang en`): `handleiding/` en `tutorial/` zoals hierboven, `home/` voor `en/index.html` (club `matchtracker`, zie *Engelse beelden*) en `rondleiding/` voor `en/tour.html`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
 | `tools/nieuw-shots.mjs` | Script dat per club de uitsnedes voor *Wat is er nieuw* maakt (`docs/nieuw/<club>/`), in de kleuren van die club. Werkt met meerdere rondes (club × thema) tegelijk (`--jobs`, standaard 4) en toont de voortgang; met `--nieuw` enkel de uitsnedes die nog niet bestaan. |
 | `tools/vertaling.mjs` | Controle van de vertaling: welke teksten nog geen Engelse vertaling hebben in `taal-en.js` (zie *Vertaling*). Zonder webserver. |
@@ -276,7 +277,7 @@ Firebase-project: `kwsc-matchtracker` (historische naam uit de tijd dat de app e
 
 De app is er in het Nederlands en het Engels (Brits Engels), in fases (vertaalplan). **Fase 0** maakte alle teksten vertaalbaar; **fase 1** (v183) zet de taalkeuze aan.
 
-Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. **Fase 2** (v184): de website en de handleiding in het Engels onder `en/`. **Fase 3**: *Wat is er nieuw* (v185) en de mails (privé-repo). Nog niet vertaald: de rondleiding, de video-uitleg en de schermafbeeldingen (de Engelse pagina's tonen nog de Nederlandse).
+Vertaald (fase 0): de live pagina voor de ouders en de trainersschermen (instellingen, ploegen en spelers, wedstrijdscherm, opstelling en wissels, acties, menu, tornooi, *Mijn wedstrijden*, live link, licentie, *Idee of probleem melden*), het clubdashboard en het kantinescherm, de PDF's, de afbeeldingen en de deelteksten van wedstrijd en tornooi. **Fase 2** (v184): de website en de handleiding in het Engels onder `en/`. **Fase 3**: *Wat is er nieuw* (v185), de mails (privé-repo) en (v186) de beelden: Engelse schermen voor de handleiding en de homepagina (`docs/en/`), de video-uitleg (`en/video.html`, `en/tutorial.mp4`), de rondleiding (`en/tour.html`, `docs/en/rondleiding/`) en de uitsnedes van *Wat is er nieuw* voor `matchtracker` (`docs/nieuw/matchtracker/en/`; andere clubs tonen in het Engels de Nederlandse uitsnede).
 
 - **Nederlands is de brontaal én de sleutel.** In de code staat `tr('Wie scoorde?')`; in het Nederlands geeft dat gewoon die tekst terug, in het Engels de vertaling uit `taal-en.js` (`TAAL_EN`). Ontbreekt een vertaling, dan blijft het Nederlands staan. De functie heet `tr` en niet `t`: `t` is in `index.html` al vaak een lokale variabele.
 - Plaatshouders: `tr('Bijgewerkt {t}', {t: uur})`. Enkelvoud en meervoud: `tr.n(n, '1 kijker', '{n} kijkers')`. Rangtelwoord: `tr.e(2)` geeft `2e` of `2nd`. Datums en uren gebruiken `LOCALE` (`nl-BE` of `en-GB`), nooit een vaste `'nl-BE'`.
@@ -401,6 +402,19 @@ Pas eventueel de teksten aan in de lijst `scenes` in `tutorial.html` en neem daa
 ```powershell
 node tools/tutorial-video.mjs
 ```
+
+### Engelse beelden vernieuwen
+Pas je `tutorial.html` of `rondleiding.html` aan, pas dan ook `en/video.html` of `en/tour.html` aan. Elk script heeft `--lang en` (Chrome in het Brits Engels, `mt.lang` op `en`, Engelse demotekst):
+
+```powershell
+node tools/screenshots.mjs --lang en                       # docs/en/handleiding en docs/en/tutorial
+node tools/tutorial-video.mjs --lang en                    # en/tutorial.mp4
+node tools/screenshots.mjs --lang en --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>
+node tools/rondleiding.mjs --lang en <map>/tutorial        # docs/en/rondleiding en matchpuls-tour.html
+node tools/nieuw-shots.mjs --lang en --clubs matchtracker --nieuw   # docs/nieuw/matchtracker/en en licht/en
+```
+
+De homepagina (`docs/en/home/`) gebruikt uit `<map>`: `02-wedstrijd.png` → `trainer.png`, `10-ouderview-verloop.png` → `ouders.png`, `06-verslag.png` → `club.png` en `tutorial/T14-clubdashboard.png` → `clubdashboard.png`. Bij een nieuwtje volstaat de Engelse uitsnede voor `matchtracker` (de Engelse homepagina en *What's new* op matchpuls.be); `nieuw.html` toont anders de Nederlandse.
 
 ---
 

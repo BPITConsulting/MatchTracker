@@ -40,7 +40,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/privacy.html"/>
   </url>
-  <url><loc>https://matchpuls.be/rondleiding.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://matchpuls.be/tutorial.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://matchpuls.be/rondleiding.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/rondleiding.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/tour.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/rondleiding.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/en/tour.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/rondleiding.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/tour.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/rondleiding.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/tutorial.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/tutorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/tutorial.html"/>
+  </url>
+  <url><loc>https://matchpuls.be/en/video.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://matchpuls.be/tutorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchpuls.be/en/video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchpuls.be/tutorial.html"/>
+  </url>
   <url><loc>https://matchpuls.be/nieuw.html?club=matchtracker</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>
