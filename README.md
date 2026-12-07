@@ -98,7 +98,7 @@ Met fictieve demodata (geen echte spelers). Bijwerken: zie [Screenshots vernieuw
 | `docs/home/` | Schermen voor de homepagina, gemaakt met de blauwe club `matchtracker` (`node tools/screenshots.mjs --club matchtracker --opp "FC De Kampioenen" --oppcolor "#fad800" --out <map>`). |
 | `docs/handleiding/` | Uitsnedes van schermen voor de handleiding (enkel het relevante stuk), gemaakt door `tools/screenshots.mjs`. Ook offline beschikbaar. |
 | `docs/tutorial/` | Schermen en tikposities (`taps.json`) voor de video-uitleg, gemaakt door `tools/screenshots.mjs`. |
-| `docs/en/` | Engelse beelden (`node tools/screenshots.mjs --lang en`): `handleiding/` en `tutorial/` zoals hierboven, `home/` voor `en/index.html` (club `matchtracker`, zie *Engelse beelden*) en `rondleiding/` voor `en/tour.html`. |
+| `docs/en/` | Engelse beelden (`node tools/screenshots.mjs --lang en`): `handleiding/` (ook offline, net als `en/guide.html`) en `tutorial/` zoals hierboven, `home/` voor `en/index.html` (club `matchtracker`, zie *Engelse beelden*) en `rondleiding/` voor `en/tour.html`. |
 | `tools/screenshots.mjs` | Script dat de screenshots (README én video-uitleg) automatisch maakt met Chrome/Edge in de achtergrond. |
 | `tools/nieuw-shots.mjs` | Script dat per club de uitsnedes voor *Wat is er nieuw* maakt (`docs/nieuw/<club>/`), in de kleuren van die club. Werkt met meerdere rondes (club × thema) tegelijk (`--jobs`, standaard 4) en toont de voortgang; met `--nieuw` enkel de uitsnedes die nog niet bestaan. |
 | `tools/vertaling.mjs` | Controle van de vertaling: welke teksten nog geen Engelse vertaling hebben in `taal-en.js` (zie *Vertaling*). Zonder webserver. |
