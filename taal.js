@@ -46,6 +46,10 @@ var LANG = (function(){
   return taalKeuze() || taalAuto().lang;
 })();
 var LOCALE = LANG === 'en' ? 'en-GB' : 'nl-BE';
+/* De voorbeeldclubs (neutraal, matchtracker) heten 'Onze club': in het Engels 'Our club' (enkel deze vaste naam, geen echte clubnamen) */
+if (LANG === 'en' && typeof CLUBS !== 'undefined') Object.keys(CLUBS).forEach(function(k){
+  ['name', 'short', 'team'].forEach(function(f){ if (CLUBS[k][f] === 'Onze club') CLUBS[k][f] = 'Our club'; });
+});
 document.documentElement.lang = LANG;
 var TAAL_EN = {};
 /* het vertaalbestand enkel laden als het nodig is (synchroon, zoals de andere scripts in de head) */

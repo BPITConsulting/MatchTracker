@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// opties: [basisadres] [--club <id>] [--out <map>]
+// opties: [basisadres] [--club <id>] [--out <map>] [--lang en]
 //   --club  club voor de schermen (standaard 'neutraal', grijs)
 //   --out   alles in deze map i.p.v. docs/screenshots, docs/tutorial en docs/handleiding (bv. voor de homepagina)
 const ARGS = process.argv.slice(2), opt = k => { const i = ARGS.indexOf(k); return i >= 0 ? ARGS[i + 1] : null; };
@@ -23,8 +23,10 @@ const BASE = (ARGS.find(a => /^https?:/.test(a)) || 'http://localhost:5173').rep
 const CLUB = opt('--club') || 'neutraal';
 // --opp "naam" en --oppcolor #kleur: tegenstander in de schermen (standaard FC De Kampioenen, geel)
 const OPP = opt('--opp') || 'FC De Kampioenen', OPPCOLOR = opt('--oppcolor') || '#fad800';
-const OUTROOT = opt('--out');
+// --lang en: alles in het Engels (app, demodata, handleiding en/guide.html), standaard in docs/en/ (screenshots, tutorial, handleiding)
+const EN = opt('--lang') === 'en';
 const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+const OUTROOT = opt('--out') || (EN ? join(DOCS, 'en') : null);
 const OUT = OUTROOT || join(DOCS, 'screenshots');
 const PORT = 9333;
 const BROWSERS = [
@@ -38,8 +40,8 @@ if (!exe) { console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 mkdirSync(OUT, { recursive: true });
 
 const profile = mkdtempSync(join(tmpdir(), 'mt-shots-'));
-const browser = spawn(exe, ['--headless=new', '--lang=nl-BE', '--accept-lang=nl-BE', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+const browser = spawn(exe, ['--headless=new', ...(EN ? ['--lang=en-GB', '--accept-lang=en-GB'] : ['--lang=nl-BE', '--accept-lang=nl-BE']), `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore', env: EN ? {...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB'} : process.env });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- minimale Chrome DevTools Protocol-client ----
@@ -76,7 +78,7 @@ async function shot(name){   // schermafbeelding van wat zichtbaar is (390 × 84
 const DEMO = `
   window.confirm = () => true;
   const S2 = st.setup;
-  Object.assign(S2, {team:'Onze club U10', opponent:${JSON.stringify(OPP)}, oppColor:${JSON.stringify(OPPCOLOR)}, weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
+  Object.assign(S2, {team:${JSON.stringify(EN ? 'Our club U10' : 'Onze club U10')}, opponent:${JSON.stringify(OPP)}, oppColor:${JSON.stringify(OPPCOLOR)}, weAreHome:true, periods:4, periodMin:15, fieldSize:8, squadSize:12,
     kickoff:'10:30', whenTouched:true, players:{1:'Noah',2:'Lars',4:'Jules',5:'Mila',6:'Finn',7:'Lucas',8:'Mats',9:'Bram',10:'Emma',11:'Lotte'}});
   const T2 = loadTeams(); T2[0].short = 'U10'; saveTeams(T2);   // korte naam op de ploegkaart
   save(); render();
@@ -120,7 +122,7 @@ try {
 
   // 1. instellen
   await go(`${BASE}/index.html`);
-  await evaluate(`localStorage.clear();`);
+  await evaluate(`localStorage.clear();` + (EN ? `localStorage.setItem('mt.lang', 'en');` : ''));
   await go(`${BASE}/index.html?club=${CLUB}`);
   await evaluate(DEMO + `window.scrollTo(0, 0);`);
   await shot('01-instellen.png');
@@ -134,7 +136,7 @@ try {
   await evaluate(`const i = document.querySelector('#s-opponent'); i.value = ${JSON.stringify(OPP)}; i.blur(); document.querySelector('#s-oppSug').hidden = true; window.scrollTo(0, 0);`);
 
   // handleiding: meerdere ploegen (tijdelijk een tweede ploeg, daarna weer weg)
-  await evaluate(`const t = loadTeams(); t.push({id:'tdemo', short:'U8', prefs:{team:'Onze club U8', weAreHome:true, periods:4, periodMin:12, squadSize:10, fieldSize:6, players:{}}}); saveTeams(t);
+  await evaluate(`const t = loadTeams(); t.push({id:'tdemo', short:'U8', prefs:{team:${JSON.stringify(EN ? 'Our club U8' : 'Onze club U8')}, weAreHome:true, periods:4, periodMin:12, squadSize:10, fieldSize:6, players:{}}}); saveTeams(t);
     window.scrollTo(0, 0); renderSetup(); openTeamSheet(); await new Promise(r => setTimeout(r, 500));`);
   await crop('H12-ploegen.png', ['#sheetBody'], { maxH: 520, scroll: false });
   await evaluate(`closeSheet(); saveTeams(loadTeams().filter(t => t.id !== 'tdemo')); renderSetup(); await new Promise(r => setTimeout(r, 300));`);
@@ -241,7 +243,7 @@ try {
   await evaluate(`window.scrollTo(0, 0); const blob = await buildResultImage(), url = URL.createObjectURL(blob);
     const o = document.createElement('div'); o.id = 'demo-img';
     o.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px';
-    o.innerHTML = '<img src="' + url + '" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6)"><div style="color:#ddd;font:600 15px system-ui">Klaar om te delen via WhatsApp, Signal, mail …</div>';
+    o.innerHTML = '<img src="' + url + '" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6)"><div style="color:#ddd;font:600 15px system-ui">${EN ? 'Ready to share via WhatsApp, Signal, email …' : 'Klaar om te delen via WhatsApp, Signal, mail …'}</div>';
     document.body.appendChild(o); await new Promise(r => setTimeout(r, 600));`);
   await tshot('T12b-uitslag.png');
   await crop('H11-uitslag.png', ['#demo-img img'], { pad: 0, scroll: false });
@@ -317,7 +319,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
   // handleiding
-  await go(`${BASE}/handleiding.html?club=${CLUB}`);
+  await go(`${BASE}/${EN ? 'en/guide.html' : 'handleiding.html'}?club=${CLUB}`);
   await shot('11-handleiding.png');
 
   writeFileSync(join(TUT, 'taps.json'), JSON.stringify(taps, null, 1)); console.log('✔ tutorial/taps.json');

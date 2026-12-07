@@ -17,10 +17,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const IN = process.argv[2];
+const ARGS = process.argv.slice(2), EN = ARGS.includes('--lang') && ARGS[ARGS.indexOf('--lang') + 1] === 'en';
+const IN = ARGS.find(a => !a.startsWith('--') && a !== 'en');
 if (!IN || !existsSync(IN)){ console.error('Gebruik: node tools/rondleiding.mjs <map met T…png>  (zie de uitleg bovenaan dit script)'); process.exit(1); }
-const OUT = join(ROOT, 'docs', 'rondleiding'); mkdirSync(OUT, { recursive: true });
-const page = readFileSync(join(ROOT, 'rondleiding.html'), 'utf8');
+// --lang en: de Engelse rondleiding (en/tour.html) → docs/en/rondleiding/ en matchpuls-tour.html
+const OUT = join(ROOT, 'docs', ...(EN ? ['en'] : []), 'rondleiding'); mkdirSync(OUT, { recursive: true });
+const page = readFileSync(join(ROOT, ...(EN ? ['en', 'tour.html'] : ['rondleiding.html'])), 'utf8');
+const SOLO = EN ? 'matchpuls-tour.html' : 'matchpuls-rondleiding.html', SITE = EN ? 'https://matchpuls.be/en/' : 'https://matchpuls.be/';
 const NAMES = [...new Set(page.match(/'T\d+[a-z]?-[a-z0-9-]+'/g).map(s => s.slice(1, -1)))];
 const W = 520, Q = 0.82;
 
@@ -29,7 +32,7 @@ const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Progra
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 if (!exe){ console.error('Geen Chrome of Edge gevonden.'); process.exit(1); }
 const profile = mkdtempSync(join(tmpdir(), 'mt-tour-'));
-const browser = spawn(exe, ['--headless=new', '--lang=nl-BE', '--accept-lang=nl-BE', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const browser = spawn(exe, ['--headless=new', ...(EN ? ['--lang=en-GB', '--accept-lang=en-GB'] : ['--lang=nl-BE', '--accept-lang=nl-BE']), `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws, nextId = 1; const pending = new Map();
 const send = (method, params = {}) => new Promise((res, rej) => { const id = nextId++; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
@@ -57,14 +60,14 @@ try {
   }
   // los bestand: schermen en logo erin, links naar de site
   const logo = 'data:image/png;base64,' + readFileSync(join(ROOT, 'brand', 'icon-192.png')).toString('base64');
-  let solo = page.replace('const IMG = n => `docs/rondleiding/${n}.jpg`;', 'const SHOTS = ' + JSON.stringify(shots) + ';\nconst IMG = n => SHOTS[n];')
-    .replaceAll('src="brand/icon-192.png"', `src="${logo}"`)
+  let solo = page.replace(/const IMG = n => `[^`]*`;/, 'const SHOTS = ' + JSON.stringify(shots) + ';\nconst IMG = n => SHOTS[n];')
+    .replace(/src="(\.\.\/)?brand\/icon-192\.png"/g, `src="${logo}"`)
     .replace(/<link rel="icon"[^>]*>\n?/, `<link rel="icon" href="${logo}">\n`)
-    .replace(/href="(?!https?:|#|data:)([^"]+)"/g, (m, h) => `href="https://matchpuls.be/${h.replace(/^\.\//, '')}"`)
+    .replace(/href="(?!https?:|#|data:)([^"]+)"/g, (m, h) => `href="${new URL(h.replace(/&amp;/g, '&'), SITE).href.replace(/&/g, '&amp;')}"`)
     .replace(/<!-- los: weg -->[\s\S]*?<!-- \/los -->\n?/g, '');
   if (!solo.includes('const SHOTS')) throw new Error('IMG-regel niet gevonden in rondleiding.html');
-  writeFileSync(join(OUT, 'matchpuls-rondleiding.html'), solo);
-  console.log('✔ docs/rondleiding/matchpuls-rondleiding.html (' + Math.round(solo.length / 1024) + ' kB)');
+  writeFileSync(join(OUT, SOLO), solo);
+  console.log('✔ ' + SOLO + ' (' + Math.round(solo.length / 1024) + ' kB)');
 } catch (e) {
   console.error('Fout:', e.message); process.exitCode = 1;
 } finally {
