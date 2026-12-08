@@ -63,6 +63,7 @@
           "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
           "telefoon": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "website": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "ondernemingsnummer": { ".validate": "newData.isString() && newData.val().matches(/^BE [01][0-9]{3}\\.[0-9]{3}\\.[0-9]{3}$/)" },
           "bericht": { ".validate": "newData.isString() && newData.val().length <= 2000" },
           "taal": { ".validate": "newData.val() === 'en'" },
           "status": {

@@ -253,6 +253,9 @@
       <label for="f-website">Club website</label>
       <input type="url" id="f-website" name="website" inputmode="url" autocapitalize="off" maxlength="300" placeholder="e.g. www.fcexample.com">
       <div class="hint">We take the logo and club colours from there. No website? Mention the colours below.</div>
+      <label for="f-ond">Club's company number <span class="opt">(optional)</span></label>
+      <input type="text" id="f-ond" name="ondernemingsnummer" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="e.g. BE 0123.456.789">
+      <div class="hint">For the invoice: the Belgian enterprise number of the club (non-profit). Not a Belgian club? Leave it empty and mention it in the comments.</div>
       <label for="f-message">Comments <span class="opt">(optional)</span></label>
       <textarea id="f-message" name="message" maxlength="2000" placeholder="e.g. which teams, club colours, questions…"></textarea>
     </div>
@@ -297,14 +300,19 @@ const $ = s => document.querySelector(s);
 
 function readForm(){
   return { name: $('#f-name').value.trim(), email: $('#f-email').value.trim(), phone: $('#f-phone').value.trim(),
-    club: $('#f-club').value.trim(), website: $('#f-website').value.trim(), message: $('#f-message').value.trim(),
+    club: $('#f-club').value.trim(), website: $('#f-website').value.trim(), ondernemingsnummer: $('#f-ond').value.trim(), message: $('#f-message').value.trim(),
     consent: $('#f-consent').checked, website2: $('#f-website2').value, opened, taal: 'en' };
+}
+function ondernemingsnummer(v){   /* Belgisch ondernemingsnummer: 'BE 0123.456.789', '' als het leeg is, null als het niet klopt (controlegetal) */
+  const d = String(v || '').toUpperCase().replace(/^\s*BE/, '').replace(/[\s.\-\/]/g, ''); if (!d) return ''; if (!/^[01]?\d{9}$/.test(d)) return null;
+  const n = d.padStart(10, '0'); return 97 - (Number(n.slice(0, 8)) % 97) === Number(n.slice(8)) ? `BE ${n.slice(0, 4)}.${n.slice(4, 7)}.${n.slice(7)}` : null;
 }
 function check(d){
   if (!d.name) return ['#f-name', 'Please enter your name.'];
   if (!/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return ['#f-email', 'Please enter a valid email address.'];
   if (!d.club) return ['#f-club', "Please enter the club's name."];
   if (d.website && !/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(d.website)) return ['#f-website', 'Please enter a valid web address, e.g. www.myclub.com.'];
+  if (d.ondernemingsnummer){ const o = ondernemingsnummer(d.ondernemingsnummer); if (!o) return ['#f-ond', 'Please enter a valid Belgian company number (e.g. BE 0123.456.789), or leave it empty.']; d.ondernemingsnummer = o; }
   if (!d.consent) return ['#f-consent', 'Please confirm that you have read the privacy statement.'];
   return null;
 }
@@ -317,6 +325,7 @@ const SERVER_ERR = {
   'Vul een geldig e-mailadres in': 'Please enter a valid email address',
   'Vul de naam van de club in': "Please enter the club's name",
   'Vul een geldig webadres in (bv. www.mijnclub.be)': 'Please enter a valid web address (e.g. www.myclub.com)',
+  'Vul een geldig ondernemingsnummer in (bv. BE 0123.456.789), of laat het leeg': 'Please enter a valid Belgian company number (e.g. BE 0123.456.789), or leave it empty',
   'Vink aan dat je de privacyverklaring gelezen hebt': 'Please confirm that you have read the privacy statement',
   'Te veel aanvragen. Probeer het later opnieuw': 'Too many requests. Please try again later'
 };
@@ -327,7 +336,7 @@ function serverErr(err){
 function showErr(text){ const m = $('#f-msg'); m.className = 'msg err'; m.innerHTML = text; }
 function done(d){ $('#fab').classList.add('weg'); $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }
 function mailtoUrl(d){
-  const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, 'Taal: Engels', '', d.message || ''].join('\n');
+  const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Ondernemingsnummer: ${d.ondernemingsnummer || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, 'Taal: Engels', '', d.message || ''].join('\n');
   return `mailto:${FALLBACK_TO}?subject=${encodeURIComponent('Aanmelding Matchpuls: ' + d.club)}&body=${encodeURIComponent(body)}`;
 }
 function fallback(d, why){
