@@ -254,6 +254,9 @@
       <label for="f-website">Website van de club</label>
       <input type="url" id="f-website" name="website" inputmode="url" autocapitalize="off" maxlength="300" placeholder="bv. www.kfcvoorbeeld.be">
       <div class="hint">Daar halen we het logo en de clubkleuren. Geen website? Vermeld de kleuren hieronder.</div>
+      <label for="f-ond">Ondernemingsnummer van de vzw <span class="opt">(optioneel)</span></label>
+      <input type="text" id="f-ond" name="ondernemingsnummer" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="bv. BE 0123.456.789">
+      <div class="hint">Voor de factuur. Je vindt het in de statuten of op <a href="https://kbopub.economie.fgov.be/kbopub/zoeknaamfonetischform.html" target="_blank" rel="noopener" style="color:var(--accent)">de KBO</a>.</div>
       <label for="f-message">Opmerking <span class="opt">(optioneel)</span></label>
       <textarea id="f-message" name="message" maxlength="2000" placeholder="bv. welke ploegen, clubkleuren, vragen…"></textarea>
     </div>
@@ -298,21 +301,26 @@ const $ = s => document.querySelector(s);
 
 function readForm(){
   return { name: $('#f-name').value.trim(), email: $('#f-email').value.trim(), phone: $('#f-phone').value.trim(),
-    club: $('#f-club').value.trim(), website: $('#f-website').value.trim(), message: $('#f-message').value.trim(),
+    club: $('#f-club').value.trim(), website: $('#f-website').value.trim(), ondernemingsnummer: $('#f-ond').value.trim(), message: $('#f-message').value.trim(),
     consent: $('#f-consent').checked, website2: $('#f-website2').value, opened };
+}
+function ondernemingsnummer(v){   /* Belgisch ondernemingsnummer: 'BE 0123.456.789', '' als het leeg is, null als het niet klopt (controlegetal) */
+  const d = String(v || '').toUpperCase().replace(/^\s*BE/, '').replace(/[\s.\-\/]/g, ''); if (!d) return ''; if (!/^[01]?\d{9}$/.test(d)) return null;
+  const n = d.padStart(10, '0'); return 97 - (Number(n.slice(0, 8)) % 97) === Number(n.slice(8)) ? `BE ${n.slice(0, 4)}.${n.slice(4, 7)}.${n.slice(7)}` : null;
 }
 function check(d){
   if (!d.name) return ['#f-name', 'Vul je naam in.'];
   if (!/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(d.email)) return ['#f-email', 'Vul een geldig e-mailadres in.'];
   if (!d.club) return ['#f-club', 'Vul de naam van de club in.'];
   if (d.website && !/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(d.website)) return ['#f-website', 'Vul een geldig webadres in, bv. www.mijnclub.be.'];
+  if (d.ondernemingsnummer){ const o = ondernemingsnummer(d.ondernemingsnummer); if (!o) return ['#f-ond', 'Vul een geldig ondernemingsnummer in (bv. BE 0123.456.789), of laat het leeg.']; d.ondernemingsnummer = o; }
   if (!d.consent) return ['#f-consent', 'Vink aan dat je de privacyverklaring gelezen hebt.'];
   return null;
 }
 function showErr(text){ const m = $('#f-msg'); m.className = 'msg err'; m.innerHTML = text; }
 function done(d){ $('#fab').classList.add('weg'); $('#f').hidden = true; $('#intro').hidden = true; $('#d-email').textContent = d.email; $('#done').hidden = false; window.scrollTo(0, 0); }
 function mailtoUrl(d){
-  const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, '', d.message || ''].join('\n');
+  const body = [`Club: ${d.club}`, `Website: ${d.website || '–'}`, `Ondernemingsnummer: ${d.ondernemingsnummer || '–'}`, `Contactpersoon: ${d.name}`, `E-mail: ${d.email}`, `Telefoon: ${d.phone || '–'}`, '', d.message || ''].join('\n');
   return `mailto:${FALLBACK_TO}?subject=${encodeURIComponent('Aanmelding Matchpuls: ' + d.club)}&body=${encodeURIComponent(body)}`;
 }
 function fallback(d, why){
