@@ -22,7 +22,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#109](https://github.com/BPITConsulting/MatchTracker/issues/109) | **Wisselvoorstellen** tijdens de wedstrijd: wie eruit en wie erin, herinnering als iemand lang op de bank zit, eventueel een wisselschema (na #3) | coach |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
-| [#128](https://github.com/BPITConsulting/MatchTracker/issues/128) | **Laatste goals op het kantinescherm**: kolom met de recentste doelpunten van alle wedstrijden (ook van de tegenstanders), zonder namen, enkel op `&tv` ([mockup](mockups/dashboard-goals.html)) | club |
 
 ## Ideeën
 
@@ -51,6 +50,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#114](https://github.com/BPITConsulting/MatchTracker/issues/114) | **Melding vanuit de beheersite**: banner bij een storing of gepland onderhoud (info, onderhoud, storing) voor trainers, ouders en het clubdashboard; per club mogelijk, standaard alle clubs; met logboek ([mockup](mockups/melding.html)) | v170 |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen**: Firebase staat sinds december 2026 op het Blaze-plan (nodig voor de monitoring); Zabbix en de tab *Monitoring* van de beheersite volgen verbindingen en download op | dec 2026 |
 | [#119](https://github.com/BPITConsulting/MatchTracker/issues/119) | **Andere live wedstrijden van de club**: op de live pagina staat onder *Alle wedstrijden* bv. *Nog 2 live wedstrijden* (elke 60 s bijgewerkt, enkel als er andere wedstrijden live zijn), naar het clubdashboard | v189 |
+| [#128](https://github.com/BPITConsulting/MatchTracker/issues/128) | **Laatste goals op het kantinescherm**: de recentste doelpunten van alle wedstrijden van vandaag (ook van de tegenstanders), zonder namen, enkel op `&tv`; op drukke dagen een band onderaan ([mockup](mockups/dashboard-goals.html)) | v179 |
 
 ## Een idee toevoegen
 
