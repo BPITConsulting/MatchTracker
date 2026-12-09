@@ -171,6 +171,40 @@
           "$ander": { ".validate": false }
         }
       },
+      "prospectie": {
+        "$id": {
+          ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+          ".validate": "$id.matches(/^[a-z0-9-]+$/) && $id.length <= 40 && newData.hasChildren(['club', 't', 'door'])",
+          "club": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+          "gemeente": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "km": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
+          "jeugd": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "website": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "prio": { ".validate": "newData.val() === 'hoog' || newData.val() === 'middel' || newData.val() === 'laag'" },
+          "naam": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "functie": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "tel": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "status": { ".validate": "newData.val() === 'nieuw' || newData.val() === 'gecontacteerd' || newData.val() === 'demo' || newData.val() === 'proef' || newData.val() === 'klant' || newData.val() === 'geen'" },
+          "eerste": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+          "laatst": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+          "opvolgen": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+          "stap": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "opm": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+          "t": { ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())" },
+          "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "log": {
+            "$l": {
+              ".validate": "$l.length <= 20 && newData.hasChildren(['t', 'door', 'wat'])",
+              "t": { ".validate": "newData.isNumber()" },
+              "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+              "wat": { ".validate": "newData.isString() && newData.val().length <= 200" },
+              "$ander": { ".validate": false }
+            }
+          },
+          "$ander": { ".validate": false }
+        }
+      },
       "gebruik": {
         "$club": {
           ".write": "auth != null && (auth.uid === 'aZNOFWRoUNVliy0FWMzyA4jSE852' || (auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2' && !newData.exists()))",
