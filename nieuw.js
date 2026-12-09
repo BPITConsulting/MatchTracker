@@ -4,9 +4,12 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v184', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v183', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v189', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v189', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'9 december 2026', ver:'v189', items:[
+  {t:'new', o:1, img:'N-nog-live.png', h:'Nog andere wedstrijden live?', h_en:'Other matches live?', p:'Op de live pagina voor de ouders staat onder <i>Alle wedstrijden</i> nu bv. <b>Nog 2 live wedstrijden</b> als er bij de club nog andere wedstrijden bezig zijn. Een tik opent het clubdashboard. Zijn er geen andere live wedstrijden, dan staat er niets en blijft de pagina zoals ze was.', p_en:'On the live page for parents, a line below <i>All matches</i> now shows e.g. <b>2 more live matches</b> when other matches of the club are being played. Tapping it opens the club dashboard. If no other matches are live, nothing is shown and the page stays as it was.', op:'Onder <i>Alle wedstrijden</i> rechtsboven zie je nu hoeveel andere wedstrijden van de club nu live zijn, bv. <b>Nog 2 live wedstrijden</b>. Een tik opent het clubdashboard met alle wedstrijden.', op_en:'Below <i>All matches</i> at the top right you now see how many other matches of the club are live right now, e.g. <b>2 more live matches</b>. Tapping it opens the club dashboard with all the matches.'},
+ ]},
  {day:'6 december 2026', ver:'v184', items:[
   {t:'new', h:'Handleiding en website in het Engels', h_en:'User guide and website in English', p:'Staat de app in het Engels, dan opent <i>Handleiding</i> nu de Engelse handleiding, in je clubstijl. Ook de homepagina, het aanmeldformulier en de privacyverklaring bestaan in het Engels: rechtsboven wissel je met <b>EN</b> of <b>NL</b>. Handig om door te sturen naar een Engelstalige trainer of club. De video-uitleg en de rondleiding volgen later.', p_en:'If the app is set to English, <i>User guide</i> now opens the English user guide, in your club style. The homepage, the sign-up form and the privacy statement are in English too: switch with <b>EN</b> or <b>NL</b> at the top right. Handy to pass on to an English-speaking coach or club. The video guide and the tour will follow later.', img:'N-handleiding-en.png'},
  ]},

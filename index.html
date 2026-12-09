@@ -345,6 +345,10 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .wtop{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;align-self:flex-start}
   .dashlink{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
   .dashlink .ico{width:16px;height:16px;color:var(--accent-text)} .dashlink[hidden]{display:none}
+  /* onder Alle wedstrijden: hoeveel andere wedstrijden van de club nu live zijn (roadmap #119) */
+  .dashnog{display:flex;align-items:center;gap:6px;margin-top:-2px;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap} .dashnog[hidden]{display:none}
+  .brand .dashnog span{color:inherit;font:inherit;text-transform:none;letter-spacing:0}   /* niet de stijl van de kop (LIVE VOLGEN) */
+  .dashnog i{width:7px;height:7px;border-radius:50%;background:#ff3b30;flex:none;animation:blink 1.4s infinite}
   .dashback[hidden]{display:none} .dashback img{width:24px;height:24px;border-radius:50%} .dashback span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #l-status .ico,#w-status .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px;color:inherit} @media (max-width:420px){ .pill.cup .t{display:none} .pill.cup .ico{margin-right:0} }   /* smal scherm: enkel het bekericoon */ .pill.cup{border-color:var(--accent);color:var(--accent-text)} .pill.cup .ico{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
   .xtra{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px} .xtra:empty{display:none} .xtra b{color:var(--accent-text)}
   .xtra .win{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:3px 11px;font-weight:900;font-size:12.5px} .xtra .win .ico{width:15px;height:15px}
@@ -995,7 +999,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
     <a class="dashback" id="w-dashback" hidden><svg class="ico" aria-hidden="true"><use href="#s-back"/></svg><img class="club-logo" src="brand/icon-192.png" alt=""><span id="w-dashback-t">Alle wedstrijden van de club</span></a>
     <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Matchpuls</b></div>
       <div class="wtop"><div class="row" style="gap:8px"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
-        <a class="dashlink" id="w-dashlink" hidden><svg class="ico" aria-hidden="true"><use href="#s-grid"/></svg>Alle wedstrijden</a></div></div>
+        <a class="dashlink" id="w-dashlink" hidden><svg class="ico" aria-hidden="true"><use href="#s-grid"/></svg>Alle wedstrijden</a>
+        <a class="dashnog" id="w-dashnog" hidden><i></i><span id="w-dashnog-t"></span></a></div></div>
     <div class="demo-note" id="w-demo" hidden><span><b>Demo</b> · een fictieve wedstrijd die de klok rond loopt en elke 30 minuten opnieuw begint, met kwarten van 5 minuten. Zo ziet een ouder een live wedstrijd. <a href="#" id="w-demo-share">Link delen</a> · <a href="./">Open de app</a></span></div>
     <div class="topbar">
       <div class="row" style="gap:6px"><span class="pill" id="w-status">Verbinden…</span><span class="pill cup" id="w-cup" title="Bekerwedstrijd" hidden><svg class="ico" aria-hidden="true"><use href="#s-cup"/></svg><span class="t">Beker</span></span></div>
@@ -5014,6 +5019,23 @@ function startDash(){
 }
 /* ouders die van het dashboard komen: terugknop bovenaan de live pagina */
 if (VOLG && !FROM_DASH && CLUB.id){ const a = $('#w-dashlink'); a.hidden = false; a.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; a.title = `${tr('Alle wedstrijden van {name}', {name: CLUB.name})}`; }
+/* Nog X live wedstrijden onder Alle wedstrijden (roadmap #119): leest /live/<club> elke 60 s zolang de pagina zichtbaar
+   is (geen open verbinding). Enkel andere wedstrijden die nu bezig zijn; zijn er geen, dan staat er niets. */
+async function loadNog(){
+  const a = $('#w-dashnog'); if (!a || document.visibilityState !== 'visible') return;
+  let data;
+  if (NO_LIVE_CLUBS.includes(CLUB.id)) data = dashDemo();
+  else try { const r = await fetch(`${LIVE.dbUrl}/live/${encodeURIComponent(CLUB.id)}.json`); if (!r.ok) return; data = (await r.json()) || {}; } catch { return; }
+  const now = Date.now();
+  const n = Object.entries(data).filter(([id, x]) => id !== VOLG && x && ['running', 'paused', 'break'].includes(x.status) && !x.ended && (!x.srv || now - x.srv < 4 * 3600000)).length;
+  a.hidden = !n;
+  if (n) $('#w-dashnog-t').textContent = tr.n(n, 'Nog 1 live wedstrijd', 'Nog {n} live wedstrijden');
+}
+if (VOLG && !FROM_DASH && CLUB.id){
+  const a = $('#w-dashnog'); a.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`;
+  loadNog(); setInterval(loadNog, 60000);
+  document.addEventListener('visibilitychange', loadNog);
+}
 if (FROM_DASH){ const b = $('#w-dashback'); b.hidden = false; b.href = `index.html?club=${encodeURIComponent(CLUB.id)}&live`; $('#w-dashback-t').textContent = `${tr('Alle wedstrijden van {name}', {name: CLUB.name})}`; }
 
 /* ---------- start ---------- */

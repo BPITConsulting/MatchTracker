@@ -31,7 +31,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#8](https://github.com/BPITConsulting/MatchTracker/issues/8) | **Wedstrijdkalender automatisch ophalen** (geen publieke bron; eerst toestemming) | club |
 | [#11](https://github.com/BPITConsulting/MatchTracker/issues/11) | **Melding bij een doelpunt** voor ouders (webpush) | ouders |
 | [#22](https://github.com/BPITConsulting/MatchTracker/issues/22) | **Acties ingeven met een spraakcommando** (bv. "goal nummer 7"): microfoonknop, eerst een proefpagina om langs het veld te testen; open vragen over privacy (opname naar Google/Apple), bereik en lawaai | coach |
-| [#119](https://github.com/BPITConsulting/MatchTracker/issues/119) | **Andere live wedstrijden van de club** op de live pagina: een kaart onder het scorebord met de stand, naar het clubdashboard (optie D; het knopje *Alle wedstrijden* is gebouwd in v172) | ouders |
 
 ## Gebouwd
 
@@ -51,6 +50,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#26](https://github.com/BPITConsulting/MatchTracker/issues/26) | **Tornooimodus**: meerdere korte wedstrijden na elkaar met een eigen speelwijze, *Volgende wedstrijd*, één live link voor de hele dag, overzicht (PDF, afbeelding, tekst) en één kaart in *Mijn wedstrijden* | v167 |
 | [#114](https://github.com/BPITConsulting/MatchTracker/issues/114) | **Melding vanuit de beheersite**: banner bij een storing of gepland onderhoud (info, onderhoud, storing) voor trainers, ouders en het clubdashboard; per club mogelijk, standaard alle clubs; met logboek ([mockup](mockups/melding.html)) | v170 |
 | [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen**: Firebase staat sinds december 2026 op het Blaze-plan (nodig voor de monitoring); Zabbix en de tab *Monitoring* van de beheersite volgen verbindingen en download op | dec 2026 |
+| [#119](https://github.com/BPITConsulting/MatchTracker/issues/119) | **Andere live wedstrijden van de club**: op de live pagina staat onder *Alle wedstrijden* bv. *Nog 2 live wedstrijden* (elke 60 s bijgewerkt, enkel als er andere wedstrijden live zijn), naar het clubdashboard | v189 |
 
 ## Een idee toevoegen
 
