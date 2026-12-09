@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup – locatie van de wedstrijd</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--card2:#222;--line:#2e2e2e;--text:#f6f6f6;--muted:#a6a6a6;--accent:#ffd400;--on:#111;--page:#10213a;--soft:#a9c1e0;--live:#ff3b30;--opp:#1e63d6;--map:#4fa3ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1300px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:26px;margin:0 0 6px} .lead{color:var(--soft);max-width:860px;margin:0 0 22px}
+  .flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 24px}
+  .step h2{font-size:16px;margin:0 0 3px} .step h2 i{font-style:normal;display:inline-flex;width:24px;height:24px;border-radius:50%;background:#2a4a74;color:#cfe3ff;font-size:13px;align-items:center;justify-content:center;margin-right:6px}
+  .step p{color:var(--soft);font-size:13.5px;margin:0 0 10px;min-height:56px}
+  .phone{width:300px;height:640px;border-radius:34px;border:8px solid #000;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:13px}
+  .scr{position:absolute;inset:0;padding:12px 11px}
+  .note{margin-top:34px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;color:var(--soft);font-size:14.5px;max-width:1000px}
+  .note b{color:var(--text)} .note ul{margin:6px 0 0;padding-left:18px} .note li{margin:4px 0} .note code{color:var(--text)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:9px}
+  .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .f{display:block;color:var(--muted);font-size:11.5px;margin:7px 0 4px}
+  .in{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700;display:flex;align-items:center;gap:7px;min-height:36px}
+  .in .ph{color:#666;font-weight:600}
+  .in .sw{width:12px;height:12px;border-radius:50%;background:var(--opp);flex:none}
+  .row{display:flex;gap:8px} .row>div{flex:1}
+  .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+  .seg span{flex:1;min-height:34px;border-radius:9px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+  .seg span.on{background:var(--accent);color:var(--on)}
+  .new{outline:2px dashed var(--map);outline-offset:3px;border-radius:12px}
+  .loc{display:flex;gap:6px;align-items:stretch}
+  .loc .in{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:6px 10px}
+  .loc .in b{font-size:13px} .loc .in small{color:var(--muted);font-weight:600;font-size:11px;line-height:1.25}
+  .mapb{width:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--map);text-decoration:none}
+  .src{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;margin-top:5px}
+  .src i{font-style:normal;color:var(--map);font-weight:800}
+  .ico{width:16px;height:16px;flex:none}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:9px 12px 14px}
+  .grab{width:36px;height:4px;border-radius:4px;background:#444;margin:0 auto 9px}
+  .sheet h4{margin:0;font-size:17px} .sheet .sub{color:var(--muted);font-size:12px;margin:2px 0 10px}
+  .opt{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 10px;margin-bottom:7px;display:flex;gap:9px;align-items:center}
+  .opt.on{border:2px solid var(--accent)}
+  .opt b{display:block;font-size:13px} .opt small{display:block;color:var(--muted);font-size:11px}
+  .btn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 10px;color:var(--text);text-decoration:none}
+  .btn.y{background:var(--accent);color:var(--on);border-color:transparent}
+  .btn.m{background:var(--map);color:#06203f;border-color:transparent}
+
+  /* WhatsApp */
+  .wa{position:absolute;inset:0;background:#0b141a;display:flex;flex-direction:column}
+  .wa .hd{background:#1f2c34;padding:10px 12px;display:flex;align-items:center;gap:9px}
+  .wa .av{width:32px;height:32px;border-radius:50%;background:#2a3942;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .wa .hd b{display:block;font-size:13px} .wa .hd small{color:#8696a0;font-size:11px}
+  .wa .body{flex:1;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+  .bub{align-self:flex-end;background:#005c4b;border-radius:10px 10px 2px 10px;padding:7px 9px;max-width:92%;font-size:12.5px;line-height:1.4}
+  .bub a{color:#53bdeb;word-break:break-all} .bub .t{display:block;text-align:right;color:#a6c9c1;font-size:10px;margin-top:2px}
+  .bub.in{align-self:flex-start;background:#202c33;border-radius:10px 10px 10px 2px}
+  .prev{background:rgba(0,0,0,.18);border-left:3px solid #06cf9c;border-radius:6px;padding:6px 8px;margin-bottom:5px}
+  .prev b{display:block;font-size:12px} .prev small{color:#a6c9c1;font-size:11px}
+
+  /* ouderview */
+  .top{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .pill.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live)}
+  .sp{flex:1}
+  .board{background:linear-gradient(180deg,#1c1c1c,#0f0f0f);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:18px;padding:10px 8px 9px;margin-bottom:9px}
+  .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+  .tn{text-align:center;font-weight:800;font-size:12px;line-height:1.2} .tn.us{color:var(--accent)}
+  .cr{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+  .cr.us{background:var(--accent);color:var(--on)} .cr.op{background:var(--opp);color:#fff}
+  .goals{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;text-align:center;white-space:nowrap}
+  .clock{background:#111;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;margin-top:8px}
+  .clock .t{font-size:24px;font-weight:900;line-height:1.1} .clock .s{color:var(--muted);font-size:11px}
+  .where{display:flex;gap:10px;align-items:center}
+  .where .pin{width:38px;height:38px;border-radius:12px;background:rgba(79,163,255,.14);color:var(--map);display:flex;align-items:center;justify-content:center;flex:none}
+  .where b{display:block;font-size:13.5px} .where small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3}
+  .mini{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;justify-content:center;margin-top:7px}
+  .mini a{color:var(--map);font-weight:800;text-decoration:none}
+  .tl div{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px} .tl div:last-child{border:0} .tl span{color:var(--muted);width:30px;flex:none}
+  @media (max-width:360px){ .phone{width:100%} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 11l18-8-8 18-2-8-8-2z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 11l8-7 8 7v9H4z"/></symbol>
+  <symbol id="away" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div class="wrap">
+  <h1>Locatie van de wedstrijd</h1>
+  <p class="lead">De trainer geeft mee waar er gespeeld wordt, meestal zonder iets te typen. De ouders openen de route met één tik in Google Maps. Blauw gestippeld = nieuw. De adressen hieronder zijn voorbeelden.</p>
+
+  <div class="flow">
+
+    <!-- 1 thuis -->
+    <div class="step">
+      <h2><i>1</i>Thuis: vanzelf ingevuld</h2>
+      <p>Bij <b>Thuis</b> staat het terrein van de club er al, uit het clubprofiel. De knop met de speld opent de kaart om na te kijken.</p>
+      <div class="phone"><div class="scr">
+        <div class="card">
+          <h3>Wedstrijd</h3>
+          <label class="f">Ons team</label><div class="in">KWSC Lauwe U11</div>
+          <label class="f">Tegenstander</label><div class="in"><span class="sw"></span>SV Wevelgem</div>
+          <div class="row"><div><label class="f">Datum</label><div class="in">za 13/12</div></div><div><label class="f">Aanvangsuur</label><div class="in">10:00</div></div></div>
+          <label class="f">Wij spelen</label>
+          <div class="seg"><span class="on"><svg class="ico"><use href="#home"/></svg>Thuis</span><span><svg class="ico"><use href="#away"/></svg>Uit</span></div>
+          <div class="new" style="margin-top:9px">
+            <label class="f" style="margin-top:0">Locatie</label>
+            <div class="loc">
+              <div class="in"><b>Terrein KWSC Lauwe</b><small>Voorbeeldstraat 1, 8930 Lauwe</small></div>
+              <a class="mapb" href="https://www.google.com/maps/search/?api=1&query=KWSC%20Lauwe" target="_blank" rel="noopener" aria-label="Op de kaart"><svg class="ico"><use href="#pin"/></svg></a>
+            </div>
+            <div class="src"><i>✓</i>Thuisterrein van de club · tik om te wijzigen</div>
+          </div>
+        </div>
+        <div class="card"><h3>Speelwijze</h3><div class="in"><span class="ph">4 × 15 min · 8 tegen 8</span></div></div>
+      </div></div>
+    </div>
+
+    <!-- 2 uit -->
+    <div class="step">
+      <h2><i>2</i>Uit: onthouden per tegenstander</h2>
+      <p>Bij <b>Uit</b> neemt de app het adres van de vorige keer tegen deze ploeg, net als de kleur. Bij een nieuwe tegenstander zoekt de kaart op de clubnaam.</p>
+      <div class="phone"><div class="scr">
+        <div class="card">
+          <h3>Wedstrijd</h3>
+          <label class="f">Tegenstander</label><div class="in"><span class="sw" style="background:#e53935"></span>KSV Rumbeke</div>
+          <label class="f">Wij spelen</label>
+          <div class="seg"><span><svg class="ico"><use href="#home"/></svg>Thuis</span><span class="on"><svg class="ico"><use href="#away"/></svg>Uit</span></div>
+          <div class="new" style="margin-top:9px">
+            <label class="f" style="margin-top:0">Locatie</label>
+            <div class="loc">
+              <div class="in"><b>KSV Rumbeke</b><small>Voorbeeldlaan 10, 8800 Rumbeke</small></div>
+              <a class="mapb" href="https://www.google.com/maps/search/?api=1&query=KSV%20Rumbeke" target="_blank" rel="noopener" aria-label="Op de kaart"><svg class="ico"><use href="#pin"/></svg></a>
+            </div>
+            <div class="src"><i>↺</i>Zoals vorige keer tegen KSV Rumbeke</div>
+          </div>
+        </div>
+        <div class="card new">
+          <h3>Nieuwe tegenstander?</h3>
+          <label class="f" style="margin-top:0">Locatie</label>
+          <div class="loc">
+            <div class="in"><b>FC Passendale</b><small>Wordt op de kaart gezocht op de clubnaam</small></div>
+            <a class="mapb" href="https://www.google.com/maps/search/?api=1&query=FC%20Passendale%20voetbal" target="_blank" rel="noopener" aria-label="Op de kaart"><svg class="ico"><use href="#pin"/></svg></a>
+          </div>
+          <div class="src">Ander veld? Tik en typ het adres.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 3 wijzigen -->
+    <div class="step">
+      <h2><i>3</i>Ander veld kiezen</h2>
+      <p>Tik op de locatie: kies het thuisterrein, een adres van eerder, of typ een nieuw adres (bv. tweede veld of kunstgras elders).</p>
+      <div class="phone"><div class="scr">
+        <div class="card"><h3>Wedstrijd</h3><div class="in"><span class="ph">…</span></div></div>
+        <div class="dim"></div>
+        <div class="sheet new" style="outline-offset:-3px;border-radius:20px 20px 0 0">
+          <div class="grab"></div>
+          <h4>Waar wordt er gespeeld?</h4>
+          <div class="sub">Ouders zien dit in de live link en krijgen er een route naartoe.</div>
+          <div class="opt on"><svg class="ico" style="color:var(--map)"><use href="#pin"/></svg><div><b>KSV Rumbeke</b><small>Voorbeeldlaan 10, 8800 Rumbeke · vorige keer</small></div></div>
+          <div class="opt"><svg class="ico" style="color:var(--muted)"><use href="#home"/></svg><div><b>Terrein KWSC Lauwe</b><small>Thuisterrein van de club</small></div></div>
+          <label class="f">Ander adres</label>
+          <div class="in"><span class="ph">Straat, nummer, gemeente of naam van het terrein</span></div>
+          <div class="row" style="margin-top:10px">
+            <div><a class="btn" href="https://www.google.com/maps/search/?api=1&query=KSV%20Rumbeke" target="_blank" rel="noopener"><svg class="ico"><use href="#pin"/></svg>Kaart</a></div>
+            <div><div class="btn y">Opslaan</div></div>
+          </div>
+          <div class="src" style="justify-content:center;margin-top:9px">Geen locatie? Laat leeg, dan zien de ouders geen routeknop.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 4 WhatsApp -->
+    <div class="step">
+      <h2><i>4</i>Mee in het gedeelde bericht</h2>
+      <p>Bij <b>Live delen</b> staan het uur en de locatie mee in het bericht: ouders hebben wie, wanneer, waar en de live link in één bericht.</p>
+      <div class="phone"><div class="wa">
+        <div class="hd"><div class="av">⚽</div><div><b>Ouders U11</b><small>23 deelnemers</small></div></div>
+        <div class="body">
+          <div class="bub in">Hoe laat moeten we er zijn zaterdag?<span class="t">19:02</span></div>
+          <div class="bub new" style="outline-offset:2px">
+            <div class="prev"><b>KSV Rumbeke – KWSC Lauwe U11</b><small>Volg de wedstrijd live: score, klok, doelpunten en opstelling.</small></div>
+            Volg KWSC Lauwe U11 – KSV Rumbeke:<br><a>https://matchpuls.be/?volg=k7f2…</a><br><br>
+            🕙 za 13/12 om 10:00<br>
+            📍 KSV Rumbeke, Voorbeeldlaan 10, 8800 Rumbeke<br>
+            <a>https://maps.google.com/?q=Voorbeeldlaan+10…</a>
+            <span class="t">19:05 ✓✓</span>
+          </div>
+          <div class="bub in">Top, dank je!<span class="t">19:06</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 5 ouderview voor aftrap -->
+    <div class="step">
+      <h2><i>5</i>Ouders: route vóór de aftrap</h2>
+      <p>Zolang de match niet begonnen is, staat onder het scorebord waar er gespeeld wordt, met een grote knop <b>Route</b>.</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="pill">Nog niet begonnen</span><span class="sp"></span></div>
+        <div class="board">
+          <div class="score">
+            <div class="tn"><div class="cr op">KR</div>KSV Rumbeke</div>
+            <div class="goals">0–0</div>
+            <div class="tn us"><div class="cr us">KL</div>KWSC Lauwe U11</div>
+          </div>
+          <div class="clock"><div class="t">Aftrap 10:00</div><div class="s">za 13 december · 4 × 15 min</div></div>
+        </div>
+        <div class="card new">
+          <div class="where">
+            <div class="pin"><svg class="ico" style="width:20px;height:20px"><use href="#pin"/></svg></div>
+            <div><b>KSV Rumbeke</b><small>Voorbeeldlaan 10, 8800 Rumbeke</small></div>
+          </div>
+          <a class="btn m" style="margin-top:10px" href="https://www.google.com/maps/dir/?api=1&destination=KSV%20Rumbeke" target="_blank" rel="noopener"><svg class="ico"><use href="#route"/></svg>Route</a>
+        </div>
+        <div class="card"><h3>Opstelling</h3><div class="in"><span class="ph">Volgt bij de aftrap</span></div></div>
+      </div></div>
+    </div>
+
+    <!-- 6 ouderview tijdens -->
+    <div class="step">
+      <h2><i>6</i>Tijdens de match: klein</h2>
+      <p>Eens de match bezig is, krimpt het tot één regel onder de klok (voor wie later komt). Na het eindsignaal verdwijnt het.</p>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="pill live">LIVE</span><span class="sp"></span></div>
+        <div class="board">
+          <div class="score">
+            <div class="tn"><div class="cr op">KR</div>KSV Rumbeke</div>
+            <div class="goals">1–2</div>
+            <div class="tn us"><div class="cr us">KL</div>KWSC Lauwe U11</div>
+          </div>
+          <div class="clock"><div class="t">23:41</div><div class="s">2e kwart</div></div>
+          <div class="mini new" style="outline-offset:2px;padding:3px 0"><svg class="ico" style="color:var(--map);width:14px;height:14px"><use href="#pin"/></svg>KSV Rumbeke, Rumbeke · <a href="https://www.google.com/maps/dir/?api=1&destination=KSV%20Rumbeke" target="_blank" rel="noopener">Route</a></div>
+        </div>
+        <div class="card tl"><h3>Verloop</h3>
+          <div><span>21'</span>⚽ KWSC Lauwe U11 · nr 9</div>
+          <div><span>14'</span>⚽ KSV Rumbeke</div>
+          <div><span>6'</span>⚽ KWSC Lauwe U11 · nr 7</div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>Hoe het werkt</b>
+    <ul>
+      <li><b>Thuisterrein per club:</b> het enige adres in Firebase is nu het <i>facturatie-adres</i> (<code>/beheer/contacten</code>): privé, niet leesbaar voor de app, en niet altijd het terrein. Voorstel: in de beheersite per club een veld <b>Terrein</b> (naam + adres), bewaard in een openbaar leesbaar pad (bv. <code>/terreinen/&lt;club&gt;</code>), dat de app leest. Vraagt nieuwe Firebase-regels. Zonder terrein: de kaart zoekt op de clubnaam.</li>
+      <li><b>Uitwedstrijden:</b> per tegenstander onthouden op de telefoon (zoals de kleur), en mee in <i>Ploeg overzetten</i>. Niets centraal.</li>
+      <li><b>Link:</b> gewoon <code>google.com/maps/search/?api=1&amp;query=…</code> (kaart) en <code>…/dir/?api=1&amp;destination=…</code> (route). Op een iPhone opent dat Google Maps als die geïnstalleerd is, anders de browser; geen API-sleutel, geen bibliotheek.</li>
+      <li><b>Waar zichtbaar:</b> instellingenscherm (trainer), live link (ouders, groot voor de aftrap, klein tijdens), het gedeelde bericht, en eventueel de kaart op het clubdashboard. Niet in het PDF-verslag.</li>
+      <li><b>Leeg laten mag:</b> dan verandert er niets voor de ouders.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
