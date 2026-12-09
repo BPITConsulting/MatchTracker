@@ -375,6 +375,9 @@ async function club(id, light){
   await crop('N-niet-gevonden.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
   // live pagina: knopje Alle wedstrijden (naar het clubdashboard) onder de knoppen rechtsboven
   await crop('N-alle-wedstrijden.png', ['#v-watch .brand'], { scroll: false });
+  // live pagina: Nog X live wedstrijden onder Alle wedstrijden (roadmap #119); vast op 2, zodat het bij elke club gelijk is
+  await evaluate(`document.getElementById('w-dashnog').hidden = false; document.querySelector('#w-dashnog i').style.animation = 'none'; document.getElementById('w-dashnog-t').textContent = tr.n(2, 'Nog 1 live wedstrijd', 'Nog {n} live wedstrijden');`);
+  await crop('N-nog-live.png', ['#v-watch .brand'], { scroll: false });
 }
 
 // Parallel: het hoofdproces verdeelt de rondes (club × thema) over JOBS workers, elk met een eigen Chrome en poort.

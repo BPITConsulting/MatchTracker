@@ -1,0 +1,1 @@
+  await evaluate(`document.getElementById('w-dashnog').hidden = false; document.querySelector('.getElementById('w-dashnog-t').textContent = tr.n(2, 'Nog 1 live wedstrijd', 'Nog {n} live wedstrijden');`);

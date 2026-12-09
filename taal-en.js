@@ -753,6 +753,8 @@ TAAL_EN = {
   '<span>Volg elke wedstrijd live op je telefoon: <b>matchpuls.be/?club={id}&amp;live</b></span><span>Matchpuls {APP_VERSION}</span>': '<span>Follow every match live on your phone: <b>matchpuls.be/?club={id}&amp;live</b></span><span>Matchpuls {APP_VERSION}</span>',
   'Tik op een wedstrijd om ze live te volgen · <a href="index.html?club={id}&amp;live&amp;tv">Kantinescherm</a>': 'Tap a match to follow it live · <a href="index.html?club={id}&amp;live&amp;tv">Clubhouse screen</a>',
   'Alle wedstrijden van {name}': 'All matches of {name}',
+  'Nog 1 live wedstrijd': '1 more live match',
+  'Nog {n} live wedstrijden': '{n} more live matches',
 
   /* --- taalkeuze (fase 1) --- */
   'Taal · Language': 'Language · Taal',
