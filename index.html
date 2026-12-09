@@ -1876,7 +1876,7 @@ function exportCode(allTeams){
   const s = S(), data = {v:1};
   EXPORT_KEYS.forEach(k => data[k] = s[k]);
   if (allTeams) data.teams = loadTeams().map(t => ({short:t.short, prefs:t.id === st.teamId ? prefsOf(s) : t.prefs}));
-  data.opponents = loadOpps().map(x => [x.name, x.color]);
+  data.opponents = loadOpps().map(x => x.loc ? [x.name, x.color, x.loc] : [x.name, x.color]);   // met het terrein van de laatste uitwedstrijd
   data.club = CLUB.id;
   return CLUB.id.toUpperCase() + '1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
 }
@@ -1951,7 +1951,9 @@ $('#s-import').addEventListener('click', () => {
         if (mine && st.status === 'setup') PREF_KEYS.forEach(k => { if (mine.prefs[k] !== undefined) S()[k] = mine.prefs[k]; });
       } else EXPORT_KEYS.forEach(k => { if (d[k] !== undefined) S()[k] = d[k]; });
       if (Array.isArray(d.opponents)){   // tegenstanders aanvullen, bestaande blijven staan
-        const o = loadOpps(); d.opponents.forEach(([n, c], i) => { if (!o.some(x => oppKey(x.name) === oppKey(n))) mergeOpp(o, n, c, Date.now() - 1000 - i); }); saveOpps(o);
+        const o = loadOpps(), okLoc = l => l && typeof l === 'object' && (l.n || l.a) ? {n:String(l.n || '').slice(0, 100), a:String(l.a || '').slice(0, 200)} : null;
+        d.opponents.forEach(([n, c, l], i) => { const ex = o.find(x => oppKey(x.name) === oppKey(n));
+          if (!ex) mergeOpp(o, n, c, Date.now() - 1000 - i, okLoc(l)); else if (!ex.loc && okLoc(l)) ex.loc = okLoc(l); }); saveOpps(o);   // terrein enkel aanvullen
       }
       save(); closeSheet(); renderSetup(); toast(`${tr.n(n, '1 speler geïmporteerd', '{n} spelers geïmporteerd')}`);
     }
@@ -3621,7 +3623,7 @@ function histInfo(e){
     const sc = score(), [h, a] = order();
     return {h, a, hn:sideName(h), an:sideName(a), hc:sideColor(h), ac:sideColor(a), sh:sc[h], sa:sc[a], us:sc.us, them:sc.them, win:matchWinner(), suf:scoreSuffix(),
       when:new Date((st.date || today()) + 'T12:00').toLocaleDateString(LOCALE, {weekday:'short', day:'numeric', month:'short'}) + (st.setup.kickoff ? ' · ' + st.setup.kickoff : ''),
-      meta:metaLine().join(' · '), finished:st.status === 'finished'};
+      meta:metaLine().join(' · '), finished:st.status === 'finished', loc:curLoc(), kick:st.setup.kickoff ? cap(kickoffText()) : ''};
   });
 }
 function liveLabel(e){
@@ -3742,8 +3744,7 @@ function openHistoryEntry(id){
     if (ev.target.closest('#hd-pdf')){ openHistoryReport(e); exportPdf(true); }
     if (ev.target.closest('#hd-link')){
       const url = liveUrlOf(e.live);
-      if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text:`${tr('Volg {hn}', {hn: i.hn})} – ${i.an}:`, url}).catch(() => {});
-      else navigator.clipboard.writeText(url).then(() => toast(tr('Link gekopieerd')));
+      shareLiveLink(tr('Volg {h1} – {a1} live:', {h1: i.hn, a1: i.an}), url, i.finished ? null : i.loc, i.kick);
     }
     if (ev.target.closest('#hd-dellive')){
       if (!confirm(tr('Deze live wedstrijd uit de database verwijderen? De ouderlink werkt daarna niet meer. Dit kan niet ongedaan gemaakt worden; de wedstrijd blijft wel in je lijst.'))) return;
@@ -4660,6 +4661,17 @@ function liveNamesClick(e){
   toast(S().liveNumbersOnly ? tr('Live link: enkel rugnummers') : tr('Live link: voornamen'));
   return true;
 }
+/* live link delen; met een locatie alles in één bericht: de live link eerst (voor de voorvertoning), dan uur, adres en kaart */
+function shareLiveLink(text, url, l, kick){
+  if (!l){
+    if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text, url}).catch(() => {});
+    else navigator.clipboard.writeText(url).then(() => toast(tr('Link gekopieerd')));
+    return;
+  }
+  const t = [text, url, '', ...(kick ? [`🕙 ${kick}`] : []), `📍 ${locQuery(l)}`, routeUrl(l)].join('\n');
+  if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text:t}).catch(() => {});
+  else navigator.clipboard.writeText(t).then(() => toast(tr('Bericht gekopieerd')));
+}
 function openLiveSheet(){
   if (!liveReady()){
     openSheet(`<h3>${sym('live')} ${tr('Live link voor ouders')}</h3><div class="sub">${tr('Live delen is nog niet ingesteld (Firebase-gegevens ontbreken).')}</div>
@@ -4702,13 +4714,7 @@ function openLiveSheet(){
     if (liveNamesClick(e)) return;
     const [h, a] = order();
     if (e.target.closest('#lv-share')){
-      const text = `${tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)})}`, l = curLoc();
-      if (l && st.status !== 'finished'){   // met locatie: alles in één bericht (de live link eerst, voor de voorvertoning)
-        const t = [text, liveUrl(), '', ...(S().kickoff ? [`🕙 ${cap(kickoffText())}`] : []), `📍 ${locQuery(l)}`, routeUrl(l)].join('\n');
-        if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text:t}).catch(() => {});
-        else navigator.clipboard.writeText(t).then(() => toast(tr('Bericht gekopieerd')));
-      } else if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text, url:liveUrl()}).catch(() => {});
-      else navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')));
+      shareLiveLink(tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)}), liveUrl(), st.status === 'finished' ? null : curLoc(), S().kickoff ? cap(kickoffText()) : '');
     }
     if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')), () => toast(tr('Kopiëren mislukt')));
     if (e.target.closest('#lv-new') && confirm(tr('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.'))){
