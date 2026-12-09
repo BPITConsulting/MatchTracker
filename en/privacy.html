@@ -77,7 +77,7 @@
   <a class="back" href="./" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Back</a>
   <div class="eyebrow">Privacy</div>
   <h1>How we handle your data</h1>
-  <p class="upd">Last updated: 8 December 2026</p>
+  <p class="upd">Last updated: 9 December 2026</p>
 
   <p class="upd">This is a translation of the <a href="../privacy.html">Dutch privacy statement</a>; if the two differ, the Dutch version prevails.</p>
   <p class="lead">Matchpuls is a web app for keeping track of youth matches from the touchline and sharing them live with the parents. We store as little as possible. In short:</p>
@@ -152,11 +152,18 @@
   </div>
 
   <div class="card">
+    <h2>Clubs we introduce Matchpuls to (prospecting)</h2>
+    <p>To introduce Matchpuls to youth clubs that don't use the app yet, we keep a list of those clubs: the name, the municipality, some information about the youth section and the website, and the contact person for the youth section (name, role, email address and phone number), as published on the club's website or as you gave them to us yourself. We also note how far the contact has got (e.g. contacted or demo planned), the contact dates, the next step, short notes and what we did when (e.g. sending an introduction email).</p>
+    <p>That list is stored in the restricted part of the database (Firebase, in the EU); only the administrator of Matchpuls can see it. We only use this data to contact the club about Matchpuls, not for newsletters or advertising, and we don't pass it on to anyone. The introduction email is sent from hello@matchpuls.be (Microsoft 365).</p>
+    <p>We keep the data for as long as it is useful for that contact. If you no longer want to be contacted, or want us to delete your data, email <a href="mailto:hello@matchpuls.be">hello@matchpuls.be</a> and we will delete it straight away. If the club becomes a customer, the contact details become the club's contacts (see <i>Licence and invoicing</i>).</p>
+  </div>
+
+  <div class="card">
     <h2>Hosting and other parties</h2>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Microsoft) serves the app's files. Like any web server, GitHub sees technical data such as your IP address; we do not receive it.</li>
-      <li><b>Firebase</b> (Google) stores the live matches in the EU, only for sharing live, and in a restricted part the club sign-ups and the reports from the app (at most 12 months), the club contacts (as long as the club is a customer), and the usage counts per club (without names, two seasons).</li>
-      <li><b>Microsoft 365 and Azure</b> (Microsoft) send and store the club sign-ups, the reports from the app and the reminders to the clubs, and store the nightly backup (35 days), in BP IT Consulting's own environment in the EU.</li>
+      <li><b>Firebase</b> (Google) stores the live matches in the EU, only for sharing live, and in a restricted part the club sign-ups and the reports from the app (at most 12 months), the club contacts (as long as the club is a customer), the list of clubs we introduce Matchpuls to, and the usage counts per club (without names, two seasons).</li>
+      <li><b>Microsoft 365 and Azure</b> (Microsoft) send and store the club sign-ups, the reports from the app, the reminders to the clubs and the introduction emails, and store the nightly backup (35 days), in BP IT Consulting's own environment in the EU.</li>
       <li><b>Firebase Authentication</b> (Google) creates the anonymous code for the coach's device. That service does not run only in the EU.</li>
       <li><b>Our own monitoring server</b> checks whether the app is working and counts the number of live matches and viewers. To do so it reads the recent live matches, but stores only counts per club, no names or match content.</li>
     </ul>
@@ -170,6 +177,7 @@
       <li><b>Sharing live</b> (matches, names, viewers, reactions): on behalf of the club, which uses the app for its teams.</li>
       <li><b>Report an idea or problem</b>: our legitimate interest in improving the app and replying to you.</li>
       <li><b>Club sign-up, licence, invoicing and reminders to the contacts</b>: the agreement with the club (and the steps towards it), and the legal obligation to keep invoices.</li>
+      <li><b>Clubs we introduce Matchpuls to</b>: our legitimate interest in making Matchpuls known to youth clubs. You can always object to this (see <i>Your rights</i>).</li>
       <li><b>Technical monitoring</b>: our legitimate interest in keeping the app working properly and securely.</li>
     </ul>
   </div>

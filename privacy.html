@@ -77,7 +77,7 @@
   <a class="back" href="home.html" onclick="if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin){ history.back(); return false; }">← Terug</a>
   <div class="eyebrow">Privacy</div>
   <h1>Zo gaan we om met je gegevens</h1>
-  <p class="upd">Laatst bijgewerkt: 8 december 2026</p>
+  <p class="upd">Laatst bijgewerkt: 9 december 2026</p>
 
   <p class="lead">Matchpuls is een web-app om jeugdwedstrijden bij te houden vanaf de zijlijn en live te delen met de ouders. We bewaren zo weinig mogelijk. Kort samengevat:</p>
   <ul class="sum">
@@ -151,11 +151,18 @@
   </div>
 
   <div class="card">
+    <h2>Clubs die we Matchpuls voorstellen (prospectie)</h2>
+    <p>Om Matchpuls voor te stellen aan jeugdclubs die de app nog niet gebruiken, houden we een lijst bij van die clubs: de naam, de gemeente, wat over de jeugdwerking en de website, en de contactpersoon voor de jeugdwerking (naam, functie, e-mailadres en telefoonnummer), zoals die openbaar op de website van de club staan of zoals je ze ons zelf gaf. Daarbij noteren we hoe ver het contact staat (bv. gecontacteerd of demo gepland), de datums van het contact, de volgende stap, korte opmerkingen en wat we wanneer deden (bv. een voorstellingsmail sturen).</p>
+    <p>Die lijst staat in het afgeschermde deel van de database (Firebase, in de EU); enkel de beheerder van Matchpuls kan ze zien. We gebruiken de gegevens enkel om de club over Matchpuls te contacteren, niet voor nieuwsbrieven of reclame, en we geven ze aan niemand door. De voorstellingsmail vertrekt van hello@matchpuls.be (Microsoft 365).</p>
+    <p>We bewaren de gegevens zolang ze nuttig zijn voor dat contact. Wil je niet meer gecontacteerd worden, of wil je dat we je gegevens wissen, mail dan naar <a href="mailto:hello@matchpuls.be">hello@matchpuls.be</a>: dan wissen we ze meteen. Wordt de club klant, dan worden de contactgegevens die van de club (zie <i>Licentie en facturatie</i>).</p>
+  </div>
+
+  <div class="card">
     <h2>Hosting en andere partijen</h2>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Microsoft) levert de bestanden van de app. Zoals elke webserver ziet GitHub technische gegevens zoals je IP-adres; wij krijgen die niet.</li>
-      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs en de meldingen uit de app (hoogstens 12 maanden) en de contactpersonen van de clubs (zolang de club klant is), en de tellingen van het gebruik per club (zonder namen, twee seizoenen).</li>
-      <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, de meldingen uit de app en de herinneringen aan de clubs, en bewaren de nachtelijke back-up (35 dagen), in de eigen omgeving van BP IT Consulting in de EU.</li>
+      <li><b>Firebase</b> (Google) bewaart de live wedstrijden in de EU, enkel voor live delen, en in een afgeschermd deel de aanmeldingen van clubs en de meldingen uit de app (hoogstens 12 maanden) en de contactpersonen van de clubs (zolang de club klant is), de lijst van clubs die we Matchpuls voorstellen, en de tellingen van het gebruik per club (zonder namen, twee seizoenen).</li>
+      <li><b>Microsoft 365 en Azure</b> (Microsoft) versturen en bewaren de aanmeldingen van clubs, de meldingen uit de app, de herinneringen aan de clubs en de voorstellingsmails, en bewaren de nachtelijke back-up (35 dagen), in de eigen omgeving van BP IT Consulting in de EU.</li>
       <li><b>Firebase Authentication</b> (Google) maakt de anonieme code van het toestel van de trainer. Die dienst draait niet enkel in de EU.</li>
       <li><b>Onze eigen monitoringserver</b> controleert of de app werkt en telt het aantal live wedstrijden en kijkers. Hij leest daarvoor de recente live wedstrijden, maar bewaart enkel aantallen per club, geen namen of wedstrijdinhoud.</li>
     </ul>
@@ -169,6 +176,7 @@
       <li><b>Live delen</b> (wedstrijden, namen, kijkers, reacties): in opdracht van de club, die de app gebruikt voor haar ploegen.</li>
       <li><b>Idee of probleem melden</b>: ons gerechtvaardigd belang om de app te verbeteren en je te antwoorden.</li>
       <li><b>Club aanmelden, licentie, facturatie en herinneringen aan de contactpersonen</b>: de (voorbereiding van de) overeenkomst met de club, en de wettelijke plicht om facturen te bewaren.</li>
+      <li><b>Clubs die we Matchpuls voorstellen</b>: ons gerechtvaardigd belang om Matchpuls bekend te maken bij jeugdclubs. Je kan je daar altijd tegen verzetten (zie <i>Je rechten</i>).</li>
       <li><b>Technische monitoring</b>: ons gerechtvaardigd belang om de app goed en veilig te laten werken.</li>
     </ul>
   </div>
