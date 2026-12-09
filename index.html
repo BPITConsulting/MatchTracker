@@ -147,6 +147,28 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .tname .crest{display:block;width:34px;height:34px;margin:0 auto 4px}
   .tname .crest.opp{border-radius:50%;background:#2a2a2a;border:2px solid #555;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#bbb}
   .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  /* locatie van de wedstrijd: knop op het instellingenscherm, kaart en regel bij de ouders */
+  .locbtn{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .locbtn .ico{width:22px;height:22px;color:var(--accent-text);flex:none}
+  .locbtn .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .locbtn .tx b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .locbtn .tx small{color:var(--muted);font-size:12.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .locbtn .tx small.src{white-space:normal}
+  .locbtn.leeg .tx b{color:var(--muted);font-weight:600}
+  .locbtn .car{color:var(--muted);font-size:12px;flex:none}
+  .locopt{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .locopt.on{border:2px solid var(--accent);padding:9px 11px}
+  .locopt .ico{width:20px;height:20px;color:var(--accent-text);flex:none}
+  .locopt span{flex:1;min-width:0} .locopt b{display:block} .locopt small{display:block;color:var(--muted);font-size:12.5px}
+  .wloc .where{display:flex;align-items:center;gap:12px}
+  .wloc .pin{width:42px;height:42px;border-radius:12px;background:rgba(var(--accent-rgb),.14);color:var(--accent-text);display:flex;align-items:center;justify-content:center;flex:none}
+  .wloc .pin .ico{width:22px;height:22px}
+  .wloc b{display:block;font-size:15px} .wloc small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+  .wloc .btn{margin-top:12px}
+  .wlocmini{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;color:var(--muted);font-size:13px;flex-wrap:wrap;text-align:center}
+  .wlocmini[hidden],.wloc[hidden]{display:none}
+  .wlocmini .ico{width:15px;height:15px;color:var(--accent-text)}
+  .wlocmini a{color:var(--accent-text);font-weight:800;text-decoration:none}
   .opp-wrap{position:relative}
   .opp-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.5);max-height:290px;overflow-y:auto}
   .opp-sug[hidden]{display:none}
@@ -810,6 +832,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
     <symbol id="s-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="s-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9.5H4z"/><path d="M10 20.5V15h4v5.5"/></g></symbol>
     <symbol id="s-away" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 10.5h16M8 17.5v2.5M16 17.5v2.5"/><circle cx="8" cy="14" r=".8" fill="currentColor"/><circle cx="16" cy="14" r=".8" fill="currentColor"/></g></symbol>
+    <symbol id="s-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="s-route" viewBox="0 0 24 24"><path d="M3.5 11 20 4l-7 16.5-1.8-7.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="s-hourglass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10"/><path d="M8 3v2.5a4 4 0 0 0 1.6 3.2L12 12l2.4-3.3A4 4 0 0 0 16 5.5V3M8 21v-2.5a4 4 0 0 1 1.6-3.2L12 12l2.4 3.3a4 4 0 0 1 1.6 3.2V21"/></g></symbol>
     <symbol id="s-stopwatch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M12 2.5V6M18.3 6.8l1.4-1.4"/></g></symbol>
     <symbol id="s-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
@@ -889,6 +913,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
         <button data-home="1"><svg class="ico" aria-hidden="true"><use href="#s-home"/></svg>Thuis</button>
         <button data-home="0"><svg class="ico" aria-hidden="true"><use href="#s-away"/></svg>Uit</button>
       </div>
+      <label class="f">Locatie</label>
+      <button type="button" class="locbtn" id="s-loc"></button>
     </div>
 
     <div class="card">
@@ -1022,7 +1048,9 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
         <div class="s" id="w-sub"></div>
         <div class="periods" id="w-periods"></div>
       </div>
+      <div class="wlocmini" id="w-locmini" hidden></div>
     </div>
+    <div class="card wloc" id="w-loc" hidden></div>
     <div class="card so" id="w-so" hidden></div>
     <button class="btn primary block" id="w-img" style="display:none;margin:0 0 12px"><svg class="ico" aria-hidden="true"><use href="#s-image"/></svg>Uitslag delen als afbeelding</button>
     <div class="card" id="w-field"></div>
@@ -1539,11 +1567,12 @@ function renderSetup(){
   $('#s-fieldSize').textContent = s.fieldSize;
   $('#s-nums').innerHTML = squad.map(({num, name}) =>
     `<button class="num ${name ? 'has' : ''}" data-num="${num}"><b>${num}</b>${name ? `<span>${esc(name)}</span>` : ''}</button>`).join('') + `<button class="num add" data-num="new"><b>${sym('plus')}</b><span>${tr('nummer')}</span></button>`;
+  renderLocSetup();
   renderTrnSetup();
   $('#s-go').innerHTML = (st.status === 'setup' ? (st.trnMode && !st.trn ? tr('Naar wedstrijd 1') : tr('Naar de wedstrijd')) : tr('Opslaan & terug naar wedstrijd')) + sym('play');
   renderSetupHistory();
 }
-['team', 'opponent'].forEach(k => $('#s-' + k).addEventListener('input', e => { S()[k] = e.target.value; save(); }));
+['team', 'opponent'].forEach(k => $('#s-' + k).addEventListener('input', e => { S()[k] = e.target.value; save(); if (k === 'opponent') renderLocSetup(); }));
 // datum en aanvangsuur: na aanpassen niet meer automatisch overschrijven
 $('#s-date').addEventListener('input', e => { if (e.target.value){ st.date = e.target.value; S().whenTouched = true; save(); } });
 $('#s-kickoff').addEventListener('input', e => { S().kickoff = e.target.value; S().whenTouched = true; save(); });
@@ -1575,16 +1604,18 @@ function loadOpps(){
   saveOpps(o); return o;
 }
 const saveOpps = o => localStorage.setItem(OPP_KEY, JSON.stringify(o.sort((a, b) => b.used - a.used).slice(0, OPP_MAX)));
-function mergeOpp(list, name, color, when = Date.now()){
+function mergeOpp(list, name, color, when = Date.now(), loc){
   name = String(name || '').trim(); const k = oppKey(name); if (!k) return;
   const ex = list.find(x => oppKey(x.name) === k);
-  if (ex){ ex.name = name; if (color) ex.color = color; ex.used = Math.max(ex.used || 0, when); }
-  else list.push({name, color:color || THEM_COLOR, used:when});
+  if (ex){ ex.name = name; if (color) ex.color = color; ex.used = Math.max(ex.used || 0, when); if (loc) ex.loc = loc; }
+  else list.push({name, color:color || THEM_COLOR, used:when, ...(loc ? {loc} : {})});
 }
 function rememberOpp(){
   if (VIEWER || st._history) return;
   const s = S(); if (!String(s.opponent || '').trim()) return;
-  const o = loadOpps(); mergeOpp(o, s.opponent, oppColor()); saveOpps(o);
+  // uitwedstrijd: het terrein van de tegenstander onthouden (niet als het enkel een zoekopdracht op de naam is)
+  const l = !s.weAreHome && !inTrn() ? curLoc() : null, loc = l && (l.src === 'hand' || l.src === 'prev') ? {n:l.n, a:l.a} : null;
+  const o = loadOpps(); mergeOpp(o, s.opponent, oppColor(), Date.now(), loc); saveOpps(o);
 }
 function renderOppSug(){
   const box = $('#s-oppSug'), typed = $('#s-opponent').value.trim(), q = oppKey(typed);
@@ -1620,6 +1651,96 @@ $('#s-oppSug').addEventListener('click', e => {
   oppInput.value = x.name; oppInput.blur(); renderSetup();
 });
 $$('#s-home button').forEach(b => b.addEventListener('click', () => { S().weAreHome = b.dataset.home === '1'; save(); renderSetup(); }));
+/* ---------- locatie van de wedstrijd ----------
+   Thuis: het terrein van de club (beheersite → Firebase /terreinen/<club>, bewaard in mt.terrein voor offline).
+   Uit: het terrein van de vorige keer tegen deze tegenstander (mt.opponents), anders zoeken op de naam van de tegenstander.
+   De trainer kan het aanpassen (S().locSet, geldt enkel voor dezelfde thuis/uit en tegenstander: ctx). De ouders krijgen
+   setup.loc = {n: naam, a: adres} en een knop Route naar Google Maps. Geen API of sleutel: gewone links. */
+const TERR_KEY = 'mt.terrein';
+const TEST_TERREIN = {n:'Sportpark Voorbeeld', a:'Sportlaan 1, 8930 Voorbeeld'};   // voorbeeld- en testclubs (screenshots)
+function terrein(){
+  if (NO_LIVE_CLUBS.includes(CLUB.id)) return TEST_TERREIN;
+  try { const t = (JSON.parse(localStorage.getItem(TERR_KEY)) || {})[CLUB.id]; return t && (t.n || t.a) ? {n:t.n || '', a:t.a || ''} : null; } catch { return null; }
+}
+async function fetchTerrein(){
+  if (VIEWER || !liveReady() || NO_LIVE_CLUBS.includes(CLUB.id)) return;
+  try {
+    const r = await fetch(`${LIVE.dbUrl}/terreinen/${encodeURIComponent(CLUB.id)}.json`); if (!r.ok) return;
+    const d = await r.json(), all = (() => { try { return JSON.parse(localStorage.getItem(TERR_KEY)) || {}; } catch { return {}; } })();
+    const t = d && (d.naam || d.adres) ? {n:String(d.naam || '').slice(0, 100), a:String(d.adres || '').slice(0, 200)} : null;
+    if (JSON.stringify(all[CLUB.id] || null) === JSON.stringify(t)) return;
+    if (t) all[CLUB.id] = t; else delete all[CLUB.id];
+    localStorage.setItem(TERR_KEY, JSON.stringify(all));
+    if (st.view === 'setup') renderSetup();
+  } catch {}
+}
+const inTrn = () => !!(st.trn || st.trnMode);   // tornooi: één terrein voor alle wedstrijden, niet per tegenstander
+const locCtx = () => S().weAreHome ? 'h' : inTrn() ? 'trn' : 'a:' + oppKey(S().opponent);
+function autoLoc(){
+  const s = S();
+  if (s.weAreHome){ const t = terrein(); return t ? {...t, src:'club'} : null; }
+  const name = String(s.opponent || '').trim(); if (!name || inTrn()) return null;
+  const o = loadOpps().find(x => oppKey(x.name) === oppKey(name));
+  if (o && o.loc && (o.loc.n || o.loc.a)) return {n:o.loc.n || '', a:o.loc.a || '', src:'prev'};
+  return {n:name, a:'', src:'naam'};
+}
+/* de locatie van deze wedstrijd: {n, a, src} of null. Bij de ouders: wat de trainer doorstuurde. */
+function curLoc(){
+  if (VIEWER){ const l = S().loc; return l && (l.n || l.a) ? {n:l.n || '', a:l.a || ''} : null; }
+  const m = S().locSet;
+  if (m && m.ctx === locCtx()) return m.off ? null : {n:m.n || '', a:m.a || '', src:'hand'};
+  return autoLoc();
+}
+const locQuery = l => [l.n, l.a].filter(Boolean).join(', ');
+const mapUrl = l => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(locQuery(l));
+const routeUrl = l => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(locQuery(l));
+function locSrcText(l){
+  if (!l) return tr('Ouders zien dan geen routeknop.');
+  return {club:tr('Thuisterrein van de club'), prev:tr('Zoals vorige keer tegen {opp}', {opp: String(S().opponent || '').trim()}),
+    naam:tr('Wordt op de kaart gezocht op de naam'), hand:''}[l.src] || '';
+}
+function renderLocSetup(){
+  const l = curLoc(), b = $('#s-loc'), src = locSrcText(l);
+  b.classList.toggle('leeg', !l);
+  b.innerHTML = `${sym('pin')}<span class="tx"><b>${l ? esc(l.n || l.a) : tr('Geen locatie')}</b>${l && l.n && l.a ? `<small>${esc(l.a)}</small>` : ''}${src ? `<small class="src">${esc(src)}</small>` : ''}</span><span class="car">${tr('Wijzig')} ▾</span>`;
+}
+function setLoc(v){ S().locSet = {ctx:locCtx(), ...v}; save(); renderSetup(); schedulePublish(); }
+function openLocSheet(){
+  const s = S(), l = curLoc(), t = terrein(), name = String(s.opponent || '').trim();
+  const o = name ? loadOpps().find(x => oppKey(x.name) === oppKey(name)) : null;
+  const same = (a, b) => !!a && !!b && (a.n || '') === (b.n || '') && (a.a || '') === (b.a || '');
+  const opts = [];
+  if (t) opts.push({k:'club', n:t.n, a:t.a, ico:'home', sub:tr('Thuisterrein van de club')});
+  if (o && o.loc && !inTrn() && !same(o.loc, t)) opts.push({k:'prev', n:o.loc.n, a:o.loc.a, ico:'away', sub:tr('Vorige keer tegen {opp}', {opp: name})});
+  if (name && !s.weAreHome && !inTrn()) opts.push({k:'naam', n:name, a:'', ico:'pin', sub:tr('Zoeken op de naam van de tegenstander')});
+  const hand = l && l.src === 'hand' && !opts.some(x => same(x, l)) ? l : null;
+  openSheet(`<h3>${sym('pin')} ${tr('Waar wordt er gespeeld?')}</h3>
+    <div class="sub">${tr('De ouders zien dit in de live link, met een knop voor de route.')}</div>
+    ${opts.map((x, i) => `<button type="button" class="locopt ${same(x, l) ? 'on' : ''}" data-opt="${i}">${sym(x.ico)}<span><b>${esc(x.n || x.a)}</b><small>${esc([x.n && x.a ? x.a : '', x.sub].filter(Boolean).join(' · '))}</small></span></button>`).join('')}
+    <label class="f">${tr('Ander adres of terrein')}</label>
+    <input type="text" id="lc-in" maxlength="200" autocomplete="off" placeholder="${tr('Straat, nummer, gemeente of naam van het terrein')}" value="${hand ? esc(locQuery(hand)) : ''}">
+    <div class="row" style="margin-top:10px">
+      <a class="btn grow" id="lc-map" target="_blank" rel="noopener" style="text-decoration:none;color:var(--text)" ${l ? `href="${esc(mapUrl(l))}"` : 'hidden'}>${sym('pin')}${tr('Op de kaart')}</a>
+      <button class="btn primary grow" id="lc-ok">${tr('Opslaan')}</button>
+    </div>
+    <button class="btn block" id="lc-off" style="margin-top:8px;color:var(--muted)">${tr('Geen locatie')}</button>`);
+  $('#sheetBody').onclick = e => {
+    const b = e.target.closest('[data-opt]');
+    if (b){ const x = opts[+b.dataset.opt]; setLoc({n:x.n || '', a:x.a || ''}); closeSheet(); return; }
+    if (e.target.closest('#lc-off')){ setLoc({off:true}); closeSheet(); return; }
+    if (e.target.closest('#lc-ok')){
+      const v = $('#lc-in').value.trim().slice(0, 200);
+      if (v) setLoc({n:'', a:v}); closeSheet();
+    }
+  };
+  $('#sheetBody').oninput = e => {
+    if (e.target.id !== 'lc-in') return;
+    const v = e.target.value.trim(), m = $('#lc-map');
+    if (v){ m.href = mapUrl({a:v}); m.hidden = false; } else if (!l) m.hidden = true;
+  };
+  $('#sheetBody').onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'lc-in') $('#lc-ok').click(); };
+}
+$('#s-loc').addEventListener('click', openLocSheet);
 $$('#s-comp button').forEach(b => b.addEventListener('click', () => { S().cup = b.dataset.cup === '1'; save(); renderSetup(); }));   // competitie (standaard) of beker
 $$('[data-step]').forEach(b => b.addEventListener('click', () => {
   const [k, d] = b.dataset.step.split(':');
@@ -4275,7 +4396,7 @@ function liveBody(uidv, ended){
   return {uid:uidv, updated:Date.now(), srv:{'.sv':'timestamp'}, ver:APP_VERSION, ...(st.ver0 ? {ver0:st.ver0} : {}), date:st.date, status:st.status, period:st.period,
     acc: ended ? elapsed() : st.acc, runStart: ended ? null : st.runStart, liveEnded: !!ended,
     setup:{club:CLUB.id, team:s.team, opponent:s.opponent, oppColor:oppColor(), kickoff:s.kickoff || '', weAreHome:s.weAreHome, periods:s.periods, periodMin:s.periodMin, countDown:s.countDown,
-      cup:!!s.cup, etN:s.etN || 0, etMin:s.etMin || 0},
+      cup:!!s.cup, etN:s.etN || 0, etMin:s.etMin || 0, loc:(l => l ? {n:l.n, a:l.a} : null)(curLoc())},
     so: st.so ? {...st.so, kicks: st.so.kicks.map(k => ({...k, player: k.player && s.liveNumbersOnly ? String(k.player).replace(/^(#\d+).*$/, '$1') : k.player || ''}))} : null,
     events:liveEvents(),
     // reacties: welke acties ouders mogen beantwoorden (de regels kijken hiernaar) + de reacties zelf
@@ -4581,8 +4702,12 @@ function openLiveSheet(){
     if (liveNamesClick(e)) return;
     const [h, a] = order();
     if (e.target.closest('#lv-share')){
-      const text = `${tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)})}`;
-      if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text, url:liveUrl()}).catch(() => {});
+      const text = `${tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)})}`, l = curLoc();
+      if (l && st.status !== 'finished'){   // met locatie: alles in één bericht (de live link eerst, voor de voorvertoning)
+        const t = [text, liveUrl(), '', ...(S().kickoff ? [`🕙 ${cap(kickoffText())}`] : []), `📍 ${locQuery(l)}`, routeUrl(l)].join('\n');
+        if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text:t}).catch(() => {});
+        else navigator.clipboard.writeText(t).then(() => toast(tr('Bericht gekopieerd')));
+      } else if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text, url:liveUrl()}).catch(() => {});
       else navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')));
     }
     if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')), () => toast(tr('Kopiëren mislukt')));
@@ -4661,9 +4786,20 @@ function renderWatch(){
   if (st.status === 'finished' && $('#f3p')) closeSheet();
   if (st.status !== 'finished') renderField($('#w-field'), false);
   renderTimeline($('#w-tl'), true);
+  renderWatchLoc();
   $('#w-pdf').style.display = st.status === 'finished' ? '' : 'none';
   $('#w-img').style.display = st.status === 'finished' ? '' : 'none';
   tick();
+}
+/* locatie bij de ouders: groot voor de aftrap, één regel tijdens de match, weg na het einde */
+function renderWatchLoc(){
+  const l = curLoc(), voor = st.status === 'ready' || st.status === 'setup', bezig = !voor && st.status !== 'finished' && !st.liveEnded;
+  $('#w-loc').hidden = !(l && voor);
+  $('#w-locmini').hidden = !(l && bezig);
+  if (!l) return;
+  if (voor) $('#w-loc').innerHTML = `<div class="where"><span class="pin">${sym('pin')}</span><span><b>${esc(l.n || l.a)}</b>${l.n && l.a ? `<small>${esc(l.a)}</small>` : ''}</span></div>
+    <a class="btn primary block" style="text-decoration:none" href="${esc(routeUrl(l))}" target="_blank" rel="noopener">${sym('route')}${tr('Route')}</a>`;
+  else if (bezig) $('#w-locmini').innerHTML = `${sym('pin')}<span>${esc(l.n || l.a)}</span>·<a href="${esc(routeUrl(l))}" target="_blank" rel="noopener">${tr('Route')}</a>`;
 }
 function applyRemote(d, fresh){
   if (d){
@@ -4684,6 +4820,7 @@ function applyRemote(d, fresh){
   const dk = clubKey(dc);
   if (dk && dk !== CLUB.id){ useClub(dk); brandPage(); }
   Object.assign(st.setup, d.setup || {});
+  st.setup.loc = (d.setup && d.setup.loc) || null;   // trainer haalde de locatie weg
   const prevKicks = st.so ? st.so.kicks.length : 0;
   st.status = d.status || 'ready'; st.period = d.period || 1; st.acc = d.acc || 0; st.runStart = d.runStart || null;
   st.so = d.so ? {...d.so, kicks: Array.isArray(d.so.kicks) ? d.so.kicks.filter(Boolean) : Object.values(d.so.kicks || {})} : null;
@@ -5105,6 +5242,7 @@ else {
   render();
   if (new URLSearchParams(location.search).has('melden')){ const u = new URL(location.href); u.searchParams.delete('melden'); history.replaceState(null, '', u); setTimeout(openMelden, 300); }
   // licentie van de club ophalen (bij het openen, bij terug online en bij terugkomen in de app)
+  fetchTerrein(); window.addEventListener('online', fetchTerrein);
   fetchLic(); window.addEventListener('online', fetchLic); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchLic(); });
   if (st.live){ rememberLive(st.live); setPub('busy'); publish(); }
 }
