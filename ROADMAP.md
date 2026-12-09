@@ -22,7 +22,6 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#109](https://github.com/BPITConsulting/MatchTracker/issues/109) | **Wisselvoorstellen** tijdens de wedstrijd: wie eruit en wie erin, herinnering als iemand lang op de bank zit, eventueel een wisselschema (na #3) | coach |
 | [#6](https://github.com/BPITConsulting/MatchTracker/issues/6) | **Wedstrijd overnemen** op een tweede toestel (lege batterij, afgevaardigde) | coach |
 | [#7](https://github.com/BPITConsulting/MatchTracker/issues/7) | **Tegenstander zoeken in een clublijst** met logo en kleuren (wacht op antwoord van voetbalinbelgie.be) | coach |
-| [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen** en zo nodig naar het Blaze-plan met budgetalarm (Zabbix vraagt sinds 2/12/2026 zuinig op: actieve wedstrijden elke 2 min, de dag elke 15 min; zie `zabbix/` in de admin-repo) | techniek |
 | [#128](https://github.com/BPITConsulting/MatchTracker/issues/128) | **Laatste goals op het kantinescherm**: kolom met de recentste doelpunten van alle wedstrijden (ook van de tegenstanders), zonder namen, enkel op `&tv` ([mockup](mockups/dashboard-goals.html)) | club |
 
 ## Ideeën
@@ -51,6 +50,7 @@ De horizon is een [mijlpaal](https://github.com/BPITConsulting/MatchTracker/mile
 | [#5](https://github.com/BPITConsulting/MatchTracker/issues/5) | **Clubdashboard**: `?club=<id>&live` met alle live wedstrijden van de club, straks en vandaag gespeeld; doorklikken naar de wedstrijd met een terugknop; `&tv` voor de kantine | v146 |
 | [#26](https://github.com/BPITConsulting/MatchTracker/issues/26) | **Tornooimodus**: meerdere korte wedstrijden na elkaar met een eigen speelwijze, *Volgende wedstrijd*, één live link voor de hele dag, overzicht (PDF, afbeelding, tekst) en één kaart in *Mijn wedstrijden* | v167 |
 | [#114](https://github.com/BPITConsulting/MatchTracker/issues/114) | **Melding vanuit de beheersite**: banner bij een storing of gepland onderhoud (info, onderhoud, storing) voor trainers, ouders en het clubdashboard; per club mogelijk, standaard alle clubs; met logboek ([mockup](mockups/melding.html)) | v170 |
+| [#12](https://github.com/BPITConsulting/MatchTracker/issues/12) | **Firebase-gebruik opvolgen**: Firebase staat sinds december 2026 op het Blaze-plan (nodig voor de monitoring); Zabbix en de tab *Monitoring* van de beheersite volgen verbindingen en download op | dec 2026 |
 
 ## Een idee toevoegen
 
