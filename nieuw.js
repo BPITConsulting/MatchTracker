@@ -4,9 +4,17 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v189', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v189', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v192', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v192', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'9 december 2026', ver:'v192', items:[
+  {t:'new', o:1, img:'N-locatie.png', oimg:'N-locatie-ouders.png', h:'Locatie van de wedstrijd', h_en:'Match location',
+   p:'Onder <i>Wij spelen</i> staat nu de <b>locatie</b>. Thuis is dat vanzelf het terrein van je club. Uit neemt de app het terrein van de vorige keer tegen die ploeg, of zoekt ze op de naam van de tegenstander. Ander veld? Tik op de locatie en typ het adres. De ouders zien de locatie in de live link, met een knop <b>Route</b> naar Google Maps, en ze staat ook in het bericht als je de live link deelt.',
+   p_en:'Under <i>We play</i> you now see the <b>location</b>. For a home match that\'s your club\'s ground automatically. For an away match the app uses the ground from last time against that team, or searches by the opponent\'s name. Different pitch? Tap the location and type the address. Parents see the location in the live link, with a <b>Directions</b> button to Google Maps, and it\'s also in the message when you share the live link.',
+   oh:'Route naar het terrein', oh_en:'Directions to the ground',
+   op:'Voor de aftrap zie je nu onder het scorebord waar er gespeeld wordt, met een knop <b>Route</b> die Google Maps opent. Tijdens de wedstrijd staat het terrein in één regel onder de klok.',
+   op_en:'Before kick-off you now see where the match is played under the scoreboard, with a <b>Directions</b> button that opens Google Maps. During the match the ground is shown in one line under the clock.'},
+ ]},
  {day:'9 december 2026', ver:'v189', items:[
   {t:'new', o:1, img:'N-nog-live.png', h:'Nog andere wedstrijden live?', h_en:'Other matches live?', p:'Op de live pagina voor de ouders staat onder <i>Alle wedstrijden</i> nu bv. <b>Nog 2 live wedstrijden</b> als er bij de club nog andere wedstrijden bezig zijn. Een tik opent het clubdashboard. Zijn er geen andere live wedstrijden, dan staat er niets en blijft de pagina zoals ze was.', p_en:'On the live page for parents, a line below <i>All matches</i> now shows e.g. <b>2 more live matches</b> when other matches of the club are being played. Tapping it opens the club dashboard. If no other matches are live, nothing is shown and the page stays as it was.', op:'Onder <i>Alle wedstrijden</i> rechtsboven zie je nu hoeveel andere wedstrijden van de club nu live zijn, bv. <b>Nog 2 live wedstrijden</b>. Een tik opent het clubdashboard met alle wedstrijden.', op_en:'Below <i>All matches</i> at the top right you now see how many other matches of the club are live right now, e.g. <b>2 more live matches</b>. Tapping it opens the club dashboard with all the matches.'},
  ]},

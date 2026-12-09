@@ -12,6 +12,16 @@
         "$ander": { ".validate": false }
       }
     },
+    "terreinen": {
+      ".read": true,
+      "$club": {
+        ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+        ".validate": "$club.matches(/^[a-z0-9-]+$/) && $club.length <= 40 && (newData.hasChild('naam') || newData.hasChild('adres'))",
+        "naam": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 100" },
+        "adres": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200" },
+        "$ander": { ".validate": false }
+      }
+    },
     "status": {
       ".read": true,
       ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",

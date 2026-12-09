@@ -133,6 +133,10 @@ async function club(id, light){
   // competitie of beker (bovenaan de kaart Wedstrijd)
   await evaluate(`S().cup = true; renderSetup(); document.querySelector('#s-comp').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 200));`);
   await crop('N-beker.png', ['#s-comp'], { scroll: false, pad: 12 });
+  // locatie (v192): thuis staat het terrein van de club er vanzelf (fictief adres, zoals TEST_TERREIN in de app)
+  await evaluate(`localStorage.setItem('mt.terrein', JSON.stringify({[CLUB.id]: {n: 'Sportpark Voorbeeld', a: 'Sportlaan 1, 8930 Voorbeeld'}}));
+    renderSetup(); document.querySelector('#s-loc').scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 200));`);
+  await crop('N-locatie.png', ['div#s-home', '#s-loc'], { scroll: false, pad: 12 });
   await evaluate(`S().cup = false; renderSetup(); window.scrollTo(0, 0);`);
   // meerdere ploegen: tijdelijk een tweede ploeg, daarna weer weg
   await evaluate(`const t = loadTeams(); window.__teams = JSON.stringify(t);
@@ -318,6 +322,11 @@ async function club(id, light){
     document.querySelector('#w-demo').hidden = true;
     prevUsGoals = null; applyRemote(demoState(), false); document.querySelector('#w-upd').innerHTML = wUpdText(); window.scrollTo(0, 0);`);
   await crop('N-live.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
+  // locatie bij de ouders voor de aftrap (v192): kaart met het terrein en de knop Route
+  await evaluate(`window.__b0 = window.__b; window.__b = {...window.__b, status: 'ready', period: 1, acc: 0, runStart: null, events: []};
+    prevUsGoals = null; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 300)); document.querySelector('#w-board').scrollIntoView(); await new Promise(r => setTimeout(r, 200));`);
+  await crop('N-locatie-ouders.png', ['#w-board', '#w-loc'], { scroll: false });
+  await evaluate(`window.__b = window.__b0; prevUsGoals = null; applyRemote(demoState(), false); window.scrollTo(0, 0);`);
   await evaluate(`playGoalFx(); await new Promise(r => setTimeout(r, 700));`);
   await crop('N-goal.png', ['#w-board'], { scroll: false });
   await evaluate(`await new Promise(r => setTimeout(r, 2600));`);
