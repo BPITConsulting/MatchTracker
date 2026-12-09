@@ -162,7 +162,7 @@
               ".validate": "$m.length <= 20 && newData.hasChildren(['t', 'door', 'sjabloon', 'onderwerp']) && newData.child('t').val() === now",
               "t": { ".validate": "newData.isNumber()" },
               "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
-              "sjabloon": { ".validate": "newData.val() === 'proef' || newData.val() === 'licentie' || newData.val() === 'verlopen' || newData.val() === 'vrij'" },
+              "sjabloon": { ".validate": "newData.val() === 'proef' || newData.val() === 'licentie' || newData.val() === 'verlopen' || newData.val() === 'vrij' || newData.val() === 'betaling'" },
               "onderwerp": { ".validate": "newData.isString() && newData.val().length <= 120" },
               "auto": { ".validate": "newData.isBoolean()" },
               "$ander": { ".validate": false }
@@ -203,6 +203,37 @@
             }
           },
           "$ander": { ".validate": false }
+        }
+      },
+      "facturen": {
+        "$club": {
+          ".write": "auth != null && auth.uid === 'NJLAy2Cmf6VNJ9BbdcOtMykQUUw2'",
+          ".validate": "$club.matches(/^[a-z0-9-]+$/) && $club.length <= 40",
+          "$seizoen": {
+            ".validate": "$seizoen.matches(/^[0-9]{4}-[0-9]{2}$/) && newData.hasChildren(['nr', 'datum', 'bedrag', 'btw', 'termijn', 'vervalt', 't', 'door'])",
+            "nr": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
+            "datum": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+            "bedrag": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000" },
+            "btw": { ".validate": "newData.val() === 0 || newData.val() === 6 || newData.val() === 12 || newData.val() === 21" },
+            "termijn": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 120" },
+            "vervalt": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+            "naar": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "notitie": { ".validate": "newData.isString() && newData.val().length <= 300" },
+            "betaald": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+            "herinnerd": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+            "t": { ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())" },
+            "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "log": {
+              "$l": {
+                ".validate": "$l.length <= 20 && newData.hasChildren(['t', 'door', 'wat'])",
+                "t": { ".validate": "newData.isNumber()" },
+                "door": { ".validate": "newData.isString() && newData.val().length <= 100" },
+                "wat": { ".validate": "newData.isString() && newData.val().length <= 200" },
+                "$ander": { ".validate": false }
+              }
+            },
+            "$ander": { ".validate": false }
+          }
         }
       },
       "gebruik": {
