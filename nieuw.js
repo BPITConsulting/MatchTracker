@@ -4,9 +4,14 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v192', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST = 'v193', NEWS_KEY = 'mt.newsSeen';
 var NEWS_LATEST_OUDERS = 'v192', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'9 december 2026', ver:'v193', items:[
+  {t:'imp', h:'Terreinen mee naar een andere telefoon, en in elk gedeeld bericht', h_en:'Grounds move to another phone, and appear in every shared message',
+   p:'Met <i>Overzetten</i> → <b>Exporteren</b> gaan de terreinen van je uitwedstrijden nu mee met de tegenstanders, zodat de locatie op je nieuwe telefoon er meteen staat. Deel je een live link opnieuw vanuit <i>Mijn wedstrijden</i>, dan staan het uur en de locatie met de kaartlink er ook in, net als bij het eerste delen.',
+   p_en:'With <i>Transfer</i> → <b>Export</b> the grounds of your away matches now move along with the opponents, so the location is ready straight away on your new phone. If you share a live link again from <i>My matches</i>, the time and the location with the map link are included too, just like the first time.'},
+ ]},
  {day:'9 december 2026', ver:'v192', items:[
   {t:'new', o:1, img:'N-locatie.png', oimg:'N-locatie-ouders.png', h:'Locatie van de wedstrijd', h_en:'Match location',
    p:'Onder <i>Wij spelen</i> staat nu de <b>locatie</b>. Thuis is dat vanzelf het terrein van je club. Uit neemt de app het terrein van de vorige keer tegen die ploeg, of zoekt ze op de naam van de tegenstander. Ander veld? Tik op de locatie en typ het adres. De ouders zien de locatie in de live link, met een knop <b>Route</b> naar Google Maps, en ze staat ook in het bericht als je de live link deelt.',
