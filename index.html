@@ -4668,7 +4668,7 @@ function shareLiveLink(text, url, l, kick){
     else navigator.clipboard.writeText(url).then(() => toast(tr('Link gekopieerd')));
     return;
   }
-  const t = [text, url, '', ...(kick ? [`🕙 ${kick}`] : []), `📍 ${locQuery(l)}`, routeUrl(l)].join('\n');
+  const t = [text, url, '', ...(kick ? [`🕙 ${kick}`] : []), `📍 ${locQuery(l)}`].join('\n');   // geen route-link: enkel de wedstrijdlink is een link (de route staat op de live-pagina)
   if (navigator.share) navigator.share({title:tr('Live wedstrijd'), text:t}).catch(() => {});
   else navigator.clipboard.writeText(t).then(() => toast(tr('Bericht gekopieerd')));
 }
