@@ -4,6 +4,9 @@
    team    standaard ploegnaam         logo   clublogo (vierkant)
    color   hoofdkleur (donker scherm)  on     tekstkleur op die hoofdkleur
    pdf     accent in het PDF-verslag   pdfDark donkere tekstkleur in het PDF-verslag (op wit)
+   color2  optioneel: tweede clubkleur, voor een club met twee kleuren (bv. geel en groen). Enkel waar de club herkenbaar
+           moet zijn: streep op het scorebord, bolletje van de ploeg, GOAL-animatie, uitslag-afbeelding, PDF-kop en
+           clubdashboard. Knoppen en tekst houden color. Zwart, wit of grijs: niet invullen (valt weg tegen de achtergrond).
    lang    taal van de club: 'nl' (standaard, mag weg) of 'en'. Geldt voor alle schermen van de club (trainer, ouders,
            clubdashboard, kantinescherm), behalve op een toestel dat in het Engels staat of waar iemand zelf koos (taal.js). */
 var CLUBS = {

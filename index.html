@@ -142,6 +142,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   @keyframes blink{50%{opacity:.25}}
   .iconbtn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px;flex:none}
   .board{background:linear-gradient(180deg,#1c1c1c,#0f0f0f);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:22px;padding:14px 12px 12px;margin-bottom:12px}
+  /* tweede clubkleur (color2 in clubs.js, class duo op <html>): de streep bovenaan het scorebord half in elke kleur */
+  html.duo .board{border-top-color:transparent;background:linear-gradient(90deg,var(--accent) 50%,var(--accent2) 50%) border-box top/100% 3px no-repeat,linear-gradient(180deg,#1c1c1c,#0f0f0f) padding-box}
   .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
   .tname{font-weight:800;font-size:15px;text-align:center;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .tname .crest{display:block;width:34px;height:34px;margin:0 auto 4px}
@@ -280,6 +282,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .dash .dhead span{display:block;color:var(--muted);font-weight:700;font-size:12.5px} .dash .dhead b{font-size:20px;line-height:1.15}
   .dash .dhead .right{margin-left:auto;text-align:right;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .dash .dhead .themebtn{flex:none;margin-left:6px}
+  html.duo .dash .dhead{padding-bottom:10px;background:linear-gradient(90deg,var(--accent) 50%,var(--accent2) 50%) bottom/100% 3px no-repeat}
   .dash.tv .dhead .themebtn{width:calc(3 * var(--u));height:calc(3 * var(--u));margin-left:calc(1.2 * var(--u));opacity:.3} .dash.tv .dhead .themebtn:hover{opacity:1} .dash.tv .dhead .themebtn .ico{width:calc(1.5 * var(--u));height:calc(1.5 * var(--u))}
   .dash .dsec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
   .dash .dsec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite}
@@ -506,6 +509,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   #w-board{position:relative;overflow:hidden}
   .goalfx{position:absolute;inset:0;z-index:4;background:var(--accent);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
           opacity:0;pointer-events:none;border-radius:inherit;text-align:center;padding:10px}
+  html.duo .goalfx{background:linear-gradient(135deg,var(--accent) 0 58%,var(--accent2) 58% 70%,var(--accent) 70% 100%);color:var(--on-accent)}   /* schuine band in de tweede kleur */
   .goalfx img{width:64px;height:64px}
   .goalfx .big{font-size:46px;font-weight:900;letter-spacing:.06em;line-height:1}
   .goalfx .small{font-size:15px;font-weight:800}
@@ -714,6 +718,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   html[data-theme=light]{--bg:#f3f5f8;--card:#ffffff;--card2:#eef1f5;--line:#d6dde6;--text:#141a22;--muted:#5d6b7c;--icon:#5d6b7c;--tk:58%;color-scheme:light}
   html[data-theme=light] input[type=date],html[data-theme=light] input[type=time]{color-scheme:light}
   html[data-theme=light] .board{background:linear-gradient(180deg,#ffffff,#f0f3f7)}
+  html[data-theme=light].duo .board{background:linear-gradient(90deg,var(--accent) 50%,var(--accent2) 50%) border-box top/100% 3px no-repeat,linear-gradient(180deg,#ffffff,#f0f3f7) padding-box}
   html[data-theme=light] .clock{background:var(--card2)}
   html[data-theme=light] .bar{background:var(--line)}
   html[data-theme=light] .tname .crest.opp{background:#e4e8ee;border-color:#b8c1cc;color:#5d6b7c}
@@ -1146,6 +1151,9 @@ function useClub(id){
   const r = document.documentElement.style, hex = CLUB.color.replace('#', '');
   r.setProperty('--accent', CLUB.color); r.setProperty('--us', CLUB.color); r.setProperty('--on-accent', CLUB.on);
   r.setProperty('--accent-rgb', [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(','));
+  // tweede clubkleur (optioneel): enkel waar de club herkenbaar moet zijn; knoppen en tekst houden de hoofdkleur
+  const c2 = CLUB.color2 && CLUB.color2.toLowerCase() !== CLUB.color.toLowerCase() ? CLUB.color2 : '';
+  CLUB.color2 = c2; r.setProperty('--accent2', c2 || CLUB.color); document.documentElement.classList.toggle('duo', !!c2);
   applyTheme();
 }
 /* Licht/donker: in licht krijgt tekst in de clubkleur de donkere variant (pdfDark), want geel op wit leest niet.
@@ -1451,6 +1459,9 @@ const oppColor = () => S().oppColor || THEM_COLOR;
 const onDark = c => lum(c) < 0.15 ? '#6b6b6b' : c;     // op het zwarte scherm
 const onLight = c => lum(c) > 0.85 ? '#c4c4c4' : c;    // op het witte PDF-blad
 const sideColor = s => s === 'us' ? US_COLOR : onDark(oppColor());
+/* Vulling voor het bolletje van een ploeg: onze ploeg met een tweede clubkleur in twee helften (zoals een truitje). */
+const usFill = () => CLUB && CLUB.color2 ? `linear-gradient(90deg,${CLUB.color} 50%,${CLUB.color2} 50%)` : US_COLOR;
+const sideFill = s => s === 'us' ? usFill() : sideColor(s);
 const homeSide = () => S().weAreHome ? 'us' : 'them';
 const order = () => [homeSide(), other(homeSide())];
 /* Bekerwedstrijd: verlengingen (etN × etMin) komen na de gewone periodes, als V1, V2 … (mockups/beker.html) */
@@ -2219,7 +2230,7 @@ function renderTimeline(ul, newestFirst){
     return `<li class="tap" data-id="${e.id}"${VIEWER && canReact(e) ? ` data-rx="${e.id}"` : ''}>
       <div class="tm"><b>${matchMinute(e)}</b>${pShort(e.period)} ${mmss(e.sec)}</div>
       <div class="ic">${ico(e.type)}</div>
-      <div class="tx"><div class="who"><i style="background:${sideColor(e.team)}"></i>${esc(sideName(e.team))}${run[e.id] ? ` · <span style="color:var(--accent-text)">${run[e.id]}</span>` : ''}</div>
+      <div class="tx"><div class="who"><i style="background:${sideFill(e.team)}"></i>${esc(sideName(e.team))}${run[e.id] ? ` · <span style="color:var(--accent-text)">${run[e.id]}</span>` : ''}</div>
       <div class="d">${esc(describe(e))}</div>${rxHtml(e)}</div></li>`;
   }).join('');
 }
@@ -3474,6 +3485,7 @@ async function buildTrnImage(d){
   const txt = (t, x, y, font, col, align = 'left') => { c.font = font; c.fillStyle = col; c.textAlign = align; c.fillText(t, x, y); };
   const fit = (t, font, max) => { c.font = font; if (c.measureText(t).width <= max) return t; while (t.length > 1 && c.measureText(t + '…').width > max) t = t.slice(0, -1); return t.trimEnd() + '…'; };
   c.fillStyle = '#0d0d0d'; c.fillRect(0, 0, W, H); c.fillStyle = ac; c.fillRect(0, 0, W, 18);
+  if (CLUB.color2){ c.fillStyle = CLUB.color2; c.fillRect(0, 18, W, 8); }   // tweede clubkleur
   const [logo, icon] = await Promise.all([loadImg(CLUB.logo), loadImg('brand/icon-192.png')]);
   const round = (img, x, y, w, h) => { c.save(); c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 2 * Math.PI); c.clip(); c.drawImage(img, x, y, w, h); c.restore(); };
   if (logo){ const lw = logo.naturalWidth || 120, lh = logo.naturalHeight || 120, s = Math.min(120 / lw, 120 / lh);
@@ -3529,7 +3541,7 @@ async function buildTrnPdf(d){
   const need = h => { if (y + h > H - M - 24) newPage(); };
   const section = title => { need(40); y += 14; T(M, y + 10, title.toUpperCase(), 9, true, CLUB.pdfDark); y += 16; R(M, y, CW, 1.2, CLUB.color); y += 10; };
   newPage();
-  R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color);
+  R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color); if (CLUB.color2) R(W / 2, 150, W / 2, 5, CLUB.color2);
   if (logo) ops.push(`q 64 0 0 64 ${M} ${H - 22 - 64} cm /Im1 Do Q`);
   T(M + 78, 44, tr('TORNOOI'), 9, true, CLUB.color);
   T(M + 78, 64, fit(d.name, 15, true, CW - 80), 15, true, '#ffffff');
@@ -4083,7 +4095,7 @@ async function buildPdf(){
   const sc = score(), [h, a] = order(), hn = sideName(h), an = sideName(a), mid = W / 2;
   newPage();
   // kop
-  R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color);
+  R(0, 0, W, 150, HEAD_BG); R(0, 150, W, 5, CLUB.color); if (CLUB.color2) R(W / 2, 150, W / 2, 5, CLUB.color2);
   if (logo) ops.push(`q 64 0 0 64 ${M} ${H - 22 - 64} cm /Im1 Do Q`);
   T(M + 78, 44, tr('WEDSTRIJDVERSLAG'), 9, true, CLUB.color);
   T(M + 78, 64, fit(`${hn} - ${an}`, 15, true, CW - 80), 15, true, '#ffffff');
@@ -4278,6 +4290,7 @@ async function buildResultImage(){
   const fit = (t, font, max) => { c.font = font; if (c.measureText(t).width <= max) return t; while (t.length > 1 && c.measureText(t + '…').width > max) t = t.slice(0, -1); return t.trimEnd() + '…'; };
   c.fillStyle = '#0d0d0d'; c.fillRect(0, 0, W, H);
   c.fillStyle = ac; c.fillRect(0, 0, W, 18);
+  if (CLUB.color2){ c.fillStyle = CLUB.color2; c.fillRect(0, 18, W, 8); }   // tweede clubkleur
   const [logo, icon] = await Promise.all([loadImg(CLUB.logo), loadImg('brand/icon-192.png')]);
   const round = (img, x, y, w, h) => { c.save(); c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 2 * Math.PI); c.clip(); c.drawImage(img, x, y, w, h); c.restore(); };
   if (logo){ const lw = logo.naturalWidth || 120, lh = logo.naturalHeight || 120, s = Math.min(120 / lw, 120 / lh);
@@ -4733,7 +4746,7 @@ function goalsCompactHtml(withChrono = true, chronoFirst = false){
   const split = l => { const m = String(l).match(/^#(\d+)\s*(.*)$/); return m ? [m[1], m[2]] : ['', l]; };
   const teams = ['us', 'them'].map(s => {   // onze ploeg altijd eerst, ook bij een uitwedstrijd
     const rows = scorerTable(s);
-    return `<div class="gs-team"><i style="background:${sideColor(s)}"></i>${esc(sideName(s))}</div>` + (rows.length
+    return `<div class="gs-team"><i style="background:${sideFill(s)}"></i>${esc(sideName(s))}</div>` + (rows.length
       ? rows.map(r => { const [n, name] = split(r.label);
           return `<div class="gs-row"><div>${n ? `<span class="gs-num">${n}</span>` : ''}${esc(name)}</div><div class="gs-stats">
             ${r.g ? `<span class="gs-badge">${ico('goal')}${r.g}</span>` : ''}${r.a ? `<span class="gs-badge"><b>A</b>${r.a}</span>` : ''}</div></div>`; }).join('')
@@ -5083,7 +5096,7 @@ function renderDash(){
   const sc = x => x.home ? `${x.us}–${x.them}` : `${x.them}–${x.us}`;
   const res = x => x.us > x.them || (x.us === x.them && x.so && x.so.us > x.so.them) ? 'W' : x.us === x.them && !(x.so && x.so.us !== x.so.them) ? 'G' : 'V';
   const card = x => {
-    const us = `<div class="dt us"><span class="d" style="background:var(--accent)"></span><span class="n">${esc(CLUB.name)}</span><span class="g">${x.us || 0}</span></div>`;
+    const us = `<div class="dt us"><span class="d" style="background:${usFill()}"></span><span class="n">${esc(CLUB.name)}</span><span class="g">${x.us || 0}</span></div>`;
     const them = `<div class="dt"><span class="d" style="background:${esc(x.oppColor || '#888')}"></span><span class="n">${esc(x.opp || tr('Tegenstander'))}</span><span class="g">${x.them || 0}</span></div>`;
     const brk = x.status === 'break', st = dstat(x);
     const extra = [x.so ? `${tr('{x1} na strafschoppen', {x1: x.home ? x.so.us + '–' + x.so.them : x.so.them + '–' + x.so.us})}` : ''].filter(Boolean).join(' · ');
