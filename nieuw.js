@@ -4,9 +4,23 @@
    o:1 = ook relevant voor ouders (live pagina); oh/op/oimg = titel/tekst/uitsnede voor ouders als die anders moet.
    Bij een nieuw punt: zet het bovenaan en verhoog NEWS_LATEST naar de nieuwe versie, dan krijgt het vraagteken weer een bolletje.
    Geldt het ook voor ouders (o:1), verhoog dan ook NEWS_LATEST_OUDERS: dan krijgt het nieuws-icoon op de live pagina een bolletje. */
-var NEWS_LATEST = 'v193', NEWS_KEY = 'mt.newsSeen';
-var NEWS_LATEST_OUDERS = 'v192', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
+var NEWS_LATEST = 'v197', NEWS_KEY = 'mt.newsSeen';
+var NEWS_LATEST_OUDERS = 'v197', NEWS_KEY_OUDERS = 'mt.newsSeenOuders';
 var NEWS = [
+ {day:'27 december 2026', ver:'v197', items:[
+  {t:'new', o:1, img:'N-tornooi-rang.png', oimg:'N-tornooi-afgelopen-ouders.png', h:'Eindrangschikking van het tornooi', h_en:'Final ranking of the tournament',
+   p:'Bij <b>Tornooi afsluiten</b> vul je nu (als je wil) in welke plaats je behaalde en op hoeveel ploegen, bv. <b>3e plaats op 8 ploegen</b>. Dat staat in het overzicht van het tornooi, op de afbeelding, in de tekst en de PDF, in <i>Mijn wedstrijden</i> en bij de ouders. Vergeten? Via het overzicht van een afgesloten tornooi kan je het later nog invullen of aanpassen.',
+   p_en:'When you tap <b>Close tournament</b> you can now (optionally) enter the place you finished and out of how many teams, e.g. <b>3rd place of 8 teams</b>. It shows in the tournament overview, on the image, in the text and the PDF, in <i>My matches</i> and for the parents. Forgot? You can still add or change it later from the overview of a closed tournament.',
+   oh:'Tornooi afgelopen', oh_en:'Tournament over',
+   op:'Na het tornooi staat bovenaan de live pagina nu <b>Tornooi afgelopen</b> met de naam van het tornooi, met daaronder de eindrangschikking (als de trainer die invulde) en alle uitslagen van de dag. Na een gewone wedstrijd staat er <b>Uitslag</b> in plaats van <i>Live volgen</i>.',
+   op_en:'After the tournament the top of the live page now says <b>Tournament over</b> with the name of the tournament, followed by the final ranking (if the coach entered it) and all results of the day. After a normal match it says <b>Result</b> instead of <i>Follow live</i>.'},
+  {t:'imp', img:'N-volgende-wedstrijd.png', h:'Volgende wedstrijd: kleur, thuis of uit, en dezelfde opstelling', h_en:'Next match: colour, home or away, and the same line-up',
+   p:'Bij <b>Volgende wedstrijd</b> in een tornooi kies je nu ook de <b>kleur van de tegenstander</b> (een gekende ploeg brengt haar kleur vanzelf mee) en of je <b>thuis of uit</b> speelt. Met <i>Opstelling van wedstrijd … overnemen</i> staat de opstelling meteen klaar: bij de aftrap moet je de spelers niet opnieuw aanduiden (aanpassen kan met <i>Wijzig</i>). Live delen loopt nu ook vanzelf door naar de volgende wedstrijd, en wie de link deelt, deelt een bericht voor het hele tornooi.',
+   p_en:'With <b>Next match</b> in a tournament you now also pick the <b>opponent\'s colour</b> (a known team brings its colour along) and whether you play <b>home or away</b>. With <i>Keep the line-up of match …</i> the line-up is ready straight away: at kick-off you don\'t have to select the players again (change it with <i>Edit</i>). Live sharing now also carries on to the next match automatically, and sharing the link sends a message for the whole tournament.'},
+  {t:'fix', o:1, img:'N-naam-tegenstander.png', h:'Naam van de tegenstander volledig', h_en:'Full name of the opponent',
+   p:'Een lange naam van de tegenstander loopt op het scorebord nu over twee regels, net als die van je eigen ploeg, in plaats van afgebroken te worden (bv. "KOG…"). Bij de trainer, bij de ouders en in het verslag.',
+   p_en:'A long opponent name now runs over two lines on the scoreboard, just like your own team\'s, instead of being cut off (e.g. "KOG…"). For the coach, for the parents and in the report.'},
+ ]},
  {day:'9 december 2026', ver:'v193', items:[
   {t:'imp', h:'Terreinen mee naar een andere telefoon, en in elk gedeeld bericht', h_en:'Grounds move to another phone, and appear in every shared message',
    p:'Met <i>Overzetten</i> → <b>Exporteren</b> gaan de terreinen van je uitwedstrijden nu mee met de tegenstanders, zodat de locatie op je nieuwe telefoon er meteen staat. Deel je een live link opnieuw vanuit <i>Mijn wedstrijden</i>, dan staan het uur en de locatie met de kaartlink er ook in, net als bij het eerste delen.',

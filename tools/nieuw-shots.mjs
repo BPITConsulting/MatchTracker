@@ -290,6 +290,18 @@ async function club(id, light){
   await evaluate(`st.events.pop(); st.status = 'ready'; st.runStart = null; save(); __sim(2, 0); document.getElementById('toast').classList.remove('on');
     await new Promise(r => setTimeout(r, 300)); document.querySelector('#rt-ov').click(); await new Promise(r => setTimeout(r, 450));`);
   await crop('N-tornooi.png', ['#sheet'], { scroll: false, pad: 0 });
+  // v197: Volgende wedstrijd met kleur en thuis/uit; lange naam van de tegenstander over twee regels; eindrangschikking
+  await evaluate(`closeSheet(); await new Promise(r => setTimeout(r, 300)); openNextSheet(); await new Promise(r => setTimeout(r, 350));
+    const o = document.querySelector('#nx-opp'); o.value = ${JSON.stringify(T('Sporting Oosterveld Noord', 'Sporting Oosterveld North'))}; o.dispatchEvent(new Event('input', {bubbles: true}));
+    document.querySelector('#nx-col [data-ncol="#8e44ad"]').click(); document.querySelector('#nx-home [data-home="0"]').click(); await new Promise(r => setTimeout(r, 200));`);
+  await crop('N-volgende-wedstrijd.png', ['#sheet'], { scroll: false, pad: 0 });
+  await evaluate(`document.querySelector('#nx-go').click(); await new Promise(r => setTimeout(r, 600)); closeSheet(); document.getElementById('toast').classList.remove('on'); window.scrollTo(0, 0);
+    await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-naam-tegenstander.png', ['#v-live .board'], { scroll: false, pad: 4 });
+  await evaluate(`__sim(1, 0); await new Promise(r => setTimeout(r, 300)); document.getElementById('toast').classList.remove('on');
+    setTrnRank(st.trn.id, {pos: 2, of: 8}); const tt = loadTrn(); tt.closed = true; saveTrn(tt); save(); openTrnSheet(st.trn.id); await new Promise(r => setTimeout(r, 450));`);
+  await crop('N-tornooi-rang.png', ['#sheet'], { scroll: false, pad: 0 });
+  const trnBody2 = await evaluate(`return liveBody('demo');`);
   await evaluate(`closeSheet(); localStorage.clear(); ${EN ? "localStorage.setItem('mt.lang', 'en');" : ''} ${light ? "localStorage.setItem('mt.theme', 'light');" : ''}`);
 
   // Engelse handleiding (en/guide.html): bovenaan met het knopje NL en de clubstijl
@@ -380,6 +392,8 @@ async function club(id, light){
   // tornooi bij de ouders: de uitslagen van de vorige wedstrijden onder de lopende wedstrijd
   await evaluate(`window.__b = ${JSON.stringify(trnBody)}; applyRemote(demoState(), false); await new Promise(r => setTimeout(r, 300));`);
   await crop('N-tornooi-ouders.png', ['#w-trn'], { pad: 4 });
+  await evaluate(`window.__b = ${JSON.stringify(trnBody2)}; applyRemote(demoState(), false); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));`);
+  await crop('N-tornooi-afgelopen-ouders.png', ['#v-watch .brand', '#w-trn'], { scroll: false, pad: 4 });
   await evaluate(`demoState = () => null; applyRemote(null); window.scrollTo(0, 0);`);
   await crop('N-niet-gevonden.png', ['#v-watch .brand', '#v-watch .topbar'], { scroll: false });
   // live pagina: knopje Alle wedstrijden (naar het clubdashboard) onder de knoppen rechtsboven
