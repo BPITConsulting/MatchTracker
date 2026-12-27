@@ -145,7 +145,8 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   /* tweede clubkleur (color2 in clubs.js, class duo op <html>): de streep bovenaan het scorebord half in elke kleur */
   html.duo .board{border-top-color:transparent;background:linear-gradient(90deg,var(--accent) 50%,var(--accent2) 50%) border-box top/100% 3px no-repeat,linear-gradient(180deg,#1c1c1c,#0f0f0f) padding-box}
   .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
-  .tname{font-weight:800;font-size:15px;text-align:center;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .tname{font-weight:800;font-size:15px;text-align:center;min-width:0}
+  .tname .tn{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;hyphens:auto}   /* naam over max. 2 regels, voor beide ploegen (het wapen telt niet mee) */
   .tname .crest{display:block;width:34px;height:34px;margin:0 auto 4px}
   .tname .crest.opp{border-radius:50%;background:#2a2a2a;border:2px solid #555;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#bbb}
   .swatches{display:flex;flex-wrap:wrap;gap:10px}
@@ -739,6 +740,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
   .trncard{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
   .trncard h2 .ico{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
   .trn-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 22px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .trn-rank{background:var(--accent);color:var(--on-accent);font-weight:900;font-size:17px;text-align:center;border-radius:12px;padding:9px 12px;margin:0 0 10px}
   .trn-row:first-child{border-top:0} .trn-row .nr{color:var(--muted);font-weight:800} .trn-row .o{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .trn-row .s{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap} .trn-row .s small{font-weight:700;color:var(--muted);margin-left:4px}
   .trn-row.now{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;padding-inline:6px;border-top-color:transparent} .trn-row.now .nr{color:var(--accent-text)}
@@ -1028,7 +1030,7 @@ try { var q0 = location.search, dash0 = /[?&]live(=|&|$)/.test(q0) && !/[?&]volg
 
   <section id="v-watch" class="view">
     <a class="dashback" id="w-dashback" hidden><svg class="ico" aria-hidden="true"><use href="#s-back"/></svg><img class="club-logo" src="brand/icon-192.png" alt=""><span id="w-dashback-t">Alle wedstrijden van de club</span></a>
-    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div style="flex:1;min-width:0"><span>Live volgen</span><b id="w-title">Matchpuls</b></div>
+    <div class="brand"><img class="club-logo" src="brand/icon-192.png" alt="Matchpuls"><div style="flex:1;min-width:0"><span id="w-kick">Live volgen</span><b id="w-title">Matchpuls</b></div>
       <div class="wtop"><div class="row" style="gap:8px"><button class="iconbtn themebtn" id="w-theme" aria-label="Licht of donker thema" title="Licht of donker thema"><svg class="ico" aria-hidden="true"><use href="#s-sun"/></svg></button><span class="helpwrap"><button class="iconbtn" id="w-news" aria-label="Wat is er nieuw" title="Wat is er nieuw"><svg class="ico" aria-hidden="true"><use href="#s-spark"/></svg><span class="newsdot" hidden></span></button></span><button class="iconbtn" id="w-close" aria-label="Sluiten" title="Sluiten"><svg class="ico" aria-hidden="true"><use href="#s-close"/></svg></button></div>
         <a class="dashlink" id="w-dashlink" hidden><svg class="ico" aria-hidden="true"><use href="#s-grid"/></svg>Alle wedstrijden</a>
         <a class="dashnog" id="w-dashnog" hidden><i></i><span id="w-dashnog-t"></span></a></div></div>
@@ -1530,6 +1532,7 @@ function runningScores(){
   for (const e of sortedEvents()){ const s = scoringSide(e); if (!s) continue; r[s]++; map[e.id] = `${r[h]}–${r[a]}`; }
   return map;
 }
+const tnameHtml = s => crest(s) + `<span class="tn">${esc(sideName(s))}</span>`;
 function crest(side){
   if (side === 'us') return `<img class="crest" src="${CLUB.logo}" alt="">`;
   const c = oppColor();
@@ -2170,8 +2173,8 @@ $('#l-so').addEventListener('click', e => {
 function renderLive(){
   const sc = score(), [h, a] = order();
   $('#l-home').className = 'tname' + (h === 'us' ? ' us' : ''); $('#l-away').className = 'tname' + (a === 'us' ? ' us' : '');
-  $('#l-home').innerHTML = crest(h) + esc(sideName(h));
-  $('#l-away').innerHTML = crest(a) + esc(sideName(a));
+  $('#l-home').innerHTML = tnameHtml(h);
+  $('#l-away').innerHTML = tnameHtml(a);
   $('#l-hs').textContent = sc[h]; $('#l-as').textContent = sc[a];
   $('#l-cup').hidden = !S().cup; $('#l-xtra').innerHTML = xtraHtml();
   renderTrnLive();
@@ -3297,7 +3300,7 @@ function trnData(id){
       gf:rows.reduce((s, r) => s + r.us, 0), ga:rows.reduce((s, r) => s + r.them, 0)},
     goals:[...goals.values()].sort((x, y) => y.g - x.g || y.a - x.a || (pnum(x.n) || 999) - (pnum(y.n) || 999)),
     mins:[...mins.values()].filter(r => r.tot > 0).sort((x, y) => y.tot - x.tot || x.num - y.num), avail,
-    closed:(() => { const t = loadTrn(); return !(t && t.id === id && !t.closed && t.date >= today()); })()};
+    closed:(() => { const t = loadTrn(); return !(t && t.id === id && !t.closed && t.date >= today()); })(), rank:trnRank(id)};
 }
 const trnDate = d => new Date((d || today()) + 'T12:00').toLocaleDateString(LOCALE, {weekday:'short', day:'numeric', month:'short'});
 const wgvTxt = t => tr('{w}W {d}G {l}V', t);
@@ -3311,6 +3314,39 @@ function trnTotHtml(t, n){
   return `<div class="trn-tot"><div><b>${n}</b><span>${tr('gespeeld')}</span></div><div><b>${t.w}</b><span>${tr('gewonnen')}</span></div><div><b>${t.d}</b><span>${tr('gelijk')}</span></div><div><b>${t.l}</b><span>${tr('verloren')}</span></div></div>`;
 }
 const trnGoalsTxt = goals => goals.filter(x => x.g).map(x => `${x.n} ${x.g}`).join(' · ');
+/* eindrangschikking (optioneel): {pos, of} in match.trn.rank van de wedstrijden van het tornooi, en in st.trn voor de live link */
+const trnRank = id => { if (st.trn && st.trn.id === id && st.trn.rank) return st.trn.rank; const e = trnEntries(id).reverse().find(x => x.match.trn.rank); return e ? e.match.trn.rank : null; };
+const rankMedal = r => r && r.pos <= 3 ? ['🥇', '🥈', '🥉'][r.pos - 1] + ' ' : '';
+const rankTxt = r => !r || !r.pos ? '' : r.of ? tr('{p} plaats op {n} ploegen', {p: tr.e(r.pos), n: r.of}) : tr('{p} plaats', {p: tr.e(r.pos)});
+function setTrnRank(id, rank){
+  const h = loadHist(); h.forEach(e => { if (e.match.trn && e.match.trn.id === id){ if (rank) e.match.trn.rank = rank; else delete e.match.trn.rank; } }); saveHist(h);
+  if (st.trn && st.trn.id === id){ if (rank) st.trn.rank = rank; else delete st.trn.rank; save(); }
+  if (realSt && realSt.trn && realSt.trn.id === id){ if (rank) realSt.trn.rank = rank; else delete realSt.trn.rank; localStorage.setItem(KEY, JSON.stringify(realSt)); }
+}
+/* venster: plaats en aantal ploegen (bij het afsluiten, of later via het overzicht) */
+function openRankSheet(id, closing){
+  const r = trnRank(id) || {}, name = closing ? (loadTrn() || {}).name : trnData(id).name;
+  openSheet(`<h3>${sym('trn')} ${closing ? tr('Tornooi afsluiten') : tr('Eindrangschikking')}</h3>
+    <div class="sub">${closing ? tr('Het tornooi "{name}" afsluiten? De ouders zien dan het overzicht van de dag.', {name: esc(name)}) : esc(name)}</div>
+    <label class="f">${tr('Eindrangschikking')} <span class="muted">${tr('(optioneel)')}</span></label>
+    <div class="row" style="gap:10px;align-items:center"><input type="number" inputmode="numeric" id="rk-pos" min="1" max="99" value="${r.pos || ''}" placeholder="${tr('plaats')}" style="flex:1">
+      <span class="muted">${tr('op')}</span><input type="number" inputmode="numeric" id="rk-of" min="1" max="99" value="${r.of || ''}" placeholder="${tr('ploegen')}" style="flex:1"></div>
+    <div class="hint" style="margin-top:8px">${tr('Bv. 3 op 8 ploegen. Je ziet het in het overzicht, op de afbeelding en bij de ouders. Later aanpassen kan via het overzicht van het tornooi.')}</div>
+    <div class="msg" id="rk-msg" style="display:none;color:#ff8a8d;margin:10px 0 0"></div>
+    <div class="row" style="margin-top:14px"><button class="btn grow" id="rk-no">${tr('Annuleer')}</button><button class="btn primary grow" id="rk-ok">${closing ? tr('Afsluiten') : tr('Opslaan')}</button></div>`);
+  $('#sheetBody').onclick = e => {
+    if (e.target.closest('#rk-no')){ closeSheet(); return; }
+    if (!e.target.closest('#rk-ok')) return;
+    const pos = parseInt($('#rk-pos').value) || 0, of = parseInt($('#rk-of').value) || 0;
+    const err = m => { const x = $('#rk-msg'); x.style.display = ''; x.textContent = m; };
+    if (pos < 0 || pos > 99 || of < 0 || of > 99) return err(tr('Vul een getal van 1 tot 99 in.'));
+    if (of && !pos) return err(tr('Vul ook de plaats in.'));
+    if (pos && of && pos > of) return err(tr('De plaats kan niet groter zijn dan het aantal ploegen.'));
+    setTrnRank(id, pos ? {pos, ...(of ? {of} : {})} : null);
+    if (closing){ const t = loadTrn(); if (t && t.id === id){ t.closed = true; saveTrn(t); } closeSheet(); save(); render(); toast(tr('Tornooi afgesloten')); }
+    else { closeSheet(); schedulePublish(); if (st.view === 'history') renderHistory(); setTimeout(() => openTrnSheet(id), 280); toast(tr('Eindrangschikking bewaard')); }
+  };
+}
 /* het overzicht van een tornooi (trainer): uitslagen, totalen, doelpunten, speelminuten; delen als PDF, afbeelding of tekst */
 function openTrnSheet(id){
   const d = trnData(id), cur = activeTrn(), live = cur && cur.id === id;
@@ -3319,6 +3355,7 @@ function openTrnSheet(id){
   const maxMin = Math.max(d.avail, ...d.mins.map(r => r.tot), 1);
   openSheet(`<h3>${sym('trn')} ${esc(d.name)}</h3>
     <div class="sub">${esc(trnDate(d.date))} · ${esc(d.teamShort || d.team)} · ${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')}${d.plan ? ' · ' + esc(d.plan) : ''}</div>
+    ${d.rank ? `<div class="trn-rank">${rankMedal(d.rank)}${esc(rankTxt(d.rank))}</div>` : ''}
     ${trnTotHtml(d.tally, d.rows.filter(r => r.fin).length)}
     <div>${rows.map(r => trnRowHtml(r, {click:true})).join('')}</div>
     <div class="small muted" style="margin:10px 0 4px">${tr('Doelpunten: {gf} voor, {ga} tegen{x1}', {gf: d.tally.gf, ga: d.tally.ga, x1: d.goals.some(x => x.g) ? ' · ' + esc(trnGoalsTxt(d.goals)) : ''})}</div>
@@ -3326,7 +3363,8 @@ function openTrnSheet(id){
       <div class="small muted" style="margin-top:4px">${tr('Van {avail} gespeeld · enkel voor de trainer', {avail: minTxt(d.avail)})}</div>` : ''}
     <div class="row" style="margin-top:14px"><button class="btn grow" id="tr-pdf">${sym('share')}${tr('PDF')}</button><button class="btn grow" id="tr-img">${sym('image')}${tr('Afbeelding')}</button><button class="btn grow" id="tr-txt">${sym('chat')}${tr('Tekst')}</button></div>
     ${live && st.trn && st.trn.id === id && st.status === 'finished' ? `<button class="btn primary block" id="tr-next" style="margin-top:10px">${sym('next')}${tr('Volgende wedstrijd')}</button>` : ''}
-    ${live ? `<button class="btn block" id="tr-close" style="margin-top:8px">${sym('finish')}${tr('Tornooi afsluiten')}</button>` : ''}`);
+    ${live ? `<button class="btn block" id="tr-close" style="margin-top:8px">${sym('finish')}${tr('Tornooi afsluiten')}</button>`
+      : d.closed && !realSt ? `<button class="btn block" id="tr-rank" style="margin-top:8px">${sym('trn')}${d.rank ? tr('Eindrangschikking aanpassen') : tr('Eindrangschikking invullen')}</button>` : ''}`);
   $('#sheetBody').onclick = ev => {
     const h = ev.target.closest('[data-th]'); if (h){ closeSheet(); const e = loadHist().find(x => x.id === h.dataset.th); if (e) setTimeout(() => openHistoryEntry(e.id), 280); return; }
     if (ev.target.closest('#tr-pdf')) exportTrnPdf(id);
@@ -3334,55 +3372,77 @@ function openTrnSheet(id){
     if (ev.target.closest('#tr-txt')) shareTrnText(d);
     if (ev.target.closest('#tr-next')){ closeSheet(); setTimeout(openNextSheet, 280); }
     if (ev.target.closest('#tr-close')) closeTrn();
+    if (ev.target.closest('#tr-rank')){ closeSheet(); setTimeout(() => openRankSheet(id, false), 280); }
   };
 }
 function closeTrn(){
   const t = loadTrn(); if (!t) return;
-  if (!confirm(`${tr('Het tornooi "{name}" afsluiten? De ouders zien dan het overzicht van de dag.', {name: t.name})}`)) return;
-  t.closed = true; saveTrn(t); closeSheet(); save(); render(); toast(tr('Tornooi afgesloten'));
+  closeSheet(); setTimeout(() => openRankSheet(t.id, true), 280);
 }
-/* na het eindsignaal: de volgende wedstrijd (enkel tegenstander en aanvangsuur) */
+/* na het eindsignaal: de volgende wedstrijd (tegenstander met kleur, thuis of uit, aanvangsuur) */
 function openNextSheet(){
   const t = activeTrn(); if (!t){ toast(tr('Dit tornooi is afgelopen')); return; }
   const nr = st.trn.nr + 1, ko = nextHalfHour();
+  let home = !!S().weAreHome, col = THEM_COLOR, colZelf = false;   // colZelf: kleur zelf gekozen (niet meer overschrijven met de gekende kleur)
   openSheet(`<h3>${sym('trn')} ${tr('Wedstrijd {nr}', {nr: nr})}</h3>
     <div class="sub">${esc(t.name)} · ${t.plan.periods} × ${t.plan.periodMin} min</div>
     <label class="f">${tr('Tegenstander')}</label>
     <div class="opp-wrap"><input type="text" id="nx-opp" placeholder="${tr('bv. SV Wevelgem')}" autocomplete="off" autocapitalize="words"></div>
     <div class="chips" id="nx-sug" style="margin:8px 0 0;flex-wrap:wrap"></div>
+    <label class="f">${tr('Kleur tegenstander')}</label><div class="swatches" id="nx-col"></div>
+    <div class="seg" id="nx-home" style="margin-top:14px"><button type="button" data-home="1"><svg class="ico" aria-hidden="true"><use href="#s-home"/></svg>${tr('Thuis')}</button><button type="button" data-home="0"><svg class="ico" aria-hidden="true"><use href="#s-away"/></svg>${tr('Uit')}</button></div>
     <label class="f">${tr('Aanvangsuur')}</label><input type="time" id="nx-ko" step="300" value="${ko}">
-    <label class="chk" style="display:flex;gap:10px;align-items:center;margin:12px 0 0"><input type="checkbox" id="nx-lu" checked style="width:20px;height:20px"> ${tr('Opstelling van wedstrijd {nr} als voorstel', {nr: st.trn.nr})}</label>
+    <label class="chk" style="display:flex;gap:10px;align-items:center;margin:12px 0 0"><input type="checkbox" id="nx-lu" checked style="width:20px;height:20px"> ${tr('Opstelling van wedstrijd {nr} overnemen', {nr: st.trn.nr})}</label>
     ${st.live ? `<div class="hint" style="margin-top:10px">${sym('live')} ${tr('De live link blijft dezelfde: de ouders gaan vanzelf mee naar wedstrijd {nr}.', {nr: nr})}</div>` : ''}
     <button class="btn primary big block" id="nx-go" style="margin-top:12px">${sym('play')}${tr('Naar wedstrijd {nr}', {nr: nr})}</button>`);
   const played = new Set(trnEntries(t.id).map(e => oppKey(e.match.setup.opponent)));
   const sug = () => { const q = oppKey($('#nx-opp').value);
     $('#nx-sug').innerHTML = loadOpps().filter(x => !played.has(oppKey(x.name)) && (!q || (oppKey(x.name).includes(q) && oppKey(x.name) !== q))).sort((a, b) => b.used - a.used).slice(0, 4)
       .map(x => `<button type="button" class="chip" data-nopp="${esc(x.name)}"><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x.color}"></span>${esc(x.name)}</button>`).join(''); };
-  sug(); $('#nx-opp').addEventListener('input', sug);
+  // kleur: dezelfde keuze als bij een gewone wedstrijd; een gekende tegenstander brengt zijn kleur mee
+  const drawCol = () => { const custom = !OPP_COLORS.some(([c]) => c === col);
+    $('#nx-col').innerHTML = OPP_COLORS.map(([c, n]) => `<button type="button" class="sw ${c === col ? 'on' : ''}" data-ncol="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('')
+      + `<label class="sw custom ${custom ? 'on' : ''}" style="background:${custom ? col : 'conic-gradient(#e53935,#ffd400,#2e9e4f,#4fc3f7,#1e63d6,#8e44ad,#e53935)'}" title="${tr('Andere kleur')}"><input type="color" id="nx-custom" value="${custom ? col : '#00a0a0'}" aria-label="${tr('Andere kleur kiezen')}"></label>`; };
+  const kenKleur = () => { if (colZelf) return; const hit = loadOpps().find(x => oppKey(x.name) === oppKey($('#nx-opp').value)); const c = hit ? hit.color : THEM_COLOR; if (c !== col){ col = c; drawCol(); } };
+  const drawHome = () => $$('#nx-home button').forEach(b => b.classList.toggle('on', (b.dataset.home === '1') === home));
+  drawCol(); drawHome();
+  sug(); $('#nx-opp').addEventListener('input', () => { sug(); kenKleur(); });
+  $('#nx-col').addEventListener('input', e => { if (e.target.id !== 'nx-custom') return; col = e.target.value.toLowerCase(); colZelf = true;
+    $$('#nx-col .sw').forEach(x => x.classList.remove('on')); const l = e.target.closest('.sw'); l.classList.add('on'); l.style.background = col; });
   $('#sheetBody').onclick = ev => {
-    const s = ev.target.closest('[data-nopp]'); if (s){ $('#nx-opp').value = s.dataset.nopp; sug(); return; }
+    const s = ev.target.closest('[data-nopp]'); if (s){ $('#nx-opp').value = s.dataset.nopp; sug(); kenKleur(); return; }
+    const c = ev.target.closest('[data-ncol]'); if (c){ col = c.dataset.ncol; colZelf = true; drawCol(); return; }
+    const hb = ev.target.closest('[data-home]'); if (hb){ home = hb.dataset.home === '1'; drawHome(); return; }
     const go = ev.target.closest('#nx-go'); if (!go) return;
-    go.disabled = true; closeSheet(); nextTrnMatch($('#nx-opp').value.trim(), $('#nx-ko').value, $('#nx-lu').checked);
+    go.disabled = true; closeSheet(); nextTrnMatch($('#nx-opp').value.trim(), $('#nx-ko').value, $('#nx-lu').checked, {home, color:col});
   };
 }
-async function nextTrnMatch(opp, kickoff, keepLineup){
+async function nextTrnMatch(opp, kickoff, keepLineup, keuze = {}){
   const t = activeTrn(); if (!t) return;
   if (!licOk()){ openLicSheet('match'); return; }
-  const prev = st;
+  const prev = st, wasLive = !!prev.live;         // vóór endLive: die zet st.live (= prev.live) op null
   keepAwake(false); recordHistory();
-  if (prev.live) await endLive();                 // laatste stand doorsturen; de ouders gaan mee via 'volgende'
+  if (wasLive) await endLive();                   // laatste stand doorsturen; de ouders gaan mee via 'volgende'
   const firstLu = prev.events.find(e => e.type === 'lineup'), hit = loadOpps().find(x => oppKey(x.name) === oppKey(opp));
   st = newMatch();
   st.teamId = prev.teamId || st.teamId;
-  Object.assign(st.setup, t.plan, {team:prev.setup.team, weAreHome:prev.setup.weAreHome, cup:false, etN:0, etMin:0, opponent:opp,
-    oppColor:hit ? hit.color : THEM_COLOR, kickoff:kickoff || st.setup.kickoff, whenTouched:true, liveNumbersOnly:!!prev.setup.liveNumbersOnly, liveDash:prev.setup.liveDash});
+  Object.assign(st.setup, t.plan, {team:prev.setup.team, weAreHome:keuze.home !== undefined ? keuze.home : prev.setup.weAreHome, cup:false, etN:0, etMin:0, opponent:opp,
+    oppColor:keuze.color || (hit ? hit.color : THEM_COLOR), kickoff:kickoff || st.setup.kickoff, whenTouched:true, liveNumbersOnly:!!prev.setup.liveNumbersOnly, liveDash:prev.setup.liveDash});
   st.date = prev.date || today();
   st.trn = {id:t.id, name:t.name, nr:prev.trn.nr + 1}; st.teamPlan = prev.teamPlan;
   st.absent = [...(prev.absent || [])]; st.presenceAsked = true;
-  if (keepLineup && firstLu) st.lineupHint = (firstLu.players || []).map(pnum).filter(n => !isNaN(n));
+  if (keepLineup && firstLu){
+    // de startopstelling van de vorige wedstrijd meteen overnemen (zonder afwezigen): bij de aftrap geen venster meer; aanpassen met Wijzig
+    const absent = new Set(st.absent), ok = l => { const n = pnum(l); return l && !isNaN(n) && !absent.has(n); };
+    const players = (firstLu.players || []).filter(ok).slice(0, st.setup.fieldSize || 99);
+    st.lineupHint = players.map(pnum);
+    if (players.length) st.events.push({id:uid(), sys:true, type:'lineup', team:'us', start:true, players, keeper:ok(firstLu.keeper) && players.includes(firstLu.keeper) ? firstLu.keeper : null,
+      captain:ok(firstLu.captain) && players.includes(firstLu.captain) ? firstLu.captain : null, period:1, sec:0, ts:Date.now(),
+      ...(firstLu.pos ? {pos:Object.fromEntries(Object.entries(firstLu.pos).filter(([n]) => players.some(l => pnum(l) === Number(n))))} : {})});
+  }
   st.status = 'ready';
   rememberOpp();
-  if (prev.live && liveReady() && !NO_LIVE_CLUBS.includes(CLUB.id)){ const id = await newLiveId(); st.live = st.lastLive = id; setPub('busy'); }
+  if (wasLive && liveReady() && !NO_LIVE_CLUBS.includes(CLUB.id)){ const id = await newLiveId(); st.live = st.lastLive = id; setPub('busy'); }   // live delen loopt door met een nieuwe code
   else setPub('off');
   save(); show('live');
   toast(`${tr('Wedstrijd {nr}{opp}', {nr: st.trn.nr, opp: opp ? ' ' + tr('tegen {o}', {o: esc(opp)}) : ''})}`);
@@ -3405,7 +3465,7 @@ function trnLive(){
   if (!st.trn) return null;
   const t = loadTrn(), closed = !t || t.id !== st.trn.id || !!t.closed || t.date < today();
   const prev = trnEntries(st.trn.id).filter(e => e.match.trn.nr < st.trn.nr).map(e => withMatch(e.match, () => { const r = trnSumNow(true); delete r.kick; return r; }));
-  return {name:st.trn.name, nr:st.trn.nr, closed, prev};
+  return {name:st.trn.name, nr:st.trn.nr, closed, prev, ...(st.trn.rank ? {rank:st.trn.rank} : {})};
 }
 /* wedstrijdscherm van de trainer: smalle balk met de naam en de stand van de dag */
 function renderTrnLive(){
@@ -3443,7 +3503,7 @@ function renderTrnWatch(){
   if (t.closed && st.status === 'finished'){
     const goals = new Map(); rows.forEach(r => (r.g || []).forEach(x => { const o = goals.get(x.n) || {n:x.n, g:0, a:0}; o.g += x.g; o.a += x.a; goals.set(x.n, o); }));
     const gl = [...goals.values()].sort((x, y) => y.g - x.g || y.a - x.a);
-    html += trnTotHtml(tally, fin.length) + rows.map(r => trnRowHtml(r)).join('')
+    html += (t.rank ? `<div class="trn-rank">${rankMedal(t.rank)}${esc(rankTxt(t.rank))}</div>` : '') + trnTotHtml(tally, fin.length) + rows.map(r => trnRowHtml(r)).join('')
       + `<div class="small muted" style="margin-top:8px">${tr('Doelpunten: {v} voor, {t} tegen', {v: rows.reduce((s, r) => s + r.us, 0), t: rows.reduce((s, r) => s + r.them, 0)})}${gl.some(x => x.g) ? ' · ' + esc(trnGoalsTxt(gl)) : ''}</div>`
       + `<button class="btn primary block" id="w-trnimg" style="margin-top:12px">${sym('image')}${tr('Tornooi delen als afbeelding')}</button>`;
   } else {
@@ -3452,7 +3512,7 @@ function renderTrnWatch(){
   }
   box.innerHTML = html;
   const img = $('#w-trnimg');
-  if (img) img.onclick = () => shareTrnImage({name:t.name, date:st.date, team:sideName('us'), rows, tally:{...tally, gf:rows.reduce((s, r) => s + r.us, 0), ga:rows.reduce((s, r) => s + r.them, 0)},
+  if (img) img.onclick = () => shareTrnImage({name:t.name, date:st.date, team:sideName('us'), rank:t.rank || null, rows, tally:{...tally, gf:rows.reduce((s, r) => s + r.us, 0), ga:rows.reduce((s, r) => s + r.them, 0)},
     goals:[...rows.reduce((m, r) => { (r.g || []).forEach(x => { const o = m.get(x.n) || {n:x.n, g:0, a:0}; o.g += x.g; m.set(x.n, o); }); return m; }, new Map()).values()].sort((x, y) => y.g - x.g)});
 }
 /* ouders: van een afgelopen wedstrijd naar de volgende van het tornooi springen */
@@ -3466,7 +3526,7 @@ function switchVolg(code){
 /* delen: tekst, afbeelding en PDF van het hele tornooi */
 function shareTrnText(d){
   if (!licOk()){ openLicSheet('report'); return; }
-  const lines = [`🏆 ${d.name}`, `${trnDate(d.date)} · ${d.team} · ${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')} · ${wgvTxt(d.tally)}`, ''];
+  const lines = [`🏆 ${d.name}`, `${trnDate(d.date)} · ${d.team} · ${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')} · ${wgvTxt(d.tally)}`, ...(d.rank ? [`${rankMedal(d.rank)}${rankTxt(d.rank)}`] : []), ''];
   d.rows.forEach(r => lines.push(`${tr('W{n}', {n: r.nr})} ${r.home ? `${d.team} ${r.us}–${r.them} ${r.opp}` : `${r.opp} ${r.them}–${r.us} ${d.team}`}${r.suf ? ' ' + r.suf : ''}${r.fin ? '' : ` ${tr('(bezig)')}`}`));
   lines.push('', `⚽ ${tr('Doelpunten: {gf} voor, {ga} tegen', {gf: d.tally.gf, ga: d.tally.ga})}`);
   d.goals.filter(x => x.g || x.a).forEach(x => lines.push(`${x.n}: ` + [x.g ? tr.n(x.g, '1 doelpunt', '{n} doelpunten') : '', x.a ? tr.n(x.a, '1 assist', '{n} assists') : ''].filter(Boolean).join(', ')));
@@ -3475,9 +3535,9 @@ function shareTrnText(d){
   if (navigator.share) navigator.share({text}).catch(() => {});
   else navigator.clipboard.writeText(text).then(() => toast(tr('Gekopieerd naar klembord')), () => toast(tr('Kopiëren mislukt')));
 }
-const trnImgData = d => ({name:d.name, date:d.date, team:d.team, rows:d.rows, tally:d.tally, goals:d.goals.map(x => ({n:S().liveNumbersOnly ? numOnly(x.n) : x.n, g:x.g}))});
+const trnImgData = d => ({name:d.name, date:d.date, team:d.team, rank:d.rank || null, rows:d.rows, tally:d.tally, goals:d.goals.map(x => ({n:S().liveNumbersOnly ? numOnly(x.n) : x.n, g:x.g}))});
 async function buildTrnImage(d){
-  const W = 1080, P = 76, ROW = 70, TOP = 420, rows = d.rows;
+  const W = 1080, P = 76, ROW = 70, TOP = d.rank ? 500 : 420, rows = d.rows, T0 = d.rank ? 80 : 0;   // eindrangschikking: een regel extra onder de kop
   const goals = d.goals.filter(x => x.g), gl = goals.slice(0, 8);
   const H = TOP + rows.length * ROW + 40 + (gl.length ? 100 + Math.ceil(gl.length / 2) * 54 : 0) + 140;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -3493,9 +3553,13 @@ async function buildTrnImage(d){
   txt(tr('TORNOOI'), P + 150, 120, F(900, 30), ac);
   txt(fit(d.name, F(900, 44), W - 2 * P - 150), P + 150, 172, F(900, 44), '#ffffff');
   txt(fit(`${d.team} · ${new Date((d.date || today()) + 'T12:00').toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long'})}`, F(400, 30), W - 2 * P - 150), P + 150, 214, F(400, 30), '#bdbdbd');
+  if (d.rank){   // eindrangschikking als band in de clubkleur
+    c.fillStyle = ac; c.fillRect(P, 250, W - 2 * P, 64);
+    const on = CLUB.on || '#111111'; txt(fit(`${rankMedal(d.rank)}${rankTxt(d.rank)}`, F(900, 38), W - 2 * P - 40), W / 2, 296, F(900, 38), on, 'center');
+  }
   // totalen
   const tots = [[d.tally.w, tr('WINST')], [d.tally.d, tr('GELIJK')], [d.tally.l, tr('VERLIES')], [`${d.tally.gf}–${d.tally.ga}`, tr('DOELPUNTEN')]], cw = (W - 2 * P) / 4;
-  tots.forEach(([v, l], i) => { const cx = P + cw * i + cw / 2; txt(String(v), cx, 320, F(900, 74), '#ffffff', 'center'); txt(l, cx, 360, F(800, 24), '#9a9a9a', 'center'); });
+  tots.forEach(([v, l], i) => { const cx = P + cw * i + cw / 2; txt(String(v), cx, 320 + T0, F(900, 74), '#ffffff', 'center'); txt(l, cx, 360 + T0, F(800, 24), '#9a9a9a', 'center'); });
   c.fillStyle = '#333333'; c.fillRect(P, TOP - 40, W - 2 * P, 3);
   // uitslagen
   rows.forEach((r, i) => {
@@ -3523,7 +3587,7 @@ async function shareTrnImage(d){
   if (!VIEWER && !licOk()){ openLicSheet('report'); return; }
   const blob = await buildTrnImage(d).catch(() => null);
   if (!blob){ toast(tr('De afbeelding maken lukte niet')); return; }
-  const text = `${d.name}: ${wgvTxt(d.tally)}`, name = `${d.name}.png`.replace(/[\\/:*?"<>|]+/g, ''), file = new File([blob], name, {type:'image/png'});
+  const text = `${d.name}: ${d.rank ? rankTxt(d.rank) + ' · ' : ''}${wgvTxt(d.tally)}`, name = `${d.name}.png`.replace(/[\\/:*?"<>|]+/g, ''), file = new File([blob], name, {type:'image/png'});
   if (navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const url = URL.createObjectURL(blob), el = document.createElement('a');
   el.href = url; el.download = name; document.body.appendChild(el); el.click(); el.remove();
@@ -3545,7 +3609,7 @@ async function buildTrnPdf(d){
   if (logo) ops.push(`q 64 0 0 64 ${M} ${H - 22 - 64} cm /Im1 Do Q`);
   T(M + 78, 44, tr('TORNOOI'), 9, true, CLUB.color);
   T(M + 78, 64, fit(d.name, 15, true, CW - 80), 15, true, '#ffffff');
-  T(M + 78, 80, fit(`${d.team}  ·  ${new Date(d.date + 'T12:00').toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'})}  ·  ${d.plan}`, 9.5, false, CW - 80), 9.5, false, '#bdbdbd');
+  T(M + 78, 80, fit(`${d.team}  ·  ${new Date(d.date + 'T12:00').toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'})}  ·  ${d.plan}${d.rank ? '  ·  ' + rankTxt(d.rank) : ''}`, 9.5, false, CW - 80), 9.5, false, '#bdbdbd');
   [[d.tally.w, tr('gewonnen')], [d.tally.d, tr('gelijk')], [d.tally.l, tr('verloren')], [`${d.tally.gf} - ${d.tally.ga}`, tr('doelpunten')]].forEach(([v, l], i) => {
     const cx = M + CW / 8 + i * CW / 4; TC(cx, 126, String(v), 22, true, '#ffffff'); TC(cx, 142, l, 8.5, false, '#bdbdbd'); });
   y = 170;
@@ -3670,7 +3734,7 @@ function renderHistory(){
     if (e.trn){
       const d = trnData(e.trn), first = e.items[e.items.length - 1];
       return `<button class="hm trn" data-trn="${esc(e.trn)}"><div class="hm-t"><span>${multi && shortOf(first) ? `<span class="hm-team">${esc(shortOf(first))}</span>` : ''}${esc(trnDate(d.date))}</span><span class="hm-chip ${d.closed ? '' : 'busy'}">${d.closed ? tr('Tornooi') : tr('Tornooi bezig')}</span></div>
-        <div class="hm-r"><div class="hm-teams"><div>${sym('trn')}${esc(d.name)}</div><div class="small muted" style="font-weight:600">${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')} · ${wgvTxt(d.tally)}</div></div>
+        <div class="hm-r"><div class="hm-teams"><div>${sym('trn')}${esc(d.name)}</div><div class="small muted" style="font-weight:600">${d.rank ? esc(rankMedal(d.rank) + rankTxt(d.rank)) + ' · ' : ''}${tr.n(d.rows.length, '1 wedstrijd', '{n} wedstrijden')} · ${wgvTxt(d.tally)}</div></div>
         <div class="hm-sc">${d.tally.gf}–${d.tally.ga}<small class="d">${tr('doelpunten')}</small></div></div></button>`;
     }
     const i = histInfo(e), [cls, txt] = liveLabel(e);
@@ -3990,8 +4054,8 @@ function kickoffText(){
 function renderSummary(){
   const sc = score(), [h, a] = order();
   $('#r-home').className = 'tname' + (h === 'us' ? ' us' : ''); $('#r-away').className = 'tname' + (a === 'us' ? ' us' : '');
-  $('#r-home').innerHTML = crest(h) + esc(sideName(h));
-  $('#r-away').innerHTML = crest(a) + esc(sideName(a));
+  $('#r-home').innerHTML = tnameHtml(h);
+  $('#r-away').innerHTML = tnameHtml(a);
   $('#r-hs').textContent = sc[h]; $('#r-as').textContent = sc[a];
   $('#r-xtra').innerHTML = xtraHtml(); $('#r-so').hidden = !st.so; if (st.so) $('#r-so').innerHTML = soHtml(false);
   $('#r-meta').textContent = metaLine().join(' · ');
@@ -4727,7 +4791,8 @@ function openLiveSheet(){
     if (liveNamesClick(e)) return;
     const [h, a] = order();
     if (e.target.closest('#lv-share')){
-      shareLiveLink(tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)}), liveUrl(), st.status === 'finished' ? null : curLoc(), S().kickoff ? cap(kickoffText()) : '');
+      shareLiveLink(st.trn ? tr('Volg het tornooi {name} live. Eén link voor de hele dag: de pagina springt vanzelf mee naar elke wedstrijd.', {name: st.trn.name})
+        : tr('Volg {h1} – {a1} live:', {h1: sideName(h), a1: sideName(a)}), liveUrl(), st.status === 'finished' ? null : curLoc(), S().kickoff ? cap(kickoffText()) : '');
     }
     if (e.target.closest('#lv-copy')) navigator.clipboard.writeText(liveUrl()).then(() => toast(tr('Link gekopieerd')), () => toast(tr('Kopiëren mislukt')));
     if (e.target.closest('#lv-new') && confirm(tr('Een nieuwe link maken? De oude link wordt dan niet meer bijgewerkt; deel de nieuwe link opnieuw.'))){
@@ -4778,11 +4843,14 @@ function watchStatusText(){
 }
 function renderWatch(){
   const sc = score(), [h, a] = order();
-  ['home', 'away'].forEach((k, i) => { const s = order()[i], el = $('#w-' + k); el.className = 'tname' + (s === 'us' ? ' us' : ''); el.innerHTML = crest(s) + esc(sideName(s)); });
+  ['home', 'away'].forEach((k, i) => { const s = order()[i], el = $('#w-' + k); el.className = 'tname' + (s === 'us' ? ' us' : ''); el.innerHTML = tnameHtml(s); });
   $('#w-hs').textContent = sc[h]; $('#w-as').textContent = sc[a];
   $('#w-cup').hidden = !S().cup; $('#w-xtra').innerHTML = xtraHtml();
   $('#w-so').hidden = !st.so; if (st.so) $('#w-so').innerHTML = soHtml(false);
-  $('#w-title').textContent = `${sideName(h)} – ${sideName(a)}`;
+  // kop: "Live volgen", na afloop "Uitslag", na een afgesloten tornooi "Tornooi afgelopen" met de naam van het tornooi
+  const trnKlaar = st.trnLive && st.trnLive.closed && st.status === 'finished';
+  $('#w-kick').textContent = trnKlaar ? tr('Tornooi afgelopen') : st.status === 'finished' ? tr('Uitslag') : tr('Live volgen');
+  $('#w-title').textContent = trnKlaar ? st.trnLive.name : `${sideName(h)} – ${sideName(a)}`;
   renderTrnWatch();
   document.title = `${sc[h]}–${sc[a]} · ${sideName(h)} – ${sideName(a)}`;
   const n = totalPeriods();
